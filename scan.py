@@ -3464,10 +3464,26 @@ if __name__ == "__main__":
             recdf['Date'] = recdf['Date'].astype(str).str[:10]
             recdf['Ticker'] = recdf['Ticker'].astype(str).str.strip()
             recdf = recdf.drop_duplicates(subset=['Date', 'Ticker'], keep='last')
-            recdf.to_csv(rec_log, index=False, encoding='utf-8')
-            print(f'✅ 已记录 {len(rows)} 条原始 Scan 推荐历史到 {rec_log}')
+
+            # 【关键修复】推荐历史采用“临时文件→原子替换”，避免 GitHub Actions 在
+            # 写 CSV 的瞬间/异常中断时得到半截文件；同时强制 flush + fsync，
+            # 确保后续 workflow 的 git add 能读取完整文件。
+            rec_tmp = rec_log + '.tmp'
+            recdf.to_csv(rec_tmp, index=False, encoding='utf-8')
+            with open(rec_tmp, 'rb') as _rf:
+                os.fsync(_rf.fileno())
+            os.replace(rec_tmp, rec_log)
+            print(f'✅ 已记录 {len(rows)} 条原始 Scan 推荐历史到 {rec_log}（原子写入完成，共 {len(recdf)} 条历史）')
         except Exception as e:
-            print(f'⚠️ Scan 推荐历史写入失败：{e}')
+            try:
+                if os.path.exists(rec_log + '.tmp'):
+                    os.remove(rec_log + '.tmp')
+            except Exception:
+                pass
+            print(f'🚨 Scan 推荐历史写入失败：{e}')
+            # 推荐历史是 Review→Scan 联动的事实底稿；写失败不应静默继续。
+            import sys
+            sys.exit(1)
 
     # Review→Scan 硬性风控：AI即使再次选中，也不能重新新增止损/临界止损标的。
     chosen = list(chosen_raw)
