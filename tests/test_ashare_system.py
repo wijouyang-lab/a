@@ -17,6 +17,7 @@ import a_paper_ledger as ledger
 import a_strategy_engine as eng
 import a_universe as au
 import cn_market_calendar as cal
+import deepseek_client as ds
 import shadow_race_cn as race
 from dashboard import fetch_policy_news as pol
 from scripts import build_attribution_cn as attr
@@ -181,11 +182,28 @@ def test_end_to_end_causal_t1_ledger_and_race(tmp_path):
     assert "A16_POLICY_THERM" in wd_out["headline_zh"]
 
 
+def test_deepseek_client_lock():
+    assert ds.resolve_deepseek_config({}) is None
+    # Official DeepSeek key
+    ep, key, mod = ds.resolve_deepseek_config({"DEEPSEEK_API_KEY": "sk-test"})
+    assert ep == "https://api.deepseek.com/v1/chat/completions"
+    assert key == "sk-test" and mod == "deepseek-chat"
+    # ClawSocket relay locked to deepseek even if someone passes non-deepseek model
+    ep2, key2, mod2 = ds.resolve_deepseek_config({
+        "CLAWSOCKET_API_KEY": "cs-test",
+        "CLAWSOCKET_BASE_URL": "https://relay.example.com/v1/messages",
+        "CLAWSOCKET_LIVE_MODEL": "claude-opus-4-8",
+    })
+    assert ep2 == "https://relay.example.com/v1/chat/completions"
+    assert key2 == "cs-test" and mod2 == "deepseek-flash"
+
+
 if __name__ == "__main__":
     import tempfile
     test_calendar_and_month_end()
     test_ashare_lots_and_fees()
     test_policy_scoring_and_aggregation()
+    test_deepseek_client_lock()
     test_all_12_strategies_respect_hard_caps()
     with tempfile.TemporaryDirectory() as td:
         test_end_to_end_causal_t1_ledger_and_race(Path(td))

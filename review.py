@@ -86,7 +86,7 @@ if bj_hour < 15:
     print(f"现在是北京时间 {bj_hour} 点，A股尚未收盘，跳过复盘。")
     sys.exit(0)
 
-TARGET_MODEL = 'claude-opus-4-8'
+TARGET_MODEL = 'deepseek-flash'
 print("启动 A 股盘后复盘引擎（终极可靠版）...")
 
 

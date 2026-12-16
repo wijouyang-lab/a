@@ -46,6 +46,7 @@ jobs:
 
       - name: 刷新政策脉冲与盘前快讯
         env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
           CLAWSOCKET_LIVE_MODEL: deepseek-flash

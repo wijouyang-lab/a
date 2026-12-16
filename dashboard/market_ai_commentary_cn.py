@@ -1,22 +1,25 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Optional AI Commentary on China Macro + Policy + A-Share Market Sentiment.
+"""Optional DeepSeek AI Commentary on China Macro + Policy + A-Share Market Sentiment.
 
-- Reuses existing CLAWSOCKET_API_KEY + CLAWSOCKET_BASE_URL (locked to deepseek-flash).
+- Locked strictly to DeepSeek (supports DEEPSEEK_API_KEY or CLAWSOCKET_API_KEY+BASE_URL).
 - Read-only on dashboard/data/macro_cn.json and dashboard/data/policy_signal.json.
 - Never picks individual stocks or modifies paper ledgers.
-- Graceful skip (exit 0) when CLAWSOCKET secrets are unset.
+- Graceful skip (exit 0) when credentials are unset.
 """
 from __future__ import annotations
 
 import json
-import os
-import re
-import urllib.request
+import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
+import deepseek_client as ds
+
 DATA_DIR = REPO_ROOT / "dashboard" / "data"
 MACRO_FILE = DATA_DIR / "macro_cn.json"
 POLICY_FILE = DATA_DIR / "policy_signal.json"
@@ -25,10 +28,8 @@ BJ_TZ = timezone(timedelta(hours=8))
 
 
 def main() -> int:
-    api_key = (os.environ.get("CLAWSOCKET_API_KEY") or "").strip()
-    base_url = (os.environ.get("CLAWSOCKET_BASE_URL") or "").strip().rstrip("/")
-    if not api_key or not base_url:
-        print("[INFO] CLAWSOCKET secrets unset; skipping AI macro commentary cleanly.")
+    if not ds.resolve_deepseek_config():
+        print("[INFO] DeepSeek credentials unset; skipping AI macro commentary cleanly.")
         return 0
     if not MACRO_FILE.exists():
         print("[INFO] macro_cn.json missing; skipping AI macro commentary.")
@@ -50,7 +51,6 @@ def main() -> int:
     if bull_th:
         lines.append("【政策催化靠前主线】" + "、".join(bull_th))
 
-    model = os.environ.get("CLAWSOCKET_LIVE_MODEL") or os.environ.get("GPT_MODEL") or "deepseek-flash"
     prompt = (
         "请基于以下中国宏观、流动性与政策数据，写一段客观克制的A股宏观与政策面解读，"
         "严格输出 JSON（不要代码块）：\n"
@@ -59,49 +59,27 @@ def main() -> int:
         '"watchpoints": ["关注点1", "关注点2", "关注点3"]}\n\n'
         + "\n".join(lines)
     )
-    payload = json.dumps({
-        "model": model,
-        "messages": [
-            {"role": "system", "content": "你是严谨的宏观策略分析师。只基于输入事实输出合法 JSON，不推荐具体个股。"},
-            {"role": "user", "content": prompt},
-        ],
-        "temperature": 0.2,
-        "max_tokens": 450,
-    }).encode("utf-8")
-
-    endpoint = f"{base_url}/chat/completions" if base_url.endswith("/v1") else f"{base_url}/v1/chat/completions"
-    req = urllib.request.Request(
-        endpoint,
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": "cn-macro-ai/1.0",
-        },
-        method="POST",
+    parsed = ds.chat_json(
+        system_prompt="你是严谨的宏观策略分析师。只基于输入事实输出合法 JSON，不推荐具体个股。",
+        user_prompt=prompt,
+        temperature=0.2,
+        max_tokens=450,
     )
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            body = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        content = (((body.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
-        m = re.search(r"\{[\s\S]*\}", content)
-        if not m:
-            print("[WARN] AI output not JSON; preserving previous commentary.")
-            return 0
-        parsed = json.loads(m.group(0))
-        out = {
-            "schema_version": "cn_macro_ai.v1",
-            "generated_at": datetime.now(BJ_TZ).replace(microsecond=0).isoformat(),
-            "asof_date": macro.get("asof_date"),
-            "model": body.get("model") or model,
-            "headline": parsed.get("headline") or "",
-            "summary": parsed.get("summary") or "",
-            "watchpoints": parsed.get("watchpoints") or [],
-        }
-        OUT_FILE.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
-        print(f"[OK] AI macro commentary updated ({out['model']}): {out['headline']}")
-    except Exception as e:
-        print(f"[WARN] AI macro commentary failed cleanly ({type(e).__name__}: {e})")
+    if not parsed:
+        print("[WARN] DeepSeek macro commentary unavailable; preserving previous file.")
+        return 0
+
+    out = {
+        "schema_version": "cn_macro_ai.v1",
+        "generated_at": datetime.now(BJ_TZ).replace(microsecond=0).isoformat(),
+        "asof_date": macro.get("asof_date"),
+        "model": parsed.get("_model") or "deepseek-flash",
+        "headline": parsed.get("headline") or "",
+        "summary": parsed.get("summary") or "",
+        "watchpoints": parsed.get("watchpoints") or [],
+    }
+    OUT_FILE.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"[OK] DeepSeek macro commentary updated ({out['model']}): {out['headline']}")
     return 0
 
 

@@ -28,7 +28,7 @@ import datetime
 import re
 
 # ── 配置 ──
-EVOLVE_MODEL   = "claude-opus-4-8"
+EVOLVE_MODEL   = "deepseek-flash"
 HISTORY_FILE   = "trade_history.csv"
 REVIEW_FILE    = "review_history.csv"   # A股卖出价写在这里，不在trade_history.csv
 EVOLVE_LOG     = "strategy_evolution.json"

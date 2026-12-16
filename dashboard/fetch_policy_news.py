@@ -41,6 +41,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 import a_universe as au
+import deepseek_client as ds
 
 DATA_DIR = REPO_ROOT / "dashboard" / "data"
 NEWS_OUT = DATA_DIR / "policy_news.json"
@@ -526,12 +527,9 @@ def aggregate_policy_signal(items: List[dict], asof_date: str) -> dict:
 
 
 def maybe_ai_enhance(policy_items: List[dict], signal: dict) -> Optional[dict]:
-    """Optional AI policy brief using existing CLAWSOCKET credentials (locked to deepseek-flash)."""
-    api_key = (os.environ.get("CLAWSOCKET_API_KEY") or "").strip()
-    base_url = (os.environ.get("CLAWSOCKET_BASE_URL") or "").strip().rstrip("/")
-    if not api_key or not base_url or not policy_items:
+    """Optional DeepSeek AI policy brief (supports DEEPSEEK_API_KEY or CLAWSOCKET_API_KEY, DeepSeek only)."""
+    if not policy_items or not ds.resolve_deepseek_config():
         return None
-    model = os.environ.get("CLAWSOCKET_LIVE_MODEL") or os.environ.get("GPT_MODEL") or "deepseek-flash"
 
     top_lines = []
     for idx, it in enumerate(policy_items[:12], 1):
@@ -548,40 +546,15 @@ def maybe_ai_enhance(policy_items: List[dict], signal: dict) -> Optional[dict]:
         ' "key_risks": ["风险点1", "风险点2"]}\n\n'
         "最新政策与快讯：\n" + "\n".join(top_lines)
     )
-    payload = json.dumps({
-        "model": model,
-        "messages": [
-            {"role": "system", "content": "只输出合法 JSON，不编造未出现的数据，不给个股买卖建议。"},
-            {"role": "user", "content": prompt},
-        ],
-        "temperature": 0.2,
-        "max_tokens": 500,
-    }).encode("utf-8")
-
-    endpoint = f"{base_url}/chat/completions" if base_url.endswith("/v1") else f"{base_url}/v1/chat/completions"
-    req = urllib.request.Request(
-        endpoint,
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": "cn-policy-terminal/1.0",
-        },
-        method="POST",
+    parsed = ds.chat_json(
+        system_prompt="只输出合法 JSON，不编造未出现的数据，不给个股买卖建议。",
+        user_prompt=prompt,
+        temperature=0.2,
+        max_tokens=500,
     )
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            body = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        content = (((body.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
-        m = re.search(r"\{[\s\S]*\}", content)
-        if not m:
-            return None
-        parsed = json.loads(m.group(0))
-        if isinstance(parsed, dict) and parsed.get("executive_summary"):
-            parsed["model"] = body.get("model") or model
-            return parsed
-    except Exception as e:
-        print(f"[INFO] Optional AI policy summary skipped ({type(e).__name__}: {e})")
+    if parsed and parsed.get("executive_summary"):
+        parsed["model"] = parsed.pop("_model", "deepseek-flash")
+        return parsed
     return None
 
 

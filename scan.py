@@ -98,7 +98,7 @@ if bj_hour < 6 or bj_hour >= 15:
 
 print("时间检查通过，开始扫描...")
 
-TARGET_MODEL = 'claude-opus-4-8'
+TARGET_MODEL = 'deepseek-flash'
 DEFAULT_STOP_LOSS_PCT = -5.0
 ATR_STOP_MULTIPLIER = 2.0
 ATR_STOP_FLOOR_PCT = 3.0
