@@ -1,28 +1,28 @@
 {
   "schema_version": "cn_policy_signal.v1",
   "asof_date": "2026-12-17",
-  "generated_at": "2026-12-17T00:11:15+08:00",
-  "policy_pulse_score": 70.3,
+  "generated_at": "2026-12-17T00:58:41+08:00",
+  "policy_pulse_score": 83.2,
   "stance": "POLICY_STIMULUS",
   "stance_zh": "强政策催化 / 宽松护盘",
   "counts": {
-    "total_items": 88,
-    "s_level": 19,
+    "total_items": 109,
+    "s_level": 40,
     "a_level": 2,
-    "bullish_policy": 5,
+    "bullish_policy": 7,
     "bearish_policy": 3
   },
   "theme_tilts": {
-    "半导体科技": 0.054,
-    "AI算力通信": 0.128,
-    "军工国防": 0.013,
+    "半导体科技": 0.067,
+    "AI算力通信": 0.319,
+    "军工国防": 0.0,
     "医药创新": 0.013,
     "资本市场金融": 1.0,
-    "高股息中特估": 0.371,
-    "扩内需消费": 0.967,
+    "高股息中特估": 0.871,
+    "扩内需消费": 0.979,
     "新能源双碳": 0.192,
     "能源安全红利": 0.846,
-    "顺周期资源": 0.178
+    "顺周期资源": 0.165
   },
   "top_bull_themes": [
     {
@@ -32,18 +32,18 @@
     },
     {
       "theme": "扩内需消费",
-      "score": 0.967,
+      "score": 0.979,
       "etf": "159928.SZ"
+    },
+    {
+      "theme": "高股息中特估",
+      "score": 0.871,
+      "etf": "512800.SH"
     },
     {
       "theme": "能源安全红利",
       "score": 0.846,
       "etf": "515220.SH"
-    },
-    {
-      "theme": "高股息中特估",
-      "score": 0.371,
-      "etf": "512800.SH"
     }
   ],
   "top_bear_themes": [],

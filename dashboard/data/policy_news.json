@@ -1,14 +1,15 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-17T00:11:15+08:00",
+  "generated_at": "2026-12-17T00:58:44+08:00",
   "asof_date": "2026-12-17",
   "sources": [
+    "中国政府网(20)",
     "部委政策要闻(20)",
     "东方财富宏观(35)",
     "东方财富焦点(35)"
   ],
   "policy_signal": {
-    "policy_pulse_score": 70.3,
+    "policy_pulse_score": 83.2,
     "stance": "POLICY_STIMULUS",
     "stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
@@ -19,18 +20,18 @@
       },
       {
         "theme": "扩内需消费",
-        "score": 0.967,
+        "score": 0.979,
         "etf": "159928.SZ"
+      },
+      {
+        "theme": "高股息中特估",
+        "score": 0.871,
+        "etf": "512800.SH"
       },
       {
         "theme": "能源安全红利",
         "score": 0.846,
         "etf": "515220.SH"
-      },
-      {
-        "theme": "高股息中特估",
-        "score": 0.371,
-        "etf": "512800.SH"
       }
     ],
     "top_bear_themes": [],
@@ -38,6 +39,27 @@
     "ai_model": null
   },
   "policy_items": [
+    {
+      "headline": "价值创造筑基 多元工具为桥 央企控股上市公司推动市值与内在价值双升",
+      "summary": "2024年初，国务院国资委明确“将把市值管理成效纳入对中央企业负责人的考核”“2024年全面推开上市公司市值管理考核”；4月份，国务院印发的《关于加强监管防范风险推动资本市场高质量发展的若干意见》提出，制定上市公司市值管理指引；11月份，中国证监会发布《上市公司监管指引第10号——",
+      "source": "证券日报",
+      "url": "https://finance.eastmoney.com/a/202612173957241528.html",
+      "published_at": "2026-12-17T00:18:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院",
+        "证监会"
+      ],
+      "sentiment": "bullish",
+      "policy_delta": 6.0,
+      "themes": [
+        "资本市场金融",
+        "高股息中特估"
+      ],
+      "rationale": "政策/催化关键词：市值管理",
+      "is_policy": true
+    },
     {
       "headline": "12月16日晚间重要公告 | 两家公司 获半导体ETF增持",
       "summary": "▼聚焦三：ST南都：因涉嫌信披违法违规被证监会立案 公司于2026年12月16日收到中国证监会《立案告知书》，因公司涉嫌信息披露违法违规，根据相关法律法规，中国证监会决定对公司立案。",
@@ -442,9 +464,379 @@
       ],
       "rationale": "政策/催化关键词：降息",
       "is_policy": true
+    },
+    {
+      "headline": "国务院关于《国家重要江河（太湖）流域防洪规划》的批复",
+      "summary": "国务院关于《国家重要江河（太湖）流域防洪规划》的批复",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202612/content_7089018.htm",
+      "published_at": "2026-12-15T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "生产安全事故隐患排查治理条例",
+      "summary": "生产安全事故隐患排查治理条例",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202612/content_7088989.htm",
+      "published_at": "2026-12-15T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "中共中央办公厅 国务院办公厅关于深入推进基础教育高质量发展的意见",
+      "summary": "中共中央办公厅 国务院办公厅关于深入推进基础教育高质量发展的意见",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/202612/content_7087837.htm",
+      "published_at": "2026-12-02T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院",
+        "中共中央"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "跨境赌博防治条例",
+      "summary": "跨境赌博防治条例",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202611/content_7087643.htm",
+      "published_at": "2026-11-30T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "中共中央印发《中国共产党地方委员会工作条例》",
+      "summary": "中共中央印发《中国共产党地方委员会工作条例》",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/202611/content_7086080.htm",
+      "published_at": "2026-11-15T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院",
+        "中共中央"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "基金会管理条例",
+      "summary": "基金会管理条例",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202611/content_7085661.htm",
+      "published_at": "2026-11-10T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "中医药传统知识保护条例",
+      "summary": "中医药传统知识保护条例",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202611/content_7085591.htm",
+      "published_at": "2026-11-09T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "中共中央发出通知 部署党的二十一大代表选举工作",
+      "summary": "中共中央发出通知 部署党的二十一大代表选举工作",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/202611/content_7085529.htm",
+      "published_at": "2026-11-07T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院",
+        "中共中央"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "国家统计局职能配置、内设机构和人员编制规定",
+      "summary": "国家统计局职能配置、内设机构和人员编制规定",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/202611/content_7085350.htm",
+      "published_at": "2026-11-06T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "国务院关于辽宁等9省区国家级自然保护区和国家级风景名胜区整合优化方案的批复",
+      "summary": "国务院关于辽宁等9省区国家级自然保护区和国家级风景名胜区整合优化方案的批复",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202611/content_7085109.htm",
+      "published_at": "2026-11-05T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "国务院办公厅关于2027年部分节假日安排的通知",
+      "summary": "国务院办公厅关于2027年部分节假日安排的通知",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+      "published_at": "2026-11-05T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "国务院关于修改和废止部分行政法规的决定",
+      "summary": "国务院关于修改和废止部分行政法规的决定",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202611/content_7085098.htm",
+      "published_at": "2026-11-05T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "中共中央关于持之以恒推进全面从严治党若干重大问题的决定",
+      "summary": "中共中央关于持之以恒推进全面从严治党若干重大问题的决定",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/202611/content_7084690.htm",
+      "published_at": "2026-11-01T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院",
+        "中共中央"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
     }
   ],
   "market_news": [
+    {
+      "headline": "据报道 OpenAI高管讨论了春季IPO事宜",
+      "summary": "据报道，OpenAI高管曾讨论春季IPO事宜，讨论过最快2月份递交IPO申请。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957243752.html",
+      "published_at": "2026-12-17T00:49:06+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
+    },
+    {
+      "headline": "欧洲主要股指集体收跌 德国DAX30指数跌1.28%",
+      "summary": "【欧洲主要股指集体收跌 德国DAX30指数跌1.28%】欧洲主要股指集体收跌，德国DAX30指数跌1.28%，英国富时100指数跌1%，法国CAC40指数跌1.37%，欧洲斯托克50指数跌0.89%。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957243444.html",
+      "published_at": "2026-12-17T00:45:26+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "30年期国债收益率盘中下探创年内新低 止盈压力持续累积",
+      "summary": "【30年期国债收益率盘中下探创年内新低 止盈压力持续累积】12月16日上午，《每日经济新闻》记者注意到10年期国债活跃券盘中收益率一度下探至1.4680%，为该品种有记录以来新低。与此同时，30年期国债活跃券收益率也下探至1.8840%，创下今年来新低。不过当日午后，债市收益率出现回升，截至收盘，30年期国债活跃券收益率较上日上升2.3个BP，市场止盈压力逐渐积累释放。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957241629.html",
+      "published_at": "2026-12-17T00:44:25+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "《复联5》 豆瓣开分6.3",
+      "summary": "【《复联5》 豆瓣开分6.3】12月16日，《复联5》正式登陆中国内地院线，提前北美（12月18日）两天，全球领先上映。截至当日晚间，《复联5》豆瓣开分仅为6.3分，为该系列最低分；截至22时，其首日票房不到2.6亿元，低于预期。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612163957223090.html",
+      "published_at": "2026-12-17T00:33:18+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "欧盟2035年燃油车“禁售令” 迎来重大调整",
+      "summary": "【欧盟2035年燃油车“禁售令” 迎来重大调整】据央视财经报道，当地时间12月15日，欧洲议会表决通过一项提案，放宽欧盟对汽车制造商零排放车辆销量占比的要求，为2035年“禁售燃油车”目标松绑。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957240913.html",
+      "published_at": "2026-12-17T00:31:51+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "扩内需消费"
+      ],
+      "rationale": "关联主线：扩内需消费",
+      "is_policy": false
+    },
+    {
+      "headline": "高盛、阿波罗考虑为Anthropic达成170亿美元芯片债务协议",
+      "summary": "高盛、阿波罗考虑为Anthropic达成170亿美元芯片债务协议。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612173957238772.html",
+      "published_at": "2026-12-17T00:21:06+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "半导体科技"
+      ],
+      "rationale": "关联主线：半导体科技",
+      "is_policy": false
+    },
+    {
+      "headline": "GPT-6.3 Astra冲击波：“杭州六小龙”密集发声 大模型对3D空间数据需求迸发",
+      "summary": "【GPT-6.3 Astra冲击波：“杭州六小龙”密集发声 大模型对3D空间数据需求迸发】OpenAI最新发布的GPT-6.3Astra正在引发AI行业新一轮震动，其3D能力显著增强，首次能直接感知声音和视频。12月12日，游戏科学创始人冯骥直言，看完这波“许愿”实测，脑子里第一个蹦出来的词是“惨绝人寰”。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612163957226381.html",
+      "published_at": "2026-12-17T00:19:19+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
+    },
+    {
+      "headline": "米兰冬奥会选手明年可申领国际奥委会奥运选手津贴",
+      "summary": "【米兰冬奥会选手明年可申领国际奥委会奥运选手津贴】国际奥委会执行委员会16日宣布，首批奥运津贴申请通道将于2027年3月31日开启，符合条件的2026年米兰-科尔蒂纳冬奥会参赛选手每人可申领1万美元（约合6.71万元人民币）。这是奥运史上首次面向所有参赛运动员直接发放补助。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957237221.html",
+      "published_at": "2026-12-17T00:10:49+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "据报道 美国启动一项计划 监测人工智能如何影响经济",
+      "summary": "据报道，美国启动一项计划，监测人工智能如何影响经济。劳工部将与Anthropic、英伟达等多家公司合作。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957237935.html",
+      "published_at": "2026-12-17T00:09:50+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
+    },
     {
       "headline": "爱得科技：拟回购200万至400万股",
       "summary": "【爱得科技：拟回购200万至400万股】爱得科技公告，公司拟以自有资金通过集中竞价方式回购股份，回购数量不少于200万股、不超过400万股，回购价格不超过18.00元/股，预计回购资金总额3600万元至7200万元，回购期限自董事会审议通过之日起不超过12个月。",
@@ -741,6 +1133,21 @@
       "is_policy": false
     },
     {
+      "headline": "四项不信任动议同日表决 法国政府再次全部过关",
+      "summary": "【四项不信任动议同日表决 法国政府再次全部过关】当地时间12月16日，法国国民议会否决了当天针对政府的第四项不信任动议。该动议由社会党议员提出，获得167票赞成，未达到通过所需的288票。至此，针对法国总理勒科尔尼14日动用宪法第49条第3款，强行推动2027年国家预算法案支出部分及全案通过而提出的两项不信任动议均遭否决。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612163957227495.html",
+      "published_at": "2026-12-16T23:38:05+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
       "headline": "国际足联维持2030年世界杯48支参赛队规模",
       "summary": "【国际足联维持2030年世界杯48支参赛队规模】国际足联已决定维持由西班牙、葡萄牙和摩洛哥联合主办的2030年男足世界杯采用48支参赛队的规模方案。2030年适逢首届男足世界杯举办一百周年。根据国际足联此前确定的整体方案，本届世界杯主体赛事由西班牙、葡萄牙和摩洛哥三国联合承办，同时将在首届世界杯举办地乌拉圭以及阿根廷、巴拉圭分别举行一场百年纪念揭幕战，以纪念世界杯百年历史。",
       "source": "东方财富快讯",
@@ -853,85 +1260,6 @@
       "is_policy": false
     },
     {
-      "headline": "以军称误击联合国在叙利亚一处设施 有人员伤亡",
-      "summary": "【以军称误击联合国在叙利亚一处设施 有人员伤亡】以色列国防军16日发表声明说，以军当天在叙利亚南部开展军事行动时发射的一枚炮弹误击一处联合国设施，造成人员伤亡。据以色列公共广播公司报道，事件造成至少2人死亡。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612163957216520.html",
-      "published_at": "2026-12-16T23:18:39+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "军工国防"
-      ],
-      "rationale": "关联主线：军工国防",
-      "is_policy": false
-    },
-    {
-      "headline": "尼泊尔通报8月泥石流灾害死亡人数已达4627人",
-      "summary": "【尼泊尔通报8月泥石流灾害死亡人数已达4627人】尼泊尔国家减少灾害风险管理局16日发布通报说，今年8月发生在该国北部的泥石流灾害已造成4627人死亡。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612163957216329.html",
-      "published_at": "2026-12-16T23:17:56+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "韩国和印度已要求墨西哥对部分关税措施给予豁免",
-      "summary": "韩国和印度已要求墨西哥对部分关税措施给予豁免。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612163957216211.html",
-      "published_at": "2026-12-16T23:16:23+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "香港黄金交易所计划建500吨黄金仓库",
-      "summary": "【香港黄金交易所计划建500吨黄金仓库】香港黄金交易所日前公布多项发展规划，提出计划兴建容量达500吨的黄金仓库，发展黄金产业园区，进一步巩固香港作为区域黄金交易枢纽的地位。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612163957214891.html",
-      "published_at": "2026-12-16T23:14:25+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "顺周期资源"
-      ],
-      "rationale": "关联主线：顺周期资源",
-      "is_policy": false
-    },
-    {
-      "headline": "高鑫零售2026年中期收入同比减少9.9%",
-      "summary": "【高鑫零售2026年中期收入同比减少9.9%】12月16日晚间，高鑫零售在港交所公告，截至2026年9月30日止六个月，收入为人民币274.87亿元，较上年同期的人民币305.02亿元减少人民币30.15亿元，减幅为9.9%；公司权益股东应占亏损为人民币5.14亿元，较上年同期的亏损人民币1.23亿元增加人民币3.91亿元，增幅为317.9%。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612163957212536.html",
-      "published_at": "2026-12-16T23:08:22+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
       "headline": "OpenAI寻求扩大银行信贷额度 部分银行对增加AI行业风险敞口持谨慎态度",
       "summary": "【OpenAI寻求扩大银行信贷额度 部分银行对增加AI行业风险敞口持谨慎态度】据知情人士透露，OpenAI近几周已接洽多家银行，希望扩大其信贷额度，但遭到部分银行抵制。一些银行对增加对人工智能企业的风险敞口持谨慎态度，原因是相关企业实现盈利仍需较长时间。",
       "source": "东方财富宏观",
@@ -956,53 +1284,6 @@
       "url": "https://finance.eastmoney.com/a/202612163957209958.html",
       "published_at": "2026-12-16T23:05:41+08:00",
       "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "美国企业活动增速降至九个月最低 多重因素构成压力",
-      "summary": "【美国企业活动增速降至九个月最低 多重因素构成压力】受高物价、经济不确定性、金融市场波动以及利率上升影响，美国企业活动增速放缓至九个月来最低水平。根据周三公布的数据，标普全球美国12月综合采购经理指数(PMI)初值下降2.4点，至51.3，为3月以来最低水平。指数高于50表明扩张。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612163957208941.html",
-      "published_at": "2026-12-16T23:01:41+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "软通动力与远洋集团达成战略合作 推动IDC资产提质增效",
-      "summary": "【软通动力与远洋集团达成战略合作 推动IDC资产提质增效】12月15日，软通动力与远洋集团控股有限公司（简称“远洋集团”）签署战略合作协议。双方将整合远洋集团全国IDC资产与软通动力AI工厂全栈服务能力，以“词元工厂”为重要载体，通过多元化合作方式，联合打造行业领先的规模化词元工厂产业体系，共建“IDC基础设施+词元工厂全栈能力”一体化算力生态，推动IDC资产提质增效。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612163957207473.html",
-      "published_at": "2026-12-16T23:01:40+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "美国10月份商业库存增加0.7% 预估为0.7%",
-      "summary": "美国10月份商业库存增加0.7%，预估为0.7%。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612163957209149.html",
-      "published_at": "2026-12-16T23:00:49+08:00",
-      "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "neutral",
@@ -1044,41 +1325,6 @@
         "AI算力通信"
       ],
       "rationale": "关联主线：半导体科技, AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "中兴通讯：拟向长鑫香港发行1.48亿股新H股用于算力研发",
-      "summary": "【中兴通讯：拟向长鑫香港发行1.48亿股新H股用于算力研发】中兴通讯(000063.SZ)公告称，公司董事会审议通过向长鑫存储技术(香港)有限公司发行新H股议案，发行数量147,944,377股，发行价格为基准价格的95%，募集资金净额全部用于加强公司算力产品研发投入。认购方长鑫存储技术（香港）有限公司为一家于香港注册成立的有限公司，于本公告日期为长鑫科技全资拥有的附属公司，主要从事半导体芯片销售。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612163957062263.html",
-      "published_at": "2026-12-16T20:42:49+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "半导体科技",
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：半导体科技, AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "2026年A股监管风暴升级：近百家上市公司被立案，大牛股、百亿龙头也在列",
-      "summary": "这种高压态势，实质上是在为资本市场的长期健康发展“刮骨疗毒”，是维护市场“三公”秩序、夯实市场长期平稳健康发展基础的必然要求。 “双立案”现象增加，强化“追首恶” 2026年以来，“双立案”现象明显增加。",
-      "source": "时代周报",
-      "url": "https://finance.eastmoney.com/a/202612163957062734.html",
-      "published_at": "2026-12-16T20:35:15+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "关联主线：资本市场金融",
       "is_policy": false
     }
   ],
