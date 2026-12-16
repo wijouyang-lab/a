@@ -12,7 +12,7 @@ Zero mandatory API keys!
   - Classifies authority level: S级·重磅定调 (政治局/国务院/央行/财政部/证监会) / A级·部委政策 / B级·行业催化
   - Computes Policy Pulse Score (0..100, 50=neutral, >65=宽松刺激, <35=监管收紧/利空冲击)
   - Maps policy catalysts to the 10 canonical A-share policy themes (半导体科技, AI算力通信, etc.)
-- Optional AI Enhancement (official DeepSeek API via DEEPSEEK_API_KEY, model deepseek-chat):
+- Optional AI Enhancement (official DeepSeek API via DEEPSEEK_API_KEY, model deepseek-flash -> DeepSeek-V4.1-Flash):
   - Generates concise Chinese executive summary + sector mapping; fails closed to deterministic rules.
 
 Writes:
@@ -526,7 +526,7 @@ def aggregate_policy_signal(items: List[dict], asof_date: str) -> dict:
 
 
 def maybe_ai_enhance(policy_items: List[dict], signal: dict) -> Optional[dict]:
-    """Optional official DeepSeek AI policy brief (uses DEEPSEEK_API_KEY, model deepseek-chat)."""
+    """Optional official DeepSeek AI policy brief (uses DEEPSEEK_API_KEY, model deepseek-flash / V4.1)."""
     if not policy_items or not ds.resolve_deepseek_config():
         return None
 
@@ -552,7 +552,7 @@ def maybe_ai_enhance(policy_items: List[dict], signal: dict) -> Optional[dict]:
         max_tokens=500,
     )
     if parsed and parsed.get("executive_summary"):
-        parsed["model"] = parsed.pop("_model", "deepseek-chat")
+        parsed["model"] = parsed.pop("_model", "deepseek-flash")
         return parsed
     return None
 

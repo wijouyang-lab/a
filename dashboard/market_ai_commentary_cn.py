@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Optional DeepSeek AI Commentary on China Macro + Policy + A-Share Market Sentiment.
 
-- Locked strictly to official DeepSeek API (uses DEEPSEEK_API_KEY, model deepseek-chat).
+- Locked strictly to official DeepSeek API (uses DEEPSEEK_API_KEY, model deepseek-flash -> DeepSeek-V4.1-Flash).
 - Read-only on dashboard/data/macro_cn.json and dashboard/data/policy_signal.json.
 - Never picks individual stocks or modifies paper ledgers.
 - Graceful skip (exit 0) when credentials are unset.
@@ -73,7 +73,7 @@ def main() -> int:
         "schema_version": "cn_macro_ai.v1",
         "generated_at": datetime.now(BJ_TZ).replace(microsecond=0).isoformat(),
         "asof_date": macro.get("asof_date"),
-        "model": parsed.get("_model") or "deepseek-chat",
+        "model": parsed.get("_model") or "deepseek-flash",
         "headline": parsed.get("headline") or "",
         "summary": parsed.get("summary") or "",
         "watchpoints": parsed.get("watchpoints") or [],

@@ -4,7 +4,7 @@
 Uses the official DeepSeek OpenAI-compatible API directly (zero third-party relay):
   - Secret : DEEPSEEK_API_KEY (required for AI commentary; graceful skip when unset)
   - URL    : https://api.deepseek.com/v1/chat/completions (optional DEEPSEEK_BASE_URL override)
-  - Model  : deepseek-chat (optional DEEPSEEK_MODEL override, e.g. deepseek-chat / deepseek-reasoner)
+  - Model  : deepseek-flash (official DeepSeek API ID for DeepSeek-V4.1-Flash-1214; optional DEEPSEEK_MODEL override e.g. deepseek-v4-pro)
 
 Fails closed cleanly (returns None) when DEEPSEEK_API_KEY is unset or on transient network error.
 """
@@ -17,7 +17,7 @@ import urllib.request
 from typing import Dict, Optional, Tuple
 
 DEFAULT_DEEPSEEK_URL = "https://api.deepseek.com"
-DEFAULT_DEEPSEEK_MODEL = "deepseek-chat"
+DEFAULT_DEEPSEEK_MODEL = "deepseek-flash"
 
 
 def normalize_chat_endpoint(base_url: str) -> str:

@@ -184,18 +184,18 @@ def test_end_to_end_causal_t1_ledger_and_race(tmp_path):
 
 def test_deepseek_client_lock():
     assert ds.resolve_deepseek_config({}) is None
-    # Official DeepSeek key
+    # Official DeepSeek key -> deepseek-flash (DeepSeek-V4.1-Flash-1214)
     ep, key, mod = ds.resolve_deepseek_config({"DEEPSEEK_API_KEY": "sk-test"})
     assert ep == "https://api.deepseek.com/v1/chat/completions"
-    assert key == "sk-test" and mod == "deepseek-chat"
-    # Non-DeepSeek model name coerced back to deepseek-chat
+    assert key == "sk-test" and mod == "deepseek-flash"
+    # Non-DeepSeek model name coerced back to deepseek-flash
     ep2, key2, mod2 = ds.resolve_deepseek_config({
         "DEEPSEEK_API_KEY": "sk-test2",
         "DEEPSEEK_BASE_URL": "https://api.deepseek.com/v1",
         "DEEPSEEK_MODEL": "claude-opus-4-8",
     })
     assert ep2 == "https://api.deepseek.com/v1/chat/completions"
-    assert key2 == "sk-test2" and mod2 == "deepseek-chat"
+    assert key2 == "sk-test2" and mod2 == "deepseek-flash"
 
 
 if __name__ == "__main__":
