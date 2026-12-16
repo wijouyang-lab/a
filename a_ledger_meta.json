@@ -1,0 +1,81 @@
+{
+  "portfolio_id": "CN-500000-001",
+  "strategy_id": "A16_POLICY_THERM",
+  "currency": "CNY",
+  "initial_capital": 500000.0,
+  "cash": 500000.0,
+  "equity": 500000.0,
+  "realized_pnl": 0.0,
+  "return_pct": 0.0,
+  "effective_date": "2026-12-17",
+  "last_signal_date": "2026-12-16",
+  "last_trade_date": null,
+  "last_mark_date": null,
+  "last_update": "2026-12-17T00:14:25+08:00",
+  "regime": "BEAR_DEFENSIVE",
+  "cooldowns": {},
+  "last_signals": {
+    "asof_date": "2026-12-16",
+    "mode": "A16_POLICY_THERM",
+    "regime": "BEAR_DEFENSIVE",
+    "is_bull": false,
+    "bond_stress": false,
+    "corr_gate_active": false,
+    "bench_close": 4.065,
+    "bench_sma200": 4.586,
+    "bench_vs_sma200_pct": -11.36,
+    "policy_pulse_score": 70.3,
+    "policy_stance_zh": "强政策催化 / 宽松护盘",
+    "top_bull_themes": [
+      {
+        "theme": "资本市场金融",
+        "score": 1.0,
+        "etf": "512880.SH"
+      },
+      {
+        "theme": "扩内需消费",
+        "score": 0.967,
+        "etf": "159928.SZ"
+      },
+      {
+        "theme": "能源安全红利",
+        "score": 0.846,
+        "etf": "515220.SH"
+      },
+      {
+        "theme": "高股息中特估",
+        "score": 0.371,
+        "etf": "512800.SH"
+      }
+    ],
+    "thermometer": {
+      "score_100": 40.7,
+      "quant_score_100": 43.1,
+      "policy_pulse_score": 70.3,
+      "gear": "BEAR_DEFENSIVE",
+      "is_bull": false,
+      "bench_close": 4.065,
+      "bench_sma200": 4.586,
+      "bench_vs_sma200_pct": -11.36,
+      "breadth50": 0.5125,
+      "nh_nl_ema10": 0.1125,
+      "turnover_ratio": 0.9,
+      "bond_r63": 0.0175,
+      "bond_stress": false,
+      "def_rot63": 0.44,
+      "implied_corr_10d": 0.2415,
+      "corr_gate_active": false
+    },
+    "stock_weight_pct": 0.0,
+    "etf_weight_pct": 98.0,
+    "cash_weight_pct": 2.0,
+    "max_single_stock_pct": 0.0,
+    "max_sector_pct": 0.0,
+    "sector_weights_pct": {}
+  },
+  "last_target_weights": {
+    "511090.SH": 0.441,
+    "159981.SZ": 0.098,
+    "512890.SH": 0.441
+  }
+}

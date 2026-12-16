@@ -1,0 +1,5 @@
+# A股量化与政策投研终端生产依赖（Python 3.12，零 sklearn 依赖）
+pandas>=2.2,<4
+numpy>=2.0,<3
+requests>=2.31,<3
+tushare>=1.4,<2

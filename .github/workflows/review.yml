@@ -1,19 +1,21 @@
 name: A股盘后复盘
 
 on:
+  # 外部定时触发器单源调度（建议交易日北京时间 15:40 触发，待 Tushare 日线落库后）。
   workflow_dispatch:
 
 concurrency:
-  group: ashare-main
+  group: ashare-ledger
   cancel-in-progress: false
-  queue: max
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   review:
     runs-on: ubuntu-latest
+    timeout-minutes: 25
 
     steps:
       - name: 检出代码
@@ -22,76 +24,87 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
-      - name: 设置Python
+      - name: 设置 Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: 安装依赖
         run: |
-          pip install --upgrade pip
-          pip install pandas tushare anthropic requests yfinance
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-production.txt
 
-      - name: 配置Git
+      - name: 配置 Git
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
 
-      - name: 运行A股盘后复盘
+      - name: 更新当日完整收盘行情（Tushare 优先）
         env:
           TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
-          XUEQIU_COOKIE: ${{ secrets.XUEQIU_COOKIE }}
-          TARGET_EMAILS: ${{ secrets.TARGET_EMAILS }}
-          EMAIL_ACCOUNT: ${{ secrets.EMAIL_ACCOUNT }}
-          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
+        run: python quant_price_cn.py
+
+      - name: 刷新政策脉冲与盘后新闻
+        env:
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
-        run: python review.py
+          CLAWSOCKET_LIVE_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
+        run: python dashboard/fetch_policy_news.py || true
 
-      - name: 提交账本和处理记录
-        shell: bash
+      - name: 执行 T+1 开盘成交、盘后估值、信号扫描与 12 策略赛马
         run: |
-          set -euo pipefail
+          python a_paper_ledger.py --mode execute
+          python a_paper_ledger.py --mode mark
+          python a_paper_ledger.py --mode scan
+          python shadow_race_cn.py
+          python a_paper_ledger.py --mode dashboard
+          python scripts/build_attribution_cn.py
+          python scripts/weekly_digest_cn.py
 
-          # 1. 暂存所有可能被修改的 CSV 文件
-          for f in trade_history.csv review_history.csv forced_exit_log.csv scan_version.txt; do
+      - name: 刷新中国宏观指标、AI 情绪解读与运行状态
+        env:
+          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
+          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
+          CLAWSOCKET_LIVE_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python dashboard/fetch_macro_cn.py || true
+          python dashboard/market_ai_commentary_cn.py || true
+          python dashboard/fetch_runtimes.py --out dashboard/data/runtimes.json || true
+
+      - name: 可选事件推送（新挂单/危机门/重磅政策）
+        env:
+          NOTIFY_FEISHU_WEBHOOK: ${{ secrets.NOTIFY_FEISHU_WEBHOOK }}
+          NOTIFY_DINGTALK_WEBHOOK: ${{ secrets.NOTIFY_DINGTALK_WEBHOOK }}
+          NOTIFY_TELEGRAM_BOT_TOKEN: ${{ secrets.NOTIFY_TELEGRAM_BOT_TOKEN }}
+          NOTIFY_TELEGRAM_CHAT_ID: ${{ secrets.NOTIFY_TELEGRAM_CHAT_ID }}
+          NOTIFY_DISCORD_WEBHOOK: ${{ secrets.NOTIFY_DISCORD_WEBHOOK }}
+          NOTIFY_BARK_URL: ${{ secrets.NOTIFY_BARK_URL }}
+        run: python scripts/notify_cn.py --check-events || true
+
+      - name: 安全提交并推送到 main
+        run: |
+          for f in data/cn_trade_cal.csv cn_universe.csv quant_price_history_cn.csv \
+                   a_ledger_meta.json a_ledger_positions.csv a_ledger_transactions.csv \
+                   a_ledger_pending_orders.csv a_ledger_history.csv strategy_registry.json \
+                   dashboard/data/a_strategy.json dashboard/data/shadow_race_cn.json \
+                   dashboard/data/attribution_cn.json dashboard/data/weekly_digest_cn.json \
+                   dashboard/data/policy_news.json dashboard/data/policy_signal.json \
+                   dashboard/data/macro_cn.json dashboard/data/market_ai_commentary.json \
+                   dashboard/data/runtimes.json; do
             [ -f "$f" ] && git add "$f" || true
           done
 
-          # 2. 【关键修复】Python 可能已物理删除 git 跟踪的文件，需要显式暂存删除
-          #    包括 ashare_stocks_pending_*.csv 和 *.processed
-          git ls-files --deleted | grep -E '^ashare_stocks_pending_.*\.csv(\.processed)?$' | xargs -r git rm -f || true
-
-          # 3. 如果还有残留的新增/修改（兜底），一并暂存
-          git add ashare_stocks_pending_*.csv.processed 2>/dev/null || true
-
           if git diff --cached --quiet; then
-            echo "ℹ️ 无变更，不需要提交"
+            echo "ℹ️ 盘后复盘无新变更"
             exit 0
           fi
 
-          git commit -m "chore: A股盘后补充成交 $(date +%Y-%m-%d)"
-
-          # review 运行期间如果远程 main 有新提交，先同步再推送。
-          for attempt in 1 2 3; do
-            echo "🔄 同步远程 main，第 ${attempt}/3 次..."
-            git fetch origin main
-
-            if ! git rebase origin/main; then
-              echo "❌ rebase 冲突：远程 main 与本次复盘产生了无法自动合并的修改。"
-              echo "为避免覆盖其他 workflow 的提交，停止本次 push。"
-              git rebase --abort || true
-              exit 1
-            fi
-
-            if git push origin HEAD:main; then
-              echo "✅ A股成交记录已提交"
-              exit 0
-            fi
-
-            echo "⚠️ push 被远程更新拒绝，重新 fetch/rebase..."
-            sleep $((attempt * 2))
-          done
-
-          echo "❌ 连续 3 次 push 失败"
-          exit 1
+          git commit -m "chore(cn-review): A股盘后成交对账与12策略赛马 $(date -u +%Y-%m-%d)"
+          if [ -n "$(git status --porcelain)" ]; then
+            git stash push --keep-index -u -m "cn-review-leftovers" || true
+          fi
+          bash tools/ci/push_with_retry.sh 5 5

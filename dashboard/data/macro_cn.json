@@ -1,0 +1,543 @@
+{
+  "schema_version": "cn_macro.v1",
+  "generated_at": "2026-12-17T00:16:57+08:00",
+  "asof_date": "2026-12-16",
+  "pulse": [
+    {
+      "ticker": "510300.SH",
+      "label": "沪深300ETF",
+      "value": 4.065,
+      "change_pct": -0.12,
+      "ret_20d_pct": 0.57,
+      "date": "2026-12-15"
+    },
+    {
+      "ticker": "510500.SH",
+      "label": "中证500ETF",
+      "value": 6.614,
+      "change_pct": 0.21,
+      "ret_20d_pct": 4.83,
+      "date": "2026-12-16"
+    },
+    {
+      "ticker": "159915.SZ",
+      "label": "创业板ETF",
+      "value": 2.378,
+      "change_pct": 1.36,
+      "ret_20d_pct": 2.15,
+      "date": "2026-12-16"
+    },
+    {
+      "ticker": "513180.SH",
+      "label": "恒生科技ETF",
+      "value": 0.448,
+      "change_pct": -1.1,
+      "ret_20d_pct": -5.08,
+      "date": "2026-12-15"
+    },
+    {
+      "ticker": "511260.SH",
+      "label": "十年国债ETF",
+      "value": 137.008,
+      "change_pct": 0.04,
+      "ret_20d_pct": 0.91,
+      "date": "2026-12-15"
+    },
+    {
+      "ticker": "518880.SH",
+      "label": "黄金ETF",
+      "value": 7.563,
+      "change_pct": -0.15,
+      "ret_20d_pct": -4.23,
+      "date": "2026-12-15"
+    }
+  ],
+  "sector_etfs": [
+    {
+      "ticker": "512480.SH",
+      "name": "半导体ETF",
+      "theme": "半导体科技",
+      "close": 0.808,
+      "change_pct": 1.76,
+      "ret_20d_pct": 6.46
+    },
+    {
+      "ticker": "515880.SH",
+      "name": "通信ETF",
+      "theme": "AI算力通信",
+      "close": 0.409,
+      "change_pct": 0.74,
+      "ret_20d_pct": 8.49
+    },
+    {
+      "ticker": "512660.SH",
+      "name": "军工ETF",
+      "theme": "军工国防",
+      "close": 0.955,
+      "change_pct": -0.62,
+      "ret_20d_pct": -0.31
+    },
+    {
+      "ticker": "512010.SH",
+      "name": "医药ETF",
+      "theme": "医药创新",
+      "close": 0.385,
+      "change_pct": -1.03,
+      "ret_20d_pct": 1.32
+    },
+    {
+      "ticker": "512880.SH",
+      "name": "证券ETF",
+      "theme": "资本市场金融",
+      "close": 0.964,
+      "change_pct": -0.52,
+      "ret_20d_pct": -2.23
+    },
+    {
+      "ticker": "512800.SH",
+      "name": "银行ETF",
+      "theme": "高股息中特估",
+      "close": 0.892,
+      "change_pct": -0.45,
+      "ret_20d_pct": -2.62
+    },
+    {
+      "ticker": "159928.SZ",
+      "name": "消费ETF",
+      "theme": "扩内需消费",
+      "close": 0.744,
+      "change_pct": -0.8,
+      "ret_20d_pct": 4.79
+    },
+    {
+      "ticker": "516160.SH",
+      "name": "新能源ETF",
+      "theme": "新能源双碳",
+      "close": 1.845,
+      "change_pct": 0.16,
+      "ret_20d_pct": -3.5
+    },
+    {
+      "ticker": "515220.SH",
+      "name": "煤炭ETF",
+      "theme": "能源安全红利",
+      "close": 1.2,
+      "change_pct": 0.59,
+      "ret_20d_pct": 2.04
+    },
+    {
+      "ticker": "512400.SH",
+      "name": "有色金属ETF",
+      "theme": "顺周期资源",
+      "close": 1.325,
+      "change_pct": -0.23,
+      "ret_20d_pct": -0.38
+    }
+  ],
+  "sentiment": {
+    "composite_score": 55.2,
+    "rating_zh": "温和偏暖",
+    "breadth50_pct": 51.2,
+    "turnover_ratio": 0.9,
+    "policy_pulse_score": 70.3,
+    "policy_stance_zh": "强政策催化 / 宽松护盘",
+    "ai_summary": null
+  },
+  "china_macro": [
+    {
+      "id": "cn_pmi_mfg",
+      "name": "中国制造业 PMI",
+      "category": "实体景气",
+      "value": 49.4,
+      "prev": 49.3,
+      "unit": "",
+      "period": "2026年11月份",
+      "note": "荣枯线 50.0；>50 扩张，<50 收缩",
+      "signal": "warn"
+    },
+    {
+      "id": "cn_pmi_nonmfg",
+      "name": "非制造业商务 PMI",
+      "category": "实体景气",
+      "value": 49.7,
+      "prev": 49.7,
+      "unit": "",
+      "period": "2026年11月份",
+      "note": "服务业与建筑业景气度",
+      "signal": "neutral"
+    },
+    {
+      "id": "cn_cpi_yoy",
+      "name": "中国 CPI 同比",
+      "category": "通胀周期",
+      "value": 0.6,
+      "prev": 0.7,
+      "unit": "%",
+      "period": "2026年11月份",
+      "note": "温和回升利好消费与顺周期盈利",
+      "signal": "positive"
+    },
+    {
+      "id": "cn_ppi_yoy",
+      "name": "中国 PPI 同比",
+      "category": "通胀周期",
+      "value": 5.3,
+      "prev": 5.7,
+      "unit": "%",
+      "period": "2026年11月份",
+      "note": "工业企业利润领先指标",
+      "signal": "neutral"
+    },
+    {
+      "id": "cn_m2_yoy",
+      "name": "广义货币 M2 同比",
+      "category": "货币流动性",
+      "value": 7.1,
+      "prev": 7.1,
+      "unit": "%",
+      "period": "2026年11月份",
+      "note": "广义流动性水位",
+      "signal": "neutral"
+    },
+    {
+      "id": "cn_m1_yoy",
+      "name": "狭义货币 M1 同比",
+      "category": "货币流动性",
+      "value": 4.2,
+      "prev": 4.4,
+      "unit": "%",
+      "period": "2026年11月份",
+      "note": "企业活期资金活化程度（A股关键先行指标）",
+      "signal": "neutral"
+    },
+    {
+      "id": "cn_10y_yield",
+      "name": "中国 10年期国债收益率",
+      "category": "利率与资产荒",
+      "value": 1.5018,
+      "prev": 1.501,
+      "unit": "%",
+      "period": "2026-12-16",
+      "note": "无风险利率锚；低位强化红利与权益ERP性价比",
+      "signal": "positive"
+    }
+  ],
+  "m2_m1_series": [
+    {
+      "period": "2025-06",
+      "m2": 8.3,
+      "m1": 4.6
+    },
+    {
+      "period": "2025-07",
+      "m2": 8.8,
+      "m1": 5.6
+    },
+    {
+      "period": "2025-08",
+      "m2": 8.8,
+      "m1": 6.0
+    },
+    {
+      "period": "2025-09",
+      "m2": 8.4,
+      "m1": 7.2
+    },
+    {
+      "period": "2025-10",
+      "m2": 8.2,
+      "m1": 6.2
+    },
+    {
+      "period": "2025-11",
+      "m2": 8.0,
+      "m1": 4.9
+    },
+    {
+      "period": "2025-12",
+      "m2": 8.5,
+      "m1": 3.8
+    },
+    {
+      "period": "2026-01",
+      "m2": 9.0,
+      "m1": 4.9
+    },
+    {
+      "period": "2026-02",
+      "m2": 9.0,
+      "m1": 5.9
+    },
+    {
+      "period": "2026-03",
+      "m2": 8.5,
+      "m1": 5.1
+    },
+    {
+      "period": "2026-04",
+      "m2": 8.6,
+      "m1": 5.0
+    },
+    {
+      "period": "2026-05",
+      "m2": 8.6,
+      "m1": 5.5
+    },
+    {
+      "period": "2026-06",
+      "m2": 8.0,
+      "m1": 4.0
+    },
+    {
+      "period": "2026-07",
+      "m2": 7.7,
+      "m1": 4.0
+    },
+    {
+      "period": "2026-08",
+      "m2": 7.5,
+      "m1": 4.1
+    },
+    {
+      "period": "2026-09",
+      "m2": 7.2,
+      "m1": 3.2
+    },
+    {
+      "period": "2026-10",
+      "m2": 7.1,
+      "m1": 4.4
+    },
+    {
+      "period": "2026-11",
+      "m2": 7.1,
+      "m1": 4.2
+    }
+  ],
+  "turnover_series": [
+    {
+      "date": "2026-10-14",
+      "amount_yi": 1618.4
+    },
+    {
+      "date": "2026-10-15",
+      "amount_yi": 2328.5
+    },
+    {
+      "date": "2026-10-16",
+      "amount_yi": 1935.8
+    },
+    {
+      "date": "2026-10-19",
+      "amount_yi": 1672.7
+    },
+    {
+      "date": "2026-10-20",
+      "amount_yi": 1898.3
+    },
+    {
+      "date": "2026-10-21",
+      "amount_yi": 1953.7
+    },
+    {
+      "date": "2026-10-22",
+      "amount_yi": 2264.1
+    },
+    {
+      "date": "2026-10-23",
+      "amount_yi": 2924.5
+    },
+    {
+      "date": "2026-10-26",
+      "amount_yi": 2211.7
+    },
+    {
+      "date": "2026-10-27",
+      "amount_yi": 1840.7
+    },
+    {
+      "date": "2026-10-28",
+      "amount_yi": 2184.5
+    },
+    {
+      "date": "2026-10-29",
+      "amount_yi": 1993.5
+    },
+    {
+      "date": "2026-10-30",
+      "amount_yi": 2265.9
+    },
+    {
+      "date": "2026-11-02",
+      "amount_yi": 2573.4
+    },
+    {
+      "date": "2026-11-03",
+      "amount_yi": 2725.3
+    },
+    {
+      "date": "2026-11-04",
+      "amount_yi": 3010.3
+    },
+    {
+      "date": "2026-11-05",
+      "amount_yi": 3043.5
+    },
+    {
+      "date": "2026-11-06",
+      "amount_yi": 2381.5
+    },
+    {
+      "date": "2026-11-09",
+      "amount_yi": 1819.9
+    },
+    {
+      "date": "2026-11-10",
+      "amount_yi": 1729.7
+    },
+    {
+      "date": "2026-11-11",
+      "amount_yi": 2088.0
+    },
+    {
+      "date": "2026-11-12",
+      "amount_yi": 2275.3
+    },
+    {
+      "date": "2026-11-13",
+      "amount_yi": 2098.7
+    },
+    {
+      "date": "2026-11-16",
+      "amount_yi": 2051.6
+    },
+    {
+      "date": "2026-11-17",
+      "amount_yi": 1965.5
+    },
+    {
+      "date": "2026-11-18",
+      "amount_yi": 1841.0
+    },
+    {
+      "date": "2026-11-19",
+      "amount_yi": 2043.2
+    },
+    {
+      "date": "2026-11-20",
+      "amount_yi": 2327.3
+    },
+    {
+      "date": "2026-11-23",
+      "amount_yi": 2289.3
+    },
+    {
+      "date": "2026-11-24",
+      "amount_yi": 2472.2
+    },
+    {
+      "date": "2026-11-25",
+      "amount_yi": 2024.2
+    },
+    {
+      "date": "2026-11-26",
+      "amount_yi": 1843.7
+    },
+    {
+      "date": "2026-11-27",
+      "amount_yi": 3135.6
+    },
+    {
+      "date": "2026-11-30",
+      "amount_yi": 3401.4
+    },
+    {
+      "date": "2026-12-01",
+      "amount_yi": 2294.3
+    },
+    {
+      "date": "2026-12-02",
+      "amount_yi": 2181.0
+    },
+    {
+      "date": "2026-12-03",
+      "amount_yi": 1654.6
+    },
+    {
+      "date": "2026-12-04",
+      "amount_yi": 2472.6
+    },
+    {
+      "date": "2026-12-07",
+      "amount_yi": 2065.1
+    },
+    {
+      "date": "2026-12-08",
+      "amount_yi": 1914.7
+    },
+    {
+      "date": "2026-12-09",
+      "amount_yi": 1781.3
+    },
+    {
+      "date": "2026-12-10",
+      "amount_yi": 2131.1
+    },
+    {
+      "date": "2026-12-11",
+      "amount_yi": 2303.8
+    },
+    {
+      "date": "2026-12-14",
+      "amount_yi": 1667.7
+    },
+    {
+      "date": "2026-12-15",
+      "amount_yi": 1590.2
+    }
+  ],
+  "global_markets": [
+    {
+      "symbol": "^GSPC",
+      "label": "标普 500",
+      "value": 6897.68,
+      "change_pct": 0.06,
+      "date": "2026-12-16"
+    },
+    {
+      "symbol": "^IXIC",
+      "label": "纳斯达克",
+      "value": 23090.027,
+      "change_pct": -0.07,
+      "date": "2026-12-16"
+    },
+    {
+      "symbol": "CNH=F",
+      "label": "离岸人民币",
+      "value": 6.669,
+      "change_pct": 0.17,
+      "date": "2026-12-16"
+    },
+    {
+      "symbol": "DX-Y.NYB",
+      "label": "美元指数",
+      "value": 106.463,
+      "change_pct": 0.7,
+      "date": "2026-12-16"
+    },
+    {
+      "symbol": "GC=F",
+      "label": "COMEX 黄金",
+      "value": 3644.3,
+      "change_pct": -2.51,
+      "date": "2026-12-16"
+    },
+    {
+      "symbol": "CL=F",
+      "label": "WTI 原油",
+      "value": 77.8,
+      "change_pct": 2.26,
+      "date": "2026-12-16"
+    }
+  ]
+}

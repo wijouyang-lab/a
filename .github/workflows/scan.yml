@@ -1,19 +1,26 @@
 name: A股盘前扫描
 
 on:
+  # 外部定时触发器单源调度（建议交易日北京时间 08:35 触发）；GitHub 不再重复 schedule。
   workflow_dispatch:
+    inputs:
+      force_rebalance:
+        description: "是否强制触发再平衡扫描（默认 false，仅初始/月末/止损/熊市触发）"
+        required: false
+        default: "false"
 
 concurrency:
-  group: ashare-main
+  group: ashare-ledger
   cancel-in-progress: false
-  queue: max
 
 permissions:
   contents: write
+  actions: read
 
 jobs:
   scan:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - name: 检出代码
@@ -22,72 +29,81 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           fetch-depth: 0
 
-      - name: 设置Python
+      - name: 设置 Python
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
       - name: 安装依赖
         run: |
-          pip install --upgrade pip
-          pip install pandas tushare anthropic requests yfinance
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-production.txt
 
-      - name: 配置Git
+      - name: 配置 Git
         run: |
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
 
-      - name: 运行A股盘前扫描
+      - name: 刷新政策脉冲与盘前快讯
         env:
-          TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
-          XUEQIU_COOKIE: ${{ secrets.XUEQIU_COOKIE }}
-          TARGET_EMAILS: ${{ secrets.TARGET_EMAILS }}
-          EMAIL_ACCOUNT: ${{ secrets.EMAIL_ACCOUNT }}
-          EMAIL_PASSWORD: ${{ secrets.EMAIL_PASSWORD }}
           CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
           CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
-        run: python scan.py
+          CLAWSOCKET_LIVE_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
+        run: python dashboard/fetch_policy_news.py || true
 
-      - name: 提交待确认文件
-        shell: bash
+      - name: 更新 A 股与 ETF 行情历史（Tushare 优先）
+        env:
+          TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
+        run: python quant_price_cn.py
+
+      - name: 运行 A16_POLICY_THERM 盘前信号扫描
+        env:
+          INPUT_FORCE: ${{ github.event.inputs.force_rebalance }}
         run: |
-          set -euo pipefail
+          if [ "${INPUT_FORCE:-false}" = "true" ]; then
+            python a_paper_ledger.py --mode scan --force-rebalance
+          else
+            python a_paper_ledger.py --mode scan
+          fi
+          python a_paper_ledger.py --mode dashboard
 
-          # 1. 暂存所有可能被修改的文件
-          for f in trade_history.csv review_history.csv forced_exit_log.csv scan_version.txt ashare_stocks_pending_*.csv; do
+      - name: 刷新宏观指标与运行状态
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python dashboard/fetch_macro_cn.py || true
+          python dashboard/fetch_runtimes.py --out dashboard/data/runtimes.json || true
+
+      - name: 可选事件推送（新挂单/危机门/重磅政策）
+        env:
+          NOTIFY_FEISHU_WEBHOOK: ${{ secrets.NOTIFY_FEISHU_WEBHOOK }}
+          NOTIFY_DINGTALK_WEBHOOK: ${{ secrets.NOTIFY_DINGTALK_WEBHOOK }}
+          NOTIFY_TELEGRAM_BOT_TOKEN: ${{ secrets.NOTIFY_TELEGRAM_BOT_TOKEN }}
+          NOTIFY_TELEGRAM_CHAT_ID: ${{ secrets.NOTIFY_TELEGRAM_CHAT_ID }}
+          NOTIFY_DISCORD_WEBHOOK: ${{ secrets.NOTIFY_DISCORD_WEBHOOK }}
+          NOTIFY_BARK_URL: ${{ secrets.NOTIFY_BARK_URL }}
+        run: python scripts/notify_cn.py --check-events || true
+
+      - name: 安全提交并推送到 main
+        run: |
+          for f in data/cn_trade_cal.csv cn_universe.csv quant_price_history_cn.csv \
+                   a_ledger_meta.json a_ledger_positions.csv a_ledger_transactions.csv \
+                   a_ledger_pending_orders.csv a_ledger_history.csv strategy_registry.json \
+                   dashboard/data/a_strategy.json dashboard/data/policy_news.json \
+                   dashboard/data/policy_signal.json dashboard/data/macro_cn.json \
+                   dashboard/data/runtimes.json; do
             [ -f "$f" ] && git add "$f" || true
           done
 
-          # 2. 【关键修复】Python 可能已物理删除 git 跟踪的文件，显式暂存删除
-          git ls-files --deleted | grep -E '^(ashare_stocks_pending_.*\.csv(\.processed)?|trade_history\.csv|review_history\.csv)$' | xargs -r git rm -f || true
-
           if git diff --cached --quiet; then
-            echo "ℹ️ 没有新的待确认文件变更"
+            echo "ℹ️ 无新变更，跳过提交"
             exit 0
           fi
 
-          git commit -m "chore: A股盘前待确认 $(date +%Y-%m-%d)"
-
-          # scan 运行期间如果远程 main 有新提交，先同步再推送。
-          for attempt in 1 2 3; do
-            echo "🔄 同步远程 main，第 ${attempt}/3 次..."
-            git fetch origin main
-
-            if ! git rebase origin/main; then
-              echo "❌ rebase 冲突：远程 main 与本次扫描产生了无法自动合并的修改。"
-              echo "为避免覆盖其他 workflow 的提交，停止本次 push。"
-              git rebase --abort || true
-              exit 1
-            fi
-
-            if git push origin HEAD:main; then
-              echo "✅ A股待确认文件已提交"
-              exit 0
-            fi
-
-            echo "⚠️ push 被远程更新拒绝，重新 fetch/rebase..."
-            sleep $((attempt * 2))
-          done
-
-          echo "❌ 连续 3 次 push 失败"
-          exit 1
+          git commit -m "chore(cn-scan): A股盘前信号与政策刷新 $(date -u +%Y-%m-%d)"
+          if [ -n "$(git status --porcelain)" ]; then
+            git stash push --keep-index -u -m "cn-scan-leftovers" || true
+          fi
+          bash tools/ci/push_with_retry.sh 5 5

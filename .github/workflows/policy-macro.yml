@@ -1,0 +1,73 @@
+name: A股政策与宏观快刷
+
+on:
+  # 外部触发（可按需在盘前 08:30 / 午间 12:10 / 晚间 20:00 触发，不触碰交易账本）。
+  workflow_dispatch:
+
+concurrency:
+  group: ashare-ledger
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  refresh_policy_macro:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-production.txt
+
+      - name: 配置 Git
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+
+      - name: 刷新中国政策脉冲、财经快讯与宏观情绪
+        env:
+          CLAWSOCKET_API_KEY: ${{ secrets.CLAWSOCKET_API_KEY }}
+          CLAWSOCKET_BASE_URL: ${{ secrets.CLAWSOCKET_BASE_URL }}
+          CLAWSOCKET_LIVE_MODEL: deepseek-flash
+          CLAWSOCKET_AUTO_FALLBACK: "0"
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python dashboard/fetch_policy_news.py
+          python dashboard/fetch_macro_cn.py
+          python dashboard/market_ai_commentary_cn.py || true
+          python dashboard/fetch_runtimes.py --out dashboard/data/runtimes.json || true
+
+      - name: 安全提交并推送到 main
+        run: |
+          for f in dashboard/data/policy_news.json dashboard/data/policy_signal.json \
+                   dashboard/data/macro_cn.json dashboard/data/market_ai_commentary.json \
+                   dashboard/data/runtimes.json; do
+            [ -f "$f" ] && git add "$f" || true
+          done
+
+          if git diff --cached --quiet; then
+            echo "ℹ️ 政策与宏观数据无变化"
+            exit 0
+          fi
+
+          git commit -m "chore(cn-policy): 刷新政策脉冲与宏观指标 [skip ci]"
+          if [ -n "$(git status --porcelain)" ]; then
+            git stash push --keep-index -u -m "cn-policy-leftovers" || true
+          fi
+          bash tools/ci/push_with_retry.sh 3 5

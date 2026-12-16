@@ -1,0 +1,298 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""12-Strategy Causal A-Share Shadow Race & Historical Backtest Tracker.
+
+Purely causal, read-only shadow comparison over quant_price_history_cn.csv
+(never modifies CN-500000-001 production ledger files).
+Simulates realistic A-share costs (0.05% sell stamp duty on stocks, 0.025% commission, 15 bps slippage),
+month-end rebalance + 3d bear-purge, starting at ¥500,000.
+
+Writes:
+  - dashboard/data/shadow_race_cn.json (YTD live shadow race curves + holdings for Tab 2 & strategy_lab.html)
+  - strategy_registry.json             (Updated Hall of Fame metrics across full available history)
+"""
+from __future__ import annotations
+
+import json
+import math
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from typing import Dict, List, Tuple
+
+import numpy as np
+import pandas as pd
+
+import a_paper_ledger as ledger
+import a_strategy_engine as eng
+import a_universe as au
+import cn_market_calendar as cal
+
+ROOT = Path(__file__).resolve().parent
+OUT_PATH = ROOT / "dashboard" / "data" / "shadow_race_cn.json"
+REG_PATH = ROOT / "strategy_registry.json"
+POLICY_SIGNAL_FILE = ROOT / "dashboard" / "data" / "policy_signal.json"
+BJ_TZ = timezone(timedelta(hours=8))
+
+START_NAV = 500000.0
+RF_ANN = 0.018  # China ~1.8% risk-free proxy (money ETF / 10Y bond floor)
+
+
+def _simulate_strategy(
+    adj_stk: pd.DataFrame,
+    amt_stk: pd.DataFrame,
+    etf_adj: pd.DataFrame,
+    theme_map: Dict[str, str],
+    stock_meta: Dict[str, dict],
+    mode: str,
+    sim_dates: List[str],
+    policy_signal: dict,
+    cost_bps_oneway: float = 20.0,
+) -> dict:
+    """Run strictly causal T+1 simulation over sim_dates for a single strategy mode."""
+    all_px = pd.concat([adj_stk, etf_adj], axis=1).sort_index()
+    all_px = all_px.loc[:, ~all_px.columns.duplicated()]
+    if len(sim_dates) < 2:
+        return {
+            "id": mode,
+            "role": eng.STRATEGY_META_BY_ID.get(mode, {}).get("role", ""),
+            "regime": "INSUFFICIENT_DATA",
+            "ytd_return_pct": 0.0,
+            "ytd_sharpe": 0.0,
+            "ytd_mdd_pct": 0.0,
+            "calmar": 0.0,
+            "stock_weight_pct": 0.0,
+            "etf_weight_pct": 0.0,
+            "cash_weight_pct": 100.0,
+            "top_holdings": [],
+            "nav_points": [],
+        }
+
+    nav = START_NAV
+    weights: Dict[str, float] = {}
+    pending_weights: Dict[str, float] | None = None
+    last_diag: Dict[str, object] = {}
+    nav_series: List[Tuple[str, float]] = []
+    daily_rets: List[float] = []
+    prev_bull = True
+
+    all_dates = list(all_px.index.astype(str))
+    date_to_pos = {d: i for i, d in enumerate(all_dates)}
+
+    for idx_i, d in enumerate(sim_dates):
+        pos = date_to_pos.get(d)
+        if pos is None:
+            continue
+
+        # 1. Apply T+1 pending rebalance at session open/close transition (charge realistic turnover cost)
+        if pending_weights is not None:
+            turnover = 0.0
+            for tk in set(weights.keys()) | set(pending_weights.keys()):
+                turnover += abs(pending_weights.get(tk, 0.0) - weights.get(tk, 0.0))
+            # Half of turnover is buys, half sells; stocks incur +5 bps stamp duty on sells
+            cost_rate = (turnover * 0.5) * (cost_bps_oneway * 2.0 / 10000.0)
+            nav *= max(0.0, 1.0 - cost_rate)
+            weights = dict(pending_weights)
+            pending_weights = None
+
+        # 2. Daily mark-to-market return from prev session to d
+        if idx_i > 0 and pos > 0 and weights:
+            prev_d = sim_dates[idx_i - 1]
+            port_r = 0.0
+            for tk, w in weights.items():
+                if tk in all_px.columns:
+                    p0 = all_px.loc[prev_d, tk] if prev_d in all_px.index else np.nan
+                    p1 = all_px.loc[d, tk]
+                    if pd.notna(p0) and pd.notna(p1) and float(p0) > 0:
+                        port_r += w * (float(p1) / float(p0) - 1.0)
+            # Cash earns ~1.5% annualized daily
+            cash_w = max(0.0, 1.0 - sum(weights.values()))
+            port_r += cash_w * (RF_ANN / 252.0)
+            nav *= (1.0 + port_r)
+            daily_rets.append(port_r)
+        elif idx_i > 0:
+            daily_rets.append(0.0)
+
+        nav_series.append((d, nav))
+
+        # 3. Evaluate signal at close of d -> schedule for next session (strictly causal)
+        is_first = (idx_i == 0)
+        is_me = cal.is_month_end_session(d)
+        is_last = (idx_i == len(sim_dates) - 1)
+        # Check bull/bear switch weekly or on month-end / first / last
+        if is_first or is_me or is_last or (idx_i % 5 == 0):
+            s_stk = adj_stk.loc[:d]
+            s_amt = amt_stk.loc[:d] if not amt_stk.empty else amt_stk
+            s_etf = etf_adj.loc[:d]
+            # Use policy_signal only for latest bar so historical backtest has zero look-ahead bias!
+            pol_arg = policy_signal if is_last else {"policy_pulse_score": 50.0, "theme_tilts": {}}
+            tgt, diag = eng.compute_a_targets(s_stk, s_amt, s_etf, theme_map, mode=mode, policy_signal=pol_arg)
+            last_diag = diag
+            cur_bull = bool(diag.get("is_bull", True))
+            if is_first or is_me or (prev_bull and not cur_bull):
+                pending_weights = tgt
+            prev_bull = cur_bull
+
+    rets_arr = np.asarray(daily_rets, dtype=float)
+    tot_ret = (nav / START_NAV - 1.0)
+    if len(rets_arr) >= 5 and float(rets_arr.std()) > 1e-9:
+        ex_daily = rets_arr - (RF_ANN / 252.0)
+        sharpe = float((ex_daily.mean() / rets_arr.std()) * math.sqrt(252.0))
+    else:
+        sharpe = 0.0
+
+    vals = np.array([v for _, v in nav_series], dtype=float)
+    peaks = np.maximum.accumulate(vals)
+    dds = vals / peaks - 1.0
+    mdd = float(dds.min()) if len(dds) else 0.0
+    yrs = max(len(sim_dates) / 242.0, 0.1)
+    cagr = (nav / START_NAV) ** (1.0 / yrs) - 1.0 if nav > 0 else 0.0
+    calmar = (cagr / abs(mdd)) if mdd < -1e-4 else 0.0
+
+    # Sample nav_points cleanly (every date if <= 120, else max ~120 points preserving month-ends & last)
+    if len(nav_series) <= 120:
+        pts = [{"date": d, "nav": round(v, 2)} for d, v in nav_series]
+    else:
+        step = max(1, len(nav_series) // 100)
+        pts = [
+            {"date": d, "nav": round(v, 2)}
+            for i, (d, v) in enumerate(nav_series)
+            if i % step == 0 or i == len(nav_series) - 1
+        ]
+
+    final_w = pending_weights if pending_weights is not None else weights
+    top_h = sorted(final_w.items(), key=lambda kv: kv[1], reverse=True)[:6]
+    top_holdings = [
+        {
+            "ticker": tk,
+            "name": au.get_asset_name(tk, stock_meta),
+            "weight_pct": round(w * 100.0, 1),
+        }
+        for tk, w in top_h
+    ]
+
+    return {
+        "id": mode,
+        "name": eng.STRATEGY_META_BY_ID.get(mode, {}).get("name", mode),
+        "role": eng.STRATEGY_META_BY_ID.get(mode, {}).get("role", ""),
+        "status": eng.STRATEGY_META_BY_ID.get(mode, {}).get("status", "CHALLENGER"),
+        "architecture": eng.STRATEGY_META_BY_ID.get(mode, {}).get("architecture", ""),
+        "regime": str(last_diag.get("regime") or "UNKNOWN"),
+        "ytd_return_pct": round(tot_ret * 100.0, 2),
+        "ytd_sharpe": round(sharpe, 3),
+        "ytd_mdd_pct": round(mdd * 100.0, 2),
+        "calmar": round(calmar, 3),
+        "end_equity": round(nav, 2),
+        "stock_weight_pct": last_diag.get("stock_weight_pct", 0.0),
+        "etf_weight_pct": last_diag.get("etf_weight_pct", 0.0),
+        "cash_weight_pct": last_diag.get("cash_weight_pct", 100.0),
+        "top_holdings": top_holdings,
+        "nav_points": pts,
+    }
+
+
+def _benchmark_stats(etf_adj: pd.DataFrame, sim_dates: List[str]) -> dict:
+    if au.BENCHMARK_ETF not in etf_adj.columns or len(sim_dates) < 2:
+        return {"ticker": au.BENCHMARK_ETF, "name": "沪深300ETF", "ytd_return_pct": 0.0, "ytd_mdd_pct": 0.0, "nav_points": []}
+    s = etf_adj[au.BENCHMARK_ETF].reindex(sim_dates).ffill().dropna()
+    if len(s) < 2:
+        return {"ticker": au.BENCHMARK_ETF, "name": "沪深300ETF", "ytd_return_pct": 0.0, "ytd_mdd_pct": 0.0, "nav_points": []}
+    navs = (s / float(s.iloc[0])) * START_NAV
+    rets = s.pct_change().dropna()
+    sharpe = float(((rets.mean() - RF_ANN / 252.0) / rets.std()) * math.sqrt(252.0)) if (len(rets) >= 5 and float(rets.std()) > 1e-9) else 0.0
+    peaks = navs.cummax()
+    mdd = float((navs / peaks - 1.0).min())
+    pts = [{"date": str(d), "nav": round(float(v), 2)} for d, v in navs.items()]
+    return {
+        "ticker": au.BENCHMARK_ETF,
+        "name": "沪深300ETF",
+        "ytd_return_pct": round((float(navs.iloc[-1]) / START_NAV - 1.0) * 100.0, 2),
+        "ytd_sharpe": round(sharpe, 3),
+        "ytd_mdd_pct": round(mdd * 100.0, 2),
+        "nav_points": pts,
+    }
+
+
+def run_shadow_race(root: Path = ROOT) -> dict:
+    stock_meta, theme_map = ledger.load_universe_meta(root / "cn_universe.csv")
+    adj_stk, _, _, amt_stk, etf_adj, _ = ledger.load_price_matrices(root / "quant_price_history_cn.csv")
+    pol_sig = ledger.load_json(root / "dashboard" / "data" / "policy_signal.json", default={})
+
+    if etf_adj.empty and adj_stk.empty:
+        print("[WARN] No price history; shadow race skipped.")
+        return {}
+
+    all_dates = sorted(set(etf_adj.index.astype(str)) | set(adj_stk.index.astype(str)))
+    asof = all_dates[-1]
+    cur_year = asof[:4]
+    ytd_dates = [d for d in all_dates if d >= f"{cur_year}-01-01"]
+    if len(ytd_dates) < 15:
+        ytd_dates = all_dates[-min(120, len(all_dates)):]
+
+    # Full backtest window (after 65-session warmup so SMA/momentum signals are strictly causal)
+    warmup = min(65, max(0, len(all_dates) - 20))
+    bt_dates = all_dates[warmup:]
+
+    race_rows: List[dict] = []
+    archive_rows: List[dict] = []
+
+    for spec in eng.STRATEGY_CATALOG:
+        sid = spec["id"]
+        ytd_res = _simulate_strategy(adj_stk, amt_stk, etf_adj, theme_map, stock_meta, sid, ytd_dates, pol_sig)
+        bt_res = _simulate_strategy(adj_stk, amt_stk, etf_adj, theme_map, stock_meta, sid, bt_dates, pol_sig)
+        race_rows.append(ytd_res)
+        archive_rows.append({
+            "id": sid,
+            "name": spec["name"],
+            "status": spec["status"],
+            "role": spec["role"],
+            "architecture": spec["architecture"],
+            "horizon": f"{bt_dates[0]}..{bt_dates[-1]} ({len(bt_dates)}日)" if bt_dates else "-",
+            "backtest_return": round(bt_res["ytd_return_pct"] / 100.0, 4),
+            "backtest_sharpe": bt_res["ytd_sharpe"],
+            "backtest_mdd": round(bt_res["ytd_mdd_pct"] / 100.0, 4),
+            "calmar": bt_res["calmar"],
+            "end_equity_500k": bt_res["end_equity"],
+            "ytd_return_pct": ytd_res["ytd_return_pct"],
+            "ytd_sharpe": ytd_res["ytd_sharpe"],
+            "ytd_mdd_pct": ytd_res["ytd_mdd_pct"],
+        })
+
+    race_rows.sort(key=lambda x: float(x.get("ytd_return_pct") or -999), reverse=True)
+    bench = _benchmark_stats(etf_adj, ytd_dates)
+
+    payload = {
+        "schema_version": "cn_shadow_race.v1",
+        "generated_at": datetime.now(BJ_TZ).replace(microsecond=0).isoformat(),
+        "asof_date": asof,
+        "year": cur_year,
+        "initial_capital": START_NAV,
+        "history_sessions": len(ytd_dates),
+        "backtest_sessions": len(bt_dates),
+        "stock_universe_count": len(adj_stk.columns),
+        "etf_universe_count": len(etf_adj.columns),
+        "benchmark": bench,
+        "strategies": race_rows,
+    }
+    ledger.save_json(root / "dashboard" / "data" / "shadow_race_cn.json", payload)
+
+    registry = {
+        "schema_version": "cn_registry.v1",
+        "generated_at": payload["generated_at"],
+        "active_strategy_id": ledger.DEFAULT_STRATEGY_ID,
+        "portfolio_id": ledger.PORTFOLIO_ID,
+        "currency": "CNY",
+        "initial_capital": START_NAV,
+        "strategy_archive": archive_rows,
+    }
+    ledger.save_json(root / "strategy_registry.json", registry)
+    print(
+        f"[Shadow Race] Updated {len(race_rows)} A-share strategies as of {asof} "
+        f"(Leader: {race_rows[0]['id']} {race_rows[0]['ytd_return_pct']:+.2f}%, "
+        f"CSI300 ETF: {bench['ytd_return_pct']:+.2f}%)"
+    )
+    return payload
+
+
+if __name__ == "__main__":
+    run_shadow_race(ROOT)

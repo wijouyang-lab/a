@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Invest Terminal CN · A股 Strategy Lab</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;color:#0f172a;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+    .w{max-width:1280px;margin:auto;padding:22px 16px 46px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+    .brand{display:flex;gap:11px;align-items:center}
+    .logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;display:grid;place-items:center;font-weight:800}
+    .brand h1{font-size:20px;margin:0}.muted{color:#64748b}.small{font-size:12px}
+    .back{border:1px solid #dfe5ef;background:#fff;border-radius:999px;padding:8px 14px;color:#2563eb;text-decoration:none;font-weight:700;white-space:nowrap}
+    .hero,.card,.kpi{box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.04)}
+    .hero{background:#fff;border:1px solid #e4e7ee;border-radius:14px;padding:20px;margin-bottom:14px}
+    .hero h2{margin:0 0 4px;font-size:20px}
+    .kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0 4px}
+    .kpi{background:#fff;border:1px solid #e4e7ee;border-top:3px solid #2563eb;border-radius:12px;padding:12px 13px}
+    .kpi .k{font-size:11px;color:#64748b;text-transform:uppercase;font-weight:700}.kpi .v{font-size:19px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}
+    .card{background:#fff;border:1px solid #e4e7ee;border-radius:14px;overflow:hidden;margin-top:14px}
+    .card-h{padding:14px 16px;border-bottom:1px solid #eef1f6;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+    .card-h h2{font-size:16.5px;margin:0}
+    .table-wrap{width:100%;overflow-x:auto}
+    table{width:100%;min-width:940px;border-collapse:collapse;background:#fff}
+    th,td{padding:10px 12px;border-bottom:1px solid #eef1f6;text-align:left;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+    th{background:#f8fafc;color:#64748b;font-weight:700;text-transform:uppercase;letter-spacing:.03em;font-size:11px}
+    tbody tr:hover td{background:#f8fbff}
+    tr.active td{background:#eff6ff}
+    .badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#eef2f6;color:#475569}
+    .badge.active{background:#dcfce7;color:#166534}.badge.baseline{background:#e2e8f0;color:#334155}.badge.challenger{background:#fef3c7;color:#92400e}
+    .up{color:#dc2626;font-weight:700}.down{color:#16a34a;font-weight:700}
+    .chart-body{padding:14px 16px 16px}
+    .pill-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid #dfe5ef;background:#fff;color:#475569;font-size:12px;font-weight:600;cursor:pointer}
+    .pill.on{background:#eff6ff;border-color:#2563eb;color:#0f172a}
+    .ctrl-btn{border:1px solid #dfe5ef;background:#f8fafc;color:#334155;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:650;cursor:pointer}
+    .ctrl-btn.on{background:#2563eb;border-color:#2563eb;color:#fff}
+    .chart-stage{position:relative;width:100%;height:320px}.chart-stage svg{width:100%;height:100%;display:block}
+    .chart-tip{position:absolute;pointer-events:none;display:none;background:rgba(15,23,42,.95);color:#fff;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.5;min-width:205px;z-index:5}
+    .note{margin-top:12px;padding:12px 14px;border:1px solid #e4e7ee;border-radius:10px;background:#f8fafc;color:#64748b;font-size:12px}
+    @media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.kpis{grid-template-columns:1fr}.chart-stage{height:240px}}
+  </style>
+</head>
+<body>
+<main class="w">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">SL</div>
+      <div>
+        <h1>Invest Terminal CN · A股 Strategy Lab</h1>
+        <div class="muted small">12 策略因果对比实验室 · 政策脉冲 Alpha vs 纯量化对照组 · 1.0x 零杠杆</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="back" href="performance.html">📊 绩效归因</a>
+      <a class="back" href="./">← 返回主面板</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2 id="heroTitle">A16_POLICY_THERM (主策略 · 政策温度计全天候)</h2>
+    <p class="muted" id="heroSub" style="margin:0">6F Policy+Risk Thermometer + PW-Corr45 + 10-Sector SemiCov + CTA-MinVar + ±15% Policy Tilt · CN-500000-001 Paper-Only</p>
+    <div class="kpis">
+      <div class="kpi"><div class="k">区间严苛净收益</div><div class="v" id="kRet">—</div></div>
+      <div class="kpi"><div class="k">区间夏普 Sharpe</div><div class="v" id="kSharpe">—</div></div>
+      <div class="kpi"><div class="k">最大回撤 Max DD</div><div class="v" id="kMdd">—</div></div>
+      <div class="kpi"><div class="k">卡玛比率 Calmar</div><div class="v" id="kCalmar">—</div></div>
+      <div class="kpi"><div class="k">核心架构</div><div class="v" id="kArch" style="font-size:12.5px">政策温度计 + 行业半协方差 + 国债黄金CTA</div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>12 策略完整历史回测档案（Hall of Fame）</h2>
+      <span class="muted small" id="regMeta">严格因果 T+1 · 扣印花税/佣金/滑点 · A_CSI300_ANCHOR 基准永久保留</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>Status</th>
+            <th>Horizon</th>
+            <th style="text-align:right">区间净收益</th>
+            <th style="text-align:right">区间夏普</th>
+            <th style="text-align:right">最大回撤</th>
+            <th style="text-align:right">Calmar</th>
+            <th>Architecture &amp; Role</th>
+          </tr>
+        </thead>
+        <tbody id="rows"><tr><td colspan="8" class="muted">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>多策略年内净值对比曲线（每日收盘自动追踪）</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="ctrl-btn on" id="btnPct">收益率 %</button>
+        <button type="button" class="ctrl-btn" id="btnNav">净值 ¥</button>
+        <button type="button" class="ctrl-btn" id="btnCore">核心对比</button>
+        <button type="button" class="ctrl-btn" id="btnAll">全选</button>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="pill-bar" id="curvePills"><span class="muted small">加载曲线…</span></div>
+      <div class="chart-stage" id="curveStage">
+        <svg id="curveSvg" viewBox="0 0 960 320" preserveAspectRatio="none"></svg>
+        <div class="chart-tip" id="curveTip"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>实时 12 策略因果影子赛马明细</h2>
+      <span class="muted small" id="raceMeta">加载中…</span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>Regime</th>
+            <th style="text-align:right">年内收益</th>
+            <th style="text-align:right">年内夏普</th>
+            <th style="text-align:right">年内回撤</th>
+            <th style="text-align:right">股 / ETF / 现金</th>
+            <th>当前目标重仓</th>
+          </tr>
+        </thead>
+        <tbody id="raceRows"><tr><td colspan="7" class="muted">加载中…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="note">
+    口径说明：所有 A 股策略均严格遵循 1.0x 零杠杆、单股上限 10%、单政策行业上限 25%、总投资上限 98%（留 2% 现金缓冲）、T+1 次日成交、扣除单边 20bps 综合滑点与税费成本、无未来函数（历史回测期不使用事后新闻，仅实盘最新收盘叠加当日政策脉冲）。A16_THERM_CN 作为零政策倾斜的纯量化对照组，用于长期客观检验政策脉冲是否产生真实超额收益。
+  </div>
+</main>
+<script>
+(function(){
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pct = (v, m=1, d=2) => (v===null||v===undefined||!isFinite(Number(v))) ? '—' : ((Number(v)*m>=0?'+':'') + (Number(v)*m).toFixed(d) + '%');
+  const cls = s => /ACTIVE/i.test(s)?'active':(/BASELINE/i.test(s)?'baseline':'challenger');
+  const chg = v => !isFinite(Number(v))?'':(Number(v)>0?'up':(Number(v)<0?'down':''));
+  let activeId = 'A16_POLICY_THERM';
+
+  fetch('./strategy_registry.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
+    activeId = d.active_strategy_id || 'A16_POLICY_THERM';
+    const arr = d.strategy_archive || [];
+    const cur = arr.find(x => x.id === activeId) || arr[0] || {};
+    document.getElementById('heroTitle').textContent = cur.name || cur.id;
+    document.getElementById('heroSub').textContent = `${cur.architecture || ''} · ${d.portfolio_id || 'CN-500000-001'} Paper-Only`;
+    document.getElementById('kRet').textContent = pct(cur.backtest_return, 100) + (cur.end_equity_500k ? ` (¥${(cur.end_equity_500k/10000).toFixed(1)}万)` : '');
+    document.getElementById('kSharpe').textContent = cur.backtest_sharpe !== undefined ? Number(cur.backtest_sharpe).toFixed(3) : '—';
+    document.getElementById('kMdd').textContent = pct(cur.backtest_mdd, 100);
+    document.getElementById('kCalmar').textContent = cur.calmar !== undefined ? Number(cur.calmar).toFixed(3) : '—';
+    document.getElementById('rows').innerHTML = arr.map(s =>
+      `<tr class="${s.id===activeId?'active':''}"><td><strong>${esc(s.name||s.id)}</strong></td><td><span class="badge ${cls(s.status)}">${esc(s.status)}</span></td><td>${esc(s.horizon||'—')}</td><td style="text-align:right" class="${chg(s.backtest_return)}">${pct(s.backtest_return,100)}</td><td style="text-align:right;font-weight:700">${Number(s.backtest_sharpe||0).toFixed(3)}</td><td style="text-align:right">${pct(s.backtest_mdd,100)}</td><td style="text-align:right">${Number(s.calmar||0).toFixed(3)}</td><td style="white-space:normal;min-width:240px;color:#475569">${esc(s.architecture||s.role||'')}</td></tr>`
+    ).join('');
+  }).catch(() => {});
+
+  const PALETTE = {A16_POLICY_THERM:'#2563eb',A16_THERM_CN:'#0284c7',A15_APEX_CN:'#7c3aed',A15_GROWTH_CN:'#10b981',A16_SHIELD_CN:'#be123c',A16_GLOBAL_QDII:'#eab308',A_POLICY_ETF:'#ea580c',A_DIVIDEND_DEF:'#0d9488',A_BARBELL_CN:'#8b5cf6',A_DUAL_MOM_CN:'#f59e0b',A_QUALITY_LOWVOL:'#ec4899',A_CSI300_ANCHOR:'#64748b',CSI300:'#dc2626'};
+
+  fetch('./dashboard/data/shadow_race_cn.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(r => {
+    const b = r.benchmark || {};
+    document.getElementById('raceMeta').textContent = `截至 ${r.asof_date||'—'} · ${r.history_sessions||0} 个交易日 · 沪深300ETF ${pct(b.ytd_return_pct)} (MDD ${pct(b.ytd_mdd_pct)})`;
+    document.getElementById('raceRows').innerHTML = (r.strategies||[]).map(s => {
+      const top = (s.top_holdings||[]).slice(0,5).map(h => `${h.name||h.ticker} ${h.weight_pct}%`).join(', ');
+      return `<tr class="${s.id===activeId?'active':''}"><td><strong>${esc(s.id)}</strong></td><td><span class="badge ${/BULL|ON|ALL/i.test(s.regime)?'active':'challenger'}">${esc(s.regime||'')}</span></td><td style="text-align:right" class="${chg(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</td><td style="text-align:right;font-weight:700">${Number(s.ytd_sharpe||0).toFixed(3)}</td><td style="text-align:right">${pct(s.ytd_mdd_pct)}</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="white-space:normal;min-width:220px;color:#475569">${esc(top||'—')}</td></tr>`;
+    }).join('');
+
+    const BASE = Number(r.initial_capital || 500000);
+    const core = new Set(['A16_POLICY_THERM','A16_THERM_CN','A_POLICY_ETF','A_DIVIDEND_DEF','A15_GROWTH_CN','A_CSI300_ANCHOR','CSI300']);
+    const series = (r.strategies||[]).filter(s => s.nav_points && s.nav_points.length > 1).map(s => ({
+      id:s.id, label:s.id, color:PALETTE[s.id]||'#475569', dashed:s.id==='A_CSI300_ANCHOR',
+      w:s.id===activeId?3.0:1.8, ytd:s.ytd_return_pct, pts:s.nav_points
+    }));
+    if (b.nav_points && b.nav_points.length > 1) series.push({id:'CSI300',label:'510300 沪深300ETF',color:'#dc2626',dashed:true,w:2.0,ytd:b.ytd_return_pct,pts:b.nav_points});
+    if (!series.length) return;
+    const dates = [...new Set(series.flatMap(s => s.pts.map(p => p.date)))].sort();
+    series.forEach(s => { const m = new Map(s.pts.map(p => [p.date, Number(p.nav)])); let l = BASE; s.vals = dates.map(d => { if(m.has(d)) l = m.get(d); return l; }); });
+    let vis = new Set(series.filter(s => core.has(s.id)).map(s => s.id)), mode = 'pct', geom = null;
+    const pills = document.getElementById('curvePills'), svg = document.getElementById('curveSvg'), st = document.getElementById('curveStage'), tip = document.getElementById('curveTip');
+    function drawPills(){
+      pills.innerHTML = series.map(s => `<button type="button" class="pill ${vis.has(s.id)?'on':''}" data-id="${s.id}"><span style="width:8px;height:8px;border-radius:50%;background:${s.color}"></span>${esc(s.label)} ${pct(s.ytd,1,1)}</button>`).join('');
+      pills.querySelectorAll('.pill').forEach(btn => btn.onclick = () => { const id = btn.dataset.id; if(vis.has(id)&&vis.size>1)vis.delete(id); else vis.add(id); drawPills(); draw(); });
+    }
+    function draw(){
+      const act = series.filter(s => vis.has(s.id));
+      const W=960,H=320,pl=62,pr=18,pt=14,pb=28,pw=W-pl-pr,ph=H-pt-pb;
+      const toY = v => mode==='pct' ? ((v/BASE-1)*100) : v;
+      let mn=Infinity,mx=-Infinity; act.forEach(s => s.vals.forEach(v => { const y=toY(v); if(y<mn)mn=y; if(y>mx)mx=y; }));
+      const pad = Math.max((mx-mn)*0.12, mode==='pct'?1.2:5000); mn-=pad; mx+=pad;
+      const xOf = i => pl + (dates.length>1?(i/(dates.length-1))*pw:0), yOf = v => pt+ph-((v-mn)/(mx-mn))*ph;
+      let g = '';
+      for(let k=0;k<=5;k++){ const v=mn+(mx-mn)*(k/5), y=yOf(v); g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="#eef1f6"/><text x="${pl-8}" y="${(y+4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11">${mode==='pct'?((v>=0?'+':'')+v.toFixed(1)+'%'):('¥'+(v/10000).toFixed(1)+'万')}</text>`; }
+      const step = Math.max(1, Math.floor(dates.length/6));
+      for(let i=0;i<dates.length;i+=step) g+=`<text x="${xOf(i).toFixed(1)}" y="${H-7}" text-anchor="middle" fill="#64748b" font-size="11">${dates[i].slice(5)}</text>`;
+      act.forEach(s => { const p = s.vals.map((v,i)=>`${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(toY(v)).toFixed(1)}`).join(' '); g+=`<path d="${p}" fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dashed?'stroke-dasharray="6 4"':''}/>`; });
+      g += `<line id="cRule" x1="0" y1="${pt}" x2="0" y2="${H-pb}" stroke="#94a3b8" stroke-dasharray="3 3" style="display:none"/>`;
+      svg.innerHTML = g; geom = {W,pl,pw,act,xOf};
+    }
+    st.onmousemove = e => {
+      if(!geom) return;
+      const rect = st.getBoundingClientRect(), idx = Math.round(Math.max(0,Math.min(1,((e.clientX-rect.left)/rect.width*geom.W-geom.pl)/geom.pw))*(dates.length-1));
+      const rl = document.getElementById('cRule'); if(rl){ rl.setAttribute('x1',geom.xOf(idx)); rl.setAttribute('x2',geom.xOf(idx)); rl.style.display='block'; }
+      const its = geom.act.map(s=>({l:s.label,c:s.color,nav:s.vals[idx],p:(s.vals[idx]/BASE-1)*100})).sort((a,b)=>b.p-a.p);
+      tip.innerHTML = `<div style="font-weight:700;color:#cbd5e1;margin-bottom:4px">${dates[idx]}</div>` + its.map(it=>`<div style="display:flex;justify-content:space-between;gap:12px"><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${it.c};margin-right:6px"></span>${esc(it.l)}</span><span>${it.p>=0?'+':''}${it.p.toFixed(2)}%</span></div>`).join('');
+      tip.style.display = 'block';
+      const lx = e.clientX - rect.left; tip.style.left = (lx > rect.width*0.58 ? Math.max(8,lx-tip.offsetWidth-14) : Math.min(rect.width-tip.offsetWidth-8,lx+14)) + 'px'; tip.style.top = '12px';
+    };
+    st.onmouseleave = () => { tip.style.display='none'; const rl=document.getElementById('cRule'); if(rl)rl.style.display='none'; };
+    document.getElementById('btnPct').onclick = () => { mode='pct'; btnPct.classList.add('on'); btnNav.classList.remove('on'); draw(); };
+    document.getElementById('btnNav').onclick = () => { mode='nav'; btnNav.classList.add('on'); btnPct.classList.remove('on'); draw(); };
+    document.getElementById('btnCore').onclick = () => { vis=new Set(series.filter(s=>core.has(s.id)).map(s=>s.id)); drawPills(); draw(); };
+    document.getElementById('btnAll').onclick = () => { vis=new Set(series.map(s=>s.id)); drawPills(); draw(); };
+    drawPills(); draw();
+  }).catch(() => {});
+})();
+</script>
+</body>
+</html>

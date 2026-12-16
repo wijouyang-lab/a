@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>A股绩效归因与风控透视 · A16_POLICY_THERM</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;color:#0f172a;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
+    .wrap{max-width:1280px;margin:0 auto;padding:18px 16px 40px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+    .top h1{font-size:21px;margin:0}.muted{color:#64748b}.small{font-size:12px}
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:10px;border:1px solid #d9e0ea;background:#fff;color:#0f172a;text-decoration:none;font-weight:700;font-size:13px;cursor:pointer}
+    .btn.primary{background:#0f172a;color:#fff;border-color:#0f172a}
+    .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:12px;margin-bottom:16px}
+    .kpi{background:#fff;border:1px solid #e4e7ee;border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    .kpi .k-lbl{font-size:11.5px;color:#64748b;font-weight:700}.kpi .k-val{font-size:22px;font-weight:800;margin-top:4px;font-variant-numeric:tabular-nums}.kpi .k-sub{font-size:11.5px;color:#64748b;margin-top:3px}
+    .card{background:#fff;border:1px solid #e4e7ee;border-radius:14px;overflow:hidden;margin-top:14px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+    .card-h{padding:13px 16px;border-bottom:1px solid #eef1f6;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .card-h h2{font-size:16px;margin:0}
+    .table-wrap{width:100%;overflow-x:auto}
+    table{width:100%;border-collapse:collapse;background:#fff}
+    th,td{padding:10px 11px;border-bottom:1px solid #eef1f6;text-align:right;font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+    th:first-child,td:first-child{text-align:left}
+    th{background:#f8fafc;color:#64748b;font-weight:700;font-size:11px;text-transform:uppercase}
+    /* A-share Red Up / Green Down Heatmap */
+    .hm-pos{background:#fee2e2;color:#b91c1c;font-weight:700}.hm-hi{background:#fecaca;color:#991b1b;font-weight:800}
+    .hm-neg{background:#dcfce7;color:#166534;font-weight:700}.hm-lo{background:#bbf7d0;color:#14532d;font-weight:800}
+    .hm-flat{background:#f8fafc;color:#475569}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+    .pill.ok{background:#dcfce7;color:#166534}.pill.warn{background:#fef3c7;color:#92400e}.pill.etf{background:#dbeafe;color:#1e40af}
+    .chart-pad{padding:14px 16px}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <div class="top">
+    <div>
+      <h1>📊 A股绩效归因与风控透视（Performance Tearsheet）</h1>
+      <div class="muted small" id="attrMeta">加载中…</div>
+    </div>
+    <div class="nav-links">
+      <a class="btn" href="index.html">← 返回首页看板</a>
+      <a class="btn primary" href="strategy_lab.html">🧪 12 策略实验室</a>
+    </div>
+  </div>
+
+  <section class="kpis" id="attrKpis"></section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>📅 逐月收益热力图（Monthly Returns Heatmap · 红涨绿跌）</h2>
+      <span class="muted small">同口径 T+1 扣税费滑点 · 政策主策略 vs 纯量化对照 vs 政策ETF vs 沪深300</span>
+    </div>
+    <div class="table-wrap" id="heatmapWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>🌊 水下回撤对比曲线（Underwater Drawdown）</h2>
+      <span class="muted small"><span style="color:#2563eb;font-weight:700">● A16_POLICY_THERM</span> · <span style="color:#0284c7;font-weight:700">● A16_THERM_CN</span> · <span style="color:#dc2626;font-weight:700">● 沪深300ETF</span></span>
+    </div>
+    <div class="chart-pad" id="underwaterWrap"><div class="muted">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>🛡️ 模拟持仓风控与止损安全垫透视（CN-500000-001）</h2>
+      <span class="muted small">宏观/行业 ETF 免个股止损；A股个股受波动自适应移动止损 + 20日冷静期保护</span>
+    </div>
+    <div class="table-wrap" id="posRiskWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>🧮 A股实盘资金与风险底线试算器（RMB）</h2>
+      <span class="muted small">输入计划投入资金，即时测算单股上限、100股手数适应度与极端回撤预算</span>
+    </div>
+    <div class="chart-pad">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <label for="capInput" style="font-weight:700;font-size:13px">计划资金 (CNY)：</label>
+        <input id="capInput" type="number" min="50000" max="50000000" step="50000" value="500000" style="padding:7px 10px;border-radius:8px;border:1px solid #cbd5e1;font-size:14px;font-weight:700;width:150px"/>
+        <button type="button" class="btn" data-cap="100000">¥10万</button>
+        <button type="button" class="btn" data-cap="300000">¥30万</button>
+        <button type="button" class="btn" data-cap="500000">¥50万</button>
+        <button type="button" class="btn" data-cap="1000000">¥100万</button>
+        <button type="button" class="btn" data-cap="3000000">¥300万</button>
+      </div>
+      <div class="kpis" id="capCalcOut" style="margin-bottom:0"></div>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const pct = v => (v===null||v===undefined||!isFinite(Number(v))) ? '—' : ((Number(v)>=0?'+':'') + Number(v).toFixed(2) + '%');
+  const cny = v => (v===null||v===undefined||!isFinite(Number(v))) ? '—' : ('¥' + Number(v).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}));
+
+  fetch('./dashboard/data/attribution_cn.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
+    document.getElementById('attrMeta').textContent = `截至 ${d.asof_date||'—'} · 当前状态 ${d.regime||'—'} · 更新于 ${(d.generated_at||'').replace('T',' ').slice(0,16)}`;
+
+    const byId = {}; (d.summary||[]).forEach(x => byId[x.id] = x);
+    const a16 = byId.A16_POLICY_THERM || {}, pure = byId.A16_THERM_CN || {}, petf = byId.A_POLICY_ETF || {}, b = byId.CSI300 || {};
+    const col = v => Number(v||0) >= 0 ? '#dc2626' : '#16a34a';
+    document.getElementById('attrKpis').innerHTML = [
+      {lbl:'A16_POLICY_THERM 年内收益 (活跃主策略)', val:pct(a16.ytd_return_pct), sub:`夏普 ${Number(a16.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a16.ytd_mdd_pct)} · 胜月 ${a16.win_months||'—'}`, col:col(a16.ytd_return_pct)},
+      {lbl:'A16_THERM_CN 年内收益 (纯量化对照)', val:pct(pure.ytd_return_pct), sub:`夏普 ${Number(pure.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(pure.ytd_mdd_pct)} · 胜月 ${pure.win_months||'—'}`, col:col(pure.ytd_return_pct)},
+      {lbl:'A_POLICY_ETF 年内收益 (纯政策ETF)', val:pct(petf.ytd_return_pct), sub:`夏普 ${Number(petf.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(petf.ytd_mdd_pct)} · 胜月 ${petf.win_months||'—'}`, col:col(petf.ytd_return_pct)},
+      {lbl:'沪深300ETF 基准年内收益', val:pct(b.ytd_return_pct), sub:`最大回撤 ${pct(b.ytd_mdd_pct)} · 胜月 ${b.win_months||'—'}`, col:'#475569'},
+    ].map(k => `<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
+
+    const months = d.months || [], mr = d.monthly_returns_pct || {};
+    const hmCls = v => v===undefined||v===null?'hm-flat':(v>=3?'hm-hi':(v>0?'hm-pos':(v<=-3?'hm-lo':(v<0?'hm-neg':'hm-flat'))));
+    const rowsOrder = [
+      ['A16_POLICY_THERM','🏆 A16_POLICY_THERM (活跃主策略)'],
+      ['A16_THERM_CN','⚡ A16_THERM_CN (纯量化对照)'],
+      ['A_POLICY_ETF','🧭 A_POLICY_ETF (政策行业ETF)'],
+      ['A_DIVIDEND_DEF','🛡️ A_DIVIDEND_DEF (红利国债黄金)'],
+      ['CSI300','🇨🇳 510300 沪深300ETF']
+    ];
+    let hm = '<table><thead><tr><th>策略</th>' + months.map(m => `<th>${esc(m.slice(2))}</th>`).join('') + '<th>区间总收益</th><th>胜月</th></tr></thead><tbody>';
+    rowsOrder.forEach(([id, lbl]) => {
+      const mp = mr[id] || {}, s = byId[id] || {};
+      hm += `<tr><td><strong>${lbl}</strong></td>` + months.map(m => `<td class="${hmCls(mp[m])}">${mp[m]===undefined?'—':pct(mp[m])}</td>`).join('') + `<td><strong>${pct(s.ytd_return_pct)}</strong></td><td>${esc(s.win_months||'—')}</td></tr>`;
+    });
+    hm += '</tbody></table>';
+    document.getElementById('heatmapWrap').innerHTML = hm;
+
+    // Underwater SVG
+    const uw = d.underwater_curves || {};
+    const curves = [
+      {pts:uw.CSI300||[], col:'#dc2626', dash:true, w:2.0},
+      {pts:uw.A16_THERM_CN||[], col:'#0284c7', dash:false, w:2.0},
+      {pts:uw.A16_POLICY_THERM||[], col:'#2563eb', dash:false, w:2.6},
+    ];
+    const allD = [...new Set(curves.flatMap(c => c.pts.map(p => p.date)))].sort();
+    if (allD.length > 1) {
+      let minDD = -2;
+      curves.forEach(c => c.pts.forEach(p => { if (Number(p.dd_pct) < minDD) minDD = Number(p.dd_pct); }));
+      minDD = Math.floor(minDD - 1.5);
+      const W=960,H=220,pl=50,pr=18,pt=14,pb=26,pw=W-pl-pr,ph=H-pt-pb;
+      const xOf = i => pl + (i/(allD.length-1))*pw, yOf = v => pt + ((0-v)/(0-minDD))*ph;
+      let g = '';
+      for(let k=0;k<=4;k++){ const v=minDD*(k/4), y=yOf(v); g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="#eef1f6"/><text x="${pl-7}" y="${(y+3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${v.toFixed(1)}%</text>`; }
+      const step = Math.max(1, Math.floor(allD.length/6));
+      for(let i=0;i<allD.length;i+=step) g+=`<text x="${xOf(i).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="10.5" fill="#64748b">${allD[i].slice(5)}</text>`;
+      curves.forEach(c => {
+        const m = new Map(c.pts.map(p => [p.date, Number(p.dd_pct)])); let last = 0;
+        const pStr = allD.map((dt,i) => { if(m.has(dt)) last = m.get(dt); return `${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(last).toFixed(1)}`; }).join(' ');
+        g += `<path d="${pStr}" fill="none" stroke="${c.col}" stroke-width="${c.w}" ${c.dash?'stroke-dasharray="5 4"':''}/>`;
+      });
+      document.getElementById('underwaterWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:220px;display:block">${g}</svg>`;
+    }
+
+    // Positions Risk
+    const pr = d.positions_risk || [];
+    const prEl = document.getElementById('posRiskWrap');
+    if (pr.length) {
+      prEl.innerHTML = '<table><thead><tr><th>标的</th><th>主线</th><th>股数</th><th>权重</th><th>成本价</th><th>现价</th><th>涨跌停限制</th><th>止损价</th><th>止损安全垫</th><th>持有天数</th><th>浮动盈亏</th></tr></thead><tbody>'
+        + pr.map(p => {
+          const cush = p.is_etf ? '<span class="pill etf">ETF免个股止损</span>'
+            : (p.stop_cushion_pct !== null ? `<span class="pill ${p.stop_cushion_pct < 4 ? 'warn' : 'ok'}">+${Number(p.stop_cushion_pct).toFixed(1)}%</span>` : '—');
+          return `<tr><td><strong>${esc(p.ticker)}</strong> ${esc(p.name)}</td><td>${esc(p.industry||'—')}</td><td>${p.shares}</td><td>${Number(p.weight_pct).toFixed(1)}%</td><td>¥${Number(p.entry_price).toFixed(3)}</td><td>¥${Number(p.last_price).toFixed(3)}</td><td>±${p.limit_pct}%</td><td>${p.stop_price?'¥'+Number(p.stop_price).toFixed(2):'—'}</td><td>${cush}</td><td>${p.hold_days}天</td><td style="font-weight:700;color:${p.unrealized_pnl>=0?'#dc2626':'#16a34a'}">${cny(p.unrealized_pnl)}</td></tr>`;
+        }).join('') + '</tbody></table>';
+    } else {
+      prEl.innerHTML = '<div style="padding:14px;color:#64748b">当前暂无持仓记录。</div>';
+    }
+  }).catch(() => {});
+
+  // RMB Capital Risk Calculator
+  function updateCalc(cap){
+    const c = Math.max(50000, Number(cap) || 500000);
+    const maxStk = c * 0.10, maxSec = c * 0.25, worstDD = c * 0.16, cashBuf = c * 0.02;
+    const lotFit = maxStk >= 30000 ? '✅ 极佳（覆盖 98%+ 沪深300龙头 100股整手）' : (maxStk >= 12000 ? '🟡 良好（建议主配 ETF + 中低价龙头）' : '⚠️ 偏小（建议优先跟单 A_POLICY_ETF 纯ETF轨）');
+    document.getElementById('capCalcOut').innerHTML = [
+      {lbl:'单股风控上限 (10%)', val:cny(maxStk), sub:lotFit},
+      {lbl:'单政策行业上限 (25%)', val:cny(maxSec), sub:'防单一政策黑天鹅集中暴露'},
+      {lbl:'风控压力最大回撤 (-16%)', val:'-' + cny(worstDD), sub:'A股极端熊市压力测试参考底线'},
+      {lbl:'常备现金缓冲 (2%)', val:cny(cashBuf), sub:'1.0x 零杠杆，应对税费与滑点'},
+    ].map(x => `<div class="kpi"><div class="k-lbl">${x.lbl}</div><div class="k-val">${x.val}</div><div class="k-sub">${x.sub}</div></div>`).join('');
+  }
+  const inp = document.getElementById('capInput');
+  inp.addEventListener('input', () => updateCalc(inp.value));
+  document.querySelectorAll('[data-cap]').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.cap; updateCalc(b.dataset.cap); }));
+  updateCalc(500000);
+})();
+</script>
+</body>
+</html>

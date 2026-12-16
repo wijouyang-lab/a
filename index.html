@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Invest Terminal · A股量化与政策投研工作台</title>
+  <link rel="stylesheet" href="app.css?v=cn1">
+</head>
+<body>
+<div class="wrap">
+  <!-- Brand Header -->
+  <header class="brand">
+    <div class="brand-l">
+      <div class="logo">CN</div>
+      <div>
+        <h1>Invest Terminal · A股终端</h1>
+        <div class="brand-sub">A股量化多因子 · 政策脉冲引擎 · 12 策略因果模拟盘 (CN-500000-001)</div>
+      </div>
+    </div>
+    <div class="brand-r">
+      <span class="tag live" id="dataTag">● LIVE PAPER</span>
+      <span class="tag" id="updatedTag">数据更新：—</span>
+      <span class="tag" id="sessionTag">1.0x 零杠杆 · 100股整数手</span>
+    </div>
+  </header>
+
+  <!-- Compact System Runtime Strip -->
+  <section class="runtime-strip" id="runtimeStrip">
+    <div class="rt-item">
+      <span class="rt-name">SCAN 盘前</span>
+      <span class="rt-status rt-nodata" id="scanStatus">—</span>
+      <span class="rt-val" id="scanRunTime">等待外部触发</span>
+      <span class="rt-sha" id="scanRunSha"></span>
+    </div>
+    <div class="rt-item">
+      <span class="rt-name">REVIEW 盘后</span>
+      <span class="rt-status rt-nodata" id="reviewStatus">—</span>
+      <span class="rt-val" id="reviewRunTime">等待外部触发</span>
+      <span class="rt-sha" id="reviewRunSha"></span>
+    </div>
+    <div class="rt-item">
+      <span class="rt-name">POLICY 政策宏观</span>
+      <span class="rt-status rt-nodata" id="policyStatus">—</span>
+      <span class="rt-val" id="policyRunTime">等待外部触发</span>
+      <span class="rt-sha" id="policyRunSha"></span>
+    </div>
+  </section>
+
+  <!-- Sticky 4-Tab Navigation -->
+  <nav id="tabbar" aria-label="主导航">
+    <button type="button" class="active" data-tab="strategy">⚡ 策略与模拟盘</button>
+    <button type="button" data-tab="race">📈 12 策略赛马</button>
+    <button type="button" data-tab="macro">🌍 宏观与政策情绪</button>
+    <button type="button" data-tab="news">📰 政策与新闻</button>
+  </nav>
+
+  <!-- ==================== TAB 1: 策略与模拟盘 ==================== -->
+  <div class="tab-panel active" id="tab-strategy">
+    <section class="card hero-top" id="momStrategySec">
+      <div class="sec-h">
+        <div>
+          <h2>Active Strategy: <span id="momStrategyName">A16_POLICY_THERM</span> <span class="pill bull">● LIVE PAPER</span></h2>
+          <div class="sec-sub" id="momStrategyDesc" style="margin-top:3px">6因子政策+牛熊温度计 + Pollet-Wilson 隐含相关性危机门 + 10行业半协方差 + 国债黄金CTA · CN-500000-001 (1.0x 零杠杆)</div>
+        </div>
+        <span class="status-chip" id="momStrategyStatus">加载中…</span>
+      </div>
+
+      <div id="momStaleWarn" style="display:none;color:#b91c1c;font-weight:700;margin:6px 0;font-size:12.5px">⚠️ 提示：最新策略数据超过 72 小时未更新，请检查外部触发器或 GitHub Actions。</div>
+
+      <!-- 4 Main KPIs -->
+      <div class="mom-kpis">
+        <div class="mom-kpi">
+          <div class="mk-lbl">模拟账户净值 · Equity (CNY)</div>
+          <div class="mk-val" id="momEquity">¥500,000.00</div>
+          <div class="mk-sub">收益率 <b id="momReturn">—</b> · 已实现 <b id="momRealized">—</b></div>
+        </div>
+        <div class="mom-kpi k-green">
+          <div class="mk-lbl">可用现金 · Cash &amp; Orders</div>
+          <div class="mk-val" id="momCash">¥500,000.00</div>
+          <div class="mk-sub">当前持仓 <b id="momPositions">0</b> 只 · 待成交挂单 <b id="momPending">0</b> 笔</div>
+        </div>
+        <div class="mom-kpi k-indigo">
+          <div class="mk-lbl">区间严苛夏普 · Backtest</div>
+          <div class="mk-val" id="momBacktestSharpe">—</div>
+          <div class="mk-sub">区间收益 <b id="momStrategyReturn">—</b> · Calmar <b id="momCalmar">—</b></div>
+        </div>
+        <div class="mom-kpi k-amber">
+          <div class="mk-lbl">最大回撤 · Risk Guard</div>
+          <div class="mk-val" id="momStrategyMaxDD">—</div>
+          <div class="mk-sub">风控红线 <b id="momStrategyTarget">-20.00%</b> · 1.0x 零杠杆</div>
+        </div>
+      </div>
+
+      <!-- 4-Light A-Share Strategy Trigger Strip -->
+      <div class="mom-lights" id="momSignalsStrip"></div>
+
+      <!-- 6-Factor Risk & Policy Thermometer -->
+      <div id="momThermometerBox" style="margin:10px 0 4px"></div>
+
+      <!-- Target Allocation Bar + Account NAV Sparkline -->
+      <div class="mom-viz-grid">
+        <div class="mom-box">
+          <div class="mom-box-h">
+            <strong>当前目标资产配置</strong>
+            <span id="momRegimePill" class="pill bear">—</span>
+          </div>
+          <div class="mom-alloc-bar">
+            <div class="mom-alloc-seg" id="momBarStk" style="width:0%;background:#2563eb" title="A股龙头个股"></div>
+            <div class="mom-alloc-seg" id="momBarEtf" style="width:0%;background:#0ea5e9" title="政策行业与宏观避险ETF"></div>
+            <div class="mom-alloc-seg" id="momBarCash" style="width:100%;background:#10b981" title="现金缓冲"></div>
+          </div>
+          <div class="mom-alloc-legend" id="momAllocLegend">
+            <span><i class="mom-dot" style="background:#2563eb"></i>A股个股 —</span>
+            <span><i class="mom-dot" style="background:#0ea5e9"></i>政策/避险 ETF —</span>
+            <span><i class="mom-dot" style="background:#10b981"></i>现金缓冲 —</span>
+          </div>
+        </div>
+        <div class="mom-box">
+          <div class="mom-box-h">
+            <strong>模拟账户净值走势（CN-500000-001）</strong>
+            <span id="momSparkMeta" style="font-size:12px;color:#64748b">起始本金 ¥500,000</span>
+          </div>
+          <div id="momSparkChart" style="height:68px;width:100%"></div>
+        </div>
+      </div>
+
+      <!-- Real-Time Risk Budget & Industry Exposure -->
+      <div id="momRiskBudget"></div>
+
+      <!-- Pending Orders / Positions / Transactions -->
+      <div id="momOrdersWrap"></div>
+      <div id="momPositionsWrap"></div>
+      <div id="momTxnsWrap"></div>
+
+      <!-- Footer Meta Strip -->
+      <div class="mom-meta-strip">
+        <span><b>生效日</b><span id="momStrategyEffective">—</span></span>
+        <span><b>最新信号</b><span id="momLastSignal">—</span></span>
+        <span><b>最近对账</b><span id="momLastUpdate">—</span></span>
+        <span><b>执行规则</b><span>T+1 次日开盘 · 100股整数手 · 涨跌停保护</span></span>
+        <span><b>AI 模型锁</b><span>deepseek-flash (仅政策解读，不干预下单)</span></span>
+      </div>
+    </section>
+
+    <!-- Strategy Lab Preview & Weekly Digest -->
+    <section class="card" id="strategyLabLink">
+      <div class="sec-h">
+        <h2>🧪 Strategy Lab · 12 策略对比实验室</h2>
+        <span class="sec-sub">每日盘后因果追踪 · 政策主策略 A16_POLICY_THERM vs 纯量化对照 A16_THERM_CN vs 政策ETF轮动 vs 沪深300基准</span>
+      </div>
+      <p style="color:var(--text-2);margin:0 0 10px;font-size:13px">
+        同台对比 12 套 1.0x 零杠杆 A 股策略：含 <code>A16_POLICY_THERM</code>（政策脉冲+温度计主策略）、<code>A16_THERM_CN</code>（无政策纯量化对照，严格验证政策 Alpha）、<code>A_POLICY_ETF</code>（纯政策行业 ETF 轮动，零个股踩雷风险）、<code>A_DIVIDEND_DEF</code>（红利国债黄金全天候）与 <code>A_CSI300_ANCHOR</code>（年线择时永久基准）。
+      </p>
+      <div id="labLivePreview" class="lab-preview-bar"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a href="strategy_lab.html" class="btn-dark">打开 Strategy Lab · 查看 12 策略收益曲线 →</a>
+        <a href="performance.html" class="btn-light">📊 绩效归因与风控透视 →</a>
+      </div>
+      <div id="momWeeklyDigestBox" style="margin-top:12px"></div>
+    </section>
+
+    <!-- Legacy Archive (Preserved Collapsible) -->
+    <details class="card" id="legacyArchiveDetails" style="padding:14px 18px">
+      <summary style="cursor:pointer;font-weight:700;color:var(--text-2);font-size:13px">🗄️ 历史旧版记录归档（原 trade_history.csv / review_history.csv 只读保留）</summary>
+      <div id="legacyArchiveBody" style="margin-top:10px;font-size:12.5px;color:var(--text-3)">加载中…</div>
+    </details>
+  </div>
+
+  <!-- ==================== TAB 2: 12 策略赛马 ==================== -->
+  <div class="tab-panel" id="tab-race">
+    <section class="card" id="embeddedRaceSec">
+      <div class="sec-h">
+        <div>
+          <h2>📈 12 策略年内实时因果影子赛马</h2>
+          <div class="sec-sub" id="embRaceMeta" style="margin-top:3px">每日 A 股收盘自动更新 · 扣印花税/佣金/滑点同口径对比 · 加载中…</div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="emb-ctrl on" id="embModePct">收益率 %</button>
+          <button type="button" class="emb-ctrl" id="embModeNav">净值 ¥</button>
+          <button type="button" class="emb-ctrl" id="embCore">核心对比</button>
+          <button type="button" class="emb-ctrl" id="embAll">全选</button>
+          <a href="strategy_lab.html" class="emb-ctrl" style="background:#0f172a;color:#fff;border-color:#0f172a">完整策略档案 →</a>
+        </div>
+      </div>
+      <div id="embPills" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"></div>
+      <div class="emb-chart-stage" id="embStage">
+        <svg id="embSvg" viewBox="0 0 960 310" preserveAspectRatio="none"></svg>
+        <div class="emb-tip" id="embTip"></div>
+      </div>
+      <div class="tbl-wrap" style="margin-top:14px">
+        <table>
+          <thead>
+            <tr>
+              <th>策略</th>
+              <th>定位</th>
+              <th>当前状态</th>
+              <th style="text-align:right">年内收益</th>
+              <th style="text-align:right">夏普</th>
+              <th style="text-align:right">最大回撤</th>
+              <th style="text-align:right">股 / ETF / 现金</th>
+              <th>当前前 4 重仓</th>
+            </tr>
+          </thead>
+          <tbody id="embRaceRows"><tr><td colspan="8" style="color:#64748b">加载中…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 3: 宏观与政策情绪 ==================== -->
+  <div class="tab-panel" id="tab-macro">
+    <div id="macroPulseStrip" class="pulse-grid"></div>
+
+    <section class="card" id="sentimentCard">
+      <div class="sec-h">
+        <h2>📊 A股市场与政策综合情绪</h2>
+        <span class="sec-sub" id="sentSub">内部广度 · 成交额热度 · 政策脉冲 · AI 解读</span>
+      </div>
+      <div id="sentimentBody">加载中…</div>
+      <div id="aiMacroBox" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card" id="sectorEtfCard">
+      <div class="sec-h">
+        <h2>🧭 十大政策主线行业 ETF 强弱与政策倾斜</h2>
+        <span class="sec-sub">日涨跌（红涨绿跌） · 近 20 日动量 · 政策面加分</span>
+      </div>
+      <div id="sectorEtfGrid" class="sec-grid"></div>
+    </section>
+
+    <section class="card" id="chinaMacroCard">
+      <div class="sec-h">
+        <h2>🇨🇳 中国宏观经济、货币流动性与利率锚</h2>
+        <span class="sec-sub" id="macroSub">PMI · CPI/PPI · M2/M1 · LPR · 中债 10Y · 中美利差</span>
+      </div>
+      <div id="chinaMacroGrid" class="macro-grid"></div>
+      <div id="liquidityCharts" style="margin-top:14px"></div>
+    </section>
+
+    <section class="card" id="globalLinkCard">
+      <div class="sec-h">
+        <h2>🌐 全球跨市场联动快照</h2>
+        <span class="sec-sub">美股 · 离岸人民币 · 美元 · 黄金 · 原油</span>
+      </div>
+      <div id="globalMarketsGrid" class="pulse-grid" style="margin-bottom:0"></div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 4: 政策与新闻 ==================== -->
+  <div class="tab-panel" id="tab-news">
+    <section class="card" id="policyCard">
+      <div class="sec-h">
+        <h2>🏛️ 重磅政策与部委表态（A股核心驱动）</h2>
+        <span class="sec-sub" id="policySub">国务院 · 央行 · 证监会 · 财政部 · 发改委 · 财联社政策线</span>
+      </div>
+      <div id="policyPulseBanner"></div>
+      <div class="flt-bar" id="policyFilterBar">
+        <button type="button" class="flt-btn on" data-f="all">全部政策</button>
+        <button type="button" class="flt-btn" data-f="s">🔥 S级重磅</button>
+        <button type="button" class="flt-btn" data-f="core">🏦 央行/财政/证监会</button>
+        <button type="button" class="flt-btn" data-f="bull">🔴 偏利好</button>
+        <button type="button" class="flt-btn" data-f="bear">🟢 偏利空</button>
+      </div>
+      <div id="policyList" class="news-list"><div style="color:#64748b">加载中…</div></div>
+    </section>
+
+    <section class="card" id="newsCard">
+      <div class="sec-h">
+        <h2>📰 财经快讯与持仓个股联动新闻</h2>
+        <span class="sec-sub" id="newsSub">财联社 7×24 · 东方财富快讯 · 持仓个股动态</span>
+      </div>
+      <div class="flt-bar" id="newsFilterBar">
+        <button type="button" class="flt-btn on" data-f="all">全部快讯</button>
+        <button type="button" class="flt-btn" data-f="bull">🔴 偏利好</button>
+        <button type="button" class="flt-btn" data-f="bear">🟢 偏利空</button>
+      </div>
+      <div id="newsMarketList" class="news-list"></div>
+      <div id="newsTickerWrap" style="margin-top:14px"></div>
+    </section>
+  </div>
+
+  <footer class="foot">Invest Terminal CN · A16_POLICY_THERM Paper Engine (CN-500000-001) · Zero-Leverage 1.0x · 数据源 Tushare + 权威公开政策源</footer>
+</div>
+
+<script src="dashboard/a_app.js?v=cn1"></script>
+</body>
+</html>
