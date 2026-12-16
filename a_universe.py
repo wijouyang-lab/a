@@ -45,7 +45,12 @@ ETF_SPECS: List[EtfSpec] = [
     EtfSpec("159980.SZ", "有色ETF", "commodity", "metals", "159980.SZ"),
     EtfSpec("159981.SZ", "能源化工ETF", "commodity", "energy_chem", "159981.SZ"),
     EtfSpec("513100.SH", "纳指ETF", "qdii", "us_tech", "513100.SS"),
+    EtfSpec("513500.SH", "标普500ETF", "qdii", "us_broad", "513500.SS"),
+    EtfSpec("513030.SH", "德国ETF", "qdii", "eu_dax", "513030.SS"),
+    EtfSpec("513520.SH", "日经ETF", "qdii", "jp_nikkei", "513520.SS"),
     EtfSpec("513180.SH", "恒生科技ETF", "qdii", "hk_tech", "513180.SS"),
+    EtfSpec("510900.SH", "H股ETF", "qdii", "hk_hshare", "510900.SS"),
+    EtfSpec("511380.SH", "可转债ETF", "bond", "convertible", "511380.SS"),
     # 10 Policy-Sensitive Sector ETFs (A-share Sector Factor Model)
     EtfSpec("512480.SH", "半导体ETF", "sector", "半导体科技", "512480.SS"),
     EtfSpec("515880.SH", "通信ETF", "sector", "AI算力通信", "515880.SS"),

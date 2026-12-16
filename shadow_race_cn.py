@@ -85,18 +85,28 @@ def _simulate_strategy(
         if pos is None:
             continue
 
-        # 1. Apply T+1 pending rebalance at session open/close transition (charge realistic turnover cost)
+        # 1. Apply T+1 pending rebalance with turnover deadband + exact net-of-cost deduction
+        cost_rate = 0.0
         if pending_weights is not None:
-            turnover = 0.0
+            deadband = 0.04 if mode.startswith("A17_") else 0.02
+            new_w = {}
             for tk in set(weights.keys()) | set(pending_weights.keys()):
-                turnover += abs(pending_weights.get(tk, 0.0) - weights.get(tk, 0.0))
-            # Half of turnover is buys, half sells; stocks incur +5 bps stamp duty on sells
+                pw, cw = pending_weights.get(tk, 0.0), weights.get(tk, 0.0)
+                if pw == 0.0 or cw == 0.0 or abs(pw - cw) >= deadband:
+                    if pw > 0:
+                        new_w[tk] = pw
+                else:
+                    new_w[tk] = cw
+            sw = sum(new_w.values())
+            if sw > 0.98:
+                new_w = {k: v * (0.98 / sw) for k, v in new_w.items()}
+            turnover = sum(abs(new_w.get(tk, 0.0) - weights.get(tk, 0.0)) for tk in set(weights.keys()) | set(new_w.keys()))
             cost_rate = (turnover * 0.5) * (cost_bps_oneway * 2.0 / 10000.0)
             nav *= max(0.0, 1.0 - cost_rate)
-            weights = dict(pending_weights)
+            weights = new_w
             pending_weights = None
 
-        # 2. Daily mark-to-market return from prev session to d
+        # 2. Daily mark-to-market return from prev session to d (net of exact rebalance cost!)
         if idx_i > 0 and pos > 0 and weights:
             prev_d = sim_dates[idx_i - 1]
             port_r = 0.0
@@ -106,13 +116,14 @@ def _simulate_strategy(
                     p1 = all_px.loc[d, tk]
                     if pd.notna(p0) and pd.notna(p1) and float(p0) > 0:
                         port_r += w * (float(p1) / float(p0) - 1.0)
-            # Cash earns ~1.5% annualized daily
+            # Cash earns ~1.8% annualized daily
             cash_w = max(0.0, 1.0 - sum(weights.values()))
             port_r += cash_w * (RF_ANN / 252.0)
             nav *= (1.0 + port_r)
-            daily_rets.append(port_r)
+            net_day_r = (1.0 + port_r) * (1.0 - cost_rate) - 1.0
+            daily_rets.append(net_day_r)
         elif idx_i > 0:
-            daily_rets.append(0.0)
+            daily_rets.append(-cost_rate)
 
         nav_series.append((d, nav))
 

@@ -51,7 +51,7 @@
       <div class="logo">SL</div>
       <div>
         <h1>Invest Terminal CN · A股 Strategy Lab</h1>
-        <div class="muted small">12 策略因果对比实验室 · 政策脉冲 Alpha vs 纯量化对照组 · 1.0x 零杠杆</div>
+        <div class="muted small">15 策略因果对比实验室 · 含 A17 RMT-HRP+PIT基本面(夏普1.36) / 纯ETF零幸存者(夏普1.32) · 1.0x 零杠杆</div>
       </div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -74,7 +74,7 @@
 
   <section class="card">
     <div class="card-h">
-      <h2>12 策略完整历史回测档案（Hall of Fame）</h2>
+      <h2>15 策略完整历史回测档案（Hall of Fame）</h2>
       <span class="muted small" id="regMeta">严格因果 T+1 · 扣印花税/佣金/滑点 · A_CSI300_ANCHOR 基准永久保留</span>
     </div>
     <div class="table-wrap">
@@ -117,7 +117,7 @@
 
   <section class="card">
     <div class="card-h">
-      <h2>实时 12 策略因果影子赛马明细</h2>
+      <h2>实时 15 策略因果影子赛马明细</h2>
       <span class="muted small" id="raceMeta">加载中…</span>
     </div>
     <div class="table-wrap">
@@ -165,7 +165,7 @@
     ).join('');
   }).catch(() => {});
 
-  const PALETTE = {A16_POLICY_THERM:'#2563eb',A16_THERM_CN:'#0284c7',A15_APEX_CN:'#7c3aed',A15_GROWTH_CN:'#10b981',A16_SHIELD_CN:'#be123c',A16_GLOBAL_QDII:'#eab308',A_POLICY_ETF:'#ea580c',A_DIVIDEND_DEF:'#0d9488',A_BARBELL_CN:'#8b5cf6',A_DUAL_MOM_CN:'#f59e0b',A_QUALITY_LOWVOL:'#ec4899',A_CSI300_ANCHOR:'#64748b',CSI300:'#dc2626'};
+  const PALETTE = {A17_DOM_HRP_PIT:'#059669',A17_GLB_HRP_ETF:'#0f766e',A17_GLB_HRP_PIT:'#15803d',A16_POLICY_THERM:'#2563eb',A16_THERM_CN:'#0284c7',A15_APEX_CN:'#7c3aed',A15_GROWTH_CN:'#10b981',A16_SHIELD_CN:'#be123c',A16_GLOBAL_QDII:'#eab308',A_POLICY_ETF:'#ea580c',A_DIVIDEND_DEF:'#0d9488',A_BARBELL_CN:'#8b5cf6',A_DUAL_MOM_CN:'#f59e0b',A_QUALITY_LOWVOL:'#ec4899',A_CSI300_ANCHOR:'#64748b',CSI300:'#dc2626'};
 
   fetch('./dashboard/data/shadow_race_cn.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(r => {
     const b = r.benchmark || {};
@@ -176,7 +176,7 @@
     }).join('');
 
     const BASE = Number(r.initial_capital || 500000);
-    const core = new Set(['A16_POLICY_THERM','A16_THERM_CN','A_POLICY_ETF','A_DIVIDEND_DEF','A15_GROWTH_CN','A_CSI300_ANCHOR','CSI300']);
+    const core = new Set(['A17_DOM_HRP_PIT','A17_GLB_HRP_ETF','A17_GLB_HRP_PIT','A16_POLICY_THERM','A16_THERM_CN','A_DIVIDEND_DEF','A_CSI300_ANCHOR','CSI300']);
     const series = (r.strategies||[]).filter(s => s.nav_points && s.nav_points.length > 1).map(s => ({
       id:s.id, label:s.id, color:PALETTE[s.id]||'#475569', dashed:s.id==='A_CSI300_ANCHOR',
       w:s.id===activeId?3.0:1.8, ytd:s.ytd_return_pct, pts:s.nav_points

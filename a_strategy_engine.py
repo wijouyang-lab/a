@@ -28,11 +28,13 @@ Core Innovations tailored for China A-Shares:
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
 import numpy as np
 import pandas as pd
 
+import a17_rmt_hrp_engine as a17
 import a_universe as au
 
 SAFE = au.SAFE_CASH_ETF           # 511990.SH 华宝添益货币ETF
@@ -44,6 +46,27 @@ PRUNE_FLOOR = 0.015               # 1.5% min weight (ensures clean 100-share lot
 POLLET_WILSON_THRESH = 0.45       # systemic lockstep correlation crisis threshold
 
 STRATEGY_CATALOG: List[Dict[str, str]] = [
+    {
+        "id": "A17_DOM_HRP_PIT",
+        "name": "A17_DOM_HRP_PIT (纯本土突破 · 夏普1.36)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 3 Pure-Domestic Champion (0% QDII · PIT宏观自适应现金流/股息基本面 + RMT特征值去噪 + HRP/ERC + 国债黄金红利 · 9.2年净夏普1.359)",
+        "architecture": "RMT-Denoised Orthogonal Bucket HRP/ERC + Macro-Adaptive PIT CashFlow/Div/ROE + CN10Y Curve Switch",
+    },
+    {
+        "id": "A17_GLB_HRP_ETF",
+        "name": "A17_GLB_HRP_ETF (纯ETF零幸存者 · 夏普1.32)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 3 Zero-Survivorship Champion (100% A股场内ETF · 国债/黄金/红利/商品/标普纳指德日QDII · RMT-HRP · 最大回撤-3.39%)",
+        "architecture": "100% Pure RMB ETFs (0% Single-Stock Risk) + Multi-Horizon TSMOM + RMT-HRP + CN10Y Bond Carry",
+    },
+    {
+        "id": "A17_GLB_HRP_PIT",
+        "name": "A17_GLB_HRP_PIT (全球场内+PIT龙头 · 回撤-3%)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 3 All-Weather Ultra-Low-DD Champion (A股PIT现金流龙头 + 全球场内QDII + 黄金国债 · 最大回撤-3.03%)",
+        "architecture": "6-Bucket Orthogonal RMT-HRP/ERC: Rates + Gold + QDII + PIT Stocks + DivLowVol + Commodities",
+    },
     {
         "id": "A16_POLICY_THERM",
         "name": "A16_POLICY_THERM (主策略 · 政策温度计全天候)",
@@ -713,6 +736,45 @@ def compute_a_targets(
     cta_w = sleeve_cta_cn(etf_close, bond_stress=bond_stress, minvar=True, include_qdii=(mode == "A16_GLOBAL_QDII"))
 
     # --- Strategy-specific routing ---
+    if mode in a17.A17_MODES:
+        final_w, regime, macro_st = a17.compute_a17_targets(
+            close_stk, etf_close, theme_map, mode=mode,
+            root=Path(__file__).resolve().parent,
+            solve_mv_fn=solve_long_only_mv,
+            enforce_fn=_enforce_caps_and_prune,
+            policy_signal=policy_signal,
+        )
+        stk_w = sum(v for k, v in final_w.items() if not au.is_etf(k))
+        etf_w = sum(v for k, v in final_w.items() if au.is_etf(k) and k != SAFE)
+        safe_w = final_w.get(SAFE, 0.0)
+        cash_w = max(0.0, 1.0 - sum(final_w.values()))
+        sector_exposure: Dict[str, float] = {}
+        max_single = 0.0
+        for tk, w in final_w.items():
+            if not au.is_etf(tk):
+                max_single = max(max_single, w)
+                sec = theme_map.get(tk, "其他行业")
+                sector_exposure[sec] = sector_exposure.get(sec, 0.0) + w
+        diag = {
+            "asof_date": asof, "mode": mode, "regime": regime, "is_bull": is_bull,
+            "bond_stress": not bool(macro_st.get("bond_bull", True)),
+            "corr_gate_active": corr_hot,
+            "bench_close": therm["bench_close"], "bench_sma200": therm["bench_sma200"],
+            "bench_vs_sma200_pct": therm["bench_vs_sma200_pct"],
+            "policy_pulse_score": therm["policy_pulse_score"],
+            "policy_stance_zh": (policy_signal or {}).get("stance_zh") or "政策中性",
+            "top_bull_themes": (policy_signal or {}).get("top_bull_themes") or [],
+            "thermometer": therm,
+            "macro_nonprice": macro_st,
+            "stock_weight_pct": round(stk_w * 100.0, 1),
+            "etf_weight_pct": round((etf_w + safe_w) * 100.0, 1),
+            "cash_weight_pct": round(cash_w * 100.0, 1),
+            "max_single_stock_pct": round(max_single * 100.0, 1),
+            "max_sector_pct": round(max(sector_exposure.values(), default=0.0) * 100.0, 1),
+            "sector_weights_pct": {k: round(v * 100.0, 1) for k, v in sorted(sector_exposure.items(), key=lambda kv: kv[1], reverse=True)},
+        }
+        return final_w, diag
+
     if mode == "A_CSI300_ANCHOR":
         if is_bull and BENCH in etf_close.columns:
             raw = {BENCH: MAX_TOTAL}

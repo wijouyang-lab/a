@@ -1,20 +1,20 @@
 {
   "schema_version": "cn_weekly_digest.v1",
-  "generated_at": "2026-12-17T00:29:05+08:00",
+  "generated_at": "2026-12-17T01:36:55+08:00",
   "asof_date": "2026-12-16",
   "regime": "BEAR_DEFENSIVE",
   "thermometer_score_100": 40.7,
   "policy_pulse_score": 70.3,
   "policy_stance_zh": "强政策催化 / 宽松护盘",
-  "headline_zh": "截至 2026-12-16，A股主策略 A16_POLICY_THERM 处于 BEAR_DEFENSIVE 状态（6因子温度计 40.7/100，政策脉冲 70.3/100 · 强政策催化 / 宽松护盘），年内收益 -4.64%（相对沪深300 +9.26%）。 政策倾斜 vs 纯量化对照 -0.04%；已实盘观察 1/90 天。",
+  "headline_zh": "截至 2026-12-16，A股主策略 A16_POLICY_THERM 处于 BEAR_DEFENSIVE 状态（6因子温度计 40.7/100，政策脉冲 70.3/100 · 强政策催化 / 宽松护盘），年内收益 -4.28%（相对沪深300 +9.62%）。 政策倾斜 vs 纯量化对照 -0.06%；已实盘观察 1/90 天。",
   "standings": {
     "active_id": "A16_POLICY_THERM",
-    "active_ytd_pct": -4.64,
-    "pure_quant_ytd_pct": -4.6,
-    "policy_etf_ytd_pct": -27.49,
+    "active_ytd_pct": -4.28,
+    "pure_quant_ytd_pct": -4.22,
+    "policy_etf_ytd_pct": -27.45,
     "csi300_ytd_pct": -13.9,
-    "alpha_vs_csi300_pct": 9.26,
-    "policy_alpha_edge_pct": -0.04
+    "alpha_vs_csi300_pct": 9.62,
+    "policy_alpha_edge_pct": -0.06
   },
   "observation": {
     "inception_date": "2026-12-17",

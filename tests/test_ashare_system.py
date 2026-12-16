@@ -171,7 +171,7 @@ def test_end_to_end_causal_t1_ledger_and_race(tmp_path):
 
     # 3. Shadow race + attribution + weekly digest
     r_out = race.run_shadow_race(tmp_path)
-    assert len(r_out["strategies"]) == 12
+    assert len(r_out["strategies"]) == 15
     assert (tmp_path / "strategy_registry.json").exists()
 
     at_out = attr.build_attribution(tmp_path)
