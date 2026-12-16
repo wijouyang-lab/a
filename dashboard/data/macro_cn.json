@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-17T00:27:33+08:00",
+  "generated_at": "2026-12-17T00:57:45+08:00",
   "asof_date": "2026-12-16",
   "pulse": [
     {
@@ -540,5 +540,5 @@
       "date": "2026-12-16"
     }
   ],
-  "intraday_updated_at": "2026-12-17T00:27:33+08:00"
+  "intraday_updated_at": "2026-12-17T00:57:45+08:00"
 }
