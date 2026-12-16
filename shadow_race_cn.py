@@ -48,6 +48,7 @@ def _simulate_strategy(
     sim_dates: List[str],
     policy_signal: dict,
     cost_bps_oneway: float = 20.0,
+    check_step: int = 5,
 ) -> dict:
     """Run strictly causal T+1 simulation over sim_dates for a single strategy mode."""
     all_px = pd.concat([adj_stk, etf_adj], axis=1).sort_index()
@@ -119,8 +120,8 @@ def _simulate_strategy(
         is_first = (idx_i == 0)
         is_me = cal.is_month_end_session(d)
         is_last = (idx_i == len(sim_dates) - 1)
-        # Check bull/bear switch weekly or on month-end / first / last
-        if is_first or is_me or is_last or (idx_i % 5 == 0):
+        # Check bull/bear switch periodically or on month-end / first / last
+        if is_first or is_me or is_last or (check_step > 0 and idx_i % check_step == 0):
             s_stk = adj_stk.loc[:d]
             s_amt = amt_stk.loc[:d] if not amt_stk.empty else amt_stk
             s_etf = etf_adj.loc[:d]
@@ -171,6 +172,18 @@ def _simulate_strategy(
         for tk, w in top_h
     ]
 
+    # Positive calendar years ratio
+    by_yr: Dict[str, List[float]] = {}
+    for d, v in nav_series:
+        by_yr.setdefault(d[:4], []).append(v)
+    pos_yrs = 0
+    tot_yrs = 0
+    for yr, vs in sorted(by_yr.items()):
+        if len(vs) >= 20:
+            tot_yrs += 1
+            if vs[-1] > vs[0]:
+                pos_yrs += 1
+
     return {
         "id": mode,
         "name": eng.STRATEGY_META_BY_ID.get(mode, {}).get("name", mode),
@@ -179,9 +192,11 @@ def _simulate_strategy(
         "architecture": eng.STRATEGY_META_BY_ID.get(mode, {}).get("architecture", ""),
         "regime": str(last_diag.get("regime") or "UNKNOWN"),
         "ytd_return_pct": round(tot_ret * 100.0, 2),
+        "cagr_pct": round(cagr * 100.0, 2),
         "ytd_sharpe": round(sharpe, 3),
         "ytd_mdd_pct": round(mdd * 100.0, 2),
         "calmar": round(calmar, 3),
+        "positive_years": f"{pos_yrs}/{tot_yrs}" if tot_yrs else "-",
         "end_equity": round(nav, 2),
         "stock_weight_pct": last_diag.get("stock_weight_pct", 0.0),
         "etf_weight_pct": last_diag.get("etf_weight_pct", 0.0),
@@ -213,6 +228,35 @@ def _benchmark_stats(etf_adj: pd.DataFrame, sim_dates: List[str]) -> dict:
     }
 
 
+def _load_full_backtest_matrices(root: Path) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
+    """Load merged 10Y compressed archive (if present) + latest quant_price_history_cn.csv."""
+    arch_p = root / "data" / "cn_history_10y.csv.gz"
+    live_p = root / "quant_price_history_cn.csv"
+    frames = []
+    for p in (arch_p, live_p):
+        if p.exists():
+            try:
+                frames.append(pd.read_csv(p, dtype={"date": str, "ticker": str}))
+            except Exception:
+                pass
+    if not frames:
+        e = pd.DataFrame()
+        return e, e, e
+    df = pd.concat(frames, ignore_index=True)
+    for col in ("close", "adj_close", "amount"):
+        if col in df.columns:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
+        else:
+            df[col] = np.nan
+    df["adj_close"] = df["adj_close"].fillna(df["close"])
+    df = df.dropna(subset=["date", "ticker", "adj_close"]).drop_duplicates(subset=["date", "ticker"], keep="last")
+    etf_mask = df["ticker"].isin(au.ALL_ETF_CODES)
+    adj_stk = df[~etf_mask].pivot_table(index="date", columns="ticker", values="adj_close", aggfunc="last").sort_index()
+    amt_stk = df[~etf_mask].pivot_table(index="date", columns="ticker", values="amount", aggfunc="last").sort_index().fillna(0.0)
+    etf_adj = df[etf_mask].pivot_table(index="date", columns="ticker", values="adj_close", aggfunc="last").sort_index()
+    return adj_stk, amt_stk, etf_adj
+
+
 def run_shadow_race(root: Path = ROOT) -> dict:
     stock_meta, theme_map = ledger.load_universe_meta(root / "cn_universe.csv")
     adj_stk, _, _, amt_stk, etf_adj, _ = ledger.load_price_matrices(root / "quant_price_history_cn.csv")
@@ -229,29 +273,35 @@ def run_shadow_race(root: Path = ROOT) -> dict:
     if len(ytd_dates) < 15:
         ytd_dates = all_dates[-min(120, len(all_dates)):]
 
-    # Full backtest window (after 65-session warmup so SMA/momentum signals are strictly causal)
-    warmup = min(65, max(0, len(all_dates) - 20))
-    bt_dates = all_dates[warmup:]
+    # Full multi-year backtest window (uses 10Y archive when available!)
+    bt_stk, bt_amt, bt_etf = _load_full_backtest_matrices(root)
+    bt_all_dates = sorted(set(bt_etf.index.astype(str)) | set(bt_stk.index.astype(str)))
+    warmup = min(200, max(65, len(bt_all_dates) // 10))
+    bt_dates = bt_all_dates[warmup:] if len(bt_all_dates) > warmup + 20 else bt_all_dates[min(65, max(0, len(bt_all_dates) - 20)):]
+    bt_check_step = 0 if len(bt_dates) > 500 else 5  # month-end rebalance on 10Y run keeps CI blazing fast
 
     race_rows: List[dict] = []
     archive_rows: List[dict] = []
 
     for spec in eng.STRATEGY_CATALOG:
         sid = spec["id"]
-        ytd_res = _simulate_strategy(adj_stk, amt_stk, etf_adj, theme_map, stock_meta, sid, ytd_dates, pol_sig)
-        bt_res = _simulate_strategy(adj_stk, amt_stk, etf_adj, theme_map, stock_meta, sid, bt_dates, pol_sig)
+        ytd_res = _simulate_strategy(adj_stk, amt_stk, etf_adj, theme_map, stock_meta, sid, ytd_dates, pol_sig, check_step=5)
+        bt_res = _simulate_strategy(bt_stk, bt_amt, bt_etf, theme_map, stock_meta, sid, bt_dates, pol_sig, check_step=bt_check_step)
         race_rows.append(ytd_res)
+        yrs_span = round(len(bt_dates) / 242.0, 1)
         archive_rows.append({
             "id": sid,
             "name": spec["name"],
             "status": spec["status"],
             "role": spec["role"],
             "architecture": spec["architecture"],
-            "horizon": f"{bt_dates[0]}..{bt_dates[-1]} ({len(bt_dates)}日)" if bt_dates else "-",
+            "horizon": f"{yrs_span}Y ({bt_dates[0]}..{bt_dates[-1]}, {len(bt_dates)}日)" if bt_dates else "-",
             "backtest_return": round(bt_res["ytd_return_pct"] / 100.0, 4),
+            "cagr_pct": bt_res["cagr_pct"],
             "backtest_sharpe": bt_res["ytd_sharpe"],
             "backtest_mdd": round(bt_res["ytd_mdd_pct"] / 100.0, 4),
             "calmar": bt_res["calmar"],
+            "positive_years": bt_res["positive_years"],
             "end_equity_500k": bt_res["end_equity"],
             "ytd_return_pct": ytd_res["ytd_return_pct"],
             "ytd_sharpe": ytd_res["ytd_sharpe"],

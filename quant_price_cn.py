@@ -38,6 +38,7 @@ import cn_market_calendar as cal
 
 ROOT = Path(__file__).resolve().parent
 PRICE_FILE = ROOT / "quant_price_history_cn.csv"
+ARCHIVE_10Y_FILE = ROOT / "data" / "cn_history_10y.csv.gz"
 UNIVERSE_FILE = ROOT / "cn_universe.csv"
 CAL_FILE = ROOT / "data" / "cn_trade_cal.csv"
 
@@ -195,12 +196,120 @@ def fetch_yahoo_kline(ts_code: str, period_days: int = 450, timeout: int = 12) -
     return pd.DataFrame(rows, columns=PRICE_COLS)
 
 
+def _tx_symbol(ts_code: str) -> str:
+    code, mkt = ts_code.upper().split(".")
+    return ("sh" if mkt == "SH" else "sz") + code
+
+
+def fetch_tencent_kline(ts_code: str, start_date: str, end_date: str, timeout: int = 10) -> pd.DataFrame:
+    """Fetch qfq daily OHLCV from Tencent Finance (free, chunked by 2-year windows, up to 10+ years)."""
+    sym = _tx_symbol(ts_code)
+    s_dt = date.fromisoformat(start_date[:10])
+    e_dt = date.fromisoformat(end_date[:10])
+    rows = []
+    cur = s_dt
+    while cur <= e_dt:
+        nxt = min(e_dt, cur + timedelta(days=720))
+        url = (
+            "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?"
+            f"param={sym},day,{cur.isoformat()},{nxt.isoformat()},640,qfq"
+        )
+        obj = _http_json(url, timeout=timeout)
+        node = ((obj or {}).get("data") or {})
+        if isinstance(node, dict):
+            sub = node.get(sym) or {}
+            krows = sub.get("qfqday") or sub.get("day") or []
+            for r in krows:
+                if not isinstance(r, list) or len(r) < 6:
+                    continue
+                try:
+                    d = str(r[0])[:10]
+                    o, c, h, l = float(r[1]), float(r[2]), float(r[3]), float(r[4])
+                    vol = float(r[5]) * 100.0  # lots -> shares
+                    if c <= 0:
+                        continue
+                    rows.append({
+                        "date": d,
+                        "ticker": ts_code.upper(),
+                        "open": o, "high": h, "low": l, "close": c,
+                        "adj_close": c, "volume": vol, "amount": vol * c, "pct_chg": np.nan,
+                    })
+                except Exception:
+                    continue
+        cur = nxt + timedelta(days=1)
+    if not rows:
+        return pd.DataFrame(columns=PRICE_COLS)
+    df = pd.DataFrame(rows, columns=PRICE_COLS).drop_duplicates(subset=["date", "ticker"], keep="last").sort_values("date")
+    df["pct_chg"] = (df["adj_close"].pct_change() * 100.0).fillna(0.0).round(4)
+    return df
+
+
+def fetch_akshare_or_baostock_kline(ts_code: str, start_date: str, end_date: str) -> pd.DataFrame:
+    """Optional free fallback via akshare or baostock when installed."""
+    code = ts_code.split(".")[0]
+    try:
+        import akshare as ak  # type: ignore
+        beg, end = start_date.replace("-", ""), end_date.replace("-", "")
+        if au.is_etf(ts_code):
+            adf = ak.fund_etf_hist_em(symbol=code, period="daily", start_date=beg, end_date=end, adjust="qfq")
+        else:
+            adf = ak.stock_zh_a_hist(symbol=code, period="daily", start_date=beg, end_date=end, adjust="qfq")
+        if adf is not None and not adf.empty:
+            out = pd.DataFrame({
+                "date": adf["日期"].astype(str).str.slice(0, 10),
+                "ticker": ts_code.upper(),
+                "open": pd.to_numeric(adf["开盘"], errors="coerce"),
+                "high": pd.to_numeric(adf["最高"], errors="coerce"),
+                "low": pd.to_numeric(adf["最低"], errors="coerce"),
+                "close": pd.to_numeric(adf["收盘"], errors="coerce"),
+                "adj_close": pd.to_numeric(adf["收盘"], errors="coerce"),
+                "volume": pd.to_numeric(adf["成交量"], errors="coerce") * 100.0,
+                "amount": pd.to_numeric(adf["成交额"], errors="coerce"),
+                "pct_chg": pd.to_numeric(adf.get("涨跌幅"), errors="coerce"),
+            })
+            return out[PRICE_COLS].dropna(subset=["close"])
+    except Exception:
+        pass
+    try:
+        import baostock as bs  # type: ignore
+        bs_code = ("sh." if ts_code.endswith(".SH") else "sz.") + code
+        rs = bs.query_history_k_data_plus(
+            bs_code, "date,open,high,low,close,volume,amount,pctChg",
+            start_date=start_date, end_date=end_date, frequency="d", adjustflag="2",
+        )
+        brows = []
+        while rs.error_code == "0" and rs.next():
+            brows.append(rs.get_row_data())
+        if brows:
+            bdf = pd.DataFrame(brows, columns=["date", "open", "high", "low", "close", "volume", "amount", "pct_chg"])
+            for col in ("open", "high", "low", "close", "volume", "amount", "pct_chg"):
+                bdf[col] = pd.to_numeric(bdf[col], errors="coerce")
+            bdf["ticker"] = ts_code.upper()
+            bdf["adj_close"] = bdf["close"]
+            return bdf[PRICE_COLS].dropna(subset=["close"])
+    except Exception:
+        pass
+    return pd.DataFrame(columns=PRICE_COLS)
+
+
 _EM_FAIL_COUNT = 0
 
 
 def fetch_free_kline(ts_code: str, start_date: str, end_date: str) -> pd.DataFrame:
-    """Fetch raw + qfq adjusted kline via EastMoney (with circuit breaker), falling back to Yahoo Finance."""
+    """Multi-source free fallback: Yahoo (1-shot up to 10Y) / Tencent fqkline / EastMoney / AkShare / BaoStock."""
     global _EM_FAIL_COUNT
+    days = max(30, (date.fromisoformat(end_date) - date.fromisoformat(start_date)).days + 30)
+    # 1. Fast 1-request Yahoo chart API (supports 10Y+ with raw close + adjusted close!)
+    yf_df = fetch_yahoo_kline(ts_code, period_days=days, timeout=10)
+    if not yf_df.empty:
+        yf_df = yf_df[(yf_df["date"] >= start_date) & (yf_df["date"] <= end_date)]
+        if len(yf_df) >= 20:
+            return yf_df
+    # 2. Tencent Finance chunked qfq kline (free, covers all A-share stocks & ETFs including ones missing on Yahoo)
+    tx_df = fetch_tencent_kline(ts_code, start_date, end_date, timeout=10)
+    if not tx_df.empty:
+        return tx_df
+    # 3. EastMoney (with circuit breaker)
     if _EM_FAIL_COUNT < 3:
         raw = fetch_eastmoney_kline(ts_code, start_date, end_date, fqt=0, timeout=6)
         if not raw.empty:
@@ -211,11 +320,8 @@ def fetch_free_kline(ts_code: str, start_date: str, end_date: str) -> pd.DataFra
                 raw["adj_close"] = raw["date"].map(adj_map).fillna(raw["close"])
             return raw
         _EM_FAIL_COUNT += 1
-    days = max(30, (date.fromisoformat(end_date) - date.fromisoformat(start_date)).days + 30)
-    yf_df = fetch_yahoo_kline(ts_code, period_days=days, timeout=10)
-    if not yf_df.empty:
-        yf_df = yf_df[(yf_df["date"] >= start_date) & (yf_df["date"] <= end_date)]
-    return yf_df
+    # 4. Optional AkShare / BaoStock if installed
+    return fetch_akshare_or_baostock_kline(ts_code, start_date, end_date)
 
 
 def refresh_calendar(pro, start_date: str, end_date: str) -> List[str]:
@@ -565,12 +671,27 @@ def main() -> int:
     ap.add_argument("--backfill-days", type=int, default=460, help="Lookback calendar days on initial bootstrap")
     ap.add_argument("--incremental-days", type=int, default=14, help="Lookback calendar days for daily update")
     ap.add_argument("--universe-size", type=int, default=180, help="Target A-share stock universe count")
-    ap.add_argument("--free-only", action="store_true", help="Force free EastMoney/Yahoo sources (skip Tushare)")
+    ap.add_argument("--free-only", action="store_true", help="Force free Yahoo/Tencent/EastMoney sources (skip Tushare)")
+    ap.add_argument("--build-10y-archive", action="store_true", help="Build compressed 10Y historical archive (data/cn_history_10y.csv.gz) for multi-cycle backtesting")
     args = ap.parse_args()
 
     pro = _init_tushare(free_only=args.free_only)
     today_bj = cal.now_bj().date()
     end_str = today_bj.isoformat()
+
+    if args.build_10y_archive:
+        start_10y = (today_bj - timedelta(days=3660)).isoformat()
+        udf = refresh_universe(pro, target_size=args.universe_size)
+        all_tickers = [e.ts_code for e in au.ETF_SPECS] + sorted(set(udf["ts_code"].astype(str).str.upper()))
+        df_10y = update_prices_free(all_tickers, start_10y, end_str, pd.DataFrame(columns=PRICE_COLS))
+        if not df_10y.empty:
+            ARCHIVE_10Y_FILE.parent.mkdir(parents=True, exist_ok=True)
+            df_10y.to_csv(ARCHIVE_10Y_FILE, index=False, compression="gzip", encoding="utf-8")
+            print(
+                f"[OK] Saved 10Y archive: {len(df_10y):,} rows ({df_10y['ticker'].nunique()} tickers, "
+                f"{df_10y['date'].nunique()} sessions, {df_10y['date'].min()}..{df_10y['date'].max()}) -> {ARCHIVE_10Y_FILE}"
+            )
+        return 0
 
     existing_df = load_existing_prices(PRICE_FILE)
     is_bootstrap = existing_df.empty or existing_df["date"].nunique() < 220

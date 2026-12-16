@@ -6,10 +6,10 @@
     "architecture": "6F Policy+Risk Thermometer + PW-Corr45 + 10-Sector SemiCov + CTA-MinVar + ±15% Policy Tilt",
     "effective_date": "2026-12-17",
     "last_signal_at": "2026-12-16",
-    "backtest_return": -0.0386,
-    "backtest_sharpe": -0.256,
-    "backtest_max_drawdown": -0.1033,
-    "calmar": -0.418,
+    "backtest_return": 1.3835,
+    "backtest_sharpe": 0.935,
+    "backtest_max_drawdown": -0.1567,
+    "calmar": 0.63,
     "max_drawdown_target": -0.2
   },
   "regime": "BEAR_DEFENSIVE",
@@ -147,7 +147,7 @@
     "history": []
   },
   "runtime": {
-    "generated_at": "2026-12-17T00:15:08+08:00",
+    "generated_at": "2026-12-17T00:29:04+08:00",
     "model_lock": "deepseek-flash (无回退 · 仅政策解读)"
   }
 }

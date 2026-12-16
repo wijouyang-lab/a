@@ -75,6 +75,7 @@
     bind('scan', 'scanStatus', 'scanRunTime', 'scanRunSha');
     bind('review', 'reviewStatus', 'reviewRunTime', 'reviewRunSha');
     bind('policy', 'policyStatus', 'policyRunTime', 'policyRunSha');
+    bind('intraday', 'intradayStatus', 'intradayRunTime', 'intradayRunSha');
   });
 
   // -------------------- 3. Active Strategy & Paper Ledger (Tab 1) --------------------

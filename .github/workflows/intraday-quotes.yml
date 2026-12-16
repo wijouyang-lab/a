@@ -1,0 +1,62 @@
+name: A股盘中15分钟行情快刷
+
+on:
+  # 外部触发（推荐在 cron-job.org 配置：交易日 09:30-11:30 与 13:00-15:00 每 15 分钟触发）
+  # 仅通过腾讯/新浪免费实时接口刷新盘中行情脉冲、10大政策行业ETF涨跌与模拟持仓实时浮盈；
+  # 绝不修改收盘账本 CSV、绝不盘中下单，约 20 秒完成。
+  workflow_dispatch:
+
+concurrency:
+  group: ashare-ledger
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  intraday:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 配置 Git
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+
+      - name: 刷新 A 股盘中实时行情快照（纯标准库 · 零依赖）
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python dashboard/refresh_intraday_cn.py
+          python dashboard/fetch_runtimes.py --out dashboard/data/runtimes.json || true
+
+      - name: 安全提交并推送到 main
+        run: |
+          for f in dashboard/data/macro_cn.json dashboard/data/a_strategy.json dashboard/data/runtimes.json; do
+            [ -f "$f" ] && git add "$f" || true
+          done
+
+          if git diff --cached --quiet; then
+            echo "ℹ️ 盘中行情无变化"
+            exit 0
+          fi
+
+          git commit -m "chore(cn-intraday): 刷新盘中15分钟实时行情 [skip ci]"
+          if [ -n "$(git status --porcelain)" ]; then
+            git stash push --keep-index -u -m "cn-intraday-leftovers" || true
+          fi
+          bash tools/ci/push_with_retry.sh 3 4

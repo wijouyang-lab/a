@@ -17,6 +17,7 @@ WORKFLOWS = {
     "scan": "scan.yml",
     "review": "review.yml",
     "policy": "policy-macro.yml",
+    "intraday": "intraday-quotes.yml",
 }
 
 
