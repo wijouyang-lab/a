@@ -1,15 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Unified DeepSeek AI Client for wijouyang-lab/a (Zero Claude/GPT Fallback).
+"""Official DeepSeek AI Client for wijouyang-lab/a.
 
-Supports two zero-dependency auth modes (OpenAI-compatible /v1/chat/completions):
-  1. Official DeepSeek API:
-       DEEPSEEK_API_KEY (+ optional DEEPSEEK_BASE_URL, default https://api.deepseek.com)
-       default model: deepseek-chat (or DEEPSEEK_MODEL env)
-  2. Existing ClawSocket Relay (same as wijouyang-lab/us):
-       CLAWSOCKET_API_KEY + CLAWSOCKET_BASE_URL
-       default model: deepseek-flash (or CLAWSOCKET_LIVE_MODEL / DEEPSEEK_MODEL env)
+Uses the official DeepSeek OpenAI-compatible API directly (zero third-party relay):
+  - Secret : DEEPSEEK_API_KEY (required for AI commentary; graceful skip when unset)
+  - URL    : https://api.deepseek.com/v1/chat/completions (optional DEEPSEEK_BASE_URL override)
+  - Model  : deepseek-chat (optional DEEPSEEK_MODEL override, e.g. deepseek-chat / deepseek-reasoner)
 
-Never falls back to Claude or GPT. Fails closed cleanly (returns None) when unset or on network error.
+Fails closed cleanly (returns None) when DEEPSEEK_API_KEY is unset or on transient network error.
 """
 from __future__ import annotations
 
@@ -17,16 +14,15 @@ import json
 import os
 import re
 import urllib.request
-from typing import Dict, List, Optional, Tuple
+from typing import Dict, Optional, Tuple
 
 DEFAULT_DEEPSEEK_URL = "https://api.deepseek.com"
-DEFAULT_OFFICIAL_MODEL = "deepseek-chat"
-DEFAULT_RELAY_MODEL = "deepseek-flash"
+DEFAULT_DEEPSEEK_MODEL = "deepseek-chat"
 
 
 def normalize_chat_endpoint(base_url: str) -> str:
     root = str(base_url or DEFAULT_DEEPSEEK_URL).strip().rstrip("/")
-    for suffix in ("/v1/chat/completions", "/v1/responses", "/v1/messages", "/v1"):
+    for suffix in ("/v1/chat/completions", "/chat/completions", "/v1"):
         if root.lower().endswith(suffix):
             root = root[: -len(suffix)]
             break
@@ -34,29 +30,16 @@ def normalize_chat_endpoint(base_url: str) -> str:
 
 
 def resolve_deepseek_config(env: Optional[Dict[str, str]] = None) -> Optional[Tuple[str, str, str]]:
-    """Return (endpoint_url, api_key, model) or None if no DeepSeek credentials are set."""
+    """Return (endpoint_url, api_key, model) or None if DEEPSEEK_API_KEY is unset."""
     cfg = env if env is not None else os.environ
     ds_key = (cfg.get("DEEPSEEK_API_KEY") or "").strip()
-    if ds_key:
-        base = (cfg.get("DEEPSEEK_BASE_URL") or DEFAULT_DEEPSEEK_URL).strip()
-        model = (cfg.get("DEEPSEEK_MODEL") or DEFAULT_OFFICIAL_MODEL).strip()
-        if "deepseek" not in model.lower():
-            model = DEFAULT_OFFICIAL_MODEL
-        return normalize_chat_endpoint(base), ds_key, model
-
-    cs_key = (cfg.get("CLAWSOCKET_API_KEY") or "").strip()
-    cs_base = (cfg.get("CLAWSOCKET_BASE_URL") or "").strip()
-    if cs_key and cs_base:
-        model = (
-            cfg.get("DEEPSEEK_MODEL")
-            or cfg.get("CLAWSOCKET_LIVE_MODEL")
-            or DEFAULT_RELAY_MODEL
-        ).strip()
-        if "deepseek" not in model.lower():
-            model = DEFAULT_RELAY_MODEL
-        return normalize_chat_endpoint(cs_base), cs_key, model
-
-    return None
+    if not ds_key:
+        return None
+    base = (cfg.get("DEEPSEEK_BASE_URL") or DEFAULT_DEEPSEEK_URL).strip()
+    model = (cfg.get("DEEPSEEK_MODEL") or DEFAULT_DEEPSEEK_MODEL).strip()
+    if "deepseek" not in model.lower():
+        model = DEFAULT_DEEPSEEK_MODEL
+    return normalize_chat_endpoint(base), ds_key, model
 
 
 def chat_json(
@@ -67,7 +50,7 @@ def chat_json(
     timeout: int = 25,
     env: Optional[Dict[str, str]] = None,
 ) -> Optional[dict]:
-    """Call DeepSeek and parse a JSON object response. Returns None on skip/failure."""
+    """Call official DeepSeek API and parse a JSON object response. Returns None on skip/failure."""
     resolved = resolve_deepseek_config(env)
     if not resolved:
         return None
@@ -105,5 +88,5 @@ def chat_json(
             parsed["_model"] = body.get("model") or model
             return parsed
     except Exception as e:
-        print(f"[INFO] DeepSeek call skipped cleanly ({type(e).__name__}: {e})")
+        print(f"[INFO] DeepSeek API call skipped cleanly ({type(e).__name__}: {e})")
     return None

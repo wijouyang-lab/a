@@ -30,8 +30,8 @@
 
 - **必填（你已全部配置在 GitHub Secrets）**：
   - `TUSHARE_TOKEN`：A股日线与复权因子主数据源（即使积分受限，ETF/宏观会自动无缝降级到免费东方财富/Yahoo 接口）。
-- **强烈推荐（你已配置在 GitHub Secrets）**：
-  - `CLAWSOCKET_API_KEY` + `CLAWSOCKET_BASE_URL`：用于 AI 政策摘要与宏观情绪中文解读（锁定 `deepseek-flash`；不配也能用纯规则政策引擎完整运行）。
+- **推荐配置（官方 DeepSeek API）**：
+  - `DEEPSEEK_API_KEY`：直连 DeepSeek 官方接口 `https://api.deepseek.com`（模型 `deepseek-chat`），用于 AI 政策摘要与宏观情绪中文解读；不配也能用纯规则政策引擎完整运行。
 - **完全可选（0 依赖手机提醒，不配则静默跳过）**：
   - `NOTIFY_FEISHU_WEBHOOK` / `NOTIFY_DINGTALK_WEBHOOK` / `NOTIFY_TELEGRAM_BOT_TOKEN` + `NOTIFY_TELEGRAM_CHAT_ID` / `NOTIFY_BARK_URL`。
 

@@ -19,4 +19,4 @@ description: Non-negotiable production guardrails for the A-Share Quant & Policy
    - All production workflows (`scan.yml`, `review.yml`, `policy-macro.yml`) are strictly `workflow_dispatch` (external trigger only).
    - Do **NOT** re-add `.github/workflows/evolve.yml`.
    - Shared concurrency lock `group: ashare-ledger` across all ledger-writing workflows. Never `git push --force` on `main`.
-   - AI commentary locked to `deepseek-flash` (`CLAWSOCKET_AUTO_FALLBACK="0"`), strictly read-only on policy/macro (never bypasses quant risk rules).
+   - AI commentary locked strictly to official DeepSeek API (`DEEPSEEK_API_KEY`, `deepseek-chat`, zero third-party relays), strictly read-only on policy/macro (never bypasses quant risk rules).

@@ -498,7 +498,7 @@
 
     const aiBox = document.getElementById('aiMacroBox');
     if (aiBox && (aiMc || s.ai_summary)) {
-      const head = (aiMc && aiMc.headline) ? `<strong>🤖 AI 宏观与政策点评（${esc(aiMc.model || 'deepseek-flash')}）：${esc(aiMc.headline)}</strong><br>` : '<strong>🤖 AI 政策摘要：</strong>';
+      const head = (aiMc && aiMc.headline) ? `<strong>🤖 AI 宏观与政策点评（${esc(aiMc.model || 'deepseek-chat')}）：${esc(aiMc.headline)}</strong><br>` : '<strong>🤖 AI 政策摘要：</strong>';
       const body = (aiMc && aiMc.summary) ? aiMc.summary : s.ai_summary;
       const wp = (aiMc && aiMc.watchpoints && aiMc.watchpoints.length) ? `<div style="margin-top:6px;font-size:12px;color:#475569">关注点：${aiMc.watchpoints.map(esc).join(' · ')}</div>` : '';
       aiBox.innerHTML = `<div class="ai-box">${head}${esc(body)}${wp}</div>`;
@@ -572,7 +572,7 @@
           <strong>🏛️ 今日政策温度计：${pp.toFixed(1)} / 100 · ${esc(sig.stance_zh || '政策中性')}</strong>
           <div style="display:flex;gap:5px;flex-wrap:wrap">${bullPills} ${bearPills}</div>
         </div>
-        ${sig.ai_summary ? `<div style="font-size:13px">${esc(sig.ai_summary)} <span style="font-size:11px;color:#64748b">(${esc(sig.ai_model || 'deepseek-flash')})</span></div>` : '<div style="font-size:12px;color:#64748b">基于国务院/央行/证监会/财联社电报关键词权重自动评分；配置 CLAWSOCKET 密钥后自动生成 AI 政策深度摘要。</div>'}
+        ${sig.ai_summary ? `<div style="font-size:13px">${esc(sig.ai_summary)} <span style="font-size:11px;color:#64748b">(${esc(sig.ai_model || 'deepseek-chat')})</span></div>` : '<div style="font-size:12px;color:#64748b">基于国务院/央行/证监会/财联社电报关键词权重自动评分；在 GitHub Secrets 配置 <code>DEEPSEEK_API_KEY</code> 后自动生成 DeepSeek 政策深度摘要。</div>'}
       </div>`;
     }
 

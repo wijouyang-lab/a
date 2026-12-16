@@ -731,7 +731,7 @@ def export_dashboard(root: Path = ROOT) -> dict:
         },
         "runtime": {
             "generated_at": now_bj_iso(),
-            "model_lock": "deepseek-flash (无回退 · 仅政策解读)",
+            "model_lock": "deepseek-chat (官方 DeepSeek API · 仅政策与宏观解读)",
         },
     }
     save_json(root / "dashboard" / "data" / "a_strategy.json", payload)

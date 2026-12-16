@@ -188,14 +188,14 @@ def test_deepseek_client_lock():
     ep, key, mod = ds.resolve_deepseek_config({"DEEPSEEK_API_KEY": "sk-test"})
     assert ep == "https://api.deepseek.com/v1/chat/completions"
     assert key == "sk-test" and mod == "deepseek-chat"
-    # ClawSocket relay locked to deepseek even if someone passes non-deepseek model
+    # Non-DeepSeek model name coerced back to deepseek-chat
     ep2, key2, mod2 = ds.resolve_deepseek_config({
-        "CLAWSOCKET_API_KEY": "cs-test",
-        "CLAWSOCKET_BASE_URL": "https://relay.example.com/v1/messages",
-        "CLAWSOCKET_LIVE_MODEL": "claude-opus-4-8",
+        "DEEPSEEK_API_KEY": "sk-test2",
+        "DEEPSEEK_BASE_URL": "https://api.deepseek.com/v1",
+        "DEEPSEEK_MODEL": "claude-opus-4-8",
     })
-    assert ep2 == "https://relay.example.com/v1/chat/completions"
-    assert key2 == "cs-test" and mod2 == "deepseek-flash"
+    assert ep2 == "https://api.deepseek.com/v1/chat/completions"
+    assert key2 == "sk-test2" and mod2 == "deepseek-chat"
 
 
 if __name__ == "__main__":
