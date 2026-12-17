@@ -174,6 +174,26 @@ tr.row-hl td{background:#eff6ff}
 .sec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
 .sec-tile{border:1px solid var(--border);border-radius:10px;padding:9px 11px;background:#fff}
 
+/* All 31 Shenwan Industry Sectors Heatmap & Strength Matrix */
+.sw-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-bottom:12px}
+.sw-kpi{border:1px solid var(--border);border-radius:10px;padding:9px 12px;background:#f8fafc}
+.sw-kpi .sk-lbl{font-size:11px;color:var(--text-3);font-weight:650}
+.sw-kpi .sk-val{font-size:13px;font-weight:750;margin-top:4px;line-height:1.45;color:var(--text)}
+.sw-heat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;margin-bottom:14px}
+.sw-cell{border-radius:10px;padding:9px 10px;border:1px solid rgba(15,23,42,.08);transition:transform .12s,box-shadow .12s;cursor:default}
+.sw-cell:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(15,23,42,.08)}
+.sw-cell .sc-top{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.sw-cell .sc-name{font-size:13px;font-weight:800;line-height:1.2}
+.sw-cell .sc-grp{font-size:10px;opacity:.78;white-space:nowrap}
+.sw-cell .sc-main{font-size:16px;font-weight:850;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.sw-cell .sc-sub{font-size:10.5px;opacity:.88;display:flex;justify-content:space-between;gap:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sw-bar{display:inline-flex;align-items:center;gap:6px;min-width:96px}
+.sw-bar-t{width:54px;height:6px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.sw-bar-f{height:100%;border-radius:999px}
+.sw-home-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;background:linear-gradient(90deg,#fff7ed,#f8fafc);border:1px solid #fed7aa;margin-top:10px;font-size:12px;color:#334155}
+.sw-jump-btn{border:1px solid #cbd5e1;background:#fff;color:#1d4ed8;border-radius:999px;padding:3px 11px;font-size:11.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.sw-jump-btn:hover{background:#eff6ff;border-color:#93c5fd}
+
 /* Policy & News (Tab 4) */
 .flt-bar{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .flt-btn{border:1px solid #cbd5e1;background:#fff;color:#475569;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:650;cursor:pointer;transition:all .15s}

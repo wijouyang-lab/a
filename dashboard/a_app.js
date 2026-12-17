@@ -736,6 +736,191 @@
       erpEl.innerHTML = html || '<div style="color:#64748b">暂无估值与两融数据。</div>';
     }
 
+    // All 31 Shenwan L1 Industry Sectors Strength Heatmap & Sortable Leaderboard
+    const allSecObj = mc.all_sectors || {};
+    const allSecs = allSecObj.sectors || [];
+    if (allSecs.length) {
+      const bench = allSecObj.benchmark || {};
+      const updStr = (allSecObj.updated_at || '').replace('T', ' ').slice(5, 16);
+      txt('allSectorsSub', `${allSecObj.source || '申万一级全行业'} (${allSecs.length} 板块) · ${allSecObj.up_sectors || 0} 涨 / ${allSecObj.down_sectors || 0} 跌 · 沪深300 1D ${pct(bench.chg_1d)} / YTD ${pct(bench.chg_ytd)} · 更新 ${updStr}`);
+
+      // Tab 1 Home Quick Strip
+      const homeStrip = document.getElementById('homeSectorStrip');
+      if (homeStrip) {
+        const top3 = (allSecObj.top_1d || []).map(x => `<strong class="up">${esc(x.name)} ${pct(x.chg_1d)}</strong>`).join(' · ');
+        const bot3 = (allSecObj.bottom_1d || []).map(x => `<strong class="down">${esc(x.name)} ${pct(x.chg_1d)}</strong>`).join(' · ');
+        homeStrip.innerHTML = `<div class="sw-home-strip">
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <span>🔥 <strong>申万全行业强弱 (${allSecObj.up_sectors || 0}涨/${allSecObj.down_sectors || 0}跌)</strong></span>
+            <span>领涨：${top3 || '—'}</span>
+            <span>领跌：${bot3 || '—'}</span>
+          </div>
+          <button type="button" class="sw-jump-btn" id="jumpToAllSectors">查看全部 31 行业热力图 →</button>
+        </div>`;
+        const jBtn = document.getElementById('jumpToAllSectors');
+        if (jBtn) {
+          jBtn.addEventListener('click', () => {
+            const tabBtn = document.querySelector('#tabbar button[data-tab="macro"]');
+            if (tabBtn) tabBtn.click();
+            setTimeout(() => {
+              const card = document.getElementById('allSectorsCard');
+              if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          });
+        }
+      }
+
+      let curMetric = 'chg_1d';
+      let curGroup = 'ALL';
+      let curView = 'both';
+      const metricMeta = {
+        chg_1d: { label: '今日 1D', fmt: v => pct(v), scale: 2.5 },
+        chg_5d: { label: '近 5 日', fmt: v => pct(v), scale: 4.5 },
+        chg_10d: { label: '近 10 日', fmt: v => pct(v), scale: 6.0 },
+        chg_60d: { label: '近 60 日', fmt: v => pct(v), scale: 16.0 },
+        chg_ytd: { label: '今年 YTD', fmt: v => pct(v), scale: 20.0 },
+        main_flow_yi: { label: '主力净流入', fmt: v => (v === null || v === undefined || !isFinite(Number(v))) ? '—' : ((Number(v) >= 0 ? '+' : '') + Number(v).toFixed(1) + '亿'), scale: 25.0 },
+        strength_score: { label: '综合强弱分', fmt: v => (v === null || v === undefined || !isFinite(Number(v))) ? '—' : Number(v).toFixed(1) + '分', scale: 50.0 },
+      };
+
+      const cellStyle = (val, mKey) => {
+        if (val === null || val === undefined || !isFinite(Number(val))) return 'background:#f8fafc;color:#475569;border-color:#e2e8f0';
+        const nv = Number(val);
+        if (mKey === 'strength_score') {
+          if (nv >= 75) return 'background:#dc2626;color:#fff;border-color:#b91c1c';
+          if (nv >= 60) return 'background:#fee2e2;color:#991b1b;border-color:#fca5a5';
+          if (nv <= 25) return 'background:#15803d;color:#fff;border-color:#166534';
+          if (nv <= 40) return 'background:#dcfce7;color:#166534;border-color:#86efac';
+          return 'background:#f8fafc;color:#334155;border-color:#e2e8f0';
+        }
+        const sc = (metricMeta[mKey] || {}).scale || 3.0;
+        const ratio = Math.min(1, Math.abs(nv) / sc);
+        if (nv > 0) {
+          if (ratio >= 0.72) return 'background:#dc2626;color:#fff;border-color:#b91c1c';
+          if (ratio >= 0.35) return 'background:#fecaca;color:#991b1b;border-color:#f87171';
+          return 'background:#fef2f2;color:#b91c1c;border-color:#fecaca';
+        }
+        if (nv < 0) {
+          if (ratio >= 0.72) return 'background:#15803d;color:#fff;border-color:#166534';
+          if (ratio >= 0.35) return 'background:#bbf7d0;color:#166534;border-color:#4ade80';
+          return 'background:#f0fdf4;color:#15803d;border-color:#bbf7d0';
+        }
+        return 'background:#f8fafc;color:#475569;border-color:#e2e8f0';
+      };
+
+      function renderAllSectors() {
+        const meta = metricMeta[curMetric] || metricMeta.chg_1d;
+        const filtered = (curGroup === 'ALL' ? allSecs : allSecs.filter(s => s.group === curGroup)).slice();
+        filtered.sort((a, b) => {
+          const av = a[curMetric], bv = b[curMetric];
+          const na = (av === null || av === undefined) ? -999999 : Number(av);
+          const nb = (bv === null || bv === undefined) ? -999999 : Number(bv);
+          return nb - na;
+        });
+
+        // KPI Summary Strip
+        const kpiEl = document.getElementById('allSectorsKpis');
+        if (kpiEl) {
+          const t3 = filtered.slice(0, 3);
+          const b3 = filtered.slice(-3).reverse();
+          const upCnt = filtered.filter(x => Number(x[curMetric] ?? 0) > (curMetric === 'strength_score' ? 50 : 0)).length;
+          const dnCnt = filtered.length - upCnt;
+          const upPct = filtered.length ? (upCnt / filtered.length * 100) : 50;
+          const topFlow = allSecs.filter(x => x.main_flow_yi !== null && x.main_flow_yi !== undefined).slice().sort((a, b) => Number(b.main_flow_yi) - Number(a.main_flow_yi)).slice(0, 3);
+          kpiEl.innerHTML = [
+            `<div class="sw-kpi"><div class="sk-lbl">🏆 ${esc(meta.label)} · 最强 Top 3</div><div class="sk-val">${t3.map(x => `<span class="up">${esc(x.name)} ${esc(meta.fmt(x[curMetric]))}</span>`).join(' · ') || '—'}</div></div>`,
+            `<div class="sw-kpi"><div class="sk-lbl">❄️ ${esc(meta.label)} · 最弱 Bottom 3</div><div class="sk-val">${b3.map(x => `<span class="down">${esc(x.name)} ${esc(meta.fmt(x[curMetric]))}</span>`).join(' · ') || '—'}</div></div>`,
+            `<div class="sw-kpi"><div class="sk-lbl">📊 当前筛选强弱分布 (${filtered.length} 行业)</div><div class="sk-val"><span class="up">${upCnt} 偏强</span> / <span class="down">${dnCnt} 偏弱</span><div style="display:flex;height:6px;border-radius:999px;overflow:hidden;background:#e2e8f0;margin-top:5px"><div style="width:${upPct.toFixed(1)}%;background:#dc2626"></div><div style="width:${(100 - upPct).toFixed(1)}%;background:#16a34a"></div></div></div></div>`,
+            `<div class="sw-kpi"><div class="sk-lbl">💰 今日主力净流入 Top 3</div><div class="sk-val">${topFlow.map(x => `<span class="${chgCls(x.main_flow_yi)}">${esc(x.name)} ${Number(x.main_flow_yi) >= 0 ? '+' : ''}${Number(x.main_flow_yi).toFixed(1)}亿</span>`).join(' · ') || '—'}</div></div>`,
+          ].join('');
+        }
+
+        // Heatmap
+        const hEl = document.getElementById('allSectorsHeatmap');
+        if (hEl) {
+          hEl.style.display = (curView === 'table') ? 'none' : 'grid';
+          if (curView !== 'table') {
+            hEl.innerHTML = filtered.map(s => {
+              const v = s[curMetric];
+              const subL = curMetric === 'chg_1d'
+                ? `5日 ${pct(s.chg_5d)}`
+                : `1D ${pct(s.chg_1d)}`;
+              const subR = s.leader_name ? `${s.leader_name}` : (s.breadth_pct !== null && s.breadth_pct !== undefined ? `涨率${s.breadth_pct}%` : '');
+              const tip = `${s.name} (${s.group}) | 1D: ${pct(s.chg_1d)} | 5D: ${pct(s.chg_5d)} | 10D: ${pct(s.chg_10d)} | 60D: ${pct(s.chg_60d)} | YTD: ${pct(s.chg_ytd)} | 强弱分: ${s.strength_score ?? '—'} | 主力: ${s.main_flow_yi !== null && s.main_flow_yi !== undefined ? (s.main_flow_yi >= 0 ? '+' : '') + s.main_flow_yi + '亿' : '—'} | 领涨: ${s.leader_name || '—'} ${pct(s.leader_chg)}`;
+              return `<div class="sw-cell" style="${cellStyle(v, curMetric)}" title="${esc(tip)}">
+                <div class="sc-top"><span class="sc-name">${esc(s.name)}</span><span class="sc-grp">${esc(s.group || '')}</span></div>
+                <div class="sc-main">${esc(meta.fmt(v))}</div>
+                <div class="sc-sub"><span>${esc(subL)}</span><span>${esc(subR)}</span></div>
+              </div>`;
+            }).join('');
+          }
+        }
+
+        // Full Sortable Table
+        const tEl = document.getElementById('allSectorsTableWrap');
+        if (tEl) {
+          tEl.style.display = (curView === 'heat') ? 'none' : 'block';
+          if (curView !== 'heat') {
+            const rows = filtered.map((s, idx) => {
+              const sc = Number(s.strength_score ?? 50);
+              const barCol = sc >= 70 ? '#dc2626' : (sc >= 55 ? '#ea580c' : (sc <= 30 ? '#16a34a' : '#64748b'));
+              const tierCls = sc >= 75 ? 'policy-s' : (sc >= 55 ? 'bull' : (sc <= 30 ? 'bear' : 'neutral'));
+              const flowStr = (s.main_flow_yi !== null && s.main_flow_yi !== undefined)
+                ? `<span class="${chgCls(s.main_flow_yi)}" style="font-weight:700">${Number(s.main_flow_yi) >= 0 ? '+' : ''}${Number(s.main_flow_yi).toFixed(2)}</span>` : '—';
+              const brStr = (s.up_count !== null && s.up_count !== undefined)
+                ? `<span class="up">${s.up_count}</span>/<span class="down">${s.down_count}</span>` : '—';
+              const ldStr = s.leader_name ? `${esc(s.leader_name)} <span class="${chgCls(s.leader_chg)}">${pct(s.leader_chg)}</span>` : '—';
+              return `<tr>
+                <td style="color:#64748b;font-weight:700">${idx + 1}</td>
+                <td><strong>${esc(s.name)}</strong> <span style="color:#94a3b8;font-size:11px">${esc(s.code)}</span></td>
+                <td><span class="pill neutral">${esc(s.group || '—')}</span></td>
+                <td><div class="sw-bar"><strong style="color:${barCol}">${sc.toFixed(1)}</strong><div class="sw-bar-t"><div class="sw-bar-f" style="width:${Math.max(4, Math.min(100, sc)).toFixed(0)}%;background:${barCol}"></div></div><span class="pill ${tierCls}" style="font-size:10px;padding:1px 6px">${esc(s.strength_tier || '')}</span></div></td>
+                <td style="text-align:right;font-weight:700" class="num ${chgCls(s.chg_1d)}">${pct(s.chg_1d)}</td>
+                <td style="text-align:right;font-weight:650" class="num ${chgCls(s.chg_5d)}">${pct(s.chg_5d)}</td>
+                <td style="text-align:right" class="num ${chgCls(s.chg_10d)}">${pct(s.chg_10d)}</td>
+                <td style="text-align:right" class="num ${chgCls(s.chg_60d)}">${pct(s.chg_60d)}</td>
+                <td style="text-align:right;font-weight:700" class="num ${chgCls(s.chg_ytd)}">${pct(s.chg_ytd)}</td>
+                <td style="text-align:right" class="num ${chgCls(s.rs_ytd)}">${pct(s.rs_ytd)}</td>
+                <td style="text-align:right" class="num">${flowStr}</td>
+                <td style="text-align:right" class="num">${brStr}</td>
+                <td style="text-align:right" class="num">${s.turnover_pct !== null && s.turnover_pct !== undefined ? Number(s.turnover_pct).toFixed(2) + '%' : '—'}</td>
+                <td style="white-space:nowrap">${ldStr}</td>
+              </tr>`;
+            }).join('');
+            tEl.innerHTML = tblShell(
+              `申万全行业强弱全量排行 (${filtered.length} 个板块 · 按${meta.label}降序)`,
+              '综合强弱分 = 1D(20%) + 5D(25%) + 10D(20%) + 60D(20%) + YTD(15%) 全市场横截面分位',
+              ['#', '行业板块', '大类', '综合强弱 (0-100)', '今日 1D', '近 5 日', '近 10 日', '近 60 日', '今年 YTD', '相对300(YTD)', '主力净流(亿)', '涨/跌家数', '换手率', '领涨龙头'],
+              rows
+            );
+          }
+        }
+      }
+
+      document.querySelectorAll('#secMetricBar .flt-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#secMetricBar .flt-btn').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        curMetric = b.dataset.m || 'chg_1d';
+        renderAllSectors();
+      }));
+      document.querySelectorAll('#secGroupBar .flt-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#secGroupBar .flt-btn').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        curGroup = b.dataset.g || 'ALL';
+        renderAllSectors();
+      }));
+      document.querySelectorAll('#secViewBar .flt-btn').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#secViewBar .flt-btn').forEach(x => x.classList.remove('on'));
+        b.classList.add('on');
+        curView = b.dataset.v || 'both';
+        renderAllSectors();
+      }));
+      renderAllSectors();
+    } else {
+      const hEl = document.getElementById('allSectorsHeatmap');
+      if (hEl) hEl.innerHTML = '<div style="color:#64748b;font-size:12.5px">等待首次全行业强弱抓取（运行 <code>fetch_macro_cn.py</code> 或 <code>intraday-quotes.yml</code>）。</div>';
+    }
+
     // 10 Policy Sector ETFs
     const secEl = document.getElementById('sectorEtfGrid');
     const tilts = (pol && pol.theme_tilts) || {};

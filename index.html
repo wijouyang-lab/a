@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Invest Terminal · A股量化与政策投研工作台</title>
-  <link rel="stylesheet" href="app.css?v=cn5">
+  <link rel="stylesheet" href="app.css?v=cn7">
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -57,7 +57,7 @@
   <nav id="tabbar" aria-label="主导航">
     <button type="button" class="active" data-tab="strategy">⚡ 策略与模拟盘</button>
     <button type="button" data-tab="race">📈 25 策略赛马</button>
-    <button type="button" data-tab="macro">🌍 宏观与政策情绪</button>
+    <button type="button" data-tab="macro">🌍 宏观与全行业板块</button>
     <button type="button" data-tab="news">📰 政策与新闻</button>
   </nav>
 
@@ -139,6 +139,9 @@
       <div id="momOrdersWrap"></div>
       <div id="momPositionsWrap"></div>
       <div id="momTxnsWrap"></div>
+
+      <!-- Live 31-Sector Rotation Quick Strip -->
+      <div id="homeSectorStrip"></div>
 
       <!-- Footer Meta Strip -->
       <div class="mom-meta-strip">
@@ -239,6 +242,42 @@
       <div id="erpMarginBody">加载中…</div>
     </section>
 
+    <section class="card" id="allSectorsCard">
+      <div class="sec-h">
+        <h2>🔥 申万全行业（31 板块）实时强弱热力图与资金轮动</h2>
+        <span class="sec-sub" id="allSectorsSub">全 A 申万一级 31 行业 · 1D/5D/10D/60D/YTD · 相对沪深300 RS · 主力资金净流入 · 盘中每15分钟刷新</span>
+      </div>
+      <div class="sw-kpis" id="allSectorsKpis"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <div class="flt-bar" id="secMetricBar" style="margin-bottom:0">
+          <button type="button" class="flt-btn on" data-m="chg_1d">今日 1D</button>
+          <button type="button" class="flt-btn" data-m="chg_5d">近 5 日</button>
+          <button type="button" class="flt-btn" data-m="chg_10d">近 10 日</button>
+          <button type="button" class="flt-btn" data-m="chg_60d">近 60 日</button>
+          <button type="button" class="flt-btn" data-m="chg_ytd">今年 YTD</button>
+          <button type="button" class="flt-btn" data-m="main_flow_yi">主力资金</button>
+          <button type="button" class="flt-btn" data-m="strength_score">综合强弱分</button>
+        </div>
+        <div class="flt-bar" id="secViewBar" style="margin-bottom:0">
+          <button type="button" class="flt-btn on" data-v="both">⊞ 双视图</button>
+          <button type="button" class="flt-btn" data-v="heat">🟩 热力图</button>
+          <button type="button" class="flt-btn" data-v="table">📋 排行表</button>
+        </div>
+      </div>
+      <div class="flt-bar" id="secGroupBar">
+        <button type="button" class="flt-btn on" data-g="ALL">全部 31 行业</button>
+        <button type="button" class="flt-btn" data-g="科技TMT">科技TMT</button>
+        <button type="button" class="flt-btn" data-g="高端制造">高端制造</button>
+        <button type="button" class="flt-btn" data-g="周期资源">周期资源</button>
+        <button type="button" class="flt-btn" data-g="大消费">大消费</button>
+        <button type="button" class="flt-btn" data-g="金融地产">金融地产</button>
+        <button type="button" class="flt-btn" data-g="医药医疗">医药医疗</button>
+        <button type="button" class="flt-btn" data-g="公用环保">公用环保</button>
+      </div>
+      <div id="allSectorsHeatmap" class="sw-heat-grid"></div>
+      <div id="allSectorsTableWrap"></div>
+    </section>
+
     <section class="card" id="sectorEtfCard">
       <div class="sec-h">
         <h2>🧭 十大政策主线行业 ETF 强弱与政策倾斜</h2>
@@ -301,6 +340,6 @@
   <footer class="foot">Invest Terminal CN · A20_STK_ALLWEATHER_55 Paper Engine (CN-500000-001) · Zero-Leverage 1.0x · 数据源 腾讯前复权 + Tushare + 权威公开政策源</footer>
 </div>
 
-<script src="dashboard/a_app.js?v=cn6"></script>
+<script src="dashboard/a_app.js?v=cn7"></script>
 </body>
 </html>

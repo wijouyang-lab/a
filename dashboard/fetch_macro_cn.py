@@ -38,6 +38,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 import a_universe as au
+from dashboard import fetch_sectors_cn as sec_mod
 
 DATA_DIR = REPO_ROOT / "dashboard" / "data"
 OUT_PATH = DATA_DIR / "macro_cn.json"
@@ -567,12 +568,21 @@ def main() -> int:
     else:
         sent_label = "中性震荡"
 
+    prev_macro = {}
+    if OUT_PATH.exists():
+        try:
+            prev_macro = json.loads(OUT_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            prev_macro = {}
+    all_sectors = sec_mod.fetch_all_sectors_strength(prev_snapshot=prev_macro.get("all_sectors"))
+
     payload = {
         "schema_version": "cn_macro.v1",
         "generated_at": datetime.now(BJ_TZ).replace(microsecond=0).isoformat(),
         "asof_date": market_data.get("asof_date") or datetime.now(BJ_TZ).strftime("%Y-%m-%d"),
         "pulse": market_data.get("pulse") or [],
         "sector_etfs": market_data.get("sector_etfs") or [],
+        "all_sectors": all_sectors,
         "sentiment": {
             "composite_score": sent_score,
             "rating_zh": sent_label,

@@ -18,6 +18,7 @@ import a_strategy_engine as eng
 import a_universe as au
 import cn_market_calendar as cal
 import deepseek_client as ds
+import dashboard.fetch_sectors_cn as sec_mod
 import shadow_race_cn as race
 from dashboard import fetch_policy_news as pol
 from scripts import build_attribution_cn as attr
@@ -236,6 +237,22 @@ def test_lot_affordability_filter():
     assert len(notes) == 1 and "贵州茅台" in notes[0]
 
 
+def test_all_31_sectors_scoring():
+    assert len(sec_mod.SW31_SPECS) == 31
+    assert len({c for c, _, _ in sec_mod.SW31_SPECS}) == 31
+    sample = [
+        {"code": "BK1215", "name": "通信", "group": "科技TMT", "chg_1d": 2.1, "chg_5d": 4.0, "chg_10d": 5.0, "chg_60d": 12.0, "chg_ytd": 18.0, "main_flow_yi": 30.5},
+        {"code": "BK1283", "name": "银行", "group": "金融地产", "chg_1d": 0.1, "chg_5d": 0.5, "chg_10d": 1.0, "chg_60d": 2.0, "chg_ytd": 6.0, "main_flow_yi": 2.1},
+        {"code": "BK0437", "name": "煤炭", "group": "周期资源", "chg_1d": -1.5, "chg_5d": -3.0, "chg_10d": -4.0, "chg_60d": -8.0, "chg_ytd": -10.0, "main_flow_yi": -12.4},
+    ]
+    sec_mod._rank_scores(sample)
+    assert sample[0]["strength_score"] == 100.0 and sample[0]["strength_tier"] == "强势主线"
+    assert sample[2]["strength_score"] == 0.0 and sample[2]["strength_tier"] == "弱势承压"
+    packed = sec_mod._pack_payload(sample, {"code": "000300", "name": "沪深300"}, source="unit-test")
+    assert packed["total"] == 3 and packed["up_sectors"] == 2 and packed["down_sectors"] == 1
+    assert packed["top_1d"][0]["name"] == "通信" and packed["bottom_1d"][0]["name"] == "煤炭"
+
+
 if __name__ == "__main__":
     import tempfile
     test_calendar_and_month_end()
@@ -244,6 +261,7 @@ if __name__ == "__main__":
     test_deepseek_client_lock()
     test_qdii_premium_guardrail()
     test_lot_affordability_filter()
+    test_all_31_sectors_scoring()
     test_all_12_strategies_respect_hard_caps()
     with tempfile.TemporaryDirectory() as td:
         test_end_to_end_causal_t1_ledger_and_race(Path(td))
