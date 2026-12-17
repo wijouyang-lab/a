@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-17T15:47:51+08:00",
+  "generated_at": "2026-12-17T18:33:16+08:00",
   "asof_date": "2026-12-17",
   "pulse": [
     {
@@ -135,13 +135,13 @@
     }
   ],
   "sentiment": {
-    "composite_score": 77.3,
+    "composite_score": 74.3,
     "rating_zh": "偏热乐观",
     "breadth50_pct": 51.9,
     "turnover_ratio": 2.07,
-    "policy_pulse_score": 84.9,
+    "policy_pulse_score": 76.0,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
-    "ai_summary": "当前政策以结构支持与资本市场稳定为主，交易所明确2027年工作方向、央行以信用修复回应公众诉求，有助于稳定风险偏好；中美经贸安排延期与芯片合作沟通缓和外部压力，但美方汽车禁令、对欧补贴调查显示外部摩擦仍存。"
+    "ai_summary": "政策基调以结构支持为主，资本市场“稳市”与改革提速成为核心主线：沪深北交易所明确2027年工作方向，创业板指数盘中涨近2%，并购重组过审与撤销风险警示案例增多，叠加中美吉隆坡经贸磋商安排延期，有利于修复风险偏好、活跃并购重组与交易。同时监管对财务造假重罚、实控人被立案，显示从严导向未变，中小盘个体风险仍需甄别。外部方面，美拟禁中国汽车输美、对欧补贴调查并存，出口链存在不确定性。"
   },
   "china_macro": [
     {
@@ -214,31 +214,20 @@
       "id": "cn_10y_yield",
       "name": "中国 10年期国债收益率",
       "category": "利率与资产荒",
-      "value": 1.5018,
-      "prev": 1.501,
+      "value": 1.4908,
+      "prev": 1.5018,
       "unit": "%",
-      "period": "2026-12-16",
+      "period": "2026-12-17",
       "note": "无风险利率锚；低位强化红利与权益ERP性价比",
       "signal": "positive"
-    },
-    {
-      "id": "cn_us_spread",
-      "name": "中美 10Y 国债利差",
-      "category": "汇率与外资约束",
-      "value": -3.4,
-      "prev": null,
-      "unit": "%",
-      "period": "2026-12-16",
-      "note": "中 1.50% - 美 4.90%；影响人民币汇率与北向资金",
-      "signal": "warn"
     }
   ],
   "valuation_erp": {
     "erp": {
       "csi300_pe": 13.17,
       "earnings_yield_pct": 7.59,
-      "cn10y_pct": 1.5,
-      "erp_pct": 6.09,
+      "cn10y_pct": 1.49,
+      "erp_pct": 6.1,
       "zone_zh": "极度划算（股票显著跑赢国债）"
     },
     "indices": [
@@ -762,29 +751,29 @@
     {
       "symbol": "CNH=F",
       "label": "离岸人民币",
-      "value": 6.674,
-      "change_pct": 0.05,
+      "value": 6.668,
+      "change_pct": -0.04,
       "date": "2026-12-17"
     },
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.502,
-      "change_pct": -0.11,
+      "value": 106.277,
+      "change_pct": -0.32,
       "date": "2026-12-17"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3703.4,
-      "change_pct": 1.78,
+      "value": 3704.1,
+      "change_pct": 1.79,
       "date": "2026-12-17"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 79.9,
-      "change_pct": 1.99,
+      "value": 79.27,
+      "change_pct": 1.19,
       "date": "2026-12-17"
     }
   ]
