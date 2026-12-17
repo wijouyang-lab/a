@@ -325,6 +325,10 @@
 
   // -------------------- 4. Shadow Race (Tab 2 + Tab 1 Preview) --------------------
   const RACE_COLORS = {
+    A18_GLB_SOFT_ERC: '#047857',
+    A18_GLB_HIGH_CAGR: '#b91c1c',
+    A18_DOM_SOFT_ETF: '#0e7490',
+    A18_GLB_CH4_APEX: '#6d28d9',
     A17_DOM_HRP_PIT: '#059669',
     A17_GLB_HRP_ETF: '#0f766e',
     A17_GLB_HRP_PIT: '#15803d',
@@ -351,7 +355,7 @@
     // Populate Tab 1 preview chips
     const prevEl = document.getElementById('labLivePreview');
     if (prevEl) {
-      const picks = ['A17_DOM_HRP_PIT', 'A17_GLB_HRP_ETF', 'A16_POLICY_THERM', 'A_DIVIDEND_DEF'];
+      const picks = ['A18_GLB_SOFT_ERC', 'A18_GLB_HIGH_CAGR', 'A18_DOM_SOFT_ETF', 'A16_POLICY_THERM'];
       const byId = Object.fromEntries(r.strategies.map(s => [s.id, s]));
       const chips = picks.map(id => byId[id]).filter(Boolean).map((s, i) =>
         `<div class="lab-chip ${i === 0 ? 'win' : ''}">${esc(s.id)}<strong class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</strong> <span style="color:#64748b">(夏普 ${Number(s.ytd_sharpe || 0).toFixed(2)})</span></div>`
@@ -373,7 +377,7 @@
     }
 
     // Interactive SVG Chart
-    const coreSet = new Set(['A17_DOM_HRP_PIT', 'A17_GLB_HRP_ETF', 'A17_GLB_HRP_PIT', 'A16_POLICY_THERM', 'A16_THERM_CN', 'A_DIVIDEND_DEF', 'A_CSI300_ANCHOR', 'CSI300']);
+    const coreSet = new Set(['A18_GLB_SOFT_ERC', 'A18_GLB_HIGH_CAGR', 'A18_DOM_SOFT_ETF', 'A18_GLB_CH4_APEX', 'A17_DOM_HRP_PIT', 'A16_POLICY_THERM', 'A_CSI300_ANCHOR', 'CSI300']);
     const series = [];
     r.strategies.forEach(s => {
       if (s.nav_points && s.nav_points.length > 1) {

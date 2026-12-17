@@ -35,6 +35,7 @@ import numpy as np
 import pandas as pd
 
 import a17_rmt_hrp_engine as a17
+import a18_soft_allweather as a18
 import a_universe as au
 
 SAFE = au.SAFE_CASH_ETF           # 511990.SH 华宝添益货币ETF
@@ -46,6 +47,34 @@ PRUNE_FLOOR = 0.015               # 1.5% min weight (ensures clean 100-share lot
 POLLET_WILSON_THRESH = 0.45       # systemic lockstep correlation crisis threshold
 
 STRATEGY_CATALOG: List[Dict[str, str]] = [
+    {
+        "id": "A18_GLB_SOFT_ERC",
+        "name": "A18_GLB_SOFT_ERC (Round4 双月软缩放全天候 · 夏普1.39)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 4 Pure-ETF Zero-Survivorship Champion (100% 场内ETF · 连续慢趋势软缩放 + RMT-ERC + 久期国债/黄金/纳指标普/红利/商品 · 10/10年正收益 · 换手1.4x)",
+        "architecture": "100% Pure RMB ETFs + Continuous Slow-Trend Scaling + Duration-Aware Rates + RMT-ERC (Bimonthly, 5% Deadband)",
+    },
+    {
+        "id": "A18_GLB_HIGH_CAGR",
+        "name": "A18_GLB_HIGH_CAGR (Round4 高复利全天候 · 年化10.1% · 夏普1.28)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 4 High-CAGR Pure-ETF Champion (100% 场内ETF零幸存者偏差 · 国债上限35%+双月软缩放RMT-ERC · 9.2年+143% 年化10.1% · 10/10年正收益 · 换手1.1x)",
+        "architecture": "100% Pure RMB ETFs + Rates-Cap 35% + Continuous Slow-Trend RMT-ERC (Bimonthly, 1.1x/yr Turnover)",
+    },
+    {
+        "id": "A18_DOM_SOFT_ETF",
+        "name": "A18_DOM_SOFT_ETF (Round4 纯本土纯ETF · 0%QDII · 夏普1.23)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 4 Pure-Domestic Zero-Stock Champion (100% 本土场内ETF · 0%QDII/0%个股 · 久期国债+黄金+红利低波+商品 · 最大回撤-4.95% · Calmar 1.55)",
+        "architecture": "Pure Domestic RMB ETFs (0% QDII, 0% Stocks) + Duration Rates + Continuous Slow-Trend RMT-ERC",
+    },
+    {
+        "id": "A18_GLB_CH4_APEX",
+        "name": "A18_GLB_CH4_APEX (Round4 CH-4非价量PIT+全天候 · 年化9.5%)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 4 Academic CH-4 Hybrid Champion (刘斯汤巴CH-4低异常换手+PIT现金流股息ROE+全球场内全天候 · 10/10年正收益 · 夏普1.23)",
+        "architecture": "CH-4 PIT Fundamentals (EP/OCF/Div/ROE + Low Abnormal Turnover) + Rates-Cap 30% Soft RMT-ERC",
+    },
     {
         "id": "A17_DOM_HRP_PIT",
         "name": "A17_DOM_HRP_PIT (纯本土突破 · 夏普1.36)",
@@ -736,14 +765,23 @@ def compute_a_targets(
     cta_w = sleeve_cta_cn(etf_close, bond_stress=bond_stress, minvar=True, include_qdii=(mode == "A16_GLOBAL_QDII"))
 
     # --- Strategy-specific routing ---
-    if mode in a17.A17_MODES:
-        final_w, regime, macro_st = a17.compute_a17_targets(
-            close_stk, etf_close, theme_map, mode=mode,
-            root=Path(__file__).resolve().parent,
-            solve_mv_fn=solve_long_only_mv,
-            enforce_fn=_enforce_caps_and_prune,
-            policy_signal=policy_signal,
-        )
+    if mode in a17.A17_MODES or mode in a18.A18_MODES:
+        if mode in a18.A18_MODES:
+            final_w, regime, macro_st = a18.compute_a18_targets(
+                close_stk, amount_stk, etf_close, theme_map, mode=mode,
+                root=Path(__file__).resolve().parent,
+                solve_mv_fn=solve_long_only_mv,
+                enforce_fn=_enforce_caps_and_prune,
+                policy_signal=policy_signal,
+            )
+        else:
+            final_w, regime, macro_st = a17.compute_a17_targets(
+                close_stk, etf_close, theme_map, mode=mode,
+                root=Path(__file__).resolve().parent,
+                solve_mv_fn=solve_long_only_mv,
+                enforce_fn=_enforce_caps_and_prune,
+                policy_signal=policy_signal,
+            )
         stk_w = sum(v for k, v in final_w.items() if not au.is_etf(k))
         etf_w = sum(v for k, v in final_w.items() if au.is_etf(k) and k != SAFE)
         safe_w = final_w.get(SAFE, 0.0)

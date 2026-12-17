@@ -88,7 +88,7 @@ def _simulate_strategy(
         # 1. Apply T+1 pending rebalance with turnover deadband + exact net-of-cost deduction
         cost_rate = 0.0
         if pending_weights is not None:
-            deadband = 0.04 if mode.startswith("A17_") else 0.02
+            deadband = 0.05 if mode.startswith("A18_") else (0.04 if mode.startswith("A17_") else 0.02)
             new_w = {}
             for tk in set(weights.keys()) | set(pending_weights.keys()):
                 pw, cw = pending_weights.get(tk, 0.0), weights.get(tk, 0.0)
@@ -131,8 +131,10 @@ def _simulate_strategy(
         is_first = (idx_i == 0)
         is_me = cal.is_month_end_session(d)
         is_last = (idx_i == len(sim_dates) - 1)
+        is_bimonthly_mode = mode in ("A18_GLB_SOFT_ERC", "A18_GLB_HIGH_CAGR")
+        rebal_due = is_first or (is_me and ((not is_bimonthly_mode) or (int(d[5:7]) % 2 == 1)))
         # Check bull/bear switch periodically or on month-end / first / last
-        if is_first or is_me or is_last or (check_step > 0 and idx_i % check_step == 0):
+        if rebal_due or is_last or (not mode.startswith("A18_") and check_step > 0 and idx_i % check_step == 0):
             s_stk = adj_stk.loc[:d]
             s_amt = amt_stk.loc[:d] if not amt_stk.empty else amt_stk
             s_etf = etf_adj.loc[:d]
@@ -141,7 +143,7 @@ def _simulate_strategy(
             tgt, diag = eng.compute_a_targets(s_stk, s_amt, s_etf, theme_map, mode=mode, policy_signal=pol_arg)
             last_diag = diag
             cur_bull = bool(diag.get("is_bull", True))
-            if is_first or is_me or (prev_bull and not cur_bull):
+            if rebal_due or (not mode.startswith("A18_") and prev_bull and not cur_bull):
                 pending_weights = tgt
             prev_bull = cur_bull
 

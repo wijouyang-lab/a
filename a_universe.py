@@ -31,10 +31,13 @@ ETF_SPECS: List[EtfSpec] = [
     # Broad & Style Benchmarks
     EtfSpec("510300.SH", "沪深300ETF", "benchmark", "broad", "510300.SS"),
     EtfSpec("510500.SH", "中证500ETF", "style", "midcap", "510500.SS"),
+    EtfSpec("512100.SH", "中证1000ETF", "style", "smallcap", "512100.SS"),
     EtfSpec("159915.SZ", "创业板ETF", "style", "growth", "159915.SZ"),
+    EtfSpec("159949.SZ", "创业板50ETF", "style", "growth50", "159949.SZ"),
     EtfSpec("588000.SH", "科创50ETF", "style", "tech_hard", "588000.SS"),
     EtfSpec("510880.SH", "红利ETF", "style", "dividend", "510880.SS"),
     EtfSpec("512890.SH", "红利低波ETF", "style", "dividend_lowvol", "512890.SS"),
+    EtfSpec("515080.SH", "中证红利ETF", "style", "dividend_csi", "515080.SS"),
     # Macro / Sovereign Haven / Cash / QDII ETFs
     EtfSpec("518880.SH", "黄金ETF", "haven", "gold", "518880.SS"),
     EtfSpec("511260.SH", "十年国债ETF", "bond", "rates_10y", "511260.SS"),
@@ -49,6 +52,8 @@ ETF_SPECS: List[EtfSpec] = [
     EtfSpec("513030.SH", "德国ETF", "qdii", "eu_dax", "513030.SS"),
     EtfSpec("513520.SH", "日经ETF", "qdii", "jp_nikkei", "513520.SS"),
     EtfSpec("513180.SH", "恒生科技ETF", "qdii", "hk_tech", "513180.SS"),
+    EtfSpec("513050.SH", "中概互联ETF", "qdii", "hk_internet", "513050.SS"),
+    EtfSpec("159920.SZ", "恒生ETF", "qdii", "hk_hsi", "159920.SZ"),
     EtfSpec("510900.SH", "H股ETF", "qdii", "hk_hshare", "510900.SS"),
     EtfSpec("511380.SH", "可转债ETF", "bond", "convertible", "511380.SS"),
     # 10 Policy-Sensitive Sector ETFs (A-share Sector Factor Model)

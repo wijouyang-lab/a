@@ -296,20 +296,13 @@ _EM_FAIL_COUNT = 0
 
 
 def fetch_free_kline(ts_code: str, start_date: str, end_date: str) -> pd.DataFrame:
-    """Multi-source free fallback: Yahoo (1-shot up to 10Y) / Tencent fqkline / EastMoney / AkShare / BaoStock."""
+    """Multi-source free fallback: Tencent fqkline qfq (1st — clean China splits!) -> EastMoney -> Yahoo -> AkShare/BaoStock."""
     global _EM_FAIL_COUNT
-    days = max(30, (date.fromisoformat(end_date) - date.fromisoformat(start_date)).days + 30)
-    # 1. Fast 1-request Yahoo chart API (supports 10Y+ with raw close + adjusted close!)
-    yf_df = fetch_yahoo_kline(ts_code, period_days=days, timeout=10)
-    if not yf_df.empty:
-        yf_df = yf_df[(yf_df["date"] >= start_date) & (yf_df["date"] <= end_date)]
-        if len(yf_df) >= 20:
-            return yf_df
-    # 2. Tencent Finance chunked qfq kline (free, covers all A-share stocks & ETFs including ones missing on Yahoo)
+    # 1. Tencent Finance chunked qfq kline (clean official SSE/SZSE forward-adjusted prices, zero Yahoo split bugs!)
     tx_df = fetch_tencent_kline(ts_code, start_date, end_date, timeout=10)
-    if not tx_df.empty:
+    if not tx_df.empty and len(tx_df) >= 15:
         return tx_df
-    # 3. EastMoney (with circuit breaker)
+    # 2. EastMoney (with circuit breaker)
     if _EM_FAIL_COUNT < 3:
         raw = fetch_eastmoney_kline(ts_code, start_date, end_date, fqt=0, timeout=6)
         if not raw.empty:
@@ -320,6 +313,13 @@ def fetch_free_kline(ts_code: str, start_date: str, end_date: str) -> pd.DataFra
                 raw["adj_close"] = raw["date"].map(adj_map).fillna(raw["close"])
             return raw
         _EM_FAIL_COUNT += 1
+    # 3. Yahoo Finance last resort
+    days = max(30, (date.fromisoformat(end_date) - date.fromisoformat(start_date)).days + 30)
+    yf_df = fetch_yahoo_kline(ts_code, period_days=days, timeout=10)
+    if not yf_df.empty:
+        yf_df = yf_df[(yf_df["date"] >= start_date) & (yf_df["date"] <= end_date)]
+        if len(yf_df) >= 15:
+            return yf_df
     # 4. Optional AkShare / BaoStock if installed
     return fetch_akshare_or_baostock_kline(ts_code, start_date, end_date)
 
