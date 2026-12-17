@@ -98,8 +98,10 @@
 
   <section class="card">
     <div class="card-h">
-      <h2>多策略年内净值对比曲线（每日收盘自动追踪）</h2>
+      <h2 id="curveTitle">多策略 9.2 年完整历史净值对比（含中国 M2 广义货币基准线）</h2>
       <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="ctrl-btn on" id="btnSpan9y">9.2年全周期</button>
+        <button type="button" class="ctrl-btn" id="btnSpanYtd">今年 YTD</button>
         <button type="button" class="ctrl-btn on" id="btnPct">收益率 %</button>
         <button type="button" class="ctrl-btn" id="btnNav">净值 ¥</button>
         <button type="button" class="ctrl-btn" id="btnCore">核心对比</button>
@@ -176,23 +178,49 @@
     }).join('');
 
     const BASE = Number(r.initial_capital || 500000);
-    const core = new Set(['A20_STK_BARBELL_75','A20_STK_DIV_PURE98','A20_STK_ALLWEATHER_55','A19_GLB6_M2_APEX','A18_GLB_SOFT_ERC','A16_POLICY_THERM','A_CSI300_ANCHOR','CSI300']);
-    const series = (r.strategies||[]).filter(s => s.nav_points && s.nav_points.length > 1).map(s => ({
-      id:s.id, label:s.id, color:PALETTE[s.id]||'#475569', dashed:s.id==='A_CSI300_ANCHOR',
-      w:s.id===activeId?3.0:1.8, ytd:s.ytd_return_pct, pts:s.nav_points
-    }));
-    if (b.nav_points && b.nav_points.length > 1) series.push({id:'CSI300',label:'510300 沪深300ETF',color:'#dc2626',dashed:true,w:2.0,ytd:b.ytd_return_pct,pts:b.nav_points});
-    if (!series.length) return;
-    const dates = [...new Set(series.flatMap(s => s.pts.map(p => p.date)))].sort();
-    series.forEach(s => { const m = new Map(s.pts.map(p => [p.date, Number(p.nav)])); let l = BASE; s.vals = dates.map(d => { if(m.has(d)) l = m.get(d); return l; }); });
-    let vis = new Set(series.filter(s => core.has(s.id)).map(s => s.id)), mode = 'pct', geom = null;
+    const core = new Set(['A20_STK_BARBELL_75','A20_STK_ALLWEATHER_55','A19_GLB6_M2_APEX','A18_GLB_SOFT_ERC','A16_POLICY_THERM','A_CSI300_ANCHOR','CSI300','CN_M2']);
+    const has9y = (r.strategies||[]).some(s => s.bt_nav_points && s.bt_nav_points.length > 5);
+    let span = has9y ? '9y' : 'ytd', mode = 'pct', geom = null, series = [], dates = [];
+    let vis = new Set(core);
     const pills = document.getElementById('curvePills'), svg = document.getElementById('curveSvg'), st = document.getElementById('curveStage'), tip = document.getElementById('curveTip');
+
+    function buildSeries(){
+      const is9y = (span === '9y' && has9y);
+      const ttl = document.getElementById('curveTitle');
+      if (ttl) ttl.textContent = is9y
+        ? `多策略 9.2 年完整历史净值对比（${r.backtest_span || '2017–2026'} · 含中国 M2 印钞基准线）`
+        : `多策略 ${r.year || '今年'} YTD 实时因果净值对比（每日收盘自动追踪）`;
+      series = (r.strategies||[]).map(s => {
+        const pts = is9y ? s.bt_nav_points : s.nav_points;
+        const ret = is9y ? s.bt_return_pct : s.ytd_return_pct;
+        if (!pts || pts.length < 2) return null;
+        return {
+          id:s.id, label:s.id, color:PALETTE[s.id]||'#475569', dashed:s.id==='A_CSI300_ANCHOR',
+          w:s.id===activeId?3.0:1.8, ret:ret, pts:pts
+        };
+      }).filter(Boolean);
+      const bObj = is9y ? (r.bt_benchmark || b) : b;
+      if (bObj && bObj.nav_points && bObj.nav_points.length > 1) {
+        series.push({id:'CSI300',label:'510300 沪深300ETF',color:'#dc2626',dashed:true,w:2.0,ret:bObj.ytd_return_pct,pts:bObj.nav_points});
+      }
+      const m2 = r.bt_m2_benchmark;
+      if (is9y && m2 && m2.nav_points && m2.nav_points.length > 1) {
+        series.push({id:'CN_M2',label:'中国M2广义货币(印钞基准)',color:'#d97706',dashed:true,w:2.3,ret:m2.return_pct,pts:m2.nav_points});
+      }
+      dates = [...new Set(series.flatMap(s => s.pts.map(p => p.date)))].sort();
+      series.forEach(s => { const m = new Map(s.pts.map(p => [p.date, Number(p.nav)])); let l = BASE; s.vals = dates.map(d => { if(m.has(d)) l = m.get(d); return l; }); });
+      const availIds = new Set(series.map(s => s.id));
+      vis = new Set([...vis].filter(id => availIds.has(id)));
+      if (!vis.size) vis = new Set(series.filter(s => core.has(s.id)).map(s => s.id));
+    }
+
     function drawPills(){
-      pills.innerHTML = series.map(s => `<button type="button" class="pill ${vis.has(s.id)?'on':''}" data-id="${s.id}"><span style="width:8px;height:8px;border-radius:50%;background:${s.color}"></span>${esc(s.label)} ${pct(s.ytd,1,1)}</button>`).join('');
+      pills.innerHTML = series.map(s => `<button type="button" class="pill ${vis.has(s.id)?'on':''}" data-id="${s.id}"><span style="width:8px;height:8px;border-radius:50%;background:${s.color}"></span>${esc(s.label)} ${pct(s.ret,1,1)}</button>`).join('');
       pills.querySelectorAll('.pill').forEach(btn => btn.onclick = () => { const id = btn.dataset.id; if(vis.has(id)&&vis.size>1)vis.delete(id); else vis.add(id); drawPills(); draw(); });
     }
     function draw(){
       const act = series.filter(s => vis.has(s.id));
+      if (!act.length || !dates.length) return;
       const W=960,H=320,pl=62,pr=18,pt=14,pb=28,pw=W-pl-pr,ph=H-pt-pb;
       const toY = v => mode==='pct' ? ((v/BASE-1)*100) : v;
       let mn=Infinity,mx=-Infinity; act.forEach(s => s.vals.forEach(v => { const y=toY(v); if(y<mn)mn=y; if(y>mx)mx=y; }));
@@ -201,26 +229,32 @@
       let g = '';
       for(let k=0;k<=5;k++){ const v=mn+(mx-mn)*(k/5), y=yOf(v); g+=`<line x1="${pl}" y1="${y.toFixed(1)}" x2="${W-pr}" y2="${y.toFixed(1)}" stroke="#eef1f6"/><text x="${pl-8}" y="${(y+4).toFixed(1)}" text-anchor="end" fill="#64748b" font-size="11">${mode==='pct'?((v>=0?'+':'')+v.toFixed(1)+'%'):('¥'+(v/10000).toFixed(1)+'万')}</text>`; }
       const step = Math.max(1, Math.floor(dates.length/6));
-      for(let i=0;i<dates.length;i+=step) g+=`<text x="${xOf(i).toFixed(1)}" y="${H-7}" text-anchor="middle" fill="#64748b" font-size="11">${dates[i].slice(5)}</text>`;
+      for(let i=0;i<dates.length;i+=step) g+=`<text x="${xOf(i).toFixed(1)}" y="${H-7}" text-anchor="middle" fill="#64748b" font-size="11">${span==='9y'?dates[i].slice(0,7):dates[i].slice(5)}</text>`;
       act.forEach(s => { const p = s.vals.map((v,i)=>`${i===0?'M':'L'}${xOf(i).toFixed(1)},${yOf(toY(v)).toFixed(1)}`).join(' '); g+=`<path d="${p}" fill="none" stroke="${s.color}" stroke-width="${s.w}" ${s.dashed?'stroke-dasharray="6 4"':''}/>`; });
       g += `<line id="cRule" x1="0" y1="${pt}" x2="0" y2="${H-pb}" stroke="#94a3b8" stroke-dasharray="3 3" style="display:none"/>`;
       svg.innerHTML = g; geom = {W,pl,pw,act,xOf};
     }
     st.onmousemove = e => {
-      if(!geom) return;
+      if(!geom || !dates.length) return;
       const rect = st.getBoundingClientRect(), idx = Math.round(Math.max(0,Math.min(1,((e.clientX-rect.left)/rect.width*geom.W-geom.pl)/geom.pw))*(dates.length-1));
       const rl = document.getElementById('cRule'); if(rl){ rl.setAttribute('x1',geom.xOf(idx)); rl.setAttribute('x2',geom.xOf(idx)); rl.style.display='block'; }
       const its = geom.act.map(s=>({l:s.label,c:s.color,nav:s.vals[idx],p:(s.vals[idx]/BASE-1)*100})).sort((a,b)=>b.p-a.p);
-      tip.innerHTML = `<div style="font-weight:700;color:#cbd5e1;margin-bottom:4px">${dates[idx]}</div>` + its.map(it=>`<div style="display:flex;justify-content:space-between;gap:12px"><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${it.c};margin-right:6px"></span>${esc(it.l)}</span><span>${it.p>=0?'+':''}${it.p.toFixed(2)}%</span></div>`).join('');
+      tip.innerHTML = `<div style="font-weight:700;color:#cbd5e1;margin-bottom:4px">${dates[idx]}</div>` + its.map(it=>`<div style="display:flex;justify-content:space-between;gap:12px"><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${it.c};margin-right:6px"></span>${esc(it.l)}</span><span>${it.p>=0?'+':''}${it.p.toFixed(1)}% (¥${(it.nav/10000).toFixed(1)}万)</span></div>`).join('');
       tip.style.display = 'block';
       const lx = e.clientX - rect.left; tip.style.left = (lx > rect.width*0.58 ? Math.max(8,lx-tip.offsetWidth-14) : Math.min(rect.width-tip.offsetWidth-8,lx+14)) + 'px'; tip.style.top = '12px';
     };
     st.onmouseleave = () => { tip.style.display='none'; const rl=document.getElementById('cRule'); if(rl)rl.style.display='none'; };
+    const btnSpan9y = document.getElementById('btnSpan9y'), btnSpanYtd = document.getElementById('btnSpanYtd');
+    if (btnSpan9y && btnSpanYtd) {
+      btnSpan9y.classList.toggle('on', span === '9y'); btnSpanYtd.classList.toggle('on', span === 'ytd');
+      btnSpan9y.onclick = () => { span='9y'; btnSpan9y.classList.add('on'); btnSpanYtd.classList.remove('on'); buildSeries(); drawPills(); draw(); };
+      btnSpanYtd.onclick = () => { span='ytd'; btnSpanYtd.classList.add('on'); btnSpan9y.classList.remove('on'); buildSeries(); drawPills(); draw(); };
+    }
     document.getElementById('btnPct').onclick = () => { mode='pct'; btnPct.classList.add('on'); btnNav.classList.remove('on'); draw(); };
     document.getElementById('btnNav').onclick = () => { mode='nav'; btnNav.classList.add('on'); btnPct.classList.remove('on'); draw(); };
     document.getElementById('btnCore').onclick = () => { vis=new Set(series.filter(s=>core.has(s.id)).map(s=>s.id)); drawPills(); draw(); };
     document.getElementById('btnAll').onclick = () => { vis=new Set(series.map(s=>s.id)); drawPills(); draw(); };
-    drawPills(); draw();
+    buildSeries(); drawPills(); draw();
   }).catch(() => {});
 })();
 </script>

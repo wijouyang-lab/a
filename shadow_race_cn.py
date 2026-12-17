@@ -164,16 +164,20 @@ def _simulate_strategy(
     cagr = (nav / START_NAV) ** (1.0 / yrs) - 1.0 if nav > 0 else 0.0
     calmar = (cagr / abs(mdd)) if mdd < -1e-4 else 0.0
 
-    # Sample nav_points cleanly (every date if <= 120, else max ~120 points preserving month-ends & last)
+    # Sample nav_points cleanly (monthly month-ends for multi-year, or <=120 points for YTD)
     if len(nav_series) <= 120:
         pts = [{"date": d, "nav": round(v, 2)} for d, v in nav_series]
     else:
-        step = max(1, len(nav_series) // 100)
-        pts = [
-            {"date": d, "nav": round(v, 2)}
-            for i, (d, v) in enumerate(nav_series)
-            if i % step == 0 or i == len(nav_series) - 1
-        ]
+        pts = []
+        last_ym = ""
+        for i, (d, v) in enumerate(nav_series):
+            ym = d[:7]
+            is_last_pt = (i == len(nav_series) - 1)
+            next_ym = nav_series[i + 1][0][:7] if not is_last_pt else ""
+            if i == 0 or is_last_pt or ym != next_ym:
+                if ym != last_ym or is_last_pt:
+                    pts.append({"date": d, "nav": round(v, 2)})
+                    last_ym = ym
 
     final_w = pending_weights if pending_weights is not None else weights
     top_h = sorted(final_w.items(), key=lambda kv: kv[1], reverse=True)[:6]
@@ -231,13 +235,66 @@ def _benchmark_stats(etf_adj: pd.DataFrame, sim_dates: List[str]) -> dict:
     sharpe = float(((rets.mean() - RF_ANN / 252.0) / rets.std()) * math.sqrt(252.0)) if (len(rets) >= 5 and float(rets.std()) > 1e-9) else 0.0
     peaks = navs.cummax()
     mdd = float((navs / peaks - 1.0).min())
-    pts = [{"date": str(d), "nav": round(float(v), 2)} for d, v in navs.items()]
+    raw_pts = [(str(d), round(float(v), 2)) for d, v in navs.items()]
+    if len(raw_pts) <= 120:
+        pts = [{"date": d, "nav": v} for d, v in raw_pts]
+    else:
+        pts = []
+        last_ym = ""
+        for i, (d, v) in enumerate(raw_pts):
+            ym = d[:7]
+            is_last_pt = (i == len(raw_pts) - 1)
+            next_ym = raw_pts[i + 1][0][:7] if not is_last_pt else ""
+            if i == 0 or is_last_pt or ym != next_ym:
+                if ym != last_ym or is_last_pt:
+                    pts.append({"date": d, "nav": v})
+                    last_ym = ym
     return {
         "ticker": au.BENCHMARK_ETF,
         "name": "沪深300ETF",
         "ytd_return_pct": round((float(navs.iloc[-1]) / START_NAV - 1.0) * 100.0, 2),
         "ytd_sharpe": round(sharpe, 3),
         "ytd_mdd_pct": round(mdd * 100.0, 2),
+        "nav_points": pts,
+    }
+
+
+def _m2_benchmark_curve(root: Path, bt_dates: List[str]) -> dict:
+    """Build cumulative China M2 broad-money expansion curve from official 10Y macro history."""
+    if len(bt_dates) < 2:
+        return {"id": "CN_M2", "name": "中国M2广义货币(印钞基准)", "return_pct": 0.0, "nav_points": []}
+    macro_p = root / "data" / "cn_macro_history_10y.json"
+    m2_by_ym: Dict[str, float] = {}
+    if macro_p.exists():
+        try:
+            raw = json.loads(macro_p.read_text(encoding="utf-8"))
+            for r in raw.get("money") or []:
+                ym = str(r.get("report_date") or "")[:7]
+                val = r.get("m2")
+                if ym and val is not None:
+                    m2_by_ym[ym] = float(val)
+        except Exception:
+            pass
+    # Collect unique month-end dates matching bt_dates
+    me_dates: List[str] = []
+    for i, d in enumerate(bt_dates):
+        is_last = (i == len(bt_dates) - 1)
+        if i == 0 or is_last or d[:7] != bt_dates[i + 1][:7]:
+            if not me_dates or me_dates[-1][:7] != d[:7]:
+                me_dates.append(d)
+    nav = START_NAV
+    last_rate = 8.5
+    pts = []
+    for i, d in enumerate(me_dates):
+        if i > 0:
+            r_yoy = m2_by_ym.get(d[:7], last_rate)
+            last_rate = r_yoy
+            nav *= (1.0 + r_yoy / 100.0) ** (1.0 / 12.0)
+        pts.append({"date": d, "nav": round(nav, 2)})
+    return {
+        "id": "CN_M2",
+        "name": "中国M2广义货币(印钞基准)",
+        "return_pct": round((nav / START_NAV - 1.0) * 100.0, 2),
         "nav_points": pts,
     }
 
@@ -301,6 +358,11 @@ def run_shadow_race(root: Path = ROOT) -> dict:
         sid = spec["id"]
         ytd_res = _simulate_strategy(adj_stk, amt_stk, etf_adj, theme_map, stock_meta, sid, ytd_dates, pol_sig, check_step=5)
         bt_res = _simulate_strategy(bt_stk, bt_amt, bt_etf, theme_map, stock_meta, sid, bt_dates, pol_sig, check_step=bt_check_step)
+        ytd_res["bt_return_pct"] = bt_res["ytd_return_pct"]
+        ytd_res["bt_cagr_pct"] = bt_res["cagr_pct"]
+        ytd_res["bt_sharpe"] = bt_res["ytd_sharpe"]
+        ytd_res["bt_mdd_pct"] = bt_res["ytd_mdd_pct"]
+        ytd_res["bt_nav_points"] = bt_res["nav_points"]
         race_rows.append(ytd_res)
         yrs_span = round(len(bt_dates) / 242.0, 1)
         archive_rows.append({
@@ -324,18 +386,23 @@ def run_shadow_race(root: Path = ROOT) -> dict:
 
     race_rows.sort(key=lambda x: float(x.get("ytd_return_pct") or -999), reverse=True)
     bench = _benchmark_stats(etf_adj, ytd_dates)
+    bt_bench = _benchmark_stats(bt_etf, bt_dates)
+    bt_m2 = _m2_benchmark_curve(root, bt_dates)
 
     payload = {
-        "schema_version": "cn_shadow_race.v1",
+        "schema_version": "cn_shadow_race.v2",
         "generated_at": datetime.now(BJ_TZ).replace(microsecond=0).isoformat(),
         "asof_date": asof,
         "year": cur_year,
         "initial_capital": START_NAV,
         "history_sessions": len(ytd_dates),
         "backtest_sessions": len(bt_dates),
+        "backtest_span": f"{bt_dates[0]}..{bt_dates[-1]}" if bt_dates else "-",
         "stock_universe_count": len(adj_stk.columns),
         "etf_universe_count": len(etf_adj.columns),
         "benchmark": bench,
+        "bt_benchmark": bt_bench,
+        "bt_m2_benchmark": bt_m2,
         "strategies": race_rows,
     }
     ledger.save_json(root / "dashboard" / "data" / "shadow_race_cn.json", payload)

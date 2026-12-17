@@ -39,10 +39,12 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git config user.name "github-actions[bot]"
 
-      - name: 更新当日完整收盘行情（Tushare 优先）
+      - name: 更新当日完整收盘行情（腾讯前复权 + Tushare）与非价量底库
         env:
           TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
-        run: python quant_price_cn.py
+        run: |
+          python quant_price_cn.py
+          python scripts/update_nonprice_cn.py || true
 
       - name: 刷新政策脉冲与盘后新闻
         env:
@@ -83,7 +85,8 @@ jobs:
 
       - name: 安全提交并推送到 main
         run: |
-          for f in data/cn_trade_cal.csv cn_universe.csv quant_price_history_cn.csv \
+          for f in data/cn_trade_cal.csv data/cn_macro_history_10y.json data/cn_fundamentals_pit.csv.gz \
+                   cn_universe.csv quant_price_history_cn.csv \
                    a_ledger_meta.json a_ledger_positions.csv a_ledger_transactions.csv \
                    a_ledger_pending_orders.csv a_ledger_history.csv strategy_registry.json \
                    dashboard/data/a_strategy.json dashboard/data/shadow_race_cn.json \

@@ -48,13 +48,14 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           python dashboard/fetch_policy_news.py
+          python scripts/update_nonprice_cn.py --macro-only || true
           python dashboard/fetch_macro_cn.py
           python dashboard/market_ai_commentary_cn.py || true
           python dashboard/fetch_runtimes.py --out dashboard/data/runtimes.json || true
 
       - name: 安全提交并推送到 main
         run: |
-          for f in dashboard/data/policy_news.json dashboard/data/policy_signal.json \
+          for f in data/cn_macro_history_10y.json dashboard/data/policy_news.json dashboard/data/policy_signal.json \
                    dashboard/data/macro_cn.json dashboard/data/market_ai_commentary.json \
                    dashboard/data/runtimes.json; do
             [ -f "$f" ] && git add "$f" || true

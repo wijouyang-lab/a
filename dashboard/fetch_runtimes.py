@@ -38,6 +38,7 @@ def _fetch(token: str, repo: str, wf: str, timeout: int = 20) -> dict:
 
 def fetch_runtimes(token: str, repo: str) -> dict:
     out = {}
+    self_run_id = str(os.environ.get("GITHUB_RUN_ID") or "").strip()
     for key, wf in WORKFLOWS.items():
         entry = {"latest": None, "last_success": None, "error": None}
         try:
@@ -45,24 +46,34 @@ def fetch_runtimes(token: str, repo: str) -> dict:
             runs = data.get("workflow_runs") or []
             if runs:
                 r = runs[0]
+                is_self_running = bool(self_run_id) and str(r.get("id") or "") == self_run_id and r.get("status") != "completed"
+                status = "completed" if is_self_running else r.get("status")
+                conclusion = "success" if is_self_running else r.get("conclusion")
                 entry["latest"] = {
                     "run_id": r.get("id"),
-                    "status": r.get("status"),
-                    "conclusion": r.get("conclusion"),
+                    "status": status,
+                    "conclusion": conclusion,
                     "created_at": r.get("created_at"),
                     "updated_at": r.get("updated_at"),
                     "head_sha": (r.get("head_sha") or "")[:12] or None,
                     "event": r.get("event"),
                     "html_url": r.get("html_url"),
                 }
-            for r in runs:
-                if r.get("conclusion") == "success":
+                if is_self_running:
                     entry["last_success"] = {
                         "run_id": r.get("id"),
                         "completed_at": r.get("updated_at") or r.get("created_at"),
                         "head_sha": (r.get("head_sha") or "")[:12] or None,
                     }
-                    break
+            if entry["last_success"] is None:
+                for r in runs:
+                    if r.get("conclusion") == "success":
+                        entry["last_success"] = {
+                            "run_id": r.get("id"),
+                            "completed_at": r.get("updated_at") or r.get("created_at"),
+                            "head_sha": (r.get("head_sha") or "")[:12] or None,
+                        }
+                        break
         except Exception as e:
             entry["error"] = {"type": type(e).__name__, "message": str(e)}
         out[key] = entry

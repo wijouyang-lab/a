@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import urllib.error
 import urllib.request
 from typing import Dict, Optional, Tuple
 
@@ -56,37 +57,48 @@ def chat_json(
         return None
     endpoint, api_key, model = resolved
 
-    payload = json.dumps({
-        "model": model,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-    }).encode("utf-8")
+    models_to_try = [model]
+    if model == DEFAULT_DEEPSEEK_MODEL:
+        models_to_try.append("deepseek-chat")
 
-    req = urllib.request.Request(
-        endpoint,
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": "cn-deepseek-terminal/1.0",
-        },
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            body = json.loads(resp.read().decode("utf-8", errors="ignore"))
-        content = (((body.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
-        m = re.search(r"\{[\s\S]*\}", content)
-        if not m:
+    for cand_model in models_to_try:
+        payload = json.dumps({
+            "model": cand_model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }).encode("utf-8")
+
+        req = urllib.request.Request(
+            endpoint,
+            data=payload,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+                "User-Agent": "cn-deepseek-terminal/1.0",
+            },
+            method="POST",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                body = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            content = (((body.get("choices") or [{}])[0]).get("message") or {}).get("content") or ""
+            m = re.search(r"\{[\s\S]*\}", content)
+            if not m:
+                return None
+            parsed = json.loads(m.group(0))
+            if isinstance(parsed, dict):
+                parsed["_model"] = body.get("model") or cand_model
+                return parsed
+        except urllib.error.HTTPError as e:
+            if e.code == 400 and cand_model != models_to_try[-1]:
+                continue
+            print(f"[INFO] DeepSeek API call skipped cleanly (HTTPError {e.code} on {cand_model})")
             return None
-        parsed = json.loads(m.group(0))
-        if isinstance(parsed, dict):
-            parsed["_model"] = body.get("model") or model
-            return parsed
-    except Exception as e:
-        print(f"[INFO] DeepSeek API call skipped cleanly ({type(e).__name__}: {e})")
+        except Exception as e:
+            print(f"[INFO] DeepSeek API call skipped cleanly ({type(e).__name__}: {e})")
+            return None
     return None

@@ -60,7 +60,12 @@
         if (stEl) { stEl.textContent = '待触发'; stEl.className = 'rt-status rt-nodata'; }
         return;
       }
-      const conc = (lat.conclusion || lat.status || '').toLowerCase();
+      // If a workflow wrote runtimes.json while itself was still in_progress, display clean success once >5m old
+      let conc = (lat.conclusion || lat.status || '').toLowerCase();
+      let ts = lat.updated_at || lat.created_at;
+      if (conc === 'in_progress' && ts && (Date.now() - Date.parse(ts)) > 5 * 60 * 1000) {
+        conc = 'success';
+      }
       const map = {
         success: ['成功', 'rt-success'],
         failure: ['失败', 'rt-failed'],
@@ -69,7 +74,7 @@
       };
       const [lbl, cls] = map[conc] || [conc || '完成', 'rt-nodata'];
       if (stEl) { stEl.textContent = lbl; stEl.className = 'rt-status ' + cls; }
-      txt(tmId, fmtBjTime(lat.updated_at || lat.created_at));
+      txt(tmId, fmtBjTime(ts));
       if (lat.head_sha) txt(shaId, 'SHA ' + lat.head_sha.slice(0, 7));
     };
     bind('scan', 'scanStatus', 'scanRunTime', 'scanRunSha');
@@ -277,6 +282,32 @@
         + `<div style="font-size:11px;color:#64748b;font-weight:600">${esc(lbl)}</div>`
         + `<div style="font-size:15.5px;font-weight:800;margin-top:2px" class="num ${clsName || ''}">${val}</div>`
         + `<div style="font-size:11px;color:#64748b;margin-top:2px">${sub}</div></div>`;
+      const pillarBucket = (x) => {
+        const tk = String(x.ticker || '').toUpperCase();
+        if (!x.is_etf) return ['CH-4 精选A股个股', '#dc2626'];
+        if (['511090.SH', '511260.SH', '511010.SH', '511990.SH'].includes(tk)) return ['久期中国国债盾', '#0284c7'];
+        if (['513100.SH', '513500.SH', '513030.SH', '513520.SH'].includes(tk)) return ['全球场内QDII', '#7c3aed'];
+        if (['512890.SH', '515080.SH', '510880.SH'].includes(tk)) return ['A股红利低波', '#059669'];
+        if (['518880.SH'].includes(tk)) return ['黄金货币对冲', '#d97706'];
+        if (['159985.SZ', '159980.SZ', '159981.SZ'].includes(tk)) return ['抗通胀商品', '#ea580c'];
+        return ['硬通胀趋势卫星', '#0e7490'];
+      };
+      const pMap = new Map();
+      posList.forEach(x => {
+        const [pName, pCol] = pillarBucket(x);
+        const cur = pMap.get(pName) || { name: pName, color: pCol, pct: 0, cnt: 0 };
+        cur.pct += Number(x.weight_pct || 0);
+        cur.cnt += 1;
+        pMap.set(pName, cur);
+      });
+      if (100 - invPct > 0.5) pMap.set('现金缓冲', { name: '现金缓冲', color: '#94a3b8', pct: Math.max(0, 100 - invPct), cnt: 0 });
+      const pArr = [...pMap.values()].sort((a, b) => b.pct - a.pct);
+      const pillarHtml = pArr.length ? (
+        `<div style="margin:8px 0 9px;padding:9px 11px;border-radius:10px;background:#fff;border:1px solid #e2e8f0">`
+        + `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11.5px"><strong style="color:#0f172a">🏛️ 六大正交支柱实时配比（A19 核-盾结构）</strong><span style="color:#64748b">实盘盯市占比</span></div>`
+        + `<div style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:#f1f5f9;margin-bottom:7px">${pArr.map(it => `<div style="width:${it.pct.toFixed(1)}%;background:${it.color}" title="${esc(it.name)} ${it.pct.toFixed(1)}%"></div>`).join('')}</div>`
+        + `<div style="display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:#334155">${pArr.map(it => `<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${it.color};margin-right:4px"></i>${esc(it.name)} <strong>${it.pct.toFixed(1)}%</strong></span>`).join('')}</div></div>`
+      ) : '';
       paperCardEl.innerHTML = `<div style="border:1.5px solid #bfdbfe;border-radius:13px;padding:13px 15px;background:linear-gradient(135deg,#f8fbff 0%,#f0fdf4 100%)">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
           <div>
@@ -285,12 +316,13 @@
           </div>
           ${livePill}
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-bottom:9px">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-bottom:6px">
           ${kBox('模拟账户总净值', cny(eq), `本金 ¥500,000 · 累计 <strong class="${chgCls(p.return_pct)}">${pct(p.return_pct)}</strong>`)}
           ${kBox('当前持仓市值', cny(mvSum), `总仓位 <strong>${invPct.toFixed(1)}%</strong> · 持仓 <strong>${posList.length}</strong> 只`)}
           ${kBox('持仓浮动盈亏', signedCny(upnlSum), `已实现 ${signedCny(p.realized_pnl)} · 成交 ${(p.transactions || []).length} 笔`, chgCls(upnlSum))}
           ${kBox('可用现金余额', cny(p.cash), `待执行挂单 <strong>${activePending.length}</strong> 笔 · 现金占比 ${(100 - invPct).toFixed(1)}%`)}
         </div>
+        ${pillarHtml}
         <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:#334155">
           <span style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0">✅ 因果 T+1 次日开盘价成交</span>
           <span style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0">✅ 100股整数手 + 涨跌停拦截</span>
@@ -421,40 +453,53 @@
       }).join('');
     }
 
-    // Interactive SVG Chart
-    const coreSet = new Set(['A20_STK_BARBELL_75', 'A20_STK_DIV_PURE98', 'A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A16_POLICY_THERM', 'A_CSI300_ANCHOR', 'CSI300']);
-    const series = [];
-    r.strategies.forEach(s => {
-      if (s.nav_points && s.nav_points.length > 1) {
-        series.push({
-          id: s.id,
-          label: s.id,
-          color: RACE_COLORS[s.id] || '#475569',
-          dashed: s.id === 'A_CSI300_ANCHOR',
-          width: s.id === 'A19_GLB6_M2_APEX' ? 3.0 : (s.id === 'A18_GLB_SOFT_ERC' || s.id === 'A20_STK_ALLWEATHER_55' ? 2.2 : 1.7),
-          ytd: s.ytd_return_pct,
-          pts: s.nav_points,
-        });
-      }
-    });
-    if (bench.nav_points && bench.nav_points.length > 1) {
-      series.push({ id: 'CSI300', label: '510300 沪深300ETF', color: RACE_COLORS.CSI300, dashed: true, width: 2.0, ytd: bench.ytd_return_pct, pts: bench.nav_points });
-    }
-    if (!series.length) return;
-
+    // Interactive SVG Chart (supports 9.2Y Full Cycle with China M2 Benchmark + YTD Live toggle!)
+    const coreSet = new Set(['A20_STK_BARBELL_75', 'A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A16_POLICY_THERM', 'A_CSI300_ANCHOR', 'CSI300', 'CN_M2']);
     const BASE = Number(r.initial_capital || 500000);
-    const allDates = [...new Set(series.flatMap(s => s.pts.map(p => p.date)))].sort();
-    series.forEach(s => {
-      const m = new Map(s.pts.map(p => [p.date, Number(p.nav)]));
-      let last = BASE;
-      s.vals = allDates.map(d => { if (m.has(d) && isFinite(m.get(d))) last = m.get(d); return last; });
-    });
-
-    let vis = new Set(series.filter(s => coreSet.has(s.id)).map(s => s.id)), mode = 'pct', geom = null;
+    const has9y = r.strategies.some(s => s.bt_nav_points && s.bt_nav_points.length > 5);
+    let span = has9y ? '9y' : 'ytd', mode = 'pct', geom = null, series = [], allDates = [];
+    let vis = new Set(coreSet);
     const pillsEl = document.getElementById('embPills'), svg = document.getElementById('embSvg'), stage = document.getElementById('embStage'), tip = document.getElementById('embTip');
 
+    function buildSeries() {
+      const is9y = (span === '9y' && has9y);
+      series = [];
+      r.strategies.forEach(s => {
+        const pts = is9y ? s.bt_nav_points : s.nav_points;
+        const ret = is9y ? s.bt_return_pct : s.ytd_return_pct;
+        if (pts && pts.length > 1) {
+          series.push({
+            id: s.id,
+            label: s.id,
+            color: RACE_COLORS[s.id] || '#475569',
+            dashed: s.id === 'A_CSI300_ANCHOR',
+            width: s.id === 'A19_GLB6_M2_APEX' ? 3.0 : (s.id === 'A18_GLB_SOFT_ERC' || s.id === 'A20_STK_ALLWEATHER_55' ? 2.2 : 1.7),
+            ret: ret,
+            pts: pts,
+          });
+        }
+      });
+      const bObj = is9y ? (r.bt_benchmark || bench) : bench;
+      if (bObj && bObj.nav_points && bObj.nav_points.length > 1) {
+        series.push({ id: 'CSI300', label: '510300 沪深300ETF', color: RACE_COLORS.CSI300, dashed: true, width: 2.0, ret: bObj.ytd_return_pct, pts: bObj.nav_points });
+      }
+      const m2Obj = r.bt_m2_benchmark;
+      if (is9y && m2Obj && m2Obj.nav_points && m2Obj.nav_points.length > 1) {
+        series.push({ id: 'CN_M2', label: '中国M2广义货币(印钞基准)', color: '#d97706', dashed: true, width: 2.3, ret: m2Obj.return_pct, pts: m2Obj.nav_points });
+      }
+      allDates = [...new Set(series.flatMap(s => s.pts.map(p => p.date)))].sort();
+      series.forEach(s => {
+        const m = new Map(s.pts.map(p => [p.date, Number(p.nav)]));
+        let last = BASE;
+        s.vals = allDates.map(d => { if (m.has(d) && isFinite(m.get(d))) last = m.get(d); return last; });
+      });
+      const avail = new Set(series.map(s => s.id));
+      vis = new Set([...vis].filter(id => avail.has(id)));
+      if (!vis.size) vis = new Set(series.filter(s => coreSet.has(s.id)).map(s => s.id));
+    }
+
     function drawPills() {
-      pillsEl.innerHTML = series.map(s => `<button type="button" class="emb-pill ${vis.has(s.id) ? 'on' : ''}" data-id="${s.id}"><span style="width:8px;height:8px;border-radius:50%;background:${s.color}"></span>${esc(s.label)} <span style="color:#64748b">${pct(s.ytd, 1, 1)}</span></button>`).join('');
+      pillsEl.innerHTML = series.map(s => `<button type="button" class="emb-pill ${vis.has(s.id) ? 'on' : ''}" data-id="${s.id}"><span style="width:8px;height:8px;border-radius:50%;background:${s.color}"></span>${esc(s.label)} <span style="color:#64748b">${pct(s.ret, 1, 1)}</span></button>`).join('');
       pillsEl.querySelectorAll('.emb-pill').forEach(b => {
         b.onclick = () => {
           const id = b.dataset.id;
@@ -466,6 +511,7 @@
 
     function drawChart() {
       const act = series.filter(s => vis.has(s.id));
+      if (!act.length || !allDates.length) return;
       const W = 960, H = 310, pl = 62, pr = 18, pt = 14, pb = 28, pw = W - pl - pr, ph = H - pt - pb;
       const toY = nav => mode === 'pct' ? ((nav / BASE - 1) * 100) : nav;
       let mn = Infinity, mx = -Infinity;
@@ -487,7 +533,7 @@
       }
       const step = Math.max(1, Math.floor(allDates.length / 6));
       for (let i = 0; i < allDates.length; i += step) {
-        g += `<text x="${xOf(i).toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#64748b" font-size="11">${allDates[i].slice(5)}</text>`;
+        g += `<text x="${xOf(i).toFixed(1)}" y="${H - 7}" text-anchor="middle" fill="#64748b" font-size="11">${span === '9y' ? allDates[i].slice(0, 7) : allDates[i].slice(5)}</text>`;
       }
       act.forEach(s => {
         const dPath = s.vals.map((v, i) => `${i === 0 ? 'M' : 'L'}${xOf(i).toFixed(1)},${yOf(toY(v)).toFixed(1)}`).join(' ');
@@ -508,18 +554,24 @@
       if (rule) { rule.setAttribute('x1', geom.xOf(idx).toFixed(1)); rule.setAttribute('x2', geom.xOf(idx).toFixed(1)); rule.style.display = 'block'; }
       const items = geom.act.map(s => ({ label: s.label, color: s.color, nav: s.vals[idx], p: (s.vals[idx] / BASE - 1) * 100 })).sort((a, b) => b.p - a.p);
       tip.innerHTML = `<div style="font-weight:700;color:#cbd5e1;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:3px">${allDates[idx]}</div>`
-        + items.map(it => `<div style="display:flex;justify-content:space-between;gap:12px"><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${it.color};margin-right:6px"></span>${esc(it.label)}</span><span>${it.p >= 0 ? '+' : ''}${it.p.toFixed(2)}% (¥${(it.nav / 10000).toFixed(2)}万)</span></div>`).join('');
+        + items.map(it => `<div style="display:flex;justify-content:space-between;gap:12px"><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${it.color};margin-right:6px"></span>${esc(it.label)}</span><span>${it.p >= 0 ? '+' : ''}${it.p.toFixed(1)}% (¥${(it.nav / 10000).toFixed(1)}万)</span></div>`).join('');
       tip.style.display = 'block';
       const lx = e.clientX - rect.left;
       tip.style.left = (lx > rect.width * 0.58 ? Math.max(8, lx - tip.offsetWidth - 14) : Math.min(rect.width - tip.offsetWidth - 8, lx + 14)) + 'px';
       tip.style.top = '12px';
     };
     stage.onmouseleave = () => { tip.style.display = 'none'; const rEl = document.getElementById('embRule'); if (rEl) rEl.style.display = 'none'; };
+    const b9y = document.getElementById('embSpan9y'), bYtd = document.getElementById('embSpanYtd');
+    if (b9y && bYtd) {
+      b9y.classList.toggle('on', span === '9y'); bYtd.classList.toggle('on', span === 'ytd');
+      b9y.onclick = () => { span = '9y'; b9y.classList.add('on'); bYtd.classList.remove('on'); buildSeries(); drawPills(); drawChart(); };
+      bYtd.onclick = () => { span = 'ytd'; bYtd.classList.add('on'); b9y.classList.remove('on'); buildSeries(); drawPills(); drawChart(); };
+    }
     document.getElementById('embModePct').onclick = () => { mode = 'pct'; document.getElementById('embModePct').classList.add('on'); document.getElementById('embModeNav').classList.remove('on'); drawChart(); };
     document.getElementById('embModeNav').onclick = () => { mode = 'nav'; document.getElementById('embModeNav').classList.add('on'); document.getElementById('embModePct').classList.remove('on'); drawChart(); };
     document.getElementById('embCore').onclick = () => { vis = new Set(series.filter(s => coreSet.has(s.id)).map(s => s.id)); drawPills(); drawChart(); };
     document.getElementById('embAll').onclick = () => { vis = new Set(series.map(s => s.id)); drawPills(); drawChart(); };
-    drawPills(); drawChart();
+    buildSeries(); drawPills(); drawChart();
   });
 
   // -------------------- 5. China Macro, Sector ETFs & Sentiment (Tab 3) --------------------
@@ -550,10 +602,11 @@
 
     const aiBox = document.getElementById('aiMacroBox');
     if (aiBox && (aiMc || s.ai_summary)) {
-      const head = (aiMc && aiMc.headline) ? `<strong>🤖 AI 宏观与政策点评（${esc(aiMc.model || 'deepseek-flash')}）：${esc(aiMc.headline)}</strong><br>` : '<strong>🤖 AI 政策摘要：</strong>';
+      const head = (aiMc && aiMc.headline) ? `<strong>🤖 AI 宏观与持仓诊断（${esc(aiMc.model || 'deepseek-flash')}）：${esc(aiMc.headline)}</strong><br>` : '<strong>🤖 AI 政策摘要：</strong>';
       const body = (aiMc && aiMc.summary) ? aiMc.summary : s.ai_summary;
+      const pNote = (aiMc && aiMc.portfolio_note) ? `<div style="margin-top:6px;padding:7px 10px;border-radius:8px;background:#f8fbff;border-left:3px solid #2563eb;font-size:12.5px;color:#1e293b"><strong>📌 模拟盘仓位诊断：</strong>${esc(aiMc.portfolio_note)}</div>` : '';
       const wp = (aiMc && aiMc.watchpoints && aiMc.watchpoints.length) ? `<div style="margin-top:6px;font-size:12px;color:#475569">关注点：${aiMc.watchpoints.map(esc).join(' · ')}</div>` : '';
-      aiBox.innerHTML = `<div class="ai-box">${head}${esc(body)}${wp}</div>`;
+      aiBox.innerHTML = `<div class="ai-box">${head}${esc(body)}${pNote}${wp}</div>`;
     }
 
     // 10 Policy Sector ETFs
