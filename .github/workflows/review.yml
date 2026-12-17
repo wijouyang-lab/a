@@ -52,7 +52,7 @@ jobs:
           DEEPSEEK_MODEL: deepseek-flash
         run: python dashboard/fetch_policy_news.py || true
 
-      - name: 执行 T+1 开盘成交、盘后估值、信号扫描与 12 策略赛马
+      - name: 执行 T+1 开盘成交、盘后估值、信号扫描与 25 策略赛马
         run: |
           python a_paper_ledger.py --mode execute
           python a_paper_ledger.py --mode mark
@@ -106,7 +106,7 @@ jobs:
             exit 0
           fi
 
-          git commit -m "chore(cn-review): A股盘后成交对账与12策略赛马 $(date -u +%Y-%m-%d)"
+          git commit -m "chore(cn-review): A股盘后成交对账与25策略赛马 $(date -u +%Y-%m-%d)"
           if [ -n "$(git status --porcelain)" ]; then
             git stash push --keep-index -u -m "cn-review-leftovers" || true
           fi

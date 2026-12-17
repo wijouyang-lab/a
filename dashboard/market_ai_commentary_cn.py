@@ -78,12 +78,23 @@ def main() -> int:
     strat = json.loads(STRAT_FILE.read_text(encoding="utf-8")) if STRAT_FILE.exists() else {}
 
     if not ds.resolve_deepseek_config():
-        if not OUT_FILE.exists():
+        cur_sid = ((strat.get("strategy") or {}).get("id")) or "A20_STK_ALLWEATHER_55"
+        need_refresh = not OUT_FILE.exists()
+        if not need_refresh:
+            try:
+                old = json.loads(OUT_FILE.read_text(encoding="utf-8"))
+                old_mod = str(old.get("model") or "")
+                old_note = str(old.get("portfolio_note") or "") + str(old.get("headline") or "")
+                if "quant-rule-brief" in old_mod or (cur_sid not in old_note):
+                    need_refresh = True
+            except Exception:
+                need_refresh = True
+        if need_refresh:
             brief = _build_rule_brief(macro, policy, strat)
             OUT_FILE.write_text(json.dumps(brief, indent=2, ensure_ascii=False), encoding="utf-8")
-            print(f"[OK] Wrote fallback quant rule brief -> {OUT_FILE.name}")
+            print(f"[OK] Wrote refreshed quant rule brief ({cur_sid}) -> {OUT_FILE.name}")
         else:
-            print("[INFO] DeepSeek credentials unset; preserving existing commentary.")
+            print("[INFO] DeepSeek credentials unset; preserving existing DeepSeek commentary.")
         return 0
 
     lines = []
