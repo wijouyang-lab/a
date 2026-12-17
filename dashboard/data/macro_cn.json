@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-17T14:30:48+08:00",
+  "generated_at": "2026-12-17T14:45:34+08:00",
   "asof_date": "2026-12-16",
   "pulse": [
     {
@@ -14,40 +14,40 @@
     {
       "ticker": "510500.SH",
       "label": "中证500ETF",
-      "value": 6.586,
-      "change_pct": -0.42,
+      "value": 6.573,
+      "change_pct": -0.62,
       "ret_20d_pct": 4.83,
       "date": "2026-12-17"
     },
     {
       "ticker": "159915.SZ",
       "label": "创业板ETF",
-      "value": 2.384,
-      "change_pct": 0.25,
+      "value": 2.383,
+      "change_pct": 0.21,
       "ret_20d_pct": 2.15,
       "date": "2026-12-17"
     },
     {
       "ticker": "513180.SH",
       "label": "恒生科技ETF",
-      "value": 0.444,
-      "change_pct": 0.0,
+      "value": 0.445,
+      "change_pct": 0.23,
       "ret_20d_pct": -4.93,
       "date": "2026-12-17"
     },
     {
       "ticker": "511260.SH",
       "label": "十年国债ETF",
-      "value": 137.093,
-      "change_pct": 0.04,
+      "value": 137.139,
+      "change_pct": 0.07,
       "ret_20d_pct": 0.82,
       "date": "2026-12-17"
     },
     {
       "ticker": "518880.SH",
       "label": "黄金ETF",
-      "value": 7.553,
-      "change_pct": 0.09,
+      "value": 7.556,
+      "change_pct": 0.13,
       "ret_20d_pct": -2.09,
       "date": "2026-12-17"
     }
@@ -81,40 +81,40 @@
       "ticker": "512010.SH",
       "name": "医药ETF",
       "theme": "医药创新",
-      "close": 0.38,
-      "change_pct": -1.55,
+      "close": 0.381,
+      "change_pct": -1.3,
       "ret_20d_pct": 1.85
     },
     {
       "ticker": "512880.SH",
       "name": "证券ETF",
       "theme": "资本市场金融",
-      "close": 0.958,
-      "change_pct": -0.42,
+      "close": 0.957,
+      "change_pct": -0.52,
       "ret_20d_pct": -2.04
     },
     {
       "ticker": "512800.SH",
       "name": "银行ETF",
       "theme": "高股息中特估",
-      "close": 0.888,
-      "change_pct": -0.45,
+      "close": 0.89,
+      "change_pct": -0.22,
       "ret_20d_pct": -2.41
     },
     {
       "ticker": "159928.SZ",
       "name": "消费ETF",
       "theme": "扩内需消费",
-      "close": 0.724,
-      "change_pct": -0.82,
+      "close": 0.723,
+      "change_pct": -0.96,
       "ret_20d_pct": 3.25
     },
     {
       "ticker": "516160.SH",
       "name": "新能源ETF",
       "theme": "新能源双碳",
-      "close": 1.843,
-      "change_pct": -0.65,
+      "close": 1.842,
+      "change_pct": -0.7,
       "ret_20d_pct": -2.88
     },
     {
@@ -788,5 +788,5 @@
       "date": "2026-12-17"
     }
   ],
-  "intraday_updated_at": "2026-12-17T14:30:48+08:00"
+  "intraday_updated_at": "2026-12-17T14:45:34+08:00"
 }
