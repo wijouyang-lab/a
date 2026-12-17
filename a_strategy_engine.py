@@ -36,6 +36,7 @@ import pandas as pd
 
 import a17_rmt_hrp_engine as a17
 import a18_soft_allweather as a18
+import a19_beat_m2_engine as a19
 import a_universe as au
 
 SAFE = au.SAFE_CASH_ETF           # 511990.SH 华宝添益货币ETF
@@ -47,6 +48,27 @@ PRUNE_FLOOR = 0.015               # 1.5% min weight (ensures clean 100-share lot
 POLLET_WILSON_THRESH = 0.45       # systemic lockstep correlation crisis threshold
 
 STRATEGY_CATALOG: List[Dict[str, str]] = [
+    {
+        "id": "A19_GLB6_M2_APEX",
+        "name": "A19_GLB6_M2_APEX (Round5 跑赢M2旗舰 · 年化11.6% · 夏普1.26)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 5 Beat-M2 Flagship (跑赢M2+2.5%/年 · 6支柱非对称熊市盾 + CH-4非价量PIT + 能源硬科技卫星 + 10%久期国债底仓 · 80bps压力夏普1.22)",
+        "architecture": "Tobin Core-Shield 6-Pillar RMT-ERC + CH-4 PIT + Hard-Inf Satellite + Asymmetric Bear Shield (Bimonthly)",
+    },
+    {
+        "id": "A19_GLB5_ETF_M2",
+        "name": "A19_GLB5_ETF_M2 (Round5 纯ETF跑赢M2 · 年化11.8% · 零幸存者)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 5 Pure-ETF Beat-M2 Champion (100% 场内ETF零幸存者偏差 · 9.2年+180% 跑赢M2+2.8%/年 · 夏普1.20 前后半完全均衡 · 换手1.0x)",
+        "architecture": "100% Pure RMB ETFs (5-Pillar + Hard-Inf Top-1) + Asymmetric Bear Shield + 15% Duration Bond Ballast",
+    },
+    {
+        "id": "A19_GLB6_TURBO_M2",
+        "name": "A19_GLB6_TURBO_M2 (Round5 高复利冲刺 · 年化12.6% · 9.2年3倍)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 5 Max-Compounding Beat-M2 Turbo (9.2年+198% 跑赢M2+3.5%/年 · 0%常态国债拖累 + 非对称熊市自动切长债 · 净夏普1.20)",
+        "architecture": "0% Permanent Bond Drag + 6-Pillar RMT-ERC + Asymmetric Bear-Only Duration Shield (Bimonthly)",
+    },
     {
         "id": "A18_GLB_SOFT_ERC",
         "name": "A18_GLB_SOFT_ERC (Round4 双月软缩放全天候 · 夏普1.39)",
@@ -765,8 +787,16 @@ def compute_a_targets(
     cta_w = sleeve_cta_cn(etf_close, bond_stress=bond_stress, minvar=True, include_qdii=(mode == "A16_GLOBAL_QDII"))
 
     # --- Strategy-specific routing ---
-    if mode in a17.A17_MODES or mode in a18.A18_MODES:
-        if mode in a18.A18_MODES:
+    if mode in a17.A17_MODES or mode in a18.A18_MODES or mode in a19.A19_MODES:
+        if mode in a19.A19_MODES:
+            final_w, regime, macro_st = a19.compute_a19_targets(
+                close_stk, amount_stk, etf_close, theme_map, mode=mode,
+                root=Path(__file__).resolve().parent,
+                solve_mv_fn=solve_long_only_mv,
+                enforce_fn=_enforce_caps_and_prune,
+                policy_signal=policy_signal,
+            )
+        elif mode in a18.A18_MODES:
             final_w, regime, macro_st = a18.compute_a18_targets(
                 close_stk, amount_stk, etf_close, theme_map, mode=mode,
                 root=Path(__file__).resolve().parent,
