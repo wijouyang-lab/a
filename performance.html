@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>A股绩效归因与风控透视 · A19_GLB6_M2_APEX</title>
+  <title>A股绩效归因与风控透视 · A20_STK_ALLWEATHER_55</title>
   <style>
     *{box-sizing:border-box}
     html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;color:#0f172a;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -59,7 +59,7 @@
   <section class="card">
     <div class="card-h">
       <h2>🌊 水下回撤对比曲线（Underwater Drawdown）</h2>
-      <span class="muted small"><span style="color:#dc2626;font-weight:700">● A19_GLB6_M2_APEX</span> · <span style="color:#047857;font-weight:700">● A18_GLB_SOFT_ERC</span> · <span style="color:#64748b;font-weight:700">● 沪深300ETF</span></span>
+      <span class="muted small"><span style="color:#4f46e5;font-weight:700">● A20_STK_ALLWEATHER_55</span> · <span style="color:#dc2626;font-weight:700">● A19_GLB6_M2_APEX</span> · <span style="color:#64748b;font-weight:700">● 沪深300ETF</span></span>
     </div>
     <div class="chart-pad" id="underwaterWrap"><div class="muted">加载中…</div></div>
   </section>
@@ -67,7 +67,7 @@
   <section class="card">
     <div class="card-h">
       <h2>🔥 五大历史极端危机压力测试（9.2 年实测 · 含税费滑点）</h2>
-      <span class="muted small">同台检验 A19 主策略 / A18 最高夏普 / A20 高仓位个股 vs 沪深300 在历次股灾中的真实抗跌表现</span>
+      <span class="muted small">同台检验 A20 主策略(50%+真A股) / A19 跑赢M2 / A18 最高夏普 vs 沪深300 在历次股灾中的真实抗跌表现</span>
     </div>
     <div class="table-wrap" id="crisisStressWrap"><div style="padding:14px" class="muted">加载中…</div></div>
   </section>
@@ -120,18 +120,18 @@
     const a19 = byId.A19_GLB6_M2_APEX || {}, a18 = byId.A18_GLB_SOFT_ERC || {}, a20 = byId.A20_STK_ALLWEATHER_55 || {}, b = byId.CSI300 || {};
     const col = v => Number(v||0) >= 0 ? '#dc2626' : '#16a34a';
     document.getElementById('attrKpis').innerHTML = [
-      {lbl:'A19_GLB6_M2_APEX 年内收益 (活跃主策略)', val:pct(a19.ytd_return_pct), sub:`夏普 ${Number(a19.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a19.ytd_mdd_pct)} · 胜月 ${a19.win_months||'—'}`, col:col(a19.ytd_return_pct)},
+      {lbl:'A20_STK_ALLWEATHER_55 年内收益 (活跃主策略)', val:pct(a20.ytd_return_pct), sub:`夏普 ${Number(a20.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a20.ytd_mdd_pct)} · 胜月 ${a20.win_months||'—'}`, col:col(a20.ytd_return_pct)},
+      {lbl:'A19_GLB6_M2_APEX 年内收益 (Round5跑赢M2观察)', val:pct(a19.ytd_return_pct), sub:`夏普 ${Number(a19.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a19.ytd_mdd_pct)} · 胜月 ${a19.win_months||'—'}`, col:col(a19.ytd_return_pct)},
       {lbl:'A18_GLB_SOFT_ERC 年内收益 (纯ETF最高夏普观察)', val:pct(a18.ytd_return_pct), sub:`夏普 ${Number(a18.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a18.ytd_mdd_pct)} · 胜月 ${a18.win_months||'—'}`, col:col(a18.ytd_return_pct)},
-      {lbl:'A20_STK_ALLWEATHER_55 年内收益 (高个股观察)', val:pct(a20.ytd_return_pct), sub:`夏普 ${Number(a20.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a20.ytd_mdd_pct)} · 胜月 ${a20.win_months||'—'}`, col:col(a20.ytd_return_pct)},
       {lbl:'沪深300ETF 基准年内收益', val:pct(b.ytd_return_pct), sub:`最大回撤 ${pct(b.ytd_mdd_pct)} · 胜月 ${b.win_months||'—'}`, col:'#475569'},
     ].map(k => `<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
 
     const months = d.months || [], mr = d.monthly_returns_pct || {};
     const hmCls = v => v===undefined||v===null?'hm-flat':(v>=3?'hm-hi':(v>0?'hm-pos':(v<=-3?'hm-lo':(v<0?'hm-neg':'hm-flat'))));
     const rowsOrder = [
-      ['A19_GLB6_M2_APEX','🏆 A19_GLB6_M2_APEX (活跃主策略 · 跑赢M2旗舰)'],
+      ['A20_STK_ALLWEATHER_55','🏆 A20_STK_ALLWEATHER_55 (活跃主策略 · 50%+真实A股)'],
+      ['A19_GLB6_M2_APEX','🚀 A19_GLB6_M2_APEX (观察池 · Round5跑赢M2旗舰)'],
       ['A18_GLB_SOFT_ERC','🛡️ A18_GLB_SOFT_ERC (观察池 · 纯ETF最高夏普)'],
-      ['A20_STK_ALLWEATHER_55','🎯 A20_STK_ALLWEATHER_55 (观察池 · 60%真实A股)'],
       ['A16_POLICY_THERM','⚡ A16_POLICY_THERM (观察池 · 政策温度计)'],
       ['CSI300','🇨🇳 510300 沪深300ETF']
     ];
@@ -147,8 +147,8 @@
     const uw = d.underwater_curves || {};
     const curves = [
       {pts:uw.CSI300||[], col:'#64748b', dash:true, w:2.0},
-      {pts:uw.A18_GLB_SOFT_ERC||[], col:'#047857', dash:false, w:2.0},
-      {pts:uw.A19_GLB6_M2_APEX||[], col:'#dc2626', dash:false, w:2.6},
+      {pts:uw.A19_GLB6_M2_APEX||[], col:'#dc2626', dash:false, w:2.0},
+      {pts:uw.A20_STK_ALLWEATHER_55||[], col:'#4f46e5', dash:false, w:2.6},
     ];
     const allD = [...new Set(curves.flatMap(c => c.pts.map(p => p.date)))].sort();
     if (allD.length > 1) {
@@ -173,8 +173,8 @@
     const crWrap = document.getElementById('crisisStressWrap');
     const crises = d.crisis_stress_tests || [];
     if (crWrap && crises.length) {
-      const cCols = ['A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A20_STK_BARBELL_75', 'A16_POLICY_THERM', 'CSI300'];
-      const cLbl = {A19_GLB6_M2_APEX:'🏆 A19 主策略', A18_GLB_SOFT_ERC:'🛡️ A18 纯ETF', A20_STK_BARBELL_75:'🎯 A20 高个股', A16_POLICY_THERM:'⚡ A16 政策', CSI300:'🇨🇳 沪深300'};
+      const cCols = ['A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A16_POLICY_THERM', 'CSI300'];
+      const cLbl = {A20_STK_ALLWEATHER_55:'🏆 A20 主策略', A19_GLB6_M2_APEX:'🚀 A19 跑赢M2', A18_GLB_SOFT_ERC:'🛡️ A18 纯ETF', A16_POLICY_THERM:'⚡ A16 政策', CSI300:'🇨🇳 沪深300'};
       crWrap.innerHTML = '<table><thead><tr><th>历史极端危机事件</th><th>区间</th>' + cCols.map(k => `<th style="text-align:right">${cLbl[k]}</th>`).join('') + '</tr></thead><tbody>'
         + crises.map(c => '<tr><td><strong>' + esc(c.crisis) + '</strong></td><td class="muted">' + esc(c.window) + '</td>' + cCols.map(k => {
           const v = (c.returns_pct || {})[k];
@@ -190,7 +190,7 @@
     const tsRows = d.risk_tearsheet || [];
     if (tsWrap && tsRows.length) {
       tsWrap.innerHTML = '<table><thead><tr><th>策略</th><th style="text-align:right">年化 CAGR</th><th style="text-align:right">净夏普</th><th style="text-align:right">最大回撤</th><th style="text-align:right">月胜率</th><th style="text-align:right">盈亏比 PF</th><th style="text-align:right">月度 VaR95</th><th style="text-align:right">月度 CVaR95</th><th style="text-align:right">尾部比 Tail</th><th style="text-align:right">最佳/最差月</th><th style="text-align:right">最长水下</th></tr></thead><tbody>'
-        + tsRows.map(r => `<tr class="${r.id==='A19_GLB6_M2_APEX'?'row-hl':''}"><td><strong>${esc(r.id==='CSI300'?'510300 沪深300':r.id)}</strong></td><td style="text-align:right;font-weight:700;color:${Number(r.cagr_pct||0)>=9.05?'#dc2626':'#334155'}">${r.cagr_pct!==null&&r.cagr_pct!==undefined?pct(r.cagr_pct):'—'}</td><td style="text-align:right;font-weight:700">${r.sharpe!==null&&r.sharpe!==undefined?Number(r.sharpe).toFixed(3):'—'}</td><td style="text-align:right">${pct(r.mdd_pct)}</td><td style="text-align:right">${Number(r.win_month_pct||0).toFixed(1)}%</td><td style="text-align:right;font-weight:700">${Number(r.profit_factor||0).toFixed(2)}</td><td style="text-align:right">${pct(r.monthly_var95_pct)}</td><td style="text-align:right">${pct(r.monthly_cvar95_pct)}</td><td style="text-align:right;font-weight:700">${Number(r.tail_ratio||0).toFixed(2)}</td><td style="text-align:right">${pct(r.best_month_pct)} / ${pct(r.worst_month_pct)}</td><td style="text-align:right">${r.max_underwater_months||0} 个月</td></tr>`).join('')
+        + tsRows.map(r => `<tr class="${r.id==='A20_STK_ALLWEATHER_55'?'row-hl':''}"><td><strong>${esc(r.id==='CSI300'?'510300 沪深300':r.id)}</strong></td><td style="text-align:right;font-weight:700;color:${Number(r.cagr_pct||0)>=9.05?'#dc2626':'#334155'}">${r.cagr_pct!==null&&r.cagr_pct!==undefined?pct(r.cagr_pct):'—'}</td><td style="text-align:right;font-weight:700">${r.sharpe!==null&&r.sharpe!==undefined?Number(r.sharpe).toFixed(3):'—'}</td><td style="text-align:right">${pct(r.mdd_pct)}</td><td style="text-align:right">${Number(r.win_month_pct||0).toFixed(1)}%</td><td style="text-align:right;font-weight:700">${Number(r.profit_factor||0).toFixed(2)}</td><td style="text-align:right">${pct(r.monthly_var95_pct)}</td><td style="text-align:right">${pct(r.monthly_cvar95_pct)}</td><td style="text-align:right;font-weight:700">${Number(r.tail_ratio||0).toFixed(2)}</td><td style="text-align:right">${pct(r.best_month_pct)} / ${pct(r.worst_month_pct)}</td><td style="text-align:right">${r.max_underwater_months||0} 个月</td></tr>`).join('')
         + '</tbody></table>';
     } else if (tsWrap) {
       tsWrap.innerHTML = '<div style="padding:14px" class="muted">暂无风险透视数据。</div>';

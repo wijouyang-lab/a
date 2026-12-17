@@ -179,7 +179,7 @@ def test_end_to_end_causal_t1_ledger_and_race(tmp_path):
     assert len(at_out["positions_risk"]) > 0
 
     wd_out = wd.build_weekly_digest(tmp_path)
-    assert "A19_GLB6_M2_APEX" in wd_out["headline_zh"]
+    assert "A20_STK_ALLWEATHER_55" in wd_out["headline_zh"]
 
 
 def test_deepseek_client_lock():
@@ -219,6 +219,23 @@ def test_qdii_premium_guardrail():
     assert len(notes2) == 1
 
 
+def test_lot_affordability_filter():
+    # On ¥500k account, ¥1,450/share stock requires ¥145,000 for 100 shares (> ¥39k target budget)
+    # -> dropped and weight redistributed to affordable stocks up to 10% cap each.
+    px = pd.DataFrame({
+        "600519.SH": [1450.0],
+        "601398.SH": [6.5],
+        "000651.SZ": [42.0],
+        "511090.SH": [124.0],
+    }, index=["2026-12-16"])
+    tgt = {"600519.SH": 0.08, "601398.SH": 0.06, "000651.SZ": 0.06, "511090.SH": 0.25}
+    meta = {"600519.SH": {"name": "贵州茅台"}, "601398.SH": {"name": "工商银行"}, "000651.SZ": {"name": "格力电器"}}
+    w_out, notes = ledger.apply_lot_affordability_filter(tgt, px, 500000.0, {}, meta, max_single_stock=0.10)
+    assert "600519.SH" not in w_out
+    assert abs(w_out["601398.SH"] - 0.10) < 1e-4 and abs(w_out["000651.SZ"] - 0.10) < 1e-4
+    assert len(notes) == 1 and "贵州茅台" in notes[0]
+
+
 if __name__ == "__main__":
     import tempfile
     test_calendar_and_month_end()
@@ -226,6 +243,7 @@ if __name__ == "__main__":
     test_policy_scoring_and_aggregation()
     test_deepseek_client_lock()
     test_qdii_premium_guardrail()
+    test_lot_affordability_filter()
     test_all_12_strategies_respect_hard_caps()
     with tempfile.TemporaryDirectory() as td:
         test_end_to_end_causal_t1_ledger_and_race(Path(td))

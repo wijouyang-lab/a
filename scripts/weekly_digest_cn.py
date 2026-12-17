@@ -25,7 +25,7 @@ def build_weekly_digest(root: Path = ROOT, out_path: Optional[Path] = None) -> d
 
     by_id = {s["id"]: s for s in race.get("strategies", []) if isinstance(s, dict) and s.get("id")}
     bench = race.get("benchmark") or {}
-    active_id = str((dash.get("strategy") or {}).get("id") or "A19_GLB6_M2_APEX")
+    active_id = str((dash.get("strategy") or {}).get("id") or "A20_STK_ALLWEATHER_55")
     active_s = by_id.get(active_id) or {}
     pure_s = by_id.get("A16_THERM_CN") or {}
     etf_s = by_id.get("A_POLICY_ETF") or {}

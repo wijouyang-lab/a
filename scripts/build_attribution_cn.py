@@ -165,12 +165,13 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> dic
     except Exception:
         asof_d = date.today()
 
-    tracked = ["A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC", "A20_STK_ALLWEATHER_55", "A16_POLICY_THERM"]
+    tracked = ["A20_STK_ALLWEATHER_55", "A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC", "A16_POLICY_THERM"]
     monthly_series = {sid: _monthly_returns((by_id.get(sid) or {}).get("nav_points") or []) for sid in tracked}
     monthly_series["CSI300"] = _monthly_returns(bench.get("nav_points") or [])
     all_months = sorted({ym for mp in monthly_series.values() for ym in mp.keys()})
 
     underwater = {
+        "A20_STK_ALLWEATHER_55": _underwater((by_id.get("A20_STK_ALLWEATHER_55") or {}).get("nav_points") or []),
         "A19_GLB6_M2_APEX": _underwater((by_id.get("A19_GLB6_M2_APEX") or {}).get("nav_points") or []),
         "A18_GLB_SOFT_ERC": _underwater((by_id.get("A18_GLB_SOFT_ERC") or {}).get("nav_points") or []),
         "A16_POLICY_THERM": _underwater((by_id.get("A16_POLICY_THERM") or {}).get("nav_points") or []),
@@ -238,7 +239,7 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> dic
     reg = json.loads(reg_p.read_text(encoding="utf-8")) if reg_p.exists() else {}
     reg_by_id = {x["id"]: x for x in (reg.get("strategy_archive") or []) if isinstance(x, dict) and x.get("id")}
     bt_bench_pts = (race.get("bt_benchmark") or {}).get("nav_points") or []
-    stress_ids = ["A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC", "A20_STK_BARBELL_75", "A16_POLICY_THERM"]
+    stress_ids = ["A20_STK_ALLWEATHER_55", "A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC", "A16_POLICY_THERM"]
     bt_map: Dict[str, List[dict]] = {
         sid: (by_id.get(sid) or {}).get("bt_nav_points") or [] for sid in stress_ids
     }

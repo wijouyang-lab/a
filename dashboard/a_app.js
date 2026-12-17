@@ -122,7 +122,7 @@
     const s = d.strategy || {}, p = d.portfolio || {}, sig = d.signals || {}, rt = d.runtime || {};
     const eq = Number(p.equity || 500000);
 
-    txt('momStrategyName', s.id || 'A19_GLB6_M2_APEX');
+    txt('momStrategyName', s.id || 'A20_STK_ALLWEATHER_55');
     if (s.architecture) txt('momStrategyDesc', `${s.architecture} · ${p.portfolio_id || 'CN-500000-001'}（1.0x 零杠杆）`);
     txt('updatedTag', '数据更新：' + (sig.asof_date || (rt.generated_at || '').slice(0, 10) || '—'));
 
@@ -285,13 +285,13 @@
         + `<div style="font-size:11px;color:#64748b;margin-top:2px">${sub}</div></div>`;
       const pillarBucket = (x) => {
         const tk = String(x.ticker || '').toUpperCase();
-        if (!x.is_etf) return ['CH-4 精选A股个股', '#dc2626'];
+        if (!x.is_etf) return ['A股精选龙头个股', '#dc2626'];
         if (['511090.SH', '511260.SH', '511010.SH', '511990.SH'].includes(tk)) return ['久期中国国债盾', '#0284c7'];
-        if (['513100.SH', '513500.SH', '513030.SH', '513520.SH'].includes(tk)) return ['全球场内QDII', '#7c3aed'];
+        if (['513100.SH', '513110.SH', '513300.SH', '159941.SZ', '513500.SH', '513650.SH', '159655.SZ', '513030.SH', '513520.SH'].includes(tk)) return ['全球场内QDII', '#7c3aed'];
         if (['512890.SH', '515080.SH', '510880.SH'].includes(tk)) return ['A股红利低波', '#059669'];
         if (['518880.SH'].includes(tk)) return ['黄金货币对冲', '#d97706'];
         if (['159985.SZ', '159980.SZ', '159981.SZ'].includes(tk)) return ['抗通胀商品', '#ea580c'];
-        return ['硬通胀趋势卫星', '#0e7490'];
+        return ['行业/主题卫星', '#0e7490'];
       };
       const pMap = new Map();
       posList.forEach(x => {
@@ -305,13 +305,13 @@
       const pArr = [...pMap.values()].sort((a, b) => b.pct - a.pct);
       const pillarHtml = pArr.length ? (
         `<div style="margin:8px 0 9px;padding:9px 11px;border-radius:10px;background:#fff;border:1px solid #e2e8f0">`
-        + `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11.5px"><strong style="color:#0f172a">🏛️ 六大正交支柱实时配比（A19 核-盾结构）</strong><span style="color:#64748b">实盘盯市占比</span></div>`
+        + `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11.5px"><strong style="color:#0f172a">🏛️ 组合正交支柱实时配比（${esc(s.id || 'A20_STK_ALLWEATHER_55')}）</strong><span style="color:#64748b">实盘盯市占比</span></div>`
         + `<div style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:#f1f5f9;margin-bottom:7px">${pArr.map(it => `<div style="width:${it.pct.toFixed(1)}%;background:${it.color}" title="${esc(it.name)} ${it.pct.toFixed(1)}%"></div>`).join('')}</div>`
         + `<div style="display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:#334155">${pArr.map(it => `<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${it.color};margin-right:4px"></i>${esc(it.name)} <strong>${it.pct.toFixed(1)}%</strong></span>`).join('')}</div></div>`
       ) : '';
       const premList = d.etf_premiums || [];
       const bestPicks = d.qdii_best_picks || [];
-      const qNotes = (sig.qdii_guardrail_notes || []);
+      const qNotes = [...(sig.qdii_guardrail_notes || []), ...(sig.lot_filter_notes || [])];
       const highPrems = premList.filter(x => x.alert_level === 'red' || x.alert_level === 'warn');
       const bestHtml = bestPicks.length ? (
         `<div style="margin-top:7px;padding-top:6px;border-top:1px dashed #e2e8f0;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:#334155">`
@@ -344,7 +344,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
           <div>
             <strong style="font-size:14px;color:#0f172a">🏦 A股高保真模拟盘实况 · ${esc(p.portfolio_id || 'CN-500000-001')}</strong>
-            <span style="font-size:11.5px;color:#475569;margin-left:6px">策略 ${esc(s.id || 'A19_GLB6_M2_APEX')} · 1.0x 零杠杆 · 100股整数手</span>
+            <span style="font-size:11.5px;color:#475569;margin-left:6px">策略 ${esc(s.id || 'A20_STK_ALLWEATHER_55')} · 1.0x 零杠杆 · 100股整数手</span>
           </div>
           ${livePill}
         </div>
@@ -465,7 +465,7 @@
     // Populate Tab 1 preview chips
     const prevEl = document.getElementById('labLivePreview');
     if (prevEl) {
-      const picks = ['A20_STK_BARBELL_75', 'A20_STK_DIV_PURE98', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC'];
+      const picks = ['A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A17_DOM_HRP_PIT'];
       const byId = Object.fromEntries(r.strategies.map(s => [s.id, s]));
       const chips = picks.map(id => byId[id]).filter(Boolean).map((s, i) =>
         `<div class="lab-chip ${i === 0 ? 'win' : ''}">${esc(s.id)}<strong class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</strong> <span style="color:#64748b">(夏普 ${Number(s.ytd_sharpe || 0).toFixed(2)})</span></div>`
@@ -477,12 +477,13 @@
     // Table
     const rowsEl = document.getElementById('embRaceRows');
     if (rowsEl) {
+      const actRaceId = r.active_strategy_id || 'A20_STK_ALLWEATHER_55';
       rowsEl.innerHTML = r.strategies.map((s, idx) => {
         const top = (s.top_holdings || []).slice(0, 4).map(h => `${h.name || h.ticker} ${h.weight_pct}%`).join(', ');
-        const tag = s.id === 'A19_GLB6_M2_APEX' ? ' <span class="pill bull">活跃主策略</span>'
-          : (s.id === 'A16_POLICY_THERM' ? ' <span class="pill policy-b">政策观察池</span>'
+        const tag = s.id === actRaceId ? ' <span class="pill bull">活跃主策略</span>'
+          : (s.id === 'A19_GLB6_M2_APEX' ? ' <span class="pill policy-b">Round5观察池</span>'
           : (s.id === 'A_CSI300_ANCHOR' ? ' <span class="pill neutral">基准</span>' : ''));
-        return `<tr class="${s.id === 'A19_GLB6_M2_APEX' ? 'row-hl' : ''}"><td><strong>${idx === 0 ? '🏆 ' : ''}${esc(s.id)}</strong>${tag}</td><td style="color:#64748b;white-space:normal;min-width:190px">${esc(s.role || '')}</td><td><span class="pill ${/BULL|ON|ALL/i.test(s.regime) ? 'bull' : 'bear'}">${esc(s.regime || '')}</span></td><td style="text-align:right;font-weight:700" class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</td><td style="text-align:right;font-weight:700">${Number(s.ytd_sharpe || 0).toFixed(3)}</td><td style="text-align:right">${Number(s.ytd_mdd_pct || 0).toFixed(2)}%</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569;white-space:normal;min-width:200px">${esc(top || '—')}</td></tr>`;
+        return `<tr class="${s.id === actRaceId ? 'row-hl' : ''}"><td><strong>${idx === 0 ? '🏆 ' : ''}${esc(s.id)}</strong>${tag}</td><td style="color:#64748b;white-space:normal;min-width:190px">${esc(s.role || '')}</td><td><span class="pill ${/BULL|ON|ALL/i.test(s.regime) ? 'bull' : 'bear'}">${esc(s.regime || '')}</span></td><td style="text-align:right;font-weight:700" class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</td><td style="text-align:right;font-weight:700">${Number(s.ytd_sharpe || 0).toFixed(3)}</td><td style="text-align:right">${Number(s.ytd_mdd_pct || 0).toFixed(2)}%</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569;white-space:normal;min-width:200px">${esc(top || '—')}</td></tr>`;
       }).join('');
     }
 
@@ -506,7 +507,7 @@
             label: s.id,
             color: RACE_COLORS[s.id] || '#475569',
             dashed: s.id === 'A_CSI300_ANCHOR',
-            width: s.id === 'A19_GLB6_M2_APEX' ? 3.0 : (s.id === 'A18_GLB_SOFT_ERC' || s.id === 'A20_STK_ALLWEATHER_55' ? 2.2 : 1.7),
+            width: s.id === 'A20_STK_ALLWEATHER_55' ? 3.0 : (s.id === 'A19_GLB6_M2_APEX' || s.id === 'A18_GLB_SOFT_ERC' ? 2.2 : 1.7),
             ret: ret,
             pts: pts,
           });

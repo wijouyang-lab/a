@@ -1,23 +1,23 @@
 {
   "portfolio_id": "CN-500000-001",
-  "strategy_id": "A19_GLB6_M2_APEX",
+  "strategy_id": "A20_STK_ALLWEATHER_55",
   "currency": "CNY",
   "initial_capital": 500000.0,
-  "cash": 24405.11,
-  "equity": 498698.31,
+  "cash": 30797.26,
+  "equity": 498366.06,
   "realized_pnl": 0.0,
-  "return_pct": -0.26,
+  "return_pct": -0.33,
   "effective_date": "2026-12-17",
   "last_signal_date": "2026-12-16",
   "last_trade_date": "2026-12-17",
   "last_mark_date": "2026-12-17",
-  "last_update": "2026-12-17T13:01:42+08:00",
-  "regime": "A19_BEAR_SHIELD_ACTIVE",
+  "last_update": "2026-12-17T13:57:26+08:00",
+  "regime": "A20_STOCK_FORTRESS_TILT",
   "cooldowns": {},
   "last_signals": {
     "asof_date": "2026-12-16",
-    "mode": "A19_GLB6_M2_APEX",
-    "regime": "A19_BEAR_SHIELD_ACTIVE",
+    "mode": "A20_STK_ALLWEATHER_55",
+    "regime": "A20_STOCK_FORTRESS_TILT",
     "is_bull": false,
     "bond_stress": false,
     "corr_gate_active": false,
@@ -74,26 +74,39 @@
       "macro_equity_score": 0.49051552232496615,
       "bond_bull": true
     },
-    "stock_weight_pct": 3.2,
-    "etf_weight_pct": 94.0,
-    "cash_weight_pct": 2.8,
-    "max_single_stock_pct": 3.2,
-    "max_sector_pct": 3.2,
+    "stock_weight_pct": 47.5,
+    "etf_weight_pct": 50.5,
+    "cash_weight_pct": 2.0,
+    "max_single_stock_pct": 7.8,
+    "max_sector_pct": 13.7,
     "sector_weights_pct": {
-      "资本市场金融": 3.2
-    }
+      "其他行业": 13.7,
+      "高股息中特估": 13.7,
+      "资本市场金融": 8.1,
+      "扩内需消费": 7.8,
+      "顺周期资源": 4.2
+    },
+    "qdii_guardrail_notes": [
+      "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513100.SH +22.59%），原 513100.SH(11.9%) 暂泊 30年国债+黄金"
+    ],
+    "lot_filter_notes": [
+      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥38,900，原权重 7.8% 自动再分配至其余可买A股龙头"
+    ]
   },
   "last_target_weights": {
-    "513100.SH": 0.0906,
-    "513500.SH": 0.1002,
-    "518880.SH": 0.043,
-    "512890.SH": 0.0959,
-    "515080.SH": 0.0959,
-    "601628.SH": 0.032,
-    "159985.SZ": 0.0631,
-    "515220.SH": 0.0445,
-    "511090.SH": 0.2238,
-    "511260.SH": 0.1424,
-    "511010.SH": 0.0407
+    "000651.SZ": 0.08549773527931555,
+    "601600.SH": 0.050820332159033726,
+    "601688.SH": 0.05919073980875692,
+    "601288.SH": 0.060147357825868136,
+    "601628.SH": 0.0374276799194766,
+    "601398.SH": 0.07605113236034222,
+    "600887.SH": 0.04113457473578259,
+    "601919.SH": 0.037308102667337695,
+    "601939.SH": 0.027622345244086563,
+    "511090.SH": 0.2347,
+    "511260.SH": 0.1115,
+    "511010.SH": 0.0319,
+    "518880.SH": 0.1017,
+    "511990.SH": 0.025
   }
 }

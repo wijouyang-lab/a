@@ -1,8 +1,8 @@
 {
   "schema_version": "cn_attribution.v2",
-  "generated_at": "2026-12-17T13:36:25+08:00",
+  "generated_at": "2026-12-17T14:00:50+08:00",
   "asof_date": "2026-12-16",
-  "regime": "A19_BEAR_SHIELD_ACTIVE",
+  "regime": "A20_STOCK_FORTRESS_TILT",
   "months": [
     "2026-01",
     "2026-02",
@@ -18,6 +18,20 @@
     "2026-12"
   ],
   "monthly_returns_pct": {
+    "A20_STK_ALLWEATHER_55": {
+      "2026-01": 0.0,
+      "2026-02": -0.19,
+      "2026-03": 0.0,
+      "2026-04": 0.02,
+      "2026-05": -0.01,
+      "2026-06": -6.87,
+      "2026-07": 10.2,
+      "2026-08": 1.46,
+      "2026-09": -1.25,
+      "2026-10": -0.73,
+      "2026-11": 0.37,
+      "2026-12": -0.94
+    },
     "A19_GLB6_M2_APEX": {
       "2026-01": 0.0,
       "2026-02": -0.85,
@@ -45,20 +59,6 @@
       "2026-10": -0.63,
       "2026-11": -1.22,
       "2026-12": 0.53
-    },
-    "A20_STK_ALLWEATHER_55": {
-      "2026-01": 0.0,
-      "2026-02": -0.19,
-      "2026-03": 0.0,
-      "2026-04": 0.02,
-      "2026-05": -0.01,
-      "2026-06": -6.87,
-      "2026-07": 10.2,
-      "2026-08": 1.46,
-      "2026-09": -1.25,
-      "2026-10": -0.73,
-      "2026-11": 0.37,
-      "2026-12": -0.94
     },
     "A16_POLICY_THERM": {
       "2026-01": 0.0,
@@ -91,6 +91,13 @@
   },
   "summary": [
     {
+      "id": "A20_STK_ALLWEATHER_55",
+      "ytd_return_pct": 1.31,
+      "ytd_sharpe": -0.0,
+      "ytd_mdd_pct": -8.16,
+      "win_months": "4/12"
+    },
+    {
       "id": "A19_GLB6_M2_APEX",
       "ytd_return_pct": -1.93,
       "ytd_sharpe": -0.333,
@@ -103,13 +110,6 @@
       "ytd_sharpe": -0.087,
       "ytd_mdd_pct": -4.12,
       "win_months": "5/12"
-    },
-    {
-      "id": "A20_STK_ALLWEATHER_55",
-      "ytd_return_pct": 1.31,
-      "ytd_sharpe": -0.0,
-      "ytd_mdd_pct": -8.16,
-      "win_months": "4/12"
     },
     {
       "id": "A16_POLICY_THERM",
@@ -127,6 +127,68 @@
     }
   ],
   "underwater_curves": {
+    "A20_STK_ALLWEATHER_55": [
+      {
+        "date": "2026-01-05",
+        "dd_pct": 0.0,
+        "nav": 500000.0
+      },
+      {
+        "date": "2026-02-27",
+        "dd_pct": -0.19,
+        "nav": 499072.87
+      },
+      {
+        "date": "2026-03-31",
+        "dd_pct": -0.19,
+        "nav": 499073.89
+      },
+      {
+        "date": "2026-04-30",
+        "dd_pct": -0.16,
+        "nav": 499181.79
+      },
+      {
+        "date": "2026-05-29",
+        "dd_pct": -0.17,
+        "nav": 499131.04
+      },
+      {
+        "date": "2026-06-30",
+        "dd_pct": -7.04,
+        "nav": 464819.81
+      },
+      {
+        "date": "2026-07-31",
+        "dd_pct": 0.0,
+        "nav": 512218.1
+      },
+      {
+        "date": "2026-08-31",
+        "dd_pct": 0.0,
+        "nav": 519684.97
+      },
+      {
+        "date": "2026-09-30",
+        "dd_pct": -1.25,
+        "nav": 513207.25
+      },
+      {
+        "date": "2026-10-30",
+        "dd_pct": -1.97,
+        "nav": 509446.07
+      },
+      {
+        "date": "2026-11-30",
+        "dd_pct": -1.61,
+        "nav": 511327.27
+      },
+      {
+        "date": "2026-12-16",
+        "dd_pct": -2.53,
+        "nav": 506545.2
+      }
+    ],
     "A19_GLB6_M2_APEX": [
       {
         "date": "2026-01-05",
@@ -378,19 +440,19 @@
   },
   "positions_risk": [
     {
-      "ticker": "159985.SZ",
-      "name": "豆粕ETF",
-      "industry": "agri",
-      "is_etf": true,
-      "shares": 14700,
-      "weight_pct": 6.32,
-      "entry_price": 2.131,
-      "last_price": 2.144,
-      "stop_price": null,
-      "stop_cushion_pct": null,
+      "ticker": "000651.SZ",
+      "name": "格力电器",
+      "industry": "其他行业",
+      "is_etf": false,
+      "shares": 1000,
+      "weight_pct": 7.89,
+      "entry_price": 39.559,
+      "last_price": 39.31,
+      "stop_price": 35.164,
+      "stop_cushion_pct": 11.79,
       "limit_pct": 10,
-      "market_value": 31516.8,
-      "unrealized_pnl": 188.16,
+      "market_value": 39310.0,
+      "unrealized_pnl": -249.3,
       "hold_days": 0
     },
     {
@@ -401,12 +463,12 @@
       "shares": 100,
       "weight_pct": 2.85,
       "entry_price": 142.294,
-      "last_price": 142.108,
+      "last_price": 142.11,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 14210.8,
-      "unrealized_pnl": -18.61,
+      "market_value": 14211.0,
+      "unrealized_pnl": -18.41,
       "hold_days": 0
     },
     {
@@ -417,12 +479,12 @@
       "shares": 900,
       "weight_pct": 22.43,
       "entry_price": 124.487,
-      "last_price": 124.303,
+      "last_price": 124.206,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 111872.7,
-      "unrealized_pnl": -165.15,
+      "market_value": 111785.4,
+      "unrealized_pnl": -252.45,
       "hold_days": 0
     },
     {
@@ -430,95 +492,31 @@
       "name": "十年国债ETF",
       "industry": "rates_10y",
       "is_etf": true,
-      "shares": 500,
-      "weight_pct": 13.74,
+      "shares": 400,
+      "weight_pct": 11.0,
       "entry_price": 137.228,
-      "last_price": 137.056,
+      "last_price": 137.046,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 68528.0,
-      "unrealized_pnl": -86.25,
+      "market_value": 54818.4,
+      "unrealized_pnl": -73.0,
       "hold_days": 0
     },
     {
-      "ticker": "512890.SH",
-      "name": "红利低波ETF",
-      "industry": "dividend_lowvol",
+      "ticker": "511990.SH",
+      "name": "华宝添益ETF",
+      "industry": "cash",
       "is_etf": true,
-      "shares": 38700,
-      "weight_pct": 9.58,
-      "entry_price": 1.239,
-      "last_price": 1.234,
+      "shares": 100,
+      "weight_pct": 2.01,
+      "entry_price": 100.148,
+      "last_price": 99.997,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 47755.8,
-      "unrealized_pnl": -189.63,
-      "hold_days": 0
-    },
-    {
-      "ticker": "513100.SH",
-      "name": "纳指ETF",
-      "industry": "us_tech",
-      "is_etf": true,
-      "shares": 21700,
-      "weight_pct": 9.17,
-      "entry_price": 2.118,
-      "last_price": 2.107,
-      "stop_price": null,
-      "stop_cushion_pct": null,
-      "limit_pct": 10,
-      "market_value": 45721.9,
-      "unrealized_pnl": -243.04,
-      "hold_days": 0
-    },
-    {
-      "ticker": "513500.SH",
-      "name": "标普500ETF",
-      "industry": "us_broad",
-      "is_etf": true,
-      "shares": 19900,
-      "weight_pct": 10.04,
-      "entry_price": 2.528,
-      "last_price": 2.516,
-      "stop_price": null,
-      "stop_cushion_pct": null,
-      "limit_pct": 10,
-      "market_value": 50068.4,
-      "unrealized_pnl": -234.82,
-      "hold_days": 0
-    },
-    {
-      "ticker": "515080.SH",
-      "name": "中证红利ETF",
-      "industry": "dividend_csi",
-      "is_etf": true,
-      "shares": 30300,
-      "weight_pct": 9.58,
-      "entry_price": 1.584,
-      "last_price": 1.576,
-      "stop_price": null,
-      "stop_cushion_pct": null,
-      "limit_pct": 10,
-      "market_value": 47752.8,
-      "unrealized_pnl": -254.52,
-      "hold_days": 0
-    },
-    {
-      "ticker": "515220.SH",
-      "name": "煤炭ETF",
-      "industry": "能源安全红利",
-      "is_etf": true,
-      "shares": 18100,
-      "weight_pct": 4.41,
-      "entry_price": 1.225,
-      "last_price": 1.216,
-      "stop_price": null,
-      "stop_cushion_pct": null,
-      "limit_pct": 10,
-      "market_value": 22009.6,
-      "unrealized_pnl": -159.28,
+      "market_value": 9999.7,
+      "unrealized_pnl": -15.1,
       "hold_days": 0
     },
     {
@@ -526,15 +524,79 @@
       "name": "黄金ETF",
       "industry": "gold",
       "is_etf": true,
-      "shares": 2800,
-      "weight_pct": 4.24,
+      "shares": 6700,
+      "weight_pct": 10.15,
       "entry_price": 7.537,
-      "last_price": 7.553,
+      "last_price": 7.549,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 21148.4,
-      "unrealized_pnl": 43.96,
+      "market_value": 50578.3,
+      "unrealized_pnl": 78.39,
+      "hold_days": 0
+    },
+    {
+      "ticker": "600887.SH",
+      "name": "伊利股份",
+      "industry": "其他行业",
+      "is_etf": false,
+      "shares": 600,
+      "weight_pct": 4.02,
+      "entry_price": 33.851,
+      "last_price": 33.35,
+      "stop_price": 29.9,
+      "stop_cushion_pct": 11.54,
+      "limit_pct": 10,
+      "market_value": 20010.0,
+      "unrealized_pnl": -300.42,
+      "hold_days": 0
+    },
+    {
+      "ticker": "601288.SH",
+      "name": "农业银行",
+      "industry": "高股息中特估",
+      "is_etf": false,
+      "shares": 4000,
+      "weight_pct": 5.86,
+      "entry_price": 7.331,
+      "last_price": 7.3,
+      "stop_price": 6.488,
+      "stop_cushion_pct": 12.52,
+      "limit_pct": 10,
+      "market_value": 29200.0,
+      "unrealized_pnl": -124.0,
+      "hold_days": 0
+    },
+    {
+      "ticker": "601398.SH",
+      "name": "工商银行",
+      "industry": "高股息中特估",
+      "is_etf": false,
+      "shares": 4300,
+      "weight_pct": 7.48,
+      "entry_price": 8.743,
+      "last_price": 8.67,
+      "stop_price": 7.733,
+      "stop_cushion_pct": 12.11,
+      "limit_pct": 10,
+      "market_value": 37281.0,
+      "unrealized_pnl": -314.33,
+      "hold_days": 0
+    },
+    {
+      "ticker": "601600.SH",
+      "name": "中国铝业",
+      "industry": "顺周期资源",
+      "is_etf": false,
+      "shares": 3200,
+      "weight_pct": 4.98,
+      "entry_price": 7.782,
+      "last_price": 7.76,
+      "stop_price": 6.66,
+      "stop_cushion_pct": 16.52,
+      "limit_pct": 10,
+      "market_value": 24832.0,
+      "unrealized_pnl": -69.44,
       "hold_days": 0
     },
     {
@@ -542,15 +604,63 @@
       "name": "中国人寿",
       "industry": "资本市场金融",
       "is_etf": false,
-      "shares": 400,
-      "weight_pct": 2.75,
+      "shares": 500,
+      "weight_pct": 3.44,
       "entry_price": 34.422,
-      "last_price": 34.27,
+      "last_price": 34.3,
       "stop_price": 29.382,
-      "stop_cushion_pct": 16.63,
+      "stop_cushion_pct": 16.74,
       "limit_pct": 10,
-      "market_value": 13708.0,
-      "unrealized_pnl": -60.64,
+      "market_value": 17150.0,
+      "unrealized_pnl": -60.8,
+      "hold_days": 0
+    },
+    {
+      "ticker": "601688.SH",
+      "name": "华泰证券",
+      "industry": "资本市场金融",
+      "is_etf": false,
+      "shares": 1700,
+      "weight_pct": 5.72,
+      "entry_price": 16.795,
+      "last_price": 16.76,
+      "stop_price": 14.815,
+      "stop_cushion_pct": 13.13,
+      "limit_pct": 10,
+      "market_value": 28492.0,
+      "unrealized_pnl": -59.84,
+      "hold_days": 0
+    },
+    {
+      "ticker": "601919.SH",
+      "name": "中远海控",
+      "industry": "其他行业",
+      "is_etf": false,
+      "shares": 1000,
+      "weight_pct": 3.48,
+      "entry_price": 17.316,
+      "last_price": 17.35,
+      "stop_price": 14.895,
+      "stop_cushion_pct": 16.48,
+      "limit_pct": 10,
+      "market_value": 17350.0,
+      "unrealized_pnl": 34.1,
+      "hold_days": 0
+    },
+    {
+      "ticker": "601939.SH",
+      "name": "建设银行",
+      "industry": "高股息中特估",
+      "is_etf": false,
+      "shares": 1100,
+      "weight_pct": 2.52,
+      "entry_price": 11.487,
+      "last_price": 11.41,
+      "stop_price": 10.056,
+      "stop_cushion_pct": 13.47,
+      "limit_pct": 10,
+      "market_value": 12551.0,
+      "unrealized_pnl": -84.92,
       "hold_days": 0
     }
   ],
@@ -559,9 +669,9 @@
       "crisis": "2018 贸易战熊市",
       "window": "2017-12 → 2018-12",
       "returns_pct": {
+        "A20_STK_ALLWEATHER_55": -2.46,
         "A19_GLB6_M2_APEX": 0.99,
         "A18_GLB_SOFT_ERC": 3.92,
-        "A20_STK_BARBELL_75": -4.56,
         "A16_POLICY_THERM": 12.74,
         "CSI300": -28.41
       }
@@ -570,9 +680,9 @@
       "crisis": "2020 新冠疫情冲击",
       "window": "2019-12 → 2020-03",
       "returns_pct": {
+        "A20_STK_ALLWEATHER_55": -4.54,
         "A19_GLB6_M2_APEX": -4.34,
         "A18_GLB_SOFT_ERC": 1.14,
-        "A20_STK_BARBELL_75": -5.16,
         "A16_POLICY_THERM": -5.08,
         "CSI300": -11.84
       }
@@ -581,9 +691,9 @@
       "crisis": "2022 全球加息熊市",
       "window": "2021-12 → 2022-10",
       "returns_pct": {
+        "A20_STK_ALLWEATHER_55": -6.12,
         "A19_GLB6_M2_APEX": -3.22,
         "A18_GLB_SOFT_ERC": 2.48,
-        "A20_STK_BARBELL_75": -5.86,
         "A16_POLICY_THERM": 6.53,
         "CSI300": -29.81
       }
@@ -592,9 +702,9 @@
       "crisis": "2023-24 A股微盘与阴跌",
       "window": "2023-04 → 2024-01",
       "returns_pct": {
+        "A20_STK_ALLWEATHER_55": 5.07,
         "A19_GLB6_M2_APEX": 10.53,
         "A18_GLB_SOFT_ERC": 7.9,
-        "A20_STK_BARBELL_75": 1.97,
         "A16_POLICY_THERM": -0.15,
         "CSI300": -19.6
       }
@@ -603,15 +713,30 @@
       "crisis": "2026 黄金闪崩与A股调整",
       "window": "2025-12 → 2026-12",
       "returns_pct": {
+        "A20_STK_ALLWEATHER_55": -0.45,
         "A19_GLB6_M2_APEX": 6.85,
         "A18_GLB_SOFT_ERC": 4.09,
-        "A20_STK_BARBELL_75": -2.63,
         "A16_POLICY_THERM": -2.6,
         "CSI300": -12.07
       }
     }
   ],
   "risk_tearsheet": [
+    {
+      "cagr_pct": 13.54,
+      "sharpe": 1.004,
+      "mdd_pct": -13.28,
+      "calmar": 1.02,
+      "win_month_pct": 61.8,
+      "profit_factor": 2.57,
+      "monthly_var95_pct": -3.32,
+      "monthly_cvar95_pct": -4.58,
+      "tail_ratio": 1.82,
+      "best_month_pct": 12.36,
+      "worst_month_pct": -6.65,
+      "max_underwater_months": 18,
+      "id": "A20_STK_ALLWEATHER_55"
+    },
     {
       "cagr_pct": 12.46,
       "sharpe": 1.294,
@@ -641,21 +766,6 @@
       "worst_month_pct": -2.51,
       "max_underwater_months": 7,
       "id": "A18_GLB_SOFT_ERC"
-    },
-    {
-      "cagr_pct": 13.41,
-      "sharpe": 0.899,
-      "mdd_pct": -15.15,
-      "calmar": 0.885,
-      "win_month_pct": 56.4,
-      "profit_factor": 2.25,
-      "monthly_var95_pct": -3.98,
-      "monthly_cvar95_pct": -5.04,
-      "tail_ratio": 1.72,
-      "best_month_pct": 13.37,
-      "worst_month_pct": -7.39,
-      "max_underwater_months": 18,
-      "id": "A20_STK_BARBELL_75"
     },
     {
       "cagr_pct": 9.94,

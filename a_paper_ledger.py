@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Strictly Causal T+1 A-Share Paper Trading Engine (CN-500000-001).
 
-Active Live Paper Strategy: A19_GLB6_M2_APEX
+Active Live Paper Strategy: A20_STK_ALLWEATHER_55
 Rules (100% A-Share Native):
   - Initial Capital: RMB ¥500,000.00 (1.0x zero leverage, 2% cash buffer)
   - Integer 100-share lots (1手 = 100股) for all A-share stocks & ETFs
@@ -50,7 +50,7 @@ POLICY_SIGNAL_FILE = ROOT / "dashboard" / "data" / "policy_signal.json"
 
 PORTFOLIO_ID = "CN-500000-001"
 INITIAL_CAPITAL = 500000.0
-DEFAULT_STRATEGY_ID = "A19_GLB6_M2_APEX"
+DEFAULT_STRATEGY_ID = "A20_STK_ALLWEATHER_55"
 
 META_FILE = ROOT / "a_ledger_meta.json"
 POS_FILE = ROOT / "a_ledger_positions.csv"
@@ -297,6 +297,86 @@ def apply_qdii_premium_guardrail(
     return out, notes
 
 
+def apply_lot_affordability_filter(
+    target_w: Dict[str, float],
+    raw_close: pd.DataFrame,
+    equity: float,
+    cur_pos: Dict[str, dict],
+    stock_meta: Dict[str, dict],
+    max_single_stock: float = 0.10,
+) -> Tuple[Dict[str, float], List[str]]:
+    """Live-execution 1-lot (100 shares) affordability filter for high-price A-share stocks.
+
+    On a ¥500k account, a stock like 600519.SH (~¥1,450/sh -> ¥145,000 per 100-share lot)
+    exceeds both its target budget (~¥39k) and the 10% single-stock cap (¥50k), which would
+    otherwise leave ~7-8% idle cash. This filter drops unaffordable unheld stocks and
+    redistributes their weight pro-rata among remaining affordable A-share stocks (respecting
+    the single-stock cap), falling back to 515080.SH / 511090.SH only if all stocks hit cap.
+    """
+    out = dict(target_w)
+    notes: List[str] = []
+    if equity <= 0 or raw_close.empty:
+        return out, notes
+
+    freed_w = 0.0
+    dropped: set = set()
+    for tk, w in list(out.items()):
+        if w <= 0 or au.is_etf(tk) or tk in cur_pos:
+            continue
+        if tk not in raw_close.columns or raw_close[tk].dropna().empty:
+            continue
+        px = float(raw_close[tk].dropna().iloc[-1])
+        if px <= 0:
+            continue
+        min_lot_cost = LOT_SIZE * px
+        target_budget = equity * w
+        if min_lot_cost > target_budget:
+            del out[tk]
+            dropped.add(tk)
+            freed_w += w
+            nm = au.get_asset_name(tk, stock_meta)
+            notes.append(
+                f"单手门槛过滤：{tk}({nm}) 1手(100股)约¥{min_lot_cost:,.0f} 超出目标预算¥{target_budget:,.0f}，"
+                f"原权重 {w*100:.1f}% 自动再分配至其余可买A股龙头"
+            )
+
+    if freed_w <= 1e-6:
+        return out, notes
+
+    # Water-fill redistribution to remaining affordable non-ETF stocks up to max_single_stock
+    rem = freed_w
+    for _ in range(8):
+        if rem <= 1e-6:
+            break
+        elig = [
+            tk for tk, w in out.items()
+            if (not au.is_etf(tk)) and w > 0 and w < max_single_stock - 1e-6
+        ]
+        if not elig:
+            break
+        tot_elig = sum(out[tk] for tk in elig)
+        if tot_elig <= 0:
+            break
+        distributed = 0.0
+        for tk in elig:
+            add = rem * (out[tk] / tot_elig)
+            room = max(0.0, max_single_stock - out[tk])
+            used = min(add, room)
+            out[tk] += used
+            distributed += used
+        if distributed <= 1e-9:
+            break
+        rem -= distributed
+
+    if rem > 1e-4:
+        for fb in ("515080.SH", "512890.SH", "511090.SH"):
+            if fb in raw_close.columns and not raw_close[fb].dropna().empty:
+                out[fb] = out.get(fb, 0.0) + rem
+                rem = 0.0
+                break
+    return out, notes
+
+
 def run_scan(root: Path = ROOT, force_rebalance: bool = False) -> dict:
     """Generate T+1 next-open pending orders based on latest closing signals."""
     meta_p, pos_p, pend_p = root / "a_ledger_meta.json", root / "a_ledger_positions.csv", root / "a_ledger_pending_orders.csv"
@@ -358,6 +438,15 @@ def run_scan(root: Path = ROOT, force_rebalance: bool = False) -> dict:
     if qdii_notes:
         for n in qdii_notes:
             print(f"[QDII Guardrail] {n}")
+
+    # Apply live 100-share lot affordability filter (e.g. ¥145k/lot Maotai on ¥500k account)
+    target_w, lot_notes = apply_lot_affordability_filter(
+        target_w, raw_close, equity, cur_pos, stock_meta, max_single_stock=0.10
+    )
+    diag["lot_filter_notes"] = lot_notes
+    if lot_notes:
+        for n in lot_notes:
+            print(f"[Lot Filter] {n}")
 
     is_initial = len(cur_pos) == 0 and len(existing_pending) == 0
     is_month_end = cal.is_month_end_session(asof)

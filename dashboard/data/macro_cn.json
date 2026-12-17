@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-17T14:00:45+08:00",
+  "generated_at": "2026-12-17T14:02:33+08:00",
   "asof_date": "2026-12-16",
   "pulse": [
     {
@@ -14,31 +14,31 @@
     {
       "ticker": "510500.SH",
       "label": "中证500ETF",
-      "value": 6.605,
-      "change_pct": -0.14,
+      "value": 6.604,
+      "change_pct": -0.15,
       "ret_20d_pct": 4.83,
       "date": "2026-12-17"
     },
     {
       "ticker": "159915.SZ",
       "label": "创业板ETF",
-      "value": 2.39,
-      "change_pct": 0.5,
+      "value": 2.389,
+      "change_pct": 0.46,
       "ret_20d_pct": 2.15,
       "date": "2026-12-17"
     },
     {
       "ticker": "513180.SH",
       "label": "恒生科技ETF",
-      "value": 0.446,
-      "change_pct": 0.45,
+      "value": 0.445,
+      "change_pct": 0.23,
       "ret_20d_pct": -4.93,
       "date": "2026-12-17"
     },
     {
       "ticker": "511260.SH",
       "label": "十年国债ETF",
-      "value": 137.048,
+      "value": 137.05,
       "change_pct": 0.01,
       "ret_20d_pct": 0.82,
       "date": "2026-12-17"
@@ -46,8 +46,8 @@
     {
       "ticker": "518880.SH",
       "label": "黄金ETF",
-      "value": 7.549,
-      "change_pct": 0.04,
+      "value": 7.55,
+      "change_pct": 0.05,
       "ret_20d_pct": -2.09,
       "date": "2026-12-17"
     }
@@ -89,24 +89,24 @@
       "ticker": "512880.SH",
       "name": "证券ETF",
       "theme": "资本市场金融",
-      "close": 0.959,
-      "change_pct": -0.31,
+      "close": 0.958,
+      "change_pct": -0.42,
       "ret_20d_pct": -2.04
     },
     {
       "ticker": "512800.SH",
       "name": "银行ETF",
       "theme": "高股息中特估",
-      "close": 0.888,
-      "change_pct": -0.45,
+      "close": 0.887,
+      "change_pct": -0.56,
       "ret_20d_pct": -2.41
     },
     {
       "ticker": "159928.SZ",
       "name": "消费ETF",
       "theme": "扩内需消费",
-      "close": 0.725,
-      "change_pct": -0.68,
+      "close": 0.726,
+      "change_pct": -0.55,
       "ret_20d_pct": 3.25
     },
     {
@@ -121,8 +121,8 @@
       "ticker": "515220.SH",
       "name": "煤炭ETF",
       "theme": "能源安全红利",
-      "close": 1.215,
-      "change_pct": -0.74,
+      "close": 1.214,
+      "change_pct": -0.82,
       "ret_20d_pct": 3.73
     },
     {
@@ -788,5 +788,5 @@
       "date": "2026-12-17"
     }
   ],
-  "intraday_updated_at": "2026-12-17T14:00:45+08:00"
+  "intraday_updated_at": "2026-12-17T14:02:33+08:00"
 }
