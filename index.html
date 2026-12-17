@@ -54,12 +54,13 @@
     </div>
   </section>
 
-  <!-- Sticky 4-Tab Navigation -->
+  <!-- Sticky 5-Tab Navigation -->
   <nav id="tabbar" aria-label="主导航">
     <button type="button" class="active" data-tab="strategy">⚡ 策略与模拟盘</button>
     <button type="button" data-tab="race">📈 25 策略赛马</button>
     <button type="button" data-tab="macro">🌍 宏观与全行业板块</button>
     <button type="button" data-tab="news">📰 政策与新闻</button>
+    <button type="button" data-tab="screener">🎯 技术选股筛选器</button>
   </nav>
 
   <!-- ==================== TAB 1: 策略与模拟盘 ==================== -->
@@ -338,11 +339,72 @@
     </section>
   </div>
 
+  <!-- ==================== TAB 5: A股技术选股筛选器 (实时联动 stock 仓库) ==================== -->
+  <div class="tab-panel" id="tab-screener">
+    <section class="card">
+      <div class="sec-h">
+        <div>
+          <h2>🎯 A股技术选股筛选器 · 实时联动看板（wijouyang-lab/stock）</h2>
+          <div class="sec-sub" style="margin-top:3px">同源直连 <code>/stock/api/all.json</code> · 日/周/月多周期共振 + 15 分钟盘中强势榜 + 细分行业强度 + 盘中告警（每 60 秒自动刷新）</div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="sw-jump-btn" id="scrManualRefreshBtn">🔄 立即刷新</button>
+          <a class="sw-jump-btn" href="https://wijouyang-lab.github.io/stock/" target="_blank" rel="noopener" style="text-decoration:none">↗ 打开原版看板</a>
+        </div>
+      </div>
+      <div id="scrHealthBar" style="margin-bottom:8px"></div>
+      <div id="scrCountdownBar" style="font-size:12px;color:#475569;margin-bottom:12px;padding:6px 10px;border-radius:8px;background:rgba(148,163,184,.1)">计算下次更新时间…</div>
+      <div class="sw-kpis" id="scrKpis"></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-h">
+        <h2>📋 日线榜（每日收盘 · 日/周/月共振 · ranking.csv）</h2>
+        <span class="sec-sub">MACD / KDJ / 背离 / 日周月共振方向 · 供下一交易日重点跟踪</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <div class="flt-bar" id="scrRankFilterBar" style="margin-bottom:0">
+          <button type="button" class="flt-btn on" data-f="all">全部日线榜</button>
+          <button type="button" class="flt-btn" data-f="buy">🔥 仅买入信号</button>
+          <button type="button" class="flt-btn" data-f="core">⭐ 核心档位</button>
+          <button type="button" class="flt-btn" data-f="dwm">📈 日周月全多头</button>
+        </div>
+        <input id="scrRankSearch" type="search" placeholder="搜索代码 / 名称 / 行业…" style="padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;font-size:12px;width:190px"/>
+      </div>
+      <div id="scrRankingWrap"><div style="padding:14px;color:#64748b">正在拉取日线共振榜…</div></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-h">
+        <h2>⚡ 盘中榜（每 15 分钟刷新 · 15分/1H/周/月 多周期评分）</h2>
+        <span class="sec-sub">实时捕捉盘中放量异动、15m/1H 金叉与底背离</span>
+      </div>
+      <div class="flt-bar" id="scrIntraFilterBar">
+        <button type="button" class="flt-btn on" data-f="no_st">🛡️ 默认过滤 ST/*ST</button>
+        <button type="button" class="flt-btn" data-f="all">全部盘中榜</button>
+        <button type="button" class="flt-btn" data-f="ind_first">🧭 仅行业优先</button>
+        <button type="button" class="flt-btn" data-f="signal">✨ 含金叉/底背离</button>
+      </div>
+      <div id="scrIntradayWrap"><div style="padding:14px;color:#64748b">正在拉取盘中实时榜…</div></div>
+    </section>
+
+    <section class="card">
+      <div class="sec-h">
+        <h2>🔥 细分行业强度 Top 10 &amp; 今日盘中告警</h2>
+        <span class="sec-sub">细分赛道平均涨幅、上涨家数占比、领涨龙头与成交额（亿元）</span>
+      </div>
+      <div id="scrIndustryWrap" style="margin-bottom:12px"></div>
+      <div style="font-weight:700;font-size:13px;margin:10px 0 6px">🔔 今日盘中告警（alerts.json）</div>
+      <div id="scrAlertsWrap"></div>
+    </section>
+  </div>
+
   <footer class="foot">Invest Terminal CN · A20_STK_ALLWEATHER_55 Paper Engine (CN-500000-001) · Zero-Leverage 1.0x · 数据源 腾讯前复权 + Tushare + 权威公开政策源</footer>
 </div>
 
-<script src="dashboard/a_app.js?v=cn7"></script>
-<script src="dashboard/stock_xray_cn.js?v=cn7"></script>
-<script src="dashboard/theme_toggle_cn.js?v=cn7"></script>
+<script src="dashboard/a_app.js?v=cn8"></script>
+<script src="dashboard/stock_xray_cn.js?v=cn8"></script>
+<script src="dashboard/stock_screener_cn.js?v=cn8"></script>
+<script src="dashboard/theme_toggle_cn.js?v=cn8"></script>
 </body>
 </html>
