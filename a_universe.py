@@ -48,7 +48,12 @@ ETF_SPECS: List[EtfSpec] = [
     EtfSpec("159980.SZ", "有色ETF", "commodity", "metals", "159980.SZ"),
     EtfSpec("159981.SZ", "能源化工ETF", "commodity", "energy_chem", "159981.SZ"),
     EtfSpec("513100.SH", "纳指ETF", "qdii", "us_tech", "513100.SS"),
+    EtfSpec("513110.SH", "纳指100ETF", "qdii", "us_tech", "513110.SS"),
+    EtfSpec("513300.SH", "纳斯达克ETF", "qdii", "us_tech", "513300.SS"),
+    EtfSpec("159941.SZ", "纳指ETF广发", "qdii", "us_tech", "159941.SZ"),
     EtfSpec("513500.SH", "标普500ETF", "qdii", "us_broad", "513500.SS"),
+    EtfSpec("513650.SH", "标普500ETF南方", "qdii", "us_broad", "513650.SS"),
+    EtfSpec("159655.SZ", "标普ETF华夏", "qdii", "us_broad", "159655.SZ"),
     EtfSpec("513030.SH", "德国ETF", "qdii", "eu_dax", "513030.SS"),
     EtfSpec("513520.SH", "日经ETF", "qdii", "jp_nikkei", "513520.SS"),
     EtfSpec("513180.SH", "恒生科技ETF", "qdii", "hk_tech", "513180.SS"),
@@ -78,6 +83,12 @@ CTA_HAVEN_BUCKETS: Dict[str, List[str]] = {
     "COMMODITY": ["159985.SZ", "159980.SZ", "159981.SZ"],
     "DIV_DEF": ["512890.SH", "510880.SH"],
     "QDII": ["513100.SH"],
+}
+
+# Same-index A-share QDII sister ETFs for live low-premium substitution guardrail
+QDII_SISTER_GROUPS: Dict[str, List[str]] = {
+    "纳斯达克100": ["513100.SH", "513110.SH", "513300.SH", "159941.SZ"],
+    "标普500": ["513500.SH", "513650.SH", "159655.SZ"],
 }
 
 # Policy theme -> representative sector ETF

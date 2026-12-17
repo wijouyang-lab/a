@@ -68,6 +68,9 @@ STAMP_DUTY_SELL = 0.0005  # stocks only
 SLIPPAGE_BPS = 15.0
 LOT_SIZE = 100
 DEADBAND = 0.02
+QDII_SWAP_PREMIUM_PCT = 4.0     # Swap to cheapest sister QDII ETF when premium >= +4%
+QDII_SWAP_MIN_SAVE_PCT = 1.5    # Only swap if sister ETF saves >= 1.5% premium
+QDII_BUBBLE_BLOCK_PCT = 8.0     # Block NEW buys when even cheapest sister QDII premium >= +8%
 
 POS_COLS = [
     "ticker", "name", "industry", "is_etf", "shares", "entry_price",
@@ -233,6 +236,67 @@ def save_df(path: Path, df: pd.DataFrame, cols: List[str]) -> None:
     df[cols].to_csv(path, index=False, encoding="utf-8-sig")
 
 
+def apply_qdii_premium_guardrail(
+    target_w: Dict[str, float],
+    etf_premiums: List[dict],
+    cur_pos: Dict[str, dict],
+    tradable_tickers: Optional[set] = None,
+) -> Tuple[Dict[str, float], List[str]]:
+    """Live execution guardrail: swap high-premium QDII ETFs to cheapest same-index sister ETF,
+    and block NEW buys (>+8% bubble premium) by parking safely in 30Y China Bond + Gold.
+    Never alters 10Y historical backtests (live scan only).
+    """
+    if not etf_premiums or not target_w:
+        return dict(target_w), []
+    prem_map = {str(x.get("ticker") or "").upper(): float(x.get("premium_pct")) for x in etf_premiums if x.get("ticker") and x.get("premium_pct") is not None}
+    if not prem_map:
+        return dict(target_w), []
+
+    tk_to_group: Dict[str, Tuple[str, List[str]]] = {}
+    for gname, members in au.QDII_SISTER_GROUPS.items():
+        for m in members:
+            tk_to_group[m.upper()] = (gname, [x.upper() for x in members])
+
+    out = dict(target_w)
+    notes: List[str] = []
+    for tk in list(target_w.keys()):
+        tku = tk.upper()
+        w = float(out.get(tku, 0.0))
+        if w <= 0 or tku not in tk_to_group or tku not in prem_map:
+            continue
+        cur_p = prem_map[tku]
+        if cur_p < QDII_SWAP_PREMIUM_PCT:
+            continue
+        gname, members = tk_to_group[tku]
+        # Candidate sister ETFs that have both live premium data and price history
+        cands = [
+            (m, prem_map[m]) for m in members
+            if m in prem_map and (tradable_tickers is None or m in tradable_tickers)
+        ]
+        if not cands:
+            cands = [(tku, cur_p)]
+        best_tk, best_p = min(cands, key=lambda x: x[1])
+
+        # Already held? Allow keeping existing position if no cheaper sister saves >= 1.5%
+        already_held = tku in cur_pos and int(cur_pos[tku].get("shares", 0)) > 0
+        if best_p >= QDII_BUBBLE_BLOCK_PCT and not already_held:
+            # Extreme retail bubble across ALL sister ETFs -> block new buy, park in 30Y Bond + Gold
+            del out[tku]
+            out["511090.SH"] = round(out.get("511090.SH", 0.0) + w * 0.50, 4)
+            out["518880.SH"] = round(out.get("518880.SH", 0.0) + w * 0.50, 4)
+            notes.append(
+                f"拦截高溢价新买：{gname}全系溢价≥+{QDII_BUBBLE_BLOCK_PCT:.0f}%（最低 {best_tk} +{best_p:.2f}%），"
+                f"原 {tku}({w*100:.1f}%) 暂泊 30年国债+黄金"
+            )
+        elif best_tk != tku and (cur_p - best_p) >= QDII_SWAP_MIN_SAVE_PCT and not already_held:
+            del out[tku]
+            out[best_tk] = round(out.get(best_tk, 0.0) + w, 4)
+            notes.append(
+                f"低溢价择优替换：{gname} 由 {tku}(+{cur_p:.2f}%) 自动切换为 {best_tk}(+{best_p:.2f}%)，节省溢价 {cur_p - best_p:.2f}%"
+            )
+    return out, notes
+
+
 def run_scan(root: Path = ROOT, force_rebalance: bool = False) -> dict:
     """Generate T+1 next-open pending orders based on latest closing signals."""
     meta_p, pos_p, pend_p = root / "a_ledger_meta.json", root / "a_ledger_positions.csv", root / "a_ledger_pending_orders.csv"
@@ -281,6 +345,19 @@ def run_scan(root: Path = ROOT, force_rebalance: bool = False) -> dict:
             "last_price": px,
             "mv": mv,
         }
+
+    # Apply live QDII low-premium substitution & >8% bubble-buy guardrail (live scan only!)
+    prev_dash = load_json(root / "dashboard" / "data" / "a_strategy.json", default={}) or {}
+    target_w, qdii_notes = apply_qdii_premium_guardrail(
+        target_w,
+        prev_dash.get("etf_premiums") or [],
+        cur_pos,
+        tradable_tickers=set(raw_close.columns),
+    )
+    diag["qdii_guardrail_notes"] = qdii_notes
+    if qdii_notes:
+        for n in qdii_notes:
+            print(f"[QDII Guardrail] {n}")
 
     is_initial = len(cur_pos) == 0 and len(existing_pending) == 0
     is_month_end = cal.is_month_end_session(asof)
@@ -795,6 +872,7 @@ def export_dashboard(root: Path = ROOT) -> dict:
             "history": hist,
         },
         "etf_premiums": prev_dash.get("etf_premiums") or [],
+        "qdii_best_picks": prev_dash.get("qdii_best_picks") or [],
         "runtime": {
             "generated_at": now_bj_iso(),
             "model_lock": "deepseek-flash (官方 DeepSeek V4.1 · 仅政策与宏观解读)",

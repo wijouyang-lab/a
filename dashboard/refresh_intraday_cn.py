@@ -260,13 +260,32 @@ def main() -> int:
             port["equity"] = eq
             port["return_pct"] = round((eq / init_cap - 1.0) * 100.0, 2)
         port["last_update"] = now_iso
-        # Compute real-time ETF/QDII premium guardrail for all open ETF positions + key QDII/Gold ETFs
-        prem_targets = [str(p.get("ticker")) for p in positions if p.get("ticker")] + [
-            "513100.SH", "513500.SH", "518880.SH", "511090.SH", "512890.SH", "159985.SZ", "515220.SH"
+        # Compute real-time ETF/QDII premium guardrail for all open ETF positions + all QDII sister groups
+        sister_all = [m for members in au.QDII_SISTER_GROUPS.values() for m in members]
+        prem_targets = [str(p.get("ticker")) for p in positions if p.get("ticker")] + sister_all + [
+            "518880.SH", "511090.SH", "512890.SH", "159985.SZ", "515220.SH"
         ]
         prems = fetch_etf_premiums(prem_targets, quotes)
         if prems:
             strat["etf_premiums"] = prems
+            prem_by_tk = {x["ticker"]: x for x in prems}
+            best_picks = []
+            for gname, members in au.QDII_SISTER_GROUPS.items():
+                avail = [prem_by_tk[m] for m in members if m in prem_by_tk]
+                if avail:
+                    avail.sort(key=lambda r: float(r.get("premium_pct") or 999.0))
+                    lo, hi = avail[0], avail[-1]
+                    best_picks.append({
+                        "group": gname,
+                        "cheapest_ticker": lo["ticker"],
+                        "cheapest_name": lo["name"],
+                        "cheapest_premium_pct": lo["premium_pct"],
+                        "priciest_ticker": hi["ticker"],
+                        "priciest_premium_pct": hi["premium_pct"],
+                        "spread_pct": round(float(hi["premium_pct"]) - float(lo["premium_pct"]), 2),
+                        "all_bubble": float(lo["premium_pct"]) >= 8.0,
+                    })
+            strat["qdii_best_picks"] = best_picks
         rt = strat.setdefault("runtime", {})
         rt["intraday_quote_at"] = now_iso
         rt["intraday_refreshed_at"] = now_iso

@@ -198,12 +198,34 @@ def test_deepseek_client_lock():
     assert key2 == "sk-test2" and mod2 == "deepseek-flash"
 
 
+def test_qdii_premium_guardrail():
+    # Case A: 513100 at +12% while sister 513110 is at +3.0% -> swaps to 513110.SH
+    prems_swap = [
+        {"ticker": "513100.SH", "premium_pct": 12.0},
+        {"ticker": "513110.SH", "premium_pct": 3.0},
+    ]
+    w_out, notes = ledger.apply_qdii_premium_guardrail({"513100.SH": 0.12, "511090.SH": 0.25}, prems_swap, {})
+    assert "513100.SH" not in w_out and abs(w_out["513110.SH"] - 0.12) < 1e-4
+    assert len(notes) == 1
+
+    # Case B: All Nasdaq sister ETFs >= +8% bubble -> blocks new buy & parks in 511090 + 518880
+    prems_bubble = [
+        {"ticker": "513100.SH", "premium_pct": 22.5},
+        {"ticker": "513110.SH", "premium_pct": 17.9},
+    ]
+    w_out2, notes2 = ledger.apply_qdii_premium_guardrail({"513100.SH": 0.10, "511090.SH": 0.20}, prems_bubble, {})
+    assert "513100.SH" not in w_out2 and "513110.SH" not in w_out2
+    assert abs(w_out2["511090.SH"] - 0.25) < 1e-4 and abs(w_out2["518880.SH"] - 0.05) < 1e-4
+    assert len(notes2) == 1
+
+
 if __name__ == "__main__":
     import tempfile
     test_calendar_and_month_end()
     test_ashare_lots_and_fees()
     test_policy_scoring_and_aggregation()
     test_deepseek_client_lock()
+    test_qdii_premium_guardrail()
     test_all_12_strategies_respect_hard_caps()
     with tempfile.TemporaryDirectory() as td:
         test_end_to_end_causal_t1_ledger_and_race(Path(td))

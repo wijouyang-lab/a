@@ -310,21 +310,35 @@
         + `<div style="display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:#334155">${pArr.map(it => `<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${it.color};margin-right:4px"></i>${esc(it.name)} <strong>${it.pct.toFixed(1)}%</strong></span>`).join('')}</div></div>`
       ) : '';
       const premList = d.etf_premiums || [];
+      const bestPicks = d.qdii_best_picks || [];
+      const qNotes = (sig.qdii_guardrail_notes || []);
       const highPrems = premList.filter(x => x.alert_level === 'red' || x.alert_level === 'warn');
+      const bestHtml = bestPicks.length ? (
+        `<div style="margin-top:7px;padding-top:6px;border-top:1px dashed #e2e8f0;display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:#334155">`
+        + bestPicks.map(bp => {
+          const tag = bp.all_bubble
+            ? `<span style="color:#b91c1c;font-weight:700">全系≥+8%拦截新买</span>`
+            : `<span style="color:#166534;font-weight:700">自动择优省 ${bp.spread_pct}%</span>`;
+          return `<span>⚖️ <strong>${esc(bp.group)}</strong> 最低溢价：<code>${esc(bp.cheapest_ticker)}</code> ${esc(bp.cheapest_name)} (<strong>+${Number(bp.cheapest_premium_pct).toFixed(2)}%</strong> vs 最高 ${esc(bp.priciest_ticker)} +${Number(bp.priciest_premium_pct).toFixed(2)}%) · ${tag}</span>`;
+        }).join('') + `</div>`
+      ) : '';
+      const qNoteHtml = qNotes.length
+        ? `<div style="margin-top:6px;font-size:11px;color:#b45309;font-weight:600">${qNotes.map(n => '🛡️ ' + esc(n)).join('<br>')}</div>`
+        : '';
       const premHtml = premList.length ? (
         `<div style="margin:8px 0 9px;padding:9px 11px;border-radius:10px;background:#fff;border:1px solid ${highPrems.length ? '#fca5a5' : '#e2e8f0'}">`
         + `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:11.5px">`
-        + `<strong style="color:#0f172a">🛡️ 场内 ETF / QDII 实时溢价率护栏（防高溢价接盘）</strong>`
-        + `<span style="color:${highPrems.length ? '#dc2626' : '#166534'};font-weight:700">${highPrems.length ? ('⚠️ 检测到 ' + highPrems.length + ' 只高溢价 ETF（实盘调仓避让）') : '✅ 全部持仓 ETF 溢价率正常'}</span></div>`
+        + `<strong style="color:#0f172a">🛡️ 场内 ETF / QDII 实时溢价率与低溢价比价护栏（&gt;4%自动换低溢价 · &gt;8%拦截新买）</strong>`
+        + `<span style="color:${highPrems.length ? '#dc2626' : '#166534'};font-weight:700">${highPrems.length ? ('⚠️ 检测到 ' + highPrems.length + ' 只高溢价 ETF') : '✅ 全部持仓 ETF 溢价率正常'}</span></div>`
         + `<div style="display:flex;flex-wrap:wrap;gap:6px">`
-        + premList.slice(0, 10).map(x => {
+        + premList.slice(0, 12).map(x => {
           const pv = Number(x.premium_pct || 0);
           const bg = x.alert_level === 'red' ? '#fef2f2' : (x.alert_level === 'warn' ? '#fffbeb' : '#f8fafc');
           const bd = x.alert_level === 'red' ? '#fca5a5' : (x.alert_level === 'warn' ? '#fcd34d' : '#e2e8f0');
           const fg = x.alert_level === 'red' ? '#b91c1c' : (x.alert_level === 'warn' ? '#b45309' : '#334155');
           const subTag = x.sub_status && /暂停|限制/.test(x.sub_status) ? ` · ${x.sub_status}` : '';
           return `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;background:${bg};border:1px solid ${bd};color:${fg};font-size:11px;font-weight:650" title="现价 ¥${x.market_price} vs 净值 ¥${x.nav} (${x.nav_date})">${esc(x.name)} <strong>${pv >= 0 ? '+' : ''}${pv.toFixed(2)}%</strong><span style="font-weight:500;opacity:.85">${esc(subTag)}</span></span>`;
-        }).join('') + `</div></div>`
+        }).join('') + `</div>${bestHtml}${qNoteHtml}</div>`
       ) : '';
       paperCardEl.innerHTML = `<div style="border:1.5px solid #bfdbfe;border-radius:13px;padding:13px 15px;background:linear-gradient(135deg,#f8fbff 0%,#f0fdf4 100%)">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
