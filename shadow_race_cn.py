@@ -88,7 +88,7 @@ def _simulate_strategy(
         # 1. Apply T+1 pending rebalance with turnover deadband + exact net-of-cost deduction
         cost_rate = 0.0
         if pending_weights is not None:
-            deadband = 0.05 if mode.startswith(("A18_", "A19_")) else (0.04 if mode.startswith("A17_") else 0.02)
+            deadband = 0.05 if mode.startswith(("A18_", "A19_")) else (0.04 if mode.startswith("A17_") else (0.03 if mode.startswith("A20_") else 0.02))
             new_w = {}
             for tk in set(weights.keys()) | set(pending_weights.keys()):
                 pw, cw = pending_weights.get(tk, 0.0), weights.get(tk, 0.0)
@@ -131,8 +131,8 @@ def _simulate_strategy(
         is_first = (idx_i == 0)
         is_me = cal.is_month_end_session(d)
         is_last = (idx_i == len(sim_dates) - 1)
-        is_bimonthly_mode = mode in ("A18_GLB_SOFT_ERC", "A18_GLB_HIGH_CAGR") or mode.startswith("A19_")
-        no_panic_gate = mode.startswith(("A18_", "A19_"))
+        is_bimonthly_mode = mode in ("A18_GLB_SOFT_ERC", "A18_GLB_HIGH_CAGR") or mode.startswith(("A19_", "A20_"))
+        no_panic_gate = mode.startswith(("A18_", "A19_", "A20_"))
         rebal_due = is_first or (is_me and ((not is_bimonthly_mode) or (int(d[5:7]) % 2 == 1)))
         # Check bull/bear switch periodically or on month-end / first / last
         if rebal_due or is_last or (not no_panic_gate and check_step > 0 and idx_i % check_step == 0):

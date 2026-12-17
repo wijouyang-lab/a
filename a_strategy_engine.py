@@ -37,6 +37,7 @@ import pandas as pd
 import a17_rmt_hrp_engine as a17
 import a18_soft_allweather as a18
 import a19_beat_m2_engine as a19
+import a20_stock_alpha_engine as a20
 import a_universe as au
 
 SAFE = au.SAFE_CASH_ETF           # 511990.SH 华宝添益货币ETF
@@ -48,6 +49,27 @@ PRUNE_FLOOR = 0.015               # 1.5% min weight (ensures clean 100-share lot
 POLLET_WILSON_THRESH = 0.45       # systemic lockstep correlation crisis threshold
 
 STRATEGY_CATALOG: List[Dict[str, str]] = [
+    {
+        "id": "A20_STK_BARBELL_75",
+        "name": "A20_STK_BARBELL_75 (Round6 个股双核杠铃 · 实持77%A股 · 年化15.6%)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 6 Pure-Domestic Stock Champion (0% QDII · 常年65%-85%真实A股个股 · 红利现金流+SUE业绩成长双核共振 · 9.2年+282% Calmar 1.01)",
+        "architecture": "Dual-Core A-Share Stock Barbell (Fortress Div/CF + SUE Growth RMT-ERC) + 15%-35% Bond/Gold Cushion",
+    },
+    {
+        "id": "A20_STK_DIV_PURE98",
+        "name": "A20_STK_DIV_PURE98 (Round6 98%纯A股红利白马 · 0%ETF · 年化12.9%)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 6 Always-Invested Pure A-Share Stock Fortress (0% ETF · 常年95%-98%满仓14只高股息现金流低波A股 · 2022-2026夏普大幅跑赢80股基准)",
+        "architecture": "98% Pure A-Share Stocks (14-Stock PIT DivYield + OCF/P + Low-Beta + Low-Crowding RMT-ERC, Zero ETFs)",
+    },
+    {
+        "id": "A20_STK_ALLWEATHER_55",
+        "name": "A20_STK_ALLWEATHER_55 (Round6 60%真实A股个股+全天候盾 · 夏普>1.05)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 6 Majority-Stock All-Weather (常年50%-68%真实A股双核个股 + 32%-48%久期国债/黄金/纳指正交盾 · 兼顾高个股持仓与低回撤)",
+        "architecture": "50%-68% Dual-Core A-Share Stocks + 32%-48% Orthogonal Duration-Bond/Gold/QDII Shield (Bimonthly)",
+    },
     {
         "id": "A19_GLB6_M2_APEX",
         "name": "A19_GLB6_M2_APEX (Round5 跑赢M2旗舰 · 年化11.6% · 夏普1.26)",
@@ -787,8 +809,15 @@ def compute_a_targets(
     cta_w = sleeve_cta_cn(etf_close, bond_stress=bond_stress, minvar=True, include_qdii=(mode == "A16_GLOBAL_QDII"))
 
     # --- Strategy-specific routing ---
-    if mode in a17.A17_MODES or mode in a18.A18_MODES or mode in a19.A19_MODES:
-        if mode in a19.A19_MODES:
+    if mode in a17.A17_MODES or mode in a18.A18_MODES or mode in a19.A19_MODES or mode in a20.A20_MODES:
+        if mode in a20.A20_MODES:
+            final_w, regime, macro_st = a20.compute_a20_targets(
+                close_stk, amount_stk, etf_close, theme_map, mode=mode,
+                root=Path(__file__).resolve().parent,
+                enforce_fn=_enforce_caps_and_prune,
+                policy_signal=policy_signal,
+            )
+        elif mode in a19.A19_MODES:
             final_w, regime, macro_st = a19.compute_a19_targets(
                 close_stk, amount_stk, etf_close, theme_map, mode=mode,
                 root=Path(__file__).resolve().parent,

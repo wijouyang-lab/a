@@ -356,8 +356,10 @@ def compute_a18_targets(
 
     raw: Dict[str, float] = {}
     for p, wp in zip(pnames, pw):
-        for tk, wa in subw[p].items():
-            raw[tk] = raw.get(tk, 0.0) + float(wp) * float(wa) * 0.98
+        pw_tot = float(wp) * 0.98
+        sub = a17.concentrate_stock_sleeve(subw[p], pw_tot) if p == "CN_CH4_STOCKS" else subw[p]
+        for tk, wa in sub.items():
+            raw[tk] = raw.get(tk, 0.0) + pw_tot * float(wa)
 
     final_w = enforce_fn(raw, theme_map)
     regime = "A18_SOFT_GROWTH_ON" if rates_cap is not None else "A18_SOFT_ERC_ALLWEATHER"

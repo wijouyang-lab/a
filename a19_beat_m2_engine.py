@@ -231,10 +231,12 @@ def compute_a19_targets(
 
     raw: Dict[str, float] = {}
     for p, wp in zip(pnames, pw_scaled):
-        if wp <= 1e-4:
+        pw_tot = float(wp)
+        if pw_tot <= 1e-4:
             continue
-        for tk, wa in subw[p].items():
-            raw[tk] = raw.get(tk, 0.0) + float(wp) * float(wa)
+        sub = a17.concentrate_stock_sleeve(subw[p], pw_tot) if p == "CN_CH4_STOCKS" else subw[p]
+        for tk, wa in sub.items():
+            raw[tk] = raw.get(tk, 0.0) + pw_tot * float(wa)
 
     if bond_w >= 0.015:
         rw = _duration_rates(etf_close, macro_st)

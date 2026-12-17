@@ -292,6 +292,26 @@ def get_macro_state(macro: Optional[dict], asof_date: str) -> Dict[str, float]:
     return out
 
 
+def concentrate_stock_sleeve(
+    sw: Dict[str, float],
+    pillar_weight: float,
+    min_stock_w: float = 0.024,
+    max_single_stock: float = 0.10,
+) -> Dict[str, float]:
+    """Concentrate a stock sleeve so every kept stock stays well above PRUNE_FLOOR (1.5%)."""
+    if not sw or pillar_weight < 0.016:
+        return {}
+    ranked = sorted(sw.items(), key=lambda kv: kv[1], reverse=True)
+    k = max(1, min(len(ranked), int(pillar_weight / max(min_stock_w, 0.018))))
+    min_k = max(1, int(math.ceil(pillar_weight / max_single_stock)))
+    k = max(k, min(len(ranked), min_k))
+    top = ranked[:k]
+    tot = sum(v for _, v in top)
+    if tot <= 1e-12:
+        return {}
+    return {tk: v / tot for tk, v in top}
+
+
 def compute_a17_targets(
     close_stk: pd.DataFrame,
     etf_close: pd.DataFrame,
@@ -392,8 +412,10 @@ def compute_a17_targets(
 
     raw: Dict[str, float] = {}
     for b, w_b in zip(bnames, bw):
-        for tk, w_a in bucket_subw[b].items():
-            raw[tk] = raw.get(tk, 0.0) + float(w_b) * float(w_a) * 0.98
+        pw_tot = float(w_b) * 0.98
+        sub = concentrate_stock_sleeve(bucket_subw[b], pw_tot) if b == "CN_PIT_STOCKS" else bucket_subw[b]
+        for tk, w_a in sub.items():
+            raw[tk] = raw.get(tk, 0.0) + pw_tot * float(w_a)
 
     if rate_floor > 0 and bond_bull:
         bond_w = sum(raw.get(b, 0.0) for b in ("511010.SH", "511260.SH", "511090.SH"))
