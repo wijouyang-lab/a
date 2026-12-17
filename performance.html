@@ -66,6 +66,22 @@
 
   <section class="card">
     <div class="card-h">
+      <h2>🔥 五大历史极端危机压力测试（9.2 年实测 · 含税费滑点）</h2>
+      <span class="muted small">同台检验 A19 主策略 / A18 最高夏普 / A20 高仓位个股 vs 沪深300 在历次股灾中的真实抗跌表现</span>
+    </div>
+    <div class="table-wrap" id="crisisStressWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>📐 QuantStats 机构级 9.2 年风险与尾部特征透视</h2>
+      <span class="muted small">月度 95% VaR / CVaR · 盈亏比 Profit Factor · 尾部比 Tail Ratio · 最长水下回撤月数</span>
+    </div>
+    <div class="table-wrap" id="riskTearsheetWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
       <h2>🛡️ 模拟持仓风控与止损安全垫透视（CN-500000-001）</h2>
       <span class="muted small">宏观/行业 ETF 免个股止损；A股个股受波动自适应移动止损 + 20日冷静期保护</span>
     </div>
@@ -151,6 +167,33 @@
         g += `<path d="${pStr}" fill="none" stroke="${c.col}" stroke-width="${c.w}" ${c.dash?'stroke-dasharray="5 4"':''}/>`;
       });
       document.getElementById('underwaterWrap').innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-height:220px;display:block">${g}</svg>`;
+    }
+
+    // 5-Crisis Stress Tests
+    const crWrap = document.getElementById('crisisStressWrap');
+    const crises = d.crisis_stress_tests || [];
+    if (crWrap && crises.length) {
+      const cCols = ['A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A20_STK_BARBELL_75', 'A16_POLICY_THERM', 'CSI300'];
+      const cLbl = {A19_GLB6_M2_APEX:'🏆 A19 主策略', A18_GLB_SOFT_ERC:'🛡️ A18 纯ETF', A20_STK_BARBELL_75:'🎯 A20 高个股', A16_POLICY_THERM:'⚡ A16 政策', CSI300:'🇨🇳 沪深300'};
+      crWrap.innerHTML = '<table><thead><tr><th>历史极端危机事件</th><th>区间</th>' + cCols.map(k => `<th style="text-align:right">${cLbl[k]}</th>`).join('') + '</tr></thead><tbody>'
+        + crises.map(c => '<tr><td><strong>' + esc(c.crisis) + '</strong></td><td class="muted">' + esc(c.window) + '</td>' + cCols.map(k => {
+          const v = (c.returns_pct || {})[k];
+          const cl = v === undefined ? '' : (v >= 0 ? 'hm-pos' : (v <= -10 ? 'hm-lo' : 'hm-neg'));
+          return `<td style="text-align:right" class="${cl}">${v === undefined ? '—' : pct(v)}</td>`;
+        }).join('') + '</tr>').join('') + '</tbody></table>';
+    } else if (crWrap) {
+      crWrap.innerHTML = '<div style="padding:14px" class="muted">暂无危机压力测试数据。</div>';
+    }
+
+    // QuantStats Risk Tearsheet
+    const tsWrap = document.getElementById('riskTearsheetWrap');
+    const tsRows = d.risk_tearsheet || [];
+    if (tsWrap && tsRows.length) {
+      tsWrap.innerHTML = '<table><thead><tr><th>策略</th><th style="text-align:right">年化 CAGR</th><th style="text-align:right">净夏普</th><th style="text-align:right">最大回撤</th><th style="text-align:right">月胜率</th><th style="text-align:right">盈亏比 PF</th><th style="text-align:right">月度 VaR95</th><th style="text-align:right">月度 CVaR95</th><th style="text-align:right">尾部比 Tail</th><th style="text-align:right">最佳/最差月</th><th style="text-align:right">最长水下</th></tr></thead><tbody>'
+        + tsRows.map(r => `<tr class="${r.id==='A19_GLB6_M2_APEX'?'row-hl':''}"><td><strong>${esc(r.id==='CSI300'?'510300 沪深300':r.id)}</strong></td><td style="text-align:right;font-weight:700;color:${Number(r.cagr_pct||0)>=9.05?'#dc2626':'#334155'}">${r.cagr_pct!==null&&r.cagr_pct!==undefined?pct(r.cagr_pct):'—'}</td><td style="text-align:right;font-weight:700">${r.sharpe!==null&&r.sharpe!==undefined?Number(r.sharpe).toFixed(3):'—'}</td><td style="text-align:right">${pct(r.mdd_pct)}</td><td style="text-align:right">${Number(r.win_month_pct||0).toFixed(1)}%</td><td style="text-align:right;font-weight:700">${Number(r.profit_factor||0).toFixed(2)}</td><td style="text-align:right">${pct(r.monthly_var95_pct)}</td><td style="text-align:right">${pct(r.monthly_cvar95_pct)}</td><td style="text-align:right;font-weight:700">${Number(r.tail_ratio||0).toFixed(2)}</td><td style="text-align:right">${pct(r.best_month_pct)} / ${pct(r.worst_month_pct)}</td><td style="text-align:right">${r.max_underwater_months||0} 个月</td></tr>`).join('')
+        + '</tbody></table>';
+    } else if (tsWrap) {
+      tsWrap.innerHTML = '<div style="padding:14px" class="muted">暂无风险透视数据。</div>';
     }
 
     // Positions Risk

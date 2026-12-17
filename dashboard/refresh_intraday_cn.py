@@ -17,6 +17,7 @@ import json
 import re
 import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, List
@@ -137,6 +138,61 @@ def fetch_sina_quotes(ts_codes: List[str], timeout: int = 10) -> Dict[str, dict]
     return out
 
 
+def fetch_etf_premiums(ts_codes: List[str], quotes: Dict[str, dict]) -> List[dict]:
+    """Compute real-time ETF / QDII premium rate vs official EastMoney NAV (DWJZ) + subscription status."""
+    etf_codes = sorted({c.upper() for c in ts_codes if au.is_etf(c) and c.upper() != au.SAFE_CASH_ETF})
+    if not etf_codes:
+        return []
+
+    def _one(tk: str):
+        code = tk.split(".")[0]
+        url = f"https://api.fund.eastmoney.com/f10/lsjz?fundCode={code}&pageIndex=1&pageSize=2"
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": UA["User-Agent"], "Referer": "https://fundf10.eastmoney.com/"},
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=8) as resp:
+                obj = json.loads(resp.read().decode("utf-8", errors="ignore"))
+            lst = ((obj or {}).get("Data") or {}).get("LSJZList") or []
+            if not lst:
+                return None
+            r0 = lst[0]
+            nav = float(r0.get("DWJZ") or 0.0)
+            nav_date = str(r0.get("FSRQ") or "")
+            sgzt = str(r0.get("SGZT") or "")
+            if nav <= 0:
+                return None
+            q = quotes.get(tk)
+            mkt_px = float(q["price"]) if q else 0.0
+            if mkt_px <= 0:
+                return None
+            prem = round((mkt_px / nav - 1.0) * 100.0, 2)
+            lvl = "red" if (prem >= 5.0 or prem <= -3.0) else ("warn" if prem >= 2.0 else "ok")
+            return {
+                "ticker": tk,
+                "name": au.get_asset_name(tk),
+                "market_price": round(mkt_px, 4),
+                "nav": round(nav, 4),
+                "nav_date": nav_date,
+                "premium_pct": prem,
+                "sub_status": sgzt,
+                "alert_level": lvl,
+            }
+        except Exception:
+            return None
+
+    out: List[dict] = []
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futs = {pool.submit(_one, tk): tk for tk in etf_codes}
+        for fut in as_completed(futs):
+            res = fut.result()
+            if res:
+                out.append(res)
+    out.sort(key=lambda x: abs(float(x.get("premium_pct") or 0.0)), reverse=True)
+    return out
+
+
 def main() -> int:
     now_iso = datetime.now(BJ_TZ).replace(microsecond=0).isoformat()
     today_str = now_iso[:10]
@@ -204,8 +260,16 @@ def main() -> int:
             port["equity"] = eq
             port["return_pct"] = round((eq / init_cap - 1.0) * 100.0, 2)
         port["last_update"] = now_iso
+        # Compute real-time ETF/QDII premium guardrail for all open ETF positions + key QDII/Gold ETFs
+        prem_targets = [str(p.get("ticker")) for p in positions if p.get("ticker")] + [
+            "513100.SH", "513500.SH", "518880.SH", "511090.SH", "512890.SH", "159985.SZ", "515220.SH"
+        ]
+        prems = fetch_etf_premiums(prem_targets, quotes)
+        if prems:
+            strat["etf_premiums"] = prems
         rt = strat.setdefault("runtime", {})
         rt["intraday_quote_at"] = now_iso
+        rt["intraday_refreshed_at"] = now_iso
         rt["intraday_quotes_count"] = len(quotes)
         STRAT_PATH.write_text(json.dumps(strat, indent=2, ensure_ascii=False), encoding="utf-8")
 

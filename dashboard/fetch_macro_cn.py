@@ -434,9 +434,106 @@ def fetch_global_linkage() -> List[dict]:
     return items
 
 
+def fetch_index_valuation_and_erp(cn10y: Optional[float]) -> dict:
+    """Fetch official China index PE/PB/ROE/Dividend-Yield + historical percentiles (Danjuan) & CSI300 ERP."""
+    wanted = [
+        ("SH000300", "沪深300"),
+        ("CSIH30269", "红利低波"),
+        ("SH000922", "中证红利"),
+        ("SH000905", "中证500"),
+        ("SZ399006", "创业板指"),
+        ("SH000015", "上证红利"),
+    ]
+    out: dict = {"erp": None, "indices": []}
+    try:
+        obj = json.loads(_http_get("https://danjuanfunds.com/djapi/index_eva/dj", timeout=10))
+        items = ((obj or {}).get("data") or {}).get("items") or []
+    except Exception:
+        items = []
+    by_code = {str(x.get("index_code") or "").upper(): x for x in items}
+    for code, fallback_name in wanted:
+        it = by_code.get(code)
+        if not it:
+            continue
+        pe = _sf(it.get("pe"))
+        pb = _sf(it.get("pb"))
+        pe_pct = _sf(it.get("pe_percentile"))
+        pb_pct = _sf(it.get("pb_percentile"))
+        roe = _sf(it.get("roe"))
+        dy = _sf(it.get("yeild"))  # Danjuan API spelling
+        row = {
+            "code": code,
+            "name": str(it.get("name") or fallback_name),
+            "pe": round(pe, 2) if pe is not None else None,
+            "pe_pct": round(pe_pct * 100.0, 1) if pe_pct is not None else None,
+            "pb": round(pb, 2) if pb is not None else None,
+            "pb_pct": round(pb_pct * 100.0, 1) if pb_pct is not None else None,
+            "roe_pct": round(roe * 100.0, 1) if roe is not None else None,
+            "div_yield_pct": round(dy * 100.0, 2) if dy is not None else None,
+            "zone": (
+                "低估机会区" if (pe_pct is not None and pe_pct <= 0.30)
+                else ("偏高警惕区" if (pe_pct is not None and pe_pct >= 0.75) else "合理中性区")
+            ),
+        }
+        out["indices"].append(row)
+        if code == "SH000300" and pe is not None and pe > 0:
+            ey = 100.0 / pe
+            rf = cn10y if cn10y is not None else 1.80
+            erp_val = round(ey - rf, 2)
+            out["erp"] = {
+                "csi300_pe": round(pe, 2),
+                "earnings_yield_pct": round(ey, 2),
+                "cn10y_pct": round(rf, 2),
+                "erp_pct": erp_val,
+                "zone_zh": (
+                    "极度划算（股票显著跑赢国债）" if erp_val >= 5.5
+                    else ("偏低估（权益具备性价比）" if erp_val >= 4.2
+                    else ("中性均衡" if erp_val >= 3.0 else "权益偏贵（宜增配国债）"))
+                ),
+            }
+    return out
+
+
+def fetch_margin_balance() -> dict:
+    """Fetch total A-share Margin Financing Balance (两融余额) via EastMoney RPTA_RZRQ_LSHJ."""
+    rows = _em_datacenter("RPTA_RZRQ_LSHJ", columns="DIM_DATE,RZYE,RZRQYE,RQYE", sort_col="DIM_DATE", page_size=45)
+    if not rows:
+        return {}
+    series = []
+    for r in reversed(rows):
+        d = str(r.get("DIM_DATE") or "")[:10]
+        rzye = _sf(r.get("RZYE"))
+        rzrq = _sf(r.get("RZRQYE"))
+        if d and rzye is not None:
+            series.append({
+                "date": d,
+                "rzye_yi": round(rzye / 1e8, 1),
+                "rzrq_yi": round((rzrq or rzye) / 1e8, 1),
+            })
+    if not series:
+        return {}
+    cur = series[-1]
+    prev1 = series[-2] if len(series) >= 2 else cur
+    prev20 = series[-21] if len(series) >= 21 else series[0]
+    chg1 = round(cur["rzye_yi"] - prev1["rzye_yi"], 1)
+    chg20 = round(cur["rzye_yi"] - prev20["rzye_yi"], 1)
+    return {
+        "date": cur["date"],
+        "rzye_trillion": round(cur["rzye_yi"] / 10000.0, 4),
+        "rzrq_trillion": round(cur["rzrq_yi"] / 10000.0, 4),
+        "chg_1d_yi": chg1,
+        "chg_20d_yi": chg20,
+        "heat_zh": "杠杆资金加速流入" if chg20 > 300 else ("杠杆温和回落" if chg20 < -300 else "杠杆水位平稳"),
+        "series": series[-30:],
+    }
+
+
 def main() -> int:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     indicators, m2_series = fetch_china_macro_indicators()
+    cn10y_val = next((x.get("value") for x in indicators if x.get("id") == "cn_10y_yield"), None)
+    valuation_erp = fetch_index_valuation_and_erp(cn10y_val)
+    margin_balance = fetch_margin_balance()
     market_data = build_market_pulse_and_breadth()
     global_markets = fetch_global_linkage()
 
@@ -486,15 +583,19 @@ def main() -> int:
             "ai_summary": policy_sig.get("ai_summary"),
         },
         "china_macro": indicators,
+        "valuation_erp": valuation_erp,
+        "margin_balance": margin_balance,
         "m2_m1_series": m2_series,
         "turnover_series": market_data.get("turnover_series") or [],
         "global_markets": global_markets,
     }
 
     OUT_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    erp_str = f", ERP={valuation_erp['erp']['erp_pct']}%" if valuation_erp.get("erp") else ""
+    mgn_str = f", 两融={margin_balance.get('rzrq_trillion')}万亿" if margin_balance else ""
     print(
         f"[OK] China macro saved: indicators={len(indicators)}, pulse={len(payload['pulse'])}, "
-        f"sectors={len(payload['sector_etfs'])}, sentiment={sent_score} ({sent_label})"
+        f"sectors={len(payload['sector_etfs'])}, sentiment={sent_score} ({sent_label}){erp_str}{mgn_str}"
     )
     return 0
 

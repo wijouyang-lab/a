@@ -46,6 +46,7 @@
       const key = btn.dataset.tab;
       tabButtons.forEach(b => b.classList.toggle('active', b === btn));
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + key));
+      setTimeout(() => window.dispatchEvent(new Event('resize')), 40);
     });
   });
 
@@ -308,6 +309,23 @@
         + `<div style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:#f1f5f9;margin-bottom:7px">${pArr.map(it => `<div style="width:${it.pct.toFixed(1)}%;background:${it.color}" title="${esc(it.name)} ${it.pct.toFixed(1)}%"></div>`).join('')}</div>`
         + `<div style="display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:#334155">${pArr.map(it => `<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${it.color};margin-right:4px"></i>${esc(it.name)} <strong>${it.pct.toFixed(1)}%</strong></span>`).join('')}</div></div>`
       ) : '';
+      const premList = d.etf_premiums || [];
+      const highPrems = premList.filter(x => x.alert_level === 'red' || x.alert_level === 'warn');
+      const premHtml = premList.length ? (
+        `<div style="margin:8px 0 9px;padding:9px 11px;border-radius:10px;background:#fff;border:1px solid ${highPrems.length ? '#fca5a5' : '#e2e8f0'}">`
+        + `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;font-size:11.5px">`
+        + `<strong style="color:#0f172a">🛡️ 场内 ETF / QDII 实时溢价率护栏（防高溢价接盘）</strong>`
+        + `<span style="color:${highPrems.length ? '#dc2626' : '#166534'};font-weight:700">${highPrems.length ? ('⚠️ 检测到 ' + highPrems.length + ' 只高溢价 ETF（实盘调仓避让）') : '✅ 全部持仓 ETF 溢价率正常'}</span></div>`
+        + `<div style="display:flex;flex-wrap:wrap;gap:6px">`
+        + premList.slice(0, 10).map(x => {
+          const pv = Number(x.premium_pct || 0);
+          const bg = x.alert_level === 'red' ? '#fef2f2' : (x.alert_level === 'warn' ? '#fffbeb' : '#f8fafc');
+          const bd = x.alert_level === 'red' ? '#fca5a5' : (x.alert_level === 'warn' ? '#fcd34d' : '#e2e8f0');
+          const fg = x.alert_level === 'red' ? '#b91c1c' : (x.alert_level === 'warn' ? '#b45309' : '#334155');
+          const subTag = x.sub_status && /暂停|限制/.test(x.sub_status) ? ` · ${x.sub_status}` : '';
+          return `<span style="display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:7px;background:${bg};border:1px solid ${bd};color:${fg};font-size:11px;font-weight:650" title="现价 ¥${x.market_price} vs 净值 ¥${x.nav} (${x.nav_date})">${esc(x.name)} <strong>${pv >= 0 ? '+' : ''}${pv.toFixed(2)}%</strong><span style="font-weight:500;opacity:.85">${esc(subTag)}</span></span>`;
+        }).join('') + `</div></div>`
+      ) : '';
       paperCardEl.innerHTML = `<div style="border:1.5px solid #bfdbfe;border-radius:13px;padding:13px 15px;background:linear-gradient(135deg,#f8fbff 0%,#f0fdf4 100%)">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
           <div>
@@ -323,6 +341,7 @@
           ${kBox('可用现金余额', cny(p.cash), `待执行挂单 <strong>${activePending.length}</strong> 笔 · 现金占比 ${(100 - invPct).toFixed(1)}%`)}
         </div>
         ${pillarHtml}
+        ${premHtml}
         <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:#334155">
           <span style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0">✅ 因果 T+1 次日开盘价成交</span>
           <span style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0">✅ 100股整数手 + 涨跌停拦截</span>
@@ -509,11 +528,73 @@
       });
     }
 
+    let tvChart = null;
+    const tvBox = document.getElementById('embTvContainer');
+
     function drawChart() {
       const act = series.filter(s => vis.has(s.id));
       if (!act.length || !allDates.length) return;
+      const toY = nav => mode === 'pct' ? Number(((nav / BASE - 1) * 100).toFixed(2)) : Math.round(nav);
+
+      // Prefer TradingView Lightweight Charts (interactive mouse-wheel zoom + drag pan + crosshair)
+      if (tvBox && window.LightweightCharts && typeof window.LightweightCharts.createChart === 'function') {
+        svg.style.display = 'none';
+        tvBox.style.display = 'block';
+        if (tvChart) { try { tvChart.remove(); } catch (_) {} tvChart = null; }
+        tvBox.innerHTML = '';
+        const w = Math.max(320, tvBox.clientWidth || stage.clientWidth || 920);
+        tvChart = window.LightweightCharts.createChart(tvBox, {
+          width: w, height: 330,
+          layout: { background: { color: '#ffffff' }, textColor: '#475569', fontSize: 11 },
+          grid: { vertLines: { color: '#f1f5f9' }, horzLines: { color: '#f1f5f9' } },
+          rightPriceScale: { borderColor: '#e2e8f0' },
+          timeScale: { borderColor: '#e2e8f0', timeVisible: false },
+          crosshair: { mode: 0 },
+        });
+        const lineMeta = [];
+        act.forEach(s => {
+          const ls = tvChart.addLineSeries({
+            color: s.color,
+            lineWidth: s.width >= 2.8 ? 3 : 2,
+            lineStyle: s.dashed ? 2 : 0,
+            priceFormat: mode === 'pct'
+              ? { type: 'custom', formatter: v => (v >= 0 ? '+' : '') + Number(v).toFixed(1) + '%' }
+              : { type: 'custom', formatter: v => '¥' + (Number(v) / 10000).toFixed(1) + '万' },
+            lastValueVisible: true,
+            priceLineVisible: false,
+          });
+          const pts = allDates.map((d, i) => ({ time: d, value: toY(s.vals[i]) }));
+          ls.setData(pts);
+          lineMeta.push({ series: ls, s });
+        });
+        tvChart.timeScale().fitContent();
+        tvChart.subscribeCrosshairMove(param => {
+          if (!param || !param.time || !param.point || param.point.x < 0 || param.point.y < 0) {
+            tip.style.display = 'none'; return;
+          }
+          const items = lineMeta.map(({ series: ls, s }) => {
+            const val = param.seriesData ? param.seriesData.get(ls) : null;
+            if (!val || val.value === undefined) return null;
+            const v = Number(val.value);
+            const pVal = mode === 'pct' ? v : ((v / BASE - 1) * 100);
+            const navVal = mode === 'pct' ? BASE * (1 + v / 100) : v;
+            return { label: s.label, color: s.color, p: pVal, nav: navVal };
+          }).filter(Boolean).sort((a, b) => b.p - a.p);
+          if (!items.length) { tip.style.display = 'none'; return; }
+          tip.innerHTML = `<div style="font-weight:700;color:#cbd5e1;margin-bottom:4px;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:3px">${esc(String(param.time))} · 可滚轮缩放/拖拽</div>`
+            + items.map(it => `<div style="display:flex;justify-content:space-between;gap:12px"><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${it.color};margin-right:6px"></span>${esc(it.label)}</span><span>${it.p >= 0 ? '+' : ''}${it.p.toFixed(1)}% (¥${(it.nav / 10000).toFixed(1)}万)</span></div>`).join('');
+          tip.style.display = 'block';
+          const lx = param.point.x;
+          tip.style.left = (lx > w * 0.56 ? Math.max(8, lx - tip.offsetWidth - 14) : Math.min(w - tip.offsetWidth - 8, lx + 14)) + 'px';
+          tip.style.top = '12px';
+        });
+        return;
+      }
+
+      // Graceful SVG fallback when offline / CDN blocked
+      if (tvBox) tvBox.style.display = 'none';
+      svg.style.display = 'block';
       const W = 960, H = 310, pl = 62, pr = 18, pt = 14, pb = 28, pw = W - pl - pr, ph = H - pt - pb;
-      const toY = nav => mode === 'pct' ? ((nav / BASE - 1) * 100) : nav;
       let mn = Infinity, mx = -Infinity;
       act.forEach(s => s.vals.forEach(v => { const y = toY(v); if (y < mn) mn = y; if (y > mx) mx = y; }));
       const pad = Math.max((mx - mn) * 0.12, mode === 'pct' ? 1.2 : 5000);
@@ -571,6 +652,11 @@
     document.getElementById('embModeNav').onclick = () => { mode = 'nav'; document.getElementById('embModeNav').classList.add('on'); document.getElementById('embModePct').classList.remove('on'); drawChart(); };
     document.getElementById('embCore').onclick = () => { vis = new Set(series.filter(s => coreSet.has(s.id)).map(s => s.id)); drawPills(); drawChart(); };
     document.getElementById('embAll').onclick = () => { vis = new Set(series.map(s => s.id)); drawPills(); drawChart(); };
+    window.addEventListener('resize', () => {
+      if (tvChart && tvBox && tvBox.clientWidth > 100) {
+        try { tvChart.applyOptions({ width: tvBox.clientWidth }); tvChart.timeScale().fitContent(); } catch (_) {}
+      }
+    });
     buildSeries(); drawPills(); drawChart();
   });
 
@@ -607,6 +693,32 @@
       const pNote = (aiMc && aiMc.portfolio_note) ? `<div style="margin-top:6px;padding:7px 10px;border-radius:8px;background:#f8fbff;border-left:3px solid #2563eb;font-size:12.5px;color:#1e293b"><strong>📌 模拟盘仓位诊断：</strong>${esc(aiMc.portfolio_note)}</div>` : '';
       const wp = (aiMc && aiMc.watchpoints && aiMc.watchpoints.length) ? `<div style="margin-top:6px;font-size:12px;color:#475569">关注点：${aiMc.watchpoints.map(esc).join(' · ')}</div>` : '';
       aiBox.innerHTML = `<div class="ai-box">${head}${esc(body)}${pNote}${wp}</div>`;
+    }
+
+    // ERP Equity Risk Premium + Index PE/PB Historical Percentiles + Margin Balance
+    const erpEl = document.getElementById('erpMarginBody');
+    if (erpEl) {
+      const ve = mc.valuation_erp || {};
+      const erp = ve.erp;
+      const mg = mc.margin_balance || {};
+      let html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:12px">';
+      if (erp) {
+        const erpCol = erp.erp_pct >= 5.0 ? '#dc2626' : (erp.erp_pct <= 3.0 ? '#16a34a' : '#2563eb');
+        html += `<div class="m-card"><div class="mk"><span>沪深300 股债性价比 ERP</span><span>${esc(erp.zone_zh)}</span></div><div class="mv" style="color:${erpCol}">+${Number(erp.erp_pct).toFixed(2)}%</div><div class="ms">盈利收益率 ${erp.earnings_yield_pct}% (PE ${erp.csi300_pe}) - 中债10Y ${erp.cn10y_pct}%</div></div>`;
+      }
+      if (mg.rzrq_trillion) {
+        html += `<div class="m-card"><div class="mk"><span>全A 两融总余额 (${esc(mg.date)})</span><span>${esc(mg.heat_zh)}</span></div><div class="mv">¥${Number(mg.rzrq_trillion).toFixed(2)}万亿</div><div class="ms">融资余额 ¥${Number(mg.rzye_trillion).toFixed(2)}万亿 · 近20日 ${mg.chg_20d_yi >= 0 ? '+' : ''}${mg.chg_20d_yi}亿</div></div>`;
+      }
+      html += '</div>';
+      const idxs = ve.indices || [];
+      if (idxs.length) {
+        const rows = idxs.map(ix => {
+          const zBg = ix.pe_pct <= 30 ? '#dcfce7;color:#166534' : (ix.pe_pct >= 75 ? '#fee2e2;color:#991b1b' : '#f1f5f9;color:#334155');
+          return `<tr><td><strong>${esc(ix.name)}</strong> <span style="color:#64748b">${esc(ix.code)}</span></td><td style="text-align:right;font-weight:700">${ix.pe ?? '—'}</td><td style="text-align:right"><span style="padding:2px 7px;border-radius:999px;font-size:11px;font-weight:700;background:${zBg}">${ix.pe_pct !== null ? ix.pe_pct + '%' : '—'}</span></td><td style="text-align:right">${ix.pb ?? '—'} <span style="color:#64748b">(${ix.pb_pct !== null ? ix.pb_pct + '%' : '—'})</span></td><td style="text-align:right">${ix.roe_pct !== null ? ix.roe_pct + '%' : '—'}</td><td style="text-align:right;font-weight:700;color:#dc2626">${ix.div_yield_pct !== null ? ix.div_yield_pct + '%' : '—'}</td><td>${esc(ix.zone)}</td></tr>`;
+        }).join('');
+        html += tblShell('主要宽基与红利指数十年估值温度计', '蛋卷/中证官方口径 · PE 历史分位越低安全边际越高', ['指数', 'PE-TTM', 'PE 历史分位', 'PB (分位)', 'ROE', '股息率', '估值区间'], rows);
+      }
+      erpEl.innerHTML = html || '<div style="color:#64748b">暂无估值与两融数据。</div>';
     }
 
     // 10 Policy Sector ETFs

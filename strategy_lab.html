@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Invest Terminal CN · A股 Strategy Lab</title>
+  <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
   <style>
     *{box-sizing:border-box}
     html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;color:#0f172a;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -110,7 +111,8 @@
     </div>
     <div class="chart-body">
       <div class="pill-bar" id="curvePills"><span class="muted small">加载曲线…</span></div>
-      <div class="chart-stage" id="curveStage">
+      <div class="chart-stage" id="curveStage" style="min-height:340px">
+        <div id="tvCurveBox" style="width:100%;height:340px;display:none"></div>
         <svg id="curveSvg" viewBox="0 0 960 320" preserveAspectRatio="none"></svg>
         <div class="chart-tip" id="curveTip"></div>
       </div>
@@ -218,11 +220,57 @@
       pills.innerHTML = series.map(s => `<button type="button" class="pill ${vis.has(s.id)?'on':''}" data-id="${s.id}"><span style="width:8px;height:8px;border-radius:50%;background:${s.color}"></span>${esc(s.label)} ${pct(s.ret,1,1)}</button>`).join('');
       pills.querySelectorAll('.pill').forEach(btn => btn.onclick = () => { const id = btn.dataset.id; if(vis.has(id)&&vis.size>1)vis.delete(id); else vis.add(id); drawPills(); draw(); });
     }
+    let tvChart = null;
+    const tvBox = document.getElementById('tvCurveBox');
     function draw(){
       const act = series.filter(s => vis.has(s.id));
       if (!act.length || !dates.length) return;
+      const toY = v => mode==='pct' ? Number(((v/BASE-1)*100).toFixed(2)) : Math.round(v);
+      if (tvBox && window.LightweightCharts && typeof window.LightweightCharts.createChart === 'function') {
+        svg.style.display = 'none'; tvBox.style.display = 'block';
+        if (tvChart) { try { tvChart.remove(); } catch(_) {} tvChart = null; }
+        tvBox.innerHTML = '';
+        const w = Math.max(320, tvBox.clientWidth || st.clientWidth || 920);
+        tvChart = window.LightweightCharts.createChart(tvBox, {
+          width: w, height: 340,
+          layout: { background: { color: '#ffffff' }, textColor: '#475569', fontSize: 11 },
+          grid: { vertLines: { color: '#f1f5f9' }, horzLines: { color: '#f1f5f9' } },
+          rightPriceScale: { borderColor: '#e2e8f0' },
+          timeScale: { borderColor: '#e2e8f0', timeVisible: false },
+          crosshair: { mode: 0 },
+        });
+        const lMeta = [];
+        act.forEach(s => {
+          const ls = tvChart.addLineSeries({
+            color: s.color, lineWidth: s.w >= 2.8 ? 3 : 2, lineStyle: s.dashed ? 2 : 0,
+            priceFormat: mode==='pct'
+              ? { type:'custom', formatter: v => (v>=0?'+':'')+Number(v).toFixed(1)+'%' }
+              : { type:'custom', formatter: v => '¥'+(Number(v)/10000).toFixed(1)+'万' },
+            lastValueVisible: true, priceLineVisible: false,
+          });
+          ls.setData(dates.map((d,i) => ({ time: d, value: toY(s.vals[i]) })));
+          lMeta.push({ ls, s });
+        });
+        tvChart.timeScale().fitContent();
+        tvChart.subscribeCrosshairMove(param => {
+          if (!param || !param.time || !param.point || param.point.x < 0 || param.point.y < 0) { tip.style.display='none'; return; }
+          const its = lMeta.map(({ls, s}) => {
+            const val = param.seriesData ? param.seriesData.get(ls) : null;
+            if (!val || val.value === undefined) return null;
+            const v = Number(val.value);
+            return { l:s.label, c:s.color, p: mode==='pct'?v:((v/BASE-1)*100), nav: mode==='pct'?BASE*(1+v/100):v };
+          }).filter(Boolean).sort((a,b) => b.p - a.p);
+          if (!its.length) { tip.style.display='none'; return; }
+          tip.innerHTML = `<div style="font-weight:700;color:#cbd5e1;margin-bottom:4px">${esc(String(param.time))} · TradingView 可缩放</div>`
+            + its.map(it=>`<div style="display:flex;justify-content:space-between;gap:12px"><span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:${it.c};margin-right:6px"></span>${esc(it.l)}</span><span>${it.p>=0?'+':''}${it.p.toFixed(1)}% (¥${(it.nav/10000).toFixed(1)}万)</span></div>`).join('');
+          tip.style.display = 'block';
+          const lx = param.point.x; tip.style.left = (lx > w*0.56 ? Math.max(8,lx-tip.offsetWidth-14) : Math.min(w-tip.offsetWidth-8,lx+14)) + 'px'; tip.style.top = '12px';
+        });
+        return;
+      }
+      if (tvBox) tvBox.style.display = 'none';
+      svg.style.display = 'block';
       const W=960,H=320,pl=62,pr=18,pt=14,pb=28,pw=W-pl-pr,ph=H-pt-pb;
-      const toY = v => mode==='pct' ? ((v/BASE-1)*100) : v;
       let mn=Infinity,mx=-Infinity; act.forEach(s => s.vals.forEach(v => { const y=toY(v); if(y<mn)mn=y; if(y>mx)mx=y; }));
       const pad = Math.max((mx-mn)*0.12, mode==='pct'?1.2:5000); mn-=pad; mx+=pad;
       const xOf = i => pl + (dates.length>1?(i/(dates.length-1))*pw:0), yOf = v => pt+ph-((v-mn)/(mx-mn))*ph;

@@ -758,6 +758,7 @@ def export_dashboard(root: Path = ROOT) -> dict:
     pends = _to_records(pend_df.tail(40)) if not pend_df.empty else []
     hist = _to_records(hist_df.tail(250)) if not hist_df.empty else []
 
+    prev_dash = load_json(root / "dashboard" / "data" / "a_strategy.json", default={}) or {}
     payload = {
         "schema_version": "cn_strategy.v1",
         "strategy": {
@@ -793,6 +794,7 @@ def export_dashboard(root: Path = ROOT) -> dict:
             "transactions": txns,
             "history": hist,
         },
+        "etf_premiums": prev_dash.get("etf_premiums") or [],
         "runtime": {
             "generated_at": now_bj_iso(),
             "model_lock": "deepseek-flash (官方 DeepSeek V4.1 · 仅政策与宏观解读)",

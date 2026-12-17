@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Invest Terminal · A股量化与政策投研工作台</title>
-  <link rel="stylesheet" href="app.css?v=cn3">
+  <link rel="stylesheet" href="app.css?v=cn4">
+  <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -192,7 +193,8 @@
         </div>
       </div>
       <div id="embPills" style="display:flex;flex-wrap:wrap;gap:6px;margin:10px 0"></div>
-      <div class="emb-chart-stage" id="embStage">
+      <div class="emb-chart-stage" id="embStage" style="min-height:330px">
+        <div id="embTvContainer" style="width:100%;height:330px;display:none"></div>
         <svg id="embSvg" viewBox="0 0 960 310" preserveAspectRatio="none"></svg>
         <div class="emb-tip" id="embTip"></div>
       </div>
@@ -227,6 +229,14 @@
       </div>
       <div id="sentimentBody">加载中…</div>
       <div id="aiMacroBox" style="margin-top:10px"></div>
+    </section>
+
+    <section class="card" id="erpMarginCard">
+      <div class="sec-h">
+        <h2>📐 A股股债性价比 (ERP) · 指数历史估值分位 · 全A两融余额</h2>
+        <span class="sec-sub" id="erpMarginSub">沪深300 ERP = 1/PE - 中债10Y · 宽基 PE/PB 分位 · 杠杆资金流向</span>
+      </div>
+      <div id="erpMarginBody">加载中…</div>
     </section>
 
     <section class="card" id="sectorEtfCard">
@@ -291,6 +301,6 @@
   <footer class="foot">Invest Terminal CN · A19_GLB6_M2_APEX Paper Engine (CN-500000-001) · Zero-Leverage 1.0x · 数据源 腾讯前复权 + Tushare + 权威公开政策源</footer>
 </div>
 
-<script src="dashboard/a_app.js?v=cn3"></script>
+<script src="dashboard/a_app.js?v=cn4"></script>
 </body>
 </html>
