@@ -70,6 +70,8 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
         run: |
           python dashboard/fetch_macro_cn.py || true
+          python ai_pm_cn/context_packet_cn.py || true
+          python ai_pm_cn/import_external_verdict.py --sync-baseline || true
           python dashboard/market_ai_commentary_cn.py || true
           python dashboard/fetch_runtimes.py --out dashboard/data/runtimes.json || true
 
@@ -93,6 +95,8 @@ jobs:
                    dashboard/data/attribution_cn.json dashboard/data/weekly_digest_cn.json \
                    dashboard/data/policy_news.json dashboard/data/policy_signal.json \
                    dashboard/data/macro_cn.json dashboard/data/market_ai_commentary.json \
+                   dashboard/data/ai_context_packet_cn.json dashboard/data/ai_arena_cn.json \
+                   dashboard/data/xray_history_cn.json \
                    dashboard/data/runtimes.json; do
             [ -f "$f" ] && git add "$f" || true
           done

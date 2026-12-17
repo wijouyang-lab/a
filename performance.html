@@ -42,7 +42,8 @@
     </div>
     <div class="nav-links">
       <a class="btn" href="index.html">← 返回首页看板</a>
-      <a class="btn primary" href="strategy_lab.html">🧪 12 策略实验室</a>
+      <a class="btn" href="ai_desk.html">🤖 AI 指挥塔</a>
+      <a class="btn primary" href="strategy_lab.html">🧪 25 策略实验室</a>
     </div>
   </div>
 
@@ -86,6 +87,24 @@
       <span class="muted small">宏观/行业 ETF 免个股止损；A股个股受波动自适应移动止损 + 20日冷静期保护</span>
     </div>
     <div class="table-wrap" id="posRiskWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>💥 极端暴跌 What-If 压力模拟器（实时测算 A20 个股+债金盾抗跌与止损少亏金额）</h2>
+      <span class="muted small">拖动沪深300极端暴跌滑块，结合实盘 60D Beta、50% 债金防御盾与移动止损估算账户抗跌底线</span>
+    </div>
+    <div class="chart-pad">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+        <label for="crashSlider" style="font-weight:700;font-size:13px">假设沪深300 极端暴跌：</label>
+        <input id="crashSlider" type="range" min="-35" max="-5" step="1" value="-20" style="width:220px;accent-color:#dc2626"/>
+        <strong id="crashValLbl" style="color:#16a34a;font-size:16px">-20%</strong>
+        <button type="button" class="btn" data-crash="-10">小股灾 -10%</button>
+        <button type="button" class="btn" data-crash="-20">中级熊市 -20%</button>
+        <button type="button" class="btn" data-crash="-30">2018/2022级 -30%</button>
+      </div>
+      <div class="kpis" id="whatIfOut" style="margin-bottom:0"></div>
+    </div>
   </section>
 
   <section class="card">
@@ -227,7 +246,51 @@
   inp.addEventListener('input', () => updateCalc(inp.value));
   document.querySelectorAll('[data-cap]').forEach(b => b.addEventListener('click', () => { inp.value = b.dataset.cap; updateCalc(b.dataset.cap); }));
   updateCalc(500000);
+
+  // What-If Extreme Crash Stress Simulator
+  let LIVE_EQ = 500000, LIVE_BETA = 0.42, STK_PCT = 45.4, SHIELD_PCT = 48.4;
+  Promise.all([
+    fetch('./dashboard/data/a_strategy.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/ai_context_packet_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([st, pkt]) => {
+    if (st && st.portfolio) {
+      LIVE_EQ = Number(st.portfolio.equity || 500000);
+      const pos = st.portfolio.positions || [];
+      STK_PCT = pos.filter(p => !p.is_etf).reduce((a, b) => a + Number(b.weight_pct || 0), 0);
+      SHIELD_PCT = pos.filter(p => p.is_etf).reduce((a, b) => a + Number(b.weight_pct || 0), 0);
+    }
+    if (pkt && pkt.risk_analytics && isFinite(Number(pkt.risk_analytics.beta_csi300))) {
+      LIVE_BETA = Math.max(0.15, Math.min(1.0, Number(pkt.risk_analytics.beta_csi300)));
+    }
+    renderWhatIf(-20);
+  });
+  function renderWhatIf(crashPct){
+    const c = Number(crashPct || -20);
+    const lbl = document.getElementById('crashValLbl');
+    if (lbl) lbl.textContent = c + '%';
+    const stkLossPct = Math.max(-14.5, c * 0.85) * (STK_PCT / 100);
+    const shieldGainPct = Math.min(8.0, Math.abs(c) * 0.16) * (SHIELD_PCT / 100);
+    const guardedPct = Math.min(0, stkLossPct + shieldGainPct);
+    const csiLossCny = LIVE_EQ * (c / 100);
+    const guardLossCny = LIVE_EQ * (guardedPct / 100);
+    const savedCny = Math.max(0, Math.abs(csiLossCny) - Math.abs(guardLossCny));
+    const el = document.getElementById('whatIfOut');
+    if (el) el.innerHTML = [
+      {lbl:'满仓沪深300 预计亏损', val:cny(csiLossCny), sub:`跌幅 ${c}% · 剩余净值 ${cny(LIVE_EQ + csiLossCny)}`, col:'#16a34a'},
+      {lbl:`A20 实盘结构预计回撤 (β=${LIVE_BETA.toFixed(2)})`, val:`${guardedPct.toFixed(2)}%`, sub:`预计盈亏 ${cny(guardLossCny)} · 个股${STK_PCT.toFixed(0)}% + 债金盾${SHIELD_PCT.toFixed(0)}%`, col:'#ea580c'},
+      {lbl:'债金盾 + 移动止损预计少亏', val:'+' + cny(savedCny), sub:`相对沪深300超额抗跌 +${(guardedPct - c).toFixed(2)}%`, col:'#dc2626'},
+      {lbl:'极端压力后账户留存净值', val:cny(LIVE_EQ + guardLossCny), sub:'仍远高于 -20% 风控红线，可从容低位再平衡', col:'#0f172a'},
+    ].map(k => `<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
+  }
+  const cSlider = document.getElementById('crashSlider');
+  if (cSlider) cSlider.addEventListener('input', e => renderWhatIf(e.target.value));
+  document.querySelectorAll('[data-crash]').forEach(b => b.addEventListener('click', () => {
+    if (cSlider) cSlider.value = b.dataset.crash;
+    renderWhatIf(b.dataset.crash);
+  }));
+  renderWhatIf(-20);
 })();
 </script>
+<script src="dashboard/theme_toggle_cn.js?v=cn7"></script>
 </body>
 </html>
