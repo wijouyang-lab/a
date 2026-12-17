@@ -103,9 +103,19 @@ def load_json(path: Path, default=None):
         return default
 
 
+def _sanitize_json(obj: object) -> object:
+    if isinstance(obj, float):
+        return obj if math.isfinite(obj) else None
+    if isinstance(obj, dict):
+        return {k: _sanitize_json(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_sanitize_json(v) for v in obj]
+    return obj
+
+
 def save_json(path: Path, obj: object) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
+    path.write_text(json.dumps(_sanitize_json(obj), indent=2, ensure_ascii=False, allow_nan=False), encoding="utf-8")
 
 
 def load_universe_meta(path: Path = UNIVERSE_FILE) -> Tuple[Dict[str, dict], Dict[str, str]]:
@@ -365,11 +375,12 @@ def run_scan(root: Path = ROOT, force_rebalance: bool = False) -> dict:
     return meta
 
 
-def run_execute(root: Path = ROOT) -> dict:
+def run_execute(root: Path = ROOT, allow_intraday_open: bool = False) -> dict:
     """Execute eligible PENDING_NEXT_OPEN orders at actual next-session open price with A-share rules."""
     meta_p, pos_p = root / "a_ledger_meta.json", root / "a_ledger_positions.csv"
     txn_p, pend_p = root / "a_ledger_transactions.csv", root / "a_ledger_pending_orders.csv"
     price_p, uni_p = root / "quant_price_history_cn.csv", root / "cn_universe.csv"
+    hist_p = root / "a_ledger_history.csv"
 
     meta = init_meta_if_missing(meta_p)
     stock_meta, _ = load_universe_meta(uni_p)
@@ -413,6 +424,17 @@ def run_execute(root: Path = ROOT) -> dict:
     avail_dates = list(raw_open.index.astype(str))
     is_bull = bool((meta.get("last_signals") or {}).get("is_bull", True))
 
+    # Optional intraday real-09:30 open execution (when today has opened but 15:00 EOD bar is not written yet)
+    today_bj = cal.today_bj_str()
+    intraday_quotes: Dict[str, dict] = {}
+    if allow_intraday_open and today_bj > latest_date and cal.is_trading_day(today_bj):
+        try:
+            from dashboard.refresh_intraday_cn import fetch_tencent_quotes
+            need_tks = sorted(set(open_orders["ticker"].astype(str).str.upper()) | set(positions.keys()))
+            intraday_quotes = fetch_tencent_quotes(need_tks)
+        except Exception as e:
+            print(f"[WARN] Intraday open fetch failed: {e}")
+
     # Execute SELL orders before BUY orders so proceeds fund buys
     open_orders["_side_rank"] = open_orders["side"].apply(lambda s: 0 if str(s).upper() == "SELL" else 1)
     open_orders = open_orders.sort_values(["eligible_execution_date", "_side_rank"])
@@ -420,34 +442,47 @@ def run_execute(root: Path = ROOT) -> dict:
 
     for idx, ord_row in open_orders.iterrows():
         elig = str(ord_row["eligible_execution_date"])
-        if elig > latest_date:
-            continue
-        # Find first available session >= elig
-        exec_date = next((d for d in avail_dates if d >= elig), None)
-        if not exec_date:
-            continue
         tk = str(ord_row["ticker"]).upper()
         side = str(ord_row["side"]).upper()
         req_shares = int(float(ord_row["shares"] or 0))
-        if tk not in raw_open.columns or pd.isna(raw_open.loc[exec_date, tk]):
-            continue
-        open_px = float(raw_open.loc[exec_date, tk])
+
+        use_rt_open = (
+            allow_intraday_open
+            and elig <= today_bj
+            and elig > latest_date
+            and tk in intraday_quotes
+            and float(intraday_quotes[tk].get("open") or 0.0) > 0
+        )
+        if use_rt_open:
+            exec_date = today_bj
+            open_px = float(intraday_quotes[tk]["open"])
+            prev_c_val = float(intraday_quotes[tk].get("prev_close") or 0.0)
+        else:
+            if elig > latest_date:
+                continue
+            exec_date = next((d for d in avail_dates if d >= elig), None)
+            if not exec_date:
+                continue
+            if tk not in raw_open.columns or pd.isna(raw_open.loc[exec_date, tk]):
+                continue
+            open_px = float(raw_open.loc[exec_date, tk])
+            prev_idx = avail_dates.index(exec_date) - 1
+            prev_c_val = 0.0
+            if prev_idx >= 0 and tk in raw_close.columns and pd.notna(raw_close.loc[avail_dates[prev_idx], tk]):
+                prev_c_val = float(raw_close.loc[avail_dates[prev_idx], tk])
         if open_px <= 0:
             continue
 
         # Limit-up / Limit-down open guard vs prior session close
-        prev_idx = avail_dates.index(exec_date) - 1
-        if prev_idx >= 0 and tk in raw_close.columns:
-            prev_c = raw_close.loc[avail_dates[prev_idx], tk]
-            if pd.notna(prev_c) and float(prev_c) > 0:
-                open_ret = open_px / float(prev_c) - 1.0
-                lim = au.get_limit_pct(tk) - 0.003
-                if side == "BUY" and open_ret >= lim:
-                    pend_df.loc[idx, "execution_status"] = "BLOCKED_LIMIT_UP"
-                    continue
-                if side == "SELL" and open_ret <= -lim:
-                    pend_df.loc[idx, "execution_status"] = "BLOCKED_LIMIT_DOWN"
-                    continue
+        if prev_c_val > 0:
+            open_ret = open_px / prev_c_val - 1.0
+            lim = au.get_limit_pct(tk) - 0.003
+            if side == "BUY" and open_ret >= lim:
+                pend_df.loc[idx, "execution_status"] = "BLOCKED_LIMIT_UP"
+                continue
+            if side == "SELL" and open_ret <= -lim:
+                pend_df.loc[idx, "execution_status"] = "BLOCKED_LIMIT_DOWN"
+                continue
 
         slip = SLIPPAGE_BPS / 10000.0
         fill_px = round(open_px * (1.0 + slip if side == "BUY" else 1.0 - slip), 4)
@@ -549,12 +584,19 @@ def run_execute(root: Path = ROOT) -> dict:
 
     save_df(pend_p, pend_df, PENDING_COLS)
 
-    # Persist positions snapshot (will be marked to market in run_mark)
+    # Persist positions snapshot (mark with live intraday price if executed via --intraday-open)
+    total_mv = 0.0
+    for tk, p in positions.items():
+        if intraday_quotes and tk in intraday_quotes and float(intraday_quotes[tk].get("price") or 0.0) > 0:
+            p["last_price"] = float(intraday_quotes[tk]["price"])
+        total_mv += p["shares"] * p["last_price"]
+    est_eq = cash + total_mv
     out_rows = []
     for tk, p in sorted(positions.items()):
         mv = p["shares"] * p["last_price"]
         upnl = (p["last_price"] - p["entry_price"]) * p["shares"]
         upct = (p["last_price"] / p["entry_price"] - 1.0) * 100.0 if p["entry_price"] > 0 else 0.0
+        wt = (mv / est_eq * 100.0) if est_eq > 0 else 0.0
         out_rows.append({
             "ticker": tk, "name": p["name"], "industry": p["industry"],
             "is_etf": "1" if p["is_etf"] else "0", "shares": str(p["shares"]),
@@ -562,13 +604,31 @@ def run_execute(root: Path = ROOT) -> dict:
             "peak_close": f"{p['peak_close']:.4f}", "stop_price": f"{p['stop_price']:.4f}",
             "last_price": f"{p['last_price']:.4f}", "market_value": f"{mv:.2f}",
             "unrealized_pnl": f"{upnl:.2f}", "unrealized_pnl_pct": f"{upct:.2f}",
-            "weight_pct": "0.00", "status": "OPEN",
+            "weight_pct": f"{wt:.2f}", "status": "OPEN",
         })
     save_df(pos_p, pd.DataFrame(out_rows, columns=POS_COLS), POS_COLS)
 
     meta["cash"] = round(cash, 2)
+    meta["equity"] = round(est_eq, 2)
+    meta["return_pct"] = round((est_eq / INITIAL_CAPITAL - 1.0) * 100.0, 2)
     meta["realized_pnl"] = round(realized_pnl, 2)
     meta["last_update"] = now_bj_iso()
+    if intraday_quotes and new_txns:
+        meta["last_mark_date"] = today_bj
+        hist_df = load_df(hist_p, HIST_COLS)
+        hist_df = hist_df[hist_df["date"] != today_bj].copy()
+        new_h = pd.DataFrame([{
+            "date": today_bj,
+            "equity": f"{est_eq:.2f}",
+            "cash": f"{cash:.2f}",
+            "market_value": f"{total_mv:.2f}",
+            "positions_count": str(len(out_rows)),
+            "return_pct": f"{meta['return_pct']:.2f}",
+            "regime": str(meta.get("regime") or ""),
+            "policy_pulse": str((meta.get("last_signals") or {}).get("policy_pulse_score") or 50.0),
+        }], columns=HIST_COLS)
+        hist_df = pd.concat([hist_df, new_h], ignore_index=True).sort_values("date")
+        save_df(hist_p, hist_df, HIST_COLS)
     save_json(meta_p, meta)
     return meta
 
@@ -674,19 +734,20 @@ def export_dashboard(root: Path = ROOT) -> dict:
             d = {}
             for k, v in r.items():
                 if k in ("shares", "positions_count"):
-                    d[k] = int(float(v)) if v not in ("", None) else 0
+                    d[k] = int(float(v)) if (v not in ("", None) and not pd.isna(v)) else 0
                 elif k in ("entry_price", "peak_close", "stop_price", "last_price", "market_value",
                            "unrealized_pnl", "unrealized_pnl_pct", "weight_pct", "price", "gross_amount",
                            "fee", "realized_pnl", "target_weight", "reference_price", "execution_price",
                            "equity", "cash", "return_pct", "policy_pulse"):
                     try:
-                        d[k] = float(v) if v not in ("", None) else None
+                        fv = float(v) if (v not in ("", None) and not pd.isna(v)) else None
+                        d[k] = fv if (fv is not None and math.isfinite(fv)) else None
                     except Exception:
                         d[k] = None
                 elif k == "is_etf":
                     d[k] = str(v) in ("1", "True", "true")
                 else:
-                    d[k] = v
+                    d[k] = None if pd.isna(v) else v
             recs.append(d)
         return recs
 
@@ -746,12 +807,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="A-Share Causal T+1 Paper Ledger (CN-500000-001)")
     ap.add_argument("--mode", choices=["scan", "execute", "mark", "dashboard"], required=True)
     ap.add_argument("--force-rebalance", action="store_true")
+    ap.add_argument("--intraday-open", action="store_true", help="Allow filling today's eligible orders at real 09:30 Tencent open price")
     args = ap.parse_args()
 
     if args.mode == "scan":
         run_scan(ROOT, force_rebalance=args.force_rebalance)
     elif args.mode == "execute":
-        run_execute(ROOT)
+        run_execute(ROOT, allow_intraday_open=args.intraday_open)
     elif args.mode == "mark":
         run_mark(ROOT)
     elif args.mode == "dashboard":

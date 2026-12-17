@@ -261,6 +261,45 @@
       riskEl.innerHTML = `<div class="mom-risk-box"><div class="mom-box-h" style="margin-bottom:4px"><strong>🛡️ 实时风控预算与行业敞口</strong><span style="font-size:12px;color:#64748b">${secKeys.length ? ('覆盖 ' + secKeys.length + ' 个政策主线行业') : '当前 0% 个股 · 全仓避险 ETF 防御中'}</span></div><div class="mom-risk-grid">${html}</div></div>`;
     }
 
+    // Prominent A-Share Paper Account Live Status Card (mirroring US Alpaca Paper visual clarity)
+    const paperCardEl = document.getElementById('cnPaperCardWrap');
+    if (paperCardEl) {
+      const posList = p.positions || [];
+      const mvSum = posList.reduce((acc, x) => acc + Number(x.market_value || 0), 0);
+      const upnlSum = posList.reduce((acc, x) => acc + Number(x.unrealized_pnl || 0), 0);
+      const invPct = eq > 0 ? (mvSum / eq * 100) : 0;
+      const intra = rt.intraday_refreshed_at ? fmtBjTime(rt.intraday_refreshed_at) : fmtBjTime(p.last_update || rt.generated_at);
+      const livePill = rt.intraday_refreshed_at
+        ? `<span style="padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#dcfce7;color:#166534;border:1px solid #86efac">● 盘中15m实时盯市 · ${esc(intra)}</span>`
+        : `<span style="padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe">● 盘后净值对账 · ${esc(intra)}</span>`;
+      const kBox = (lbl, val, sub, clsName) =>
+        `<div style="padding:9px 11px;border-radius:10px;background:#fff;border:1px solid #e2e8f0">`
+        + `<div style="font-size:11px;color:#64748b;font-weight:600">${esc(lbl)}</div>`
+        + `<div style="font-size:15.5px;font-weight:800;margin-top:2px" class="num ${clsName || ''}">${val}</div>`
+        + `<div style="font-size:11px;color:#64748b;margin-top:2px">${sub}</div></div>`;
+      paperCardEl.innerHTML = `<div style="border:1.5px solid #bfdbfe;border-radius:13px;padding:13px 15px;background:linear-gradient(135deg,#f8fbff 0%,#f0fdf4 100%)">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+          <div>
+            <strong style="font-size:14px;color:#0f172a">🏦 A股高保真模拟盘实况 · ${esc(p.portfolio_id || 'CN-500000-001')}</strong>
+            <span style="font-size:11.5px;color:#475569;margin-left:6px">策略 ${esc(s.id || 'A19_GLB6_M2_APEX')} · 1.0x 零杠杆 · 100股整数手</span>
+          </div>
+          ${livePill}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin-bottom:9px">
+          ${kBox('模拟账户总净值', cny(eq), `本金 ¥500,000 · 累计 <strong class="${chgCls(p.return_pct)}">${pct(p.return_pct)}</strong>`)}
+          ${kBox('当前持仓市值', cny(mvSum), `总仓位 <strong>${invPct.toFixed(1)}%</strong> · 持仓 <strong>${posList.length}</strong> 只`)}
+          ${kBox('持仓浮动盈亏', signedCny(upnlSum), `已实现 ${signedCny(p.realized_pnl)} · 成交 ${(p.transactions || []).length} 笔`, chgCls(upnlSum))}
+          ${kBox('可用现金余额', cny(p.cash), `待执行挂单 <strong>${activePending.length}</strong> 笔 · 现金占比 ${(100 - invPct).toFixed(1)}%`)}
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:11px;color:#334155">
+          <span style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0">✅ 因果 T+1 次日开盘价成交</span>
+          <span style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0">✅ 100股整数手 + 涨跌停拦截</span>
+          <span style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0">✅ 印花税 0.05% + 佣金万2.5 + 15bps滑点</span>
+          <span style="padding:2px 8px;border-radius:6px;background:#fff;border:1px solid #e2e8f0">✅ 盘中每15分钟腾讯行情自动盯市</span>
+        </div>
+      </div>`;
+    }
+
     // Pending Orders
     const ordEl = document.getElementById('momOrdersWrap');
     if (ordEl) {
