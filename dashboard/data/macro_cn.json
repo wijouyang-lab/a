@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-17T00:59:18+08:00",
+  "generated_at": "2026-12-17T08:32:53+08:00",
   "asof_date": "2026-12-16",
   "pulse": [
     {
@@ -135,13 +135,13 @@
     }
   ],
   "sentiment": {
-    "composite_score": 76.9,
+    "composite_score": 78.6,
     "rating_zh": "偏热乐观",
     "breadth50_pct": 52.5,
-    "turnover_ratio": 5.67,
-    "policy_pulse_score": 83.2,
+    "turnover_ratio": 2.07,
+    "policy_pulse_score": 88.4,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
-    "ai_summary": null
+    "ai_summary": "当前政策以稳市场、建机制为首要任务，证监会与沪深北交易所同步发声，经济日报定调“该出手时就出手”，体现底线思维下的呵护意图；两融新规推动余额回升近千亿且杠杆资金偏好硬科技，基金T类份额密集上新，增量资金与风险偏好边际改善。主线一是资本市场制度改革与稳市机制，二是资金向硬科技结构性集中；医保钱包跨省结算、算法定价治理构成民生与规范并行。"
   },
   "china_macro": [
     {
@@ -477,19 +477,19 @@
     },
     {
       "date": "2026-12-10",
-      "amount_yi": 28749.9
+      "amount_yi": 2131.1
     },
     {
       "date": "2026-12-11",
-      "amount_yi": 26132.0
+      "amount_yi": 2303.8
     },
     {
       "date": "2026-12-14",
-      "amount_yi": 16599.3
+      "amount_yi": 1667.7
     },
     {
       "date": "2026-12-15",
-      "amount_yi": 16435.9
+      "amount_yi": 1590.2
     },
     {
       "date": "2026-12-16",
@@ -500,44 +500,44 @@
     {
       "symbol": "^GSPC",
       "label": "标普 500",
-      "value": 6929.99,
-      "change_pct": 0.53,
+      "value": 6893.46,
+      "change_pct": -1.3,
       "date": "2026-12-16"
     },
     {
       "symbol": "^IXIC",
       "label": "纳斯达克",
-      "value": 23230.193,
-      "change_pct": 0.54,
+      "value": 23448.498,
+      "change_pct": 1.48,
       "date": "2026-12-16"
     },
     {
       "symbol": "CNH=F",
       "label": "离岸人民币",
-      "value": 6.671,
-      "change_pct": 0.2,
+      "value": 6.67,
+      "change_pct": 0.19,
       "date": "2026-12-16"
     },
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.535,
-      "change_pct": 0.77,
+      "value": 106.586,
+      "change_pct": 0.82,
       "date": "2026-12-16"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3643.6,
-      "change_pct": -2.53,
-      "date": "2026-12-16"
+      "value": 3680.4,
+      "change_pct": -1.54,
+      "date": "2026-12-17"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 78.02,
-      "change_pct": 2.55,
-      "date": "2026-12-16"
+      "value": 78.76,
+      "change_pct": 3.52,
+      "date": "2026-12-17"
     }
   ]
 }
