@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-17T08:32:40+08:00",
+  "generated_at": "2026-12-17T08:38:41+08:00",
   "asof_date": "2026-12-17",
   "sources": [
     "中国政府网(20)",
@@ -9,7 +9,7 @@
     "东方财富焦点(35)"
   ],
   "policy_signal": {
-    "policy_pulse_score": 88.4,
+    "policy_pulse_score": 94.1,
     "stance": "POLICY_STIMULUS",
     "stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
@@ -35,10 +35,67 @@
       }
     ],
     "top_bear_themes": [],
-    "ai_summary": "当前政策以稳市场、建机制为首要任务，证监会与沪深北交易所同步发声，经济日报定调“该出手时就出手”，体现底线思维下的呵护意图；两融新规推动余额回升近千亿且杠杆资金偏好硬科技，基金T类份额密集上新，增量资金与风险偏好边际改善。主线一是资本市场制度改革与稳市机制，二是资金向硬科技结构性集中；医保钱包跨省结算、算法定价治理构成民生与规范并行。",
+    "ai_summary": "政策基调以稳市场、建机制为主，证监会将机制建设置于首位，中长期资金入市与两融新规推动杠杆资金回流近千亿，市场生态与风险偏好边际改善，但整体仍属结构性支持而非全面刺激。杠杆资金偏好硬科技，资本市场金融、半导体科技与医药创新受益相对明确；美元指数走高叠加关税不确定性、私募产品逾期暴露的信用风险与个别标的退市风险，需警惕外部承压与局部风险扩散。",
     "ai_model": "deepseek-flash"
   },
   "policy_items": [
+    {
+      "headline": "12月17日投资避雷针：这家上市公司踩雷私募 5240万元本金部分逾期",
+      "summary": "【12月17日投资避雷针：这家上市公司踩雷私募 5240万元本金部分逾期】公司方面重点关注包括：1）ST南都因涉嫌信息披露违法违规被证监会立案；2）百胜智能购买的私募基金产品合计5240万元存在无法收回风险；海外市场重点关注包括：1）国际贵金属期货普遍收跌，COMEX黄金期货跌1.65%，COMEX白银期货跌1.81%；2）OpenAI寻求扩大银行信贷额度，部分银行对增加AI行业风险敞口持谨慎态度。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957361077.html",
+      "published_at": "2026-12-17T08:34:41+08:00",
+      "raw_importance": "normal",
+      "policy_level": "S",
+      "authorities": [
+        "证监会"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信",
+        "高股息中特估",
+        "顺周期资源"
+      ],
+      "rationale": "关联主线：AI算力通信, 高股息中特估, 顺周期资源",
+      "is_policy": true
+    },
+    {
+      "headline": "北京商报侃股：中长期资金入市利于优化市场生态",
+      "summary": "【北京商报侃股：中长期资金入市利于优化市场生态】政策持续推动中长期资金入市，最重要的意义在于改善投资者结构，有助于进一步优化市场生态。中长期资金是耐心资本的代表，它们的考核周期整体偏长，对于市场短期波动的敏感度较低，有利于A股市场行稳致远。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612163957005027.html",
+      "published_at": "2026-12-17T08:32:30+08:00",
+      "raw_importance": "normal",
+      "policy_level": "B",
+      "authorities": [],
+      "sentiment": "bullish",
+      "policy_delta": 9.0,
+      "themes": [
+        "资本市场金融"
+      ],
+      "rationale": "政策/催化关键词：中长期资金入市",
+      "is_policy": true
+    },
+    {
+      "headline": "美元指数升至特朗普关税政策以来最高水平 AI成美元新支点",
+      "summary": "美国财政部长贝森特16日在迈阿密美洲商业论坛上批评，美联储在设定利率时没有采用前瞻性思路。他认为货币政策决策者应当考量当下经济现状，而不是一直依赖简单粗暴的政策工具。",
+      "source": "新华财经",
+      "url": "https://forex.eastmoney.com/a/202612173957449829.html",
+      "published_at": "2026-12-17T08:24:03+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "财政部"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": true
+    },
     {
       "headline": "医保钱包2.0跨省就医购药功能上线18天，惠及17.71万人次",
       "summary": "【医保钱包2.0跨省就医购药功能上线18天，惠及17.71万人次】据国家医保局消息，截至12月15日，医保钱包2.0上线跨省异地就医购药功能仅18天，跨省就医购药达17.71万人次，医保钱包使用金额4761万元，金额排名前三位的就医省份有：上海、北京和广东。医保钱包2.0让个人账户余额变成了家庭互助的健康资金池，给更多家庭成员跨省异地就医购药带来福祉。",
@@ -117,25 +174,6 @@
         "资本市场金融"
       ],
       "rationale": "关联主线：资本市场金融",
-      "is_policy": true
-    },
-    {
-      "headline": "协同治理平台算法定价乱象",
-      "summary": "【协同治理平台算法定价乱象】平台经济是数字经济的重要组成部分，规范平台价格竞争行为是促进平台经济健康发展的重要内容。中央经济工作会议强调，深入整治“内卷式”竞争，坚持优质优价，强化优胜劣汰，有效解决大企业拖欠中小企业账款问题。随着平台经济飞速发展，平台在定价谈判中的话语权与决定性作用不断增强，应厘清平台经营者定价权利边界，不仅要从立法上明确，更要在实践中落地。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612173957275129.html",
-      "published_at": "2026-12-17T07:55:10+08:00",
-      "raw_importance": "normal",
-      "policy_level": "S",
-      "authorities": [
-        "中央经济工作会议"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
       "is_policy": true
     },
     {
@@ -473,23 +511,6 @@
       "is_policy": true
     },
     {
-      "headline": "美债持仓升，资金却在跑！10月海外净卖出228亿美元",
-      "summary": "在美国政府债务规模持续攀升、美联储货币政策预期变化的背景下，海外投资者对美债的配置方向出现分化。 美国财政部12月15日公布的国际资本流动（TIC）报告显示，2026年10月，外国投资者持有的美国国债总额升至9.326万亿美元，较9月增加848亿美元，创6月以来新高。",
-      "source": "国际金融报",
-      "url": "https://bond.eastmoney.com/a/202612163957021414.html",
-      "published_at": "2026-12-16T19:30:21+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "财政部"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": true
-    },
-    {
       "headline": "国务院关于《国家重要江河（太湖）流域防洪规划》的批复",
       "summary": "国务院关于《国家重要江河（太湖）流域防洪规划》的批复",
       "source": "中国政府网·国务院",
@@ -678,26 +699,73 @@
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": true
+    }
+  ],
+  "market_news": [
+    {
+      "headline": "AI风向明年大变？民主党发布“监管蓝图”，安全、数据中心、税改多管齐下！",
+      "summary": "【AI风向明年大变？民主党发布“监管蓝图”，安全、数据中心、税改多管齐下！】美东时间周三（16日），即将上任的美国众议院议长、纽约州民主党人哈基姆·杰弗里斯（HakeemJeffries）阐述了迄今为止最全面的设想，即民主党多数派将在下届国会中优先考虑哪些事项，以试图控制人工智能（AI）的发展。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957439386.html",
+      "published_at": "2026-12-17T08:36:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
     },
     {
-      "headline": "国务院关于修改和废止部分行政法规的决定",
-      "summary": "国务院关于修改和废止部分行政法规的决定",
-      "source": "中国政府网·国务院",
-      "url": "https://www.gov.cn/zhengce/content/202611/content_7085098.htm",
-      "published_at": "2026-11-05T09:00:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "国务院"
+      "headline": "伊朗军方：或对美军舰船采取先发制人打击",
+      "summary": "【伊朗军方：或对美军舰船采取先发制人打击】当地时间12月16日，据伊朗方面消息，伊朗陆军战略研究中心负责人普尔达斯坦当天表示，伊朗可能在近期对执行海上封锁伊朗任务的美军舰船采取先发制人打击，以打破美军对伊朗的海上封锁。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957440787.html",
+      "published_at": "2026-12-17T08:31:45+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "军工国防"
       ],
+      "rationale": "关联主线：军工国防",
+      "is_policy": false
+    },
+    {
+      "headline": "澳大利亚11月份就业人数增加17,900人，预估20,000人",
+      "summary": "澳大利亚11月份就业人数增加17,900人，预估20,000人。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957458364.html",
+      "published_at": "2026-12-17T08:31:16+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [],
       "rationale": "常规市场跟踪",
-      "is_policy": true
-    }
-  ],
-  "market_news": [
+      "is_policy": false
+    },
+    {
+      "headline": "澳大利亚11月季调后失业率为4.8%，预期4.9%",
+      "summary": "澳大利亚11月季调后失业率为4.8%，预期4.9%，前值4.90%。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173957458210.html",
+      "published_at": "2026-12-17T08:30:30+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
     {
       "headline": "日本东证指数上涨1%",
       "summary": "日本东证指数上涨1%，至3786.09点。",
@@ -1155,24 +1223,6 @@
       "is_policy": false
     },
     {
-      "headline": "阿波罗与高盛设计创新融资结构，以支持英伟达5000亿美元芯片项目",
-      "summary": "【阿波罗与高盛设计创新融资结构，以支持英伟达5000亿美元芯片项目】据报道，阿波罗全球管理公司与高盛正商讨设计新的融资结构，帮助AI企业和云计算服务商购买英伟达芯片。今年夏季，英伟达已与包括阿波罗、高盛在内的六家华尔街金融机构公布5000亿美元融资框架，并承诺在客户违约时为相关损失提供最高25%的担保。新方案拟将债务划分为不同风险层级：以GPU作为抵押品，为低风险债务提供保障；将英伟达的担保用于中间层债务；风险最高的部分则不设担保，依赖芯片购买方偿还。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612173957333389.html",
-      "published_at": "2026-12-17T07:55:39+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "半导体科技",
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：半导体科技, AI算力通信",
-      "is_policy": false
-    },
-    {
       "headline": "特朗普：亚马逊和微软签署白宫人工智能协议",
       "summary": "【特朗普：亚马逊和微软签署白宫人工智能协议】12月17日，特朗普在社交媒体发文：我与全球最重要科技公司的领导人们在9月签署的具有历史意义的《白宫超级智能协议》（Historic White House Accord on Super Intelligence），取得了巨大的成功。在与我的“超级智能工作组”（SIF）的合作下，Anthropic（ANT.US）、谷歌（Google）、Meta（META.US）、英伟达（NVDA.US）、OpenAI以及SpaceXSI一直在迅速且高效地履行其承诺，以保护全体美国人的利",
       "source": "东方财富宏观",
@@ -1187,57 +1237,6 @@
         "AI算力通信"
       ],
       "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "算力“上天”需迈多道坎",
-      "summary": "【算力“上天”需迈多道坎】中国信通院日前发布的国星宇航“星算”计划02组卫星首批第三方在轨能力测试数据显示，“星算”计划02组由8颗智算卫星组成已于近日在酒泉卫星发射中心发射，该组卫星入轨后，“星算”计划总算力约50POPS（每秒千万亿次运算），成为目前全球在轨算力规模最大的星座。至此，国内太空算力告别单点演示阶段，从技术验证走向工程化落地。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612173957275224.html",
-      "published_at": "2026-12-17T07:54:10+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "Meta最大数据中心获供电保障 路易斯安那州批准新建七座天然气发电厂",
-      "summary": "【Meta最大数据中心获供电保障 路易斯安那州批准新建七座天然气发电厂】美国路易斯安那州监管部门周三批准了Entergy Corp.建设七座天然气发电厂的提案，以满足Meta Platforms Inc.最大数据中心项目的电力需求。这一决定彰显路易斯安那州致力于成为人工智能基础设施中心的决心，不过社区的反对声音可能拖慢数据中心建设。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612173957317397.html",
-      "published_at": "2026-12-17T07:53:58+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信",
-        "高股息中特估",
-        "能源安全红利"
-      ],
-      "rationale": "关联主线：AI算力通信, 高股息中特估, 能源安全红利",
-      "is_policy": false
-    },
-    {
-      "headline": "《自然》连发三篇论文 吉林大学团队刷新超导纪录：升温至14℃仍实现零电阻",
-      "summary": "【《自然》连发三篇论文 吉林大学团队刷新超导纪录：升温至14℃仍实现零电阻】北京时间12月17日，据《自然》杂志报道，科学家在高温超导领域取得重大突破，成功在超高压环境下，让一种由镧、钪和氢组成的材料在接近水冰点的温度下实现超导。其中，吉林大学研究团队在逐步升温的过程中，发现该材料在温度升至14℃时仍能保持零电阻状态。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612173957307339.html",
-      "published_at": "2026-12-17T07:52:38+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
       "is_policy": false
     },
     {
