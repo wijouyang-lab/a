@@ -85,7 +85,7 @@
     "return_pct": 0.0,
     "positions_count": 0,
     "last_trade_date": null,
-    "last_update": "2026-12-17T10:15:52+08:00",
+    "last_update": "2026-12-17T10:30:44+08:00",
     "positions": [],
     "pending_orders": [
       {
@@ -149,7 +149,7 @@
   "runtime": {
     "generated_at": "2026-12-17T08:39:04+08:00",
     "model_lock": "deepseek-flash (官方 DeepSeek V4.1 · 仅政策与宏观解读)",
-    "intraday_quote_at": "2026-12-17T10:15:52+08:00",
+    "intraday_quote_at": "2026-12-17T10:30:44+08:00",
     "intraday_quotes_count": 31
   }
 }
