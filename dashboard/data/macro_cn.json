@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-17T13:45:34+08:00",
+  "generated_at": "2026-12-17T14:00:45+08:00",
   "asof_date": "2026-12-16",
   "pulse": [
     {
@@ -14,40 +14,40 @@
     {
       "ticker": "510500.SH",
       "label": "中证500ETF",
-      "value": 6.606,
-      "change_pct": -0.12,
+      "value": 6.605,
+      "change_pct": -0.14,
       "ret_20d_pct": 4.83,
       "date": "2026-12-17"
     },
     {
       "ticker": "159915.SZ",
       "label": "创业板ETF",
-      "value": 2.392,
-      "change_pct": 0.59,
+      "value": 2.39,
+      "change_pct": 0.5,
       "ret_20d_pct": 2.15,
       "date": "2026-12-17"
     },
     {
       "ticker": "513180.SH",
       "label": "恒生科技ETF",
-      "value": 0.444,
-      "change_pct": 0.0,
+      "value": 0.446,
+      "change_pct": 0.45,
       "ret_20d_pct": -4.93,
       "date": "2026-12-17"
     },
     {
       "ticker": "511260.SH",
       "label": "十年国债ETF",
-      "value": 137.036,
-      "change_pct": -0.0,
+      "value": 137.048,
+      "change_pct": 0.01,
       "ret_20d_pct": 0.82,
       "date": "2026-12-17"
     },
     {
       "ticker": "518880.SH",
       "label": "黄金ETF",
-      "value": 7.551,
-      "change_pct": 0.07,
+      "value": 7.549,
+      "change_pct": 0.04,
       "ret_20d_pct": -2.09,
       "date": "2026-12-17"
     }
@@ -57,8 +57,8 @@
       "ticker": "512480.SH",
       "name": "半导体ETF",
       "theme": "半导体科技",
-      "close": 0.813,
-      "change_pct": 0.49,
+      "close": 0.812,
+      "change_pct": 0.37,
       "ret_20d_pct": 4.93
     },
     {
@@ -73,8 +73,8 @@
       "ticker": "512660.SH",
       "name": "军工ETF",
       "theme": "军工国防",
-      "close": 0.959,
-      "change_pct": 0.63,
+      "close": 0.958,
+      "change_pct": 0.52,
       "ret_20d_pct": 1.06
     },
     {
@@ -97,8 +97,8 @@
       "ticker": "512800.SH",
       "name": "银行ETF",
       "theme": "高股息中特估",
-      "close": 0.887,
-      "change_pct": -0.56,
+      "close": 0.888,
+      "change_pct": -0.45,
       "ret_20d_pct": -2.41
     },
     {
@@ -113,8 +113,8 @@
       "ticker": "516160.SH",
       "name": "新能源ETF",
       "theme": "新能源双碳",
-      "close": 1.849,
-      "change_pct": -0.32,
+      "close": 1.847,
+      "change_pct": -0.43,
       "ret_20d_pct": -2.88
     },
     {
@@ -788,5 +788,5 @@
       "date": "2026-12-17"
     }
   ],
-  "intraday_updated_at": "2026-12-17T13:45:34+08:00"
+  "intraday_updated_at": "2026-12-17T14:00:45+08:00"
 }
