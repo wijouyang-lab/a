@@ -74,24 +74,24 @@
       "macro_equity_score": 0.49051552232496615,
       "bond_bull": true
     },
-    "stock_weight_pct": 47.5,
-    "etf_weight_pct": 50.5,
-    "cash_weight_pct": 2.0,
+    "stock_weight_pct": 45.55,
+    "etf_weight_pct": 48.29,
+    "cash_weight_pct": 6.16,
     "max_single_stock_pct": 7.7,
     "max_sector_pct": 13.7,
     "sector_weights_pct": {
-      "其他行业": 13.7,
-      "高股息中特估": 13.6,
-      "资本市场金融": 9.1,
-      "扩内需消费": 7.7,
-      "顺周期资源": 3.5
+      "高股息中特估": 19.4,
+      "扩内需消费": 12.0,
+      "资本市场金融": 9.2,
+      "顺周期资源": 5.0
     },
     "qdii_guardrail_notes": [
       "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513100.SH +22.59%），原 513100.SH(11.9%) 暂泊 30年国债+黄金"
     ],
     "lot_filter_notes": [
       "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥38,582，原权重 7.7% 自动再分配至其余可买A股龙头"
-    ]
+    ],
+    "max_single_sector_pct": 19.4
   },
   "last_target_weights": {
     "000651.SZ": 0.08537930600955493,

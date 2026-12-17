@@ -448,6 +448,21 @@ def run_scan(root: Path = ROOT, force_rebalance: bool = False) -> dict:
         for n in lot_notes:
             print(f"[Lot Filter] {n}")
 
+    # Recompute post-guardrail stock/ETF/sector diagnostics so dashboard risk budget matches live orders
+    stk_sum = sum(v for k, v in target_w.items() if not au.is_etf(k))
+    etf_sum = sum(v for k, v in target_w.items() if au.is_etf(k))
+    sec_w: Dict[str, float] = {}
+    for k, v in target_w.items():
+        if not au.is_etf(k):
+            th = theme_map.get(k, "其他行业")
+            sec_w[th] = sec_w.get(th, 0.0) + v
+    diag["stock_weight_pct"] = round(stk_sum * 100.0, 2)
+    diag["etf_weight_pct"] = round(etf_sum * 100.0, 2)
+    diag["cash_weight_pct"] = round(max(0.0, 1.0 - stk_sum - etf_sum) * 100.0, 2)
+    diag["sector_weights_pct"] = {k: round(v * 100.0, 1) for k, v in sorted(sec_w.items(), key=lambda x: -x[1])}
+    diag["max_single_stock_pct"] = round(max((v for k, v in target_w.items() if not au.is_etf(k)), default=0.0) * 100.0, 2)
+    diag["max_single_sector_pct"] = round(max(sec_w.values(), default=0.0) * 100.0, 2)
+
     is_initial = len(cur_pos) == 0 and len(existing_pending) == 0
     is_month_end = cal.is_month_end_session(asof)
     is_bimonthly = strategy_id in ("A18_GLB_SOFT_ERC", "A18_GLB_HIGH_CAGR") or strategy_id.startswith(("A19_", "A20_"))

@@ -24,9 +24,12 @@
       background:#2563eb !important; color:#fff !important; border-color:#3b82f6 !important;
     }
     html.cn-dark #tabbar button { color:#cbd5e1 !important; }
-    html.cn-dark .sw-home-strip, html.cn-dark .ai-box, html.cn-dark .mom-banner {
+    html.cn-dark .sw-home-strip, html.cn-dark .ai-box, html.cn-dark .mom-banner,
+    html.cn-dark #scrCountdownBar {
       background:#172033 !important; border-color:#334155 !important; color:#e2e8f0 !important;
     }
+    .sw-cell.sw-neu { background:#f8fafc; color:#334155; border-color:#e2e8f0; }
+    html.cn-dark .sw-cell.sw-neu { background:#1e293b !important; color:#e2e8f0 !important; border-color:#334155 !important; }
     html.cn-dark textarea, html.cn-dark input, html.cn-dark select {
       background:#0f172a !important; color:#e2e8f0 !important; border-color:#334155 !important;
     }

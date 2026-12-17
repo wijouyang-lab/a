@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_attribution.v2",
-  "generated_at": "2026-12-17T15:47:46+08:00",
+  "generated_at": "2026-12-18T00:45:26+08:00",
   "asof_date": "2026-12-17",
   "regime": "A20_STOCK_FORTRESS_TILT",
   "months": [
@@ -442,7 +442,7 @@
     {
       "ticker": "000651.SZ",
       "name": "格力电器",
-      "industry": "其他行业",
+      "industry": "扩内需消费",
       "is_etf": false,
       "shares": 1000,
       "weight_pct": 7.93,
@@ -538,7 +538,7 @@
     {
       "ticker": "600887.SH",
       "name": "伊利股份",
-      "industry": "其他行业",
+      "industry": "扩内需消费",
       "is_etf": false,
       "shares": 600,
       "weight_pct": 4.09,
@@ -634,7 +634,7 @@
     {
       "ticker": "601919.SH",
       "name": "中远海控",
-      "industry": "其他行业",
+      "industry": "高股息中特估",
       "is_etf": false,
       "shares": 1000,
       "weight_pct": 3.45,

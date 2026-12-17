@@ -784,28 +784,28 @@
       };
 
       const cellStyle = (val, mKey) => {
-        if (val === null || val === undefined || !isFinite(Number(val))) return 'background:#f8fafc;color:#475569;border-color:#e2e8f0';
+        if (val === null || val === undefined || !isFinite(Number(val))) return { cls: 'sw-neu', st: '' };
         const nv = Number(val);
         if (mKey === 'strength_score') {
-          if (nv >= 75) return 'background:#dc2626;color:#fff;border-color:#b91c1c';
-          if (nv >= 60) return 'background:#fee2e2;color:#991b1b;border-color:#fca5a5';
-          if (nv <= 25) return 'background:#15803d;color:#fff;border-color:#166534';
-          if (nv <= 40) return 'background:#dcfce7;color:#166534;border-color:#86efac';
-          return 'background:#f8fafc;color:#334155;border-color:#e2e8f0';
+          if (nv >= 75) return { cls: '', st: 'background:#dc2626;color:#fff;border-color:#b91c1c' };
+          if (nv >= 60) return { cls: '', st: 'background:#fee2e2;color:#991b1b;border-color:#fca5a5' };
+          if (nv <= 25) return { cls: '', st: 'background:#15803d;color:#fff;border-color:#166534' };
+          if (nv <= 40) return { cls: '', st: 'background:#dcfce7;color:#166534;border-color:#86efac' };
+          return { cls: 'sw-neu', st: '' };
         }
         const sc = (metricMeta[mKey] || {}).scale || 3.0;
         const ratio = Math.min(1, Math.abs(nv) / sc);
         if (nv > 0) {
-          if (ratio >= 0.72) return 'background:#dc2626;color:#fff;border-color:#b91c1c';
-          if (ratio >= 0.35) return 'background:#fecaca;color:#991b1b;border-color:#f87171';
-          return 'background:#fef2f2;color:#b91c1c;border-color:#fecaca';
+          if (ratio >= 0.72) return { cls: '', st: 'background:#dc2626;color:#fff;border-color:#b91c1c' };
+          if (ratio >= 0.35) return { cls: '', st: 'background:#fecaca;color:#991b1b;border-color:#f87171' };
+          return { cls: '', st: 'background:#fef2f2;color:#b91c1c;border-color:#fecaca' };
         }
         if (nv < 0) {
-          if (ratio >= 0.72) return 'background:#15803d;color:#fff;border-color:#166534';
-          if (ratio >= 0.35) return 'background:#bbf7d0;color:#166534;border-color:#4ade80';
-          return 'background:#f0fdf4;color:#15803d;border-color:#bbf7d0';
+          if (ratio >= 0.72) return { cls: '', st: 'background:#15803d;color:#fff;border-color:#166534' };
+          if (ratio >= 0.35) return { cls: '', st: 'background:#bbf7d0;color:#166534;border-color:#4ade80' };
+          return { cls: '', st: 'background:#f0fdf4;color:#15803d;border-color:#bbf7d0' };
         }
-        return 'background:#f8fafc;color:#475569;border-color:#e2e8f0';
+        return { cls: 'sw-neu', st: '' };
       };
 
       function renderAllSectors() {
@@ -847,7 +847,8 @@
                 : `1D ${pct(s.chg_1d)}`;
               const subR = s.leader_name ? `${s.leader_name}` : (s.breadth_pct !== null && s.breadth_pct !== undefined ? `涨率${s.breadth_pct}%` : '');
               const tip = `${s.name} (${s.group}) | 1D: ${pct(s.chg_1d)} | 5D: ${pct(s.chg_5d)} | 10D: ${pct(s.chg_10d)} | 60D: ${pct(s.chg_60d)} | YTD: ${pct(s.chg_ytd)} | 强弱分: ${s.strength_score ?? '—'} | 主力: ${s.main_flow_yi !== null && s.main_flow_yi !== undefined ? (s.main_flow_yi >= 0 ? '+' : '') + s.main_flow_yi + '亿' : '—'} | 领涨: ${s.leader_name || '—'} ${pct(s.leader_chg)}`;
-              return `<div class="sw-cell" style="${cellStyle(v, curMetric)}" title="${esc(tip)}">
+              const cs = cellStyle(v, curMetric);
+              return `<div class="sw-cell ${cs.cls}" style="${cs.st}" title="${esc(tip)}">
                 <div class="sc-top"><span class="sc-name">${esc(s.name)}</span><span class="sc-grp">${esc(s.group || '')}</span></div>
                 <div class="sc-main">${esc(meta.fmt(v))}</div>
                 <div class="sc-sub"><span>${esc(subL)}</span><span>${esc(subR)}</span></div>
