@@ -61,8 +61,8 @@
   </header>
 
   <section class="hero">
-    <h2 id="heroTitle">A16_POLICY_THERM (主策略 · 政策温度计全天候)</h2>
-    <p class="muted" id="heroSub" style="margin:0">6F Policy+Risk Thermometer + PW-Corr45 + 10-Sector SemiCov + CTA-MinVar + ±15% Policy Tilt · CN-500000-001 Paper-Only</p>
+    <h2 id="heroTitle">A19_GLB6_M2_APEX (主策略 · Round5 跑赢M2旗舰 · 年化12.5% · 夏普1.29)</h2>
+    <p class="muted" id="heroSub" style="margin:0">Tobin Core-Shield 6-Pillar RMT-ERC + CH-4 PIT + Hard-Inf Satellite + Asymmetric Bear Shield · CN-500000-001 Paper-Only</p>
     <div class="kpis">
       <div class="kpi"><div class="k">区间严苛净收益</div><div class="v" id="kRet">—</div></div>
       <div class="kpi"><div class="k">区间夏普 Sharpe</div><div class="v" id="kSharpe">—</div></div>
@@ -148,10 +148,10 @@
   const pct = (v, m=1, d=2) => (v===null||v===undefined||!isFinite(Number(v))) ? '—' : ((Number(v)*m>=0?'+':'') + (Number(v)*m).toFixed(d) + '%');
   const cls = s => /ACTIVE/i.test(s)?'active':(/BASELINE/i.test(s)?'baseline':'challenger');
   const chg = v => !isFinite(Number(v))?'':(Number(v)>0?'up':(Number(v)<0?'down':''));
-  let activeId = 'A16_POLICY_THERM';
+  let activeId = 'A19_GLB6_M2_APEX';
 
   fetch('./strategy_registry.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
-    activeId = d.active_strategy_id || 'A16_POLICY_THERM';
+    activeId = d.active_strategy_id || 'A19_GLB6_M2_APEX';
     const arr = d.strategy_archive || [];
     const cur = arr.find(x => x.id === activeId) || arr[0] || {};
     document.getElementById('heroTitle').textContent = cur.name || cur.id;

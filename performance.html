@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>A股绩效归因与风控透视 · A16_POLICY_THERM</title>
+  <title>A股绩效归因与风控透视 · A19_GLB6_M2_APEX</title>
   <style>
     *{box-sizing:border-box}
     html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;color:#0f172a;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -59,7 +59,7 @@
   <section class="card">
     <div class="card-h">
       <h2>🌊 水下回撤对比曲线（Underwater Drawdown）</h2>
-      <span class="muted small"><span style="color:#2563eb;font-weight:700">● A16_POLICY_THERM</span> · <span style="color:#0284c7;font-weight:700">● A16_THERM_CN</span> · <span style="color:#dc2626;font-weight:700">● 沪深300ETF</span></span>
+      <span class="muted small"><span style="color:#dc2626;font-weight:700">● A19_GLB6_M2_APEX</span> · <span style="color:#047857;font-weight:700">● A18_GLB_SOFT_ERC</span> · <span style="color:#64748b;font-weight:700">● 沪深300ETF</span></span>
     </div>
     <div class="chart-pad" id="underwaterWrap"><div class="muted">加载中…</div></div>
   </section>
@@ -101,22 +101,22 @@
     document.getElementById('attrMeta').textContent = `截至 ${d.asof_date||'—'} · 当前状态 ${d.regime||'—'} · 更新于 ${(d.generated_at||'').replace('T',' ').slice(0,16)}`;
 
     const byId = {}; (d.summary||[]).forEach(x => byId[x.id] = x);
-    const a16 = byId.A16_POLICY_THERM || {}, pure = byId.A16_THERM_CN || {}, petf = byId.A_POLICY_ETF || {}, b = byId.CSI300 || {};
+    const a19 = byId.A19_GLB6_M2_APEX || {}, a18 = byId.A18_GLB_SOFT_ERC || {}, a20 = byId.A20_STK_ALLWEATHER_55 || {}, b = byId.CSI300 || {};
     const col = v => Number(v||0) >= 0 ? '#dc2626' : '#16a34a';
     document.getElementById('attrKpis').innerHTML = [
-      {lbl:'A16_POLICY_THERM 年内收益 (活跃主策略)', val:pct(a16.ytd_return_pct), sub:`夏普 ${Number(a16.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a16.ytd_mdd_pct)} · 胜月 ${a16.win_months||'—'}`, col:col(a16.ytd_return_pct)},
-      {lbl:'A16_THERM_CN 年内收益 (纯量化对照)', val:pct(pure.ytd_return_pct), sub:`夏普 ${Number(pure.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(pure.ytd_mdd_pct)} · 胜月 ${pure.win_months||'—'}`, col:col(pure.ytd_return_pct)},
-      {lbl:'A_POLICY_ETF 年内收益 (纯政策ETF)', val:pct(petf.ytd_return_pct), sub:`夏普 ${Number(petf.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(petf.ytd_mdd_pct)} · 胜月 ${petf.win_months||'—'}`, col:col(petf.ytd_return_pct)},
+      {lbl:'A19_GLB6_M2_APEX 年内收益 (活跃主策略)', val:pct(a19.ytd_return_pct), sub:`夏普 ${Number(a19.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a19.ytd_mdd_pct)} · 胜月 ${a19.win_months||'—'}`, col:col(a19.ytd_return_pct)},
+      {lbl:'A18_GLB_SOFT_ERC 年内收益 (纯ETF最高夏普观察)', val:pct(a18.ytd_return_pct), sub:`夏普 ${Number(a18.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a18.ytd_mdd_pct)} · 胜月 ${a18.win_months||'—'}`, col:col(a18.ytd_return_pct)},
+      {lbl:'A20_STK_ALLWEATHER_55 年内收益 (高个股观察)', val:pct(a20.ytd_return_pct), sub:`夏普 ${Number(a20.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a20.ytd_mdd_pct)} · 胜月 ${a20.win_months||'—'}`, col:col(a20.ytd_return_pct)},
       {lbl:'沪深300ETF 基准年内收益', val:pct(b.ytd_return_pct), sub:`最大回撤 ${pct(b.ytd_mdd_pct)} · 胜月 ${b.win_months||'—'}`, col:'#475569'},
     ].map(k => `<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
 
     const months = d.months || [], mr = d.monthly_returns_pct || {};
     const hmCls = v => v===undefined||v===null?'hm-flat':(v>=3?'hm-hi':(v>0?'hm-pos':(v<=-3?'hm-lo':(v<0?'hm-neg':'hm-flat'))));
     const rowsOrder = [
-      ['A16_POLICY_THERM','🏆 A16_POLICY_THERM (活跃主策略)'],
-      ['A16_THERM_CN','⚡ A16_THERM_CN (纯量化对照)'],
-      ['A_POLICY_ETF','🧭 A_POLICY_ETF (政策行业ETF)'],
-      ['A_DIVIDEND_DEF','🛡️ A_DIVIDEND_DEF (红利国债黄金)'],
+      ['A19_GLB6_M2_APEX','🏆 A19_GLB6_M2_APEX (活跃主策略 · 跑赢M2旗舰)'],
+      ['A18_GLB_SOFT_ERC','🛡️ A18_GLB_SOFT_ERC (观察池 · 纯ETF最高夏普)'],
+      ['A20_STK_ALLWEATHER_55','🎯 A20_STK_ALLWEATHER_55 (观察池 · 60%真实A股)'],
+      ['A16_POLICY_THERM','⚡ A16_POLICY_THERM (观察池 · 政策温度计)'],
       ['CSI300','🇨🇳 510300 沪深300ETF']
     ];
     let hm = '<table><thead><tr><th>策略</th>' + months.map(m => `<th>${esc(m.slice(2))}</th>`).join('') + '<th>区间总收益</th><th>胜月</th></tr></thead><tbody>';
@@ -130,9 +130,9 @@
     // Underwater SVG
     const uw = d.underwater_curves || {};
     const curves = [
-      {pts:uw.CSI300||[], col:'#dc2626', dash:true, w:2.0},
-      {pts:uw.A16_THERM_CN||[], col:'#0284c7', dash:false, w:2.0},
-      {pts:uw.A16_POLICY_THERM||[], col:'#2563eb', dash:false, w:2.6},
+      {pts:uw.CSI300||[], col:'#64748b', dash:true, w:2.0},
+      {pts:uw.A18_GLB_SOFT_ERC||[], col:'#047857', dash:false, w:2.0},
+      {pts:uw.A19_GLB6_M2_APEX||[], col:'#dc2626', dash:false, w:2.6},
     ];
     const allD = [...new Set(curves.flatMap(c => c.pts.map(p => p.date)))].sort();
     if (allD.length > 1) {

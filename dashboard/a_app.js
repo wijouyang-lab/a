@@ -116,7 +116,7 @@
     const s = d.strategy || {}, p = d.portfolio || {}, sig = d.signals || {}, rt = d.runtime || {};
     const eq = Number(p.equity || 500000);
 
-    txt('momStrategyName', s.id || 'A16_POLICY_THERM');
+    txt('momStrategyName', s.id || 'A19_GLB6_M2_APEX');
     if (s.architecture) txt('momStrategyDesc', `${s.architecture} · ${p.portfolio_id || 'CN-500000-001'}（1.0x 零杠杆）`);
     txt('updatedTag', '数据更新：' + (sig.asof_date || (rt.generated_at || '').slice(0, 10) || '—'));
 
@@ -375,10 +375,10 @@
     if (rowsEl) {
       rowsEl.innerHTML = r.strategies.map((s, idx) => {
         const top = (s.top_holdings || []).slice(0, 4).map(h => `${h.name || h.ticker} ${h.weight_pct}%`).join(', ');
-        const tag = s.id === 'A16_POLICY_THERM' ? ' <span class="pill bull">活跃主策略</span>'
-          : (s.id === 'A16_THERM_CN' ? ' <span class="pill policy-b">纯量化对照</span>'
+        const tag = s.id === 'A19_GLB6_M2_APEX' ? ' <span class="pill bull">活跃主策略</span>'
+          : (s.id === 'A16_POLICY_THERM' ? ' <span class="pill policy-b">政策观察池</span>'
           : (s.id === 'A_CSI300_ANCHOR' ? ' <span class="pill neutral">基准</span>' : ''));
-        return `<tr class="${s.id === 'A16_POLICY_THERM' ? 'row-hl' : ''}"><td><strong>${idx === 0 ? '🏆 ' : ''}${esc(s.id)}</strong>${tag}</td><td style="color:#64748b;white-space:normal;min-width:190px">${esc(s.role || '')}</td><td><span class="pill ${/BULL|ON|ALL/i.test(s.regime) ? 'bull' : 'bear'}">${esc(s.regime || '')}</span></td><td style="text-align:right;font-weight:700" class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</td><td style="text-align:right;font-weight:700">${Number(s.ytd_sharpe || 0).toFixed(3)}</td><td style="text-align:right">${Number(s.ytd_mdd_pct || 0).toFixed(2)}%</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569;white-space:normal;min-width:200px">${esc(top || '—')}</td></tr>`;
+        return `<tr class="${s.id === 'A19_GLB6_M2_APEX' ? 'row-hl' : ''}"><td><strong>${idx === 0 ? '🏆 ' : ''}${esc(s.id)}</strong>${tag}</td><td style="color:#64748b;white-space:normal;min-width:190px">${esc(s.role || '')}</td><td><span class="pill ${/BULL|ON|ALL/i.test(s.regime) ? 'bull' : 'bear'}">${esc(s.regime || '')}</span></td><td style="text-align:right;font-weight:700" class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</td><td style="text-align:right;font-weight:700">${Number(s.ytd_sharpe || 0).toFixed(3)}</td><td style="text-align:right">${Number(s.ytd_mdd_pct || 0).toFixed(2)}%</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569;white-space:normal;min-width:200px">${esc(top || '—')}</td></tr>`;
       }).join('');
     }
 
@@ -392,7 +392,7 @@
           label: s.id,
           color: RACE_COLORS[s.id] || '#475569',
           dashed: s.id === 'A_CSI300_ANCHOR',
-          width: s.id === 'A16_POLICY_THERM' ? 3.0 : (s.id === 'A16_THERM_CN' || s.id === 'A_POLICY_ETF' ? 2.2 : 1.7),
+          width: s.id === 'A19_GLB6_M2_APEX' ? 3.0 : (s.id === 'A18_GLB_SOFT_ERC' || s.id === 'A20_STK_ALLWEATHER_55' ? 2.2 : 1.7),
           ytd: s.ytd_return_pct,
           pts: s.nav_points,
         });

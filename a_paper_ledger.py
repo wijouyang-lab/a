@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Strictly Causal T+1 A-Share Paper Trading Engine (CN-500000-001).
 
-Active Live Paper Strategy: A16_POLICY_THERM
+Active Live Paper Strategy: A19_GLB6_M2_APEX
 Rules (100% A-Share Native):
   - Initial Capital: RMB ¥500,000.00 (1.0x zero leverage, 2% cash buffer)
   - Integer 100-share lots (1手 = 100股) for all A-share stocks & ETFs
@@ -50,7 +50,7 @@ POLICY_SIGNAL_FILE = ROOT / "dashboard" / "data" / "policy_signal.json"
 
 PORTFOLIO_ID = "CN-500000-001"
 INITIAL_CAPITAL = 500000.0
-DEFAULT_STRATEGY_ID = "A16_POLICY_THERM"
+DEFAULT_STRATEGY_ID = "A19_GLB6_M2_APEX"
 
 META_FILE = ROOT / "a_ledger_meta.json"
 POS_FILE = ROOT / "a_ledger_positions.csv"
@@ -274,7 +274,10 @@ def run_scan(root: Path = ROOT, force_rebalance: bool = False) -> dict:
 
     is_initial = len(cur_pos) == 0 and len(existing_pending) == 0
     is_month_end = cal.is_month_end_session(asof)
-    is_bear_purge = (not bool(diag["is_bull"])) and any(not au.is_etf(tk) for tk in cur_pos)
+    is_bimonthly = strategy_id in ("A18_GLB_SOFT_ERC", "A18_GLB_HIGH_CAGR") or strategy_id.startswith(("A19_", "A20_"))
+    is_rebal_session = is_month_end and ((not is_bimonthly) or (int(asof[5:7]) % 2 == 1))
+    is_bear_purge = (not strategy_id.startswith(("A18_", "A19_", "A20_"))) and (not bool(diag["is_bull"])) and any(not au.is_etf(tk) for tk in cur_pos)
+    eff_deadband = 0.05 if strategy_id.startswith(("A18_", "A19_")) else (0.04 if strategy_id.startswith("A17_") else (0.03 if strategy_id.startswith("A20_") else DEADBAND))
 
     # Check daily trailing stops on open stock positions
     cooldowns: Dict[str, int] = dict(meta.get("cooldowns") or {})
@@ -313,10 +316,10 @@ def run_scan(root: Path = ROOT, force_rebalance: bool = False) -> dict:
             "reason": reason,
         })
 
-    if force_rebalance or is_initial or is_month_end or is_bear_purge:
+    if force_rebalance or is_initial or is_rebal_session or is_bear_purge:
         reason_tag = (
             "初始建仓" if is_initial else
-            ("熊市3日确认清仓切换避险" if is_bear_purge else "月末策略再平衡")
+            ("熊市3日确认清仓切换避险" if is_bear_purge else ("双月策略再平衡" if is_bimonthly else "月末策略再平衡"))
         )
         # Filter out cooldown stocks from buys
         eff_target = {k: v for k, v in target_w.items() if cooldowns.get(k, 0) <= 0}
@@ -333,7 +336,7 @@ def run_scan(root: Path = ROOT, force_rebalance: bool = False) -> dict:
                 continue
             if tw == 0.0 and cur_sh > 0:
                 _add_order(tk, "SELL", cur_sh, 0.0, ref_px, reason_tag)
-            elif abs(tw - cur_w) >= DEADBAND:
+            elif (cur_sh == 0 and tw > 0.0) or abs(tw - cur_w) >= eff_deadband:
                 tgt_sh = round_lots((equity * tw) / ref_px)
                 diff = tgt_sh - cur_sh
                 if diff <= -LOT_SIZE:

@@ -94,14 +94,15 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> dic
     except Exception:
         asof_d = date.today()
 
-    tracked = ["A16_POLICY_THERM", "A16_THERM_CN", "A_POLICY_ETF", "A_DIVIDEND_DEF"]
+    tracked = ["A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC", "A20_STK_ALLWEATHER_55", "A16_POLICY_THERM"]
     monthly_series = {sid: _monthly_returns((by_id.get(sid) or {}).get("nav_points") or []) for sid in tracked}
     monthly_series["CSI300"] = _monthly_returns(bench.get("nav_points") or [])
     all_months = sorted({ym for mp in monthly_series.values() for ym in mp.keys()})
 
     underwater = {
+        "A19_GLB6_M2_APEX": _underwater((by_id.get("A19_GLB6_M2_APEX") or {}).get("nav_points") or []),
+        "A18_GLB_SOFT_ERC": _underwater((by_id.get("A18_GLB_SOFT_ERC") or {}).get("nav_points") or []),
         "A16_POLICY_THERM": _underwater((by_id.get("A16_POLICY_THERM") or {}).get("nav_points") or []),
-        "A16_THERM_CN": _underwater((by_id.get("A16_THERM_CN") or {}).get("nav_points") or []),
         "CSI300": _underwater(bench.get("nav_points") or []),
     }
 

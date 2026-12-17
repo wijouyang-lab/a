@@ -72,10 +72,10 @@ STRATEGY_CATALOG: List[Dict[str, str]] = [
     },
     {
         "id": "A19_GLB6_M2_APEX",
-        "name": "A19_GLB6_M2_APEX (Round5 跑赢M2旗舰 · 年化11.6% · 夏普1.26)",
-        "status": "SHADOW_CHALLENGER",
-        "role": "Round 5 Beat-M2 Flagship (跑赢M2+2.5%/年 · 6支柱非对称熊市盾 + CH-4非价量PIT + 能源硬科技卫星 + 10%久期国债底仓 · 80bps压力夏普1.22)",
-        "architecture": "Tobin Core-Shield 6-Pillar RMT-ERC + CH-4 PIT + Hard-Inf Satellite + Asymmetric Bear Shield (Bimonthly)",
+        "name": "A19_GLB6_M2_APEX (主策略 · Round5 跑赢M2旗舰 · 年化12.5% · 夏普1.29)",
+        "status": "ACTIVE_PAPER_STRATEGY",
+        "role": "Primary Live Champion (9.2年+196% 年化12.5% 跑赢M2+3.4%/年 · 6支柱非对称熊市盾 + CH-4非价量PIT龙头 + 能源硬科技卫星 + 10%久期国债底仓 · 净夏普1.294)",
+        "architecture": "Tobin Core-Shield 6-Pillar RMT-ERC + CH-4 PIT + Hard-Inf Satellite + Asymmetric Bear Shield (Bimonthly, 5% Deadband)",
     },
     {
         "id": "A19_GLB5_ETF_M2",
@@ -142,9 +142,9 @@ STRATEGY_CATALOG: List[Dict[str, str]] = [
     },
     {
         "id": "A16_POLICY_THERM",
-        "name": "A16_POLICY_THERM (主策略 · 政策温度计全天候)",
-        "status": "ACTIVE_PAPER_STRATEGY",
-        "role": "Primary Live Champion (6因子政策温度计 + 隐含相关性危机门 + 行业半协方差 + 国债黄金CTA + 政策行业倾斜)",
+        "name": "A16_POLICY_THERM (观察池 · 政策温度计全天候)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Policy-Thermometer Challenger (观察池 · 6因子政策温度计 + 隐含相关性危机门 + 行业半协方差 + 国债黄金CTA + 政策行业倾斜)",
         "architecture": "6F Policy+Risk Thermometer + PW-Corr45 + 10-Sector SemiCov + CTA-MinVar + ±15% Policy Tilt",
     },
     {
@@ -794,7 +794,7 @@ def compute_a_targets(
     amount_stk: pd.DataFrame,
     etf_close: pd.DataFrame,
     theme_map: Dict[str, str],
-    mode: str = "A16_POLICY_THERM",
+    mode: str = "A19_GLB6_M2_APEX",
     policy_signal: Optional[dict] = None,
 ) -> Tuple[Dict[str, float], Dict[str, object]]:
     """Compute strictly causal target portfolio weights + rich diagnostics for any of the 12 A-share strategies."""
