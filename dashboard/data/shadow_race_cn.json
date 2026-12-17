@@ -1,19 +1,19 @@
 {
   "schema_version": "cn_shadow_race.v2",
-  "generated_at": "2026-12-17T14:00:42+08:00",
-  "asof_date": "2026-12-16",
+  "generated_at": "2026-12-17T15:47:45+08:00",
+  "asof_date": "2026-12-17",
   "year": "2026",
   "initial_capital": 500000.0,
-  "history_sessions": 231,
-  "backtest_sessions": 2233,
-  "backtest_span": "2017-10-09..2026-12-16",
+  "history_sessions": 232,
+  "backtest_sessions": 2234,
+  "backtest_span": "2017-10-09..2026-12-17",
   "stock_universe_count": 81,
   "etf_universe_count": 36,
   "benchmark": {
     "ticker": "510300.SH",
     "name": "沪深300ETF",
-    "ytd_return_pct": -13.77,
-    "ytd_sharpe": -0.903,
+    "ytd_return_pct": -13.81,
+    "ytd_sharpe": -0.905,
     "ytd_mdd_pct": -22.24,
     "nav_points": [
       {
@@ -61,16 +61,16 @@
         "nav": 443020.55
       },
       {
-        "date": "2026-12-16",
-        "nav": 431158.65
+        "date": "2026-12-17",
+        "nav": 430946.83
       }
     ]
   },
   "bt_benchmark": {
     "ticker": "510300.SH",
     "name": "沪深300ETF",
-    "ytd_return_pct": 23.93,
-    "ytd_sharpe": 0.137,
+    "ytd_return_pct": 23.87,
+    "ytd_sharpe": 0.136,
     "ytd_mdd_pct": -44.75,
     "nav_points": [
       {
@@ -514,8 +514,8 @@
         "nav": 636681.89
       },
       {
-        "date": "2026-12-16",
-        "nav": 619634.7
+        "date": "2026-12-17",
+        "nav": 619330.29
       }
     ]
   },
@@ -965,7 +965,7 @@
         "nav": 1097333.27
       },
       {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "nav": 1103623.66
       }
     ]
@@ -979,12 +979,12 @@
       "architecture": "Inverse-Vol Risk Parity: 红利低波(512890) + 国债(511260/511090) + 黄金(518880)",
       "regime": "ALL_WEATHER_DEF",
       "ytd_return_pct": 4.98,
-      "cagr_pct": 5.22,
-      "ytd_sharpe": 0.993,
+      "cagr_pct": 5.2,
+      "ytd_sharpe": 0.988,
       "ytd_mdd_pct": -2.36,
-      "calmar": 2.214,
+      "calmar": 2.204,
       "positive_years": "1/1",
-      "end_equity": 524895.99,
+      "end_equity": 524897.51,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -1061,13 +1061,13 @@
           "nav": 519139.93
         },
         {
-          "date": "2026-12-16",
-          "nav": 524895.99
+          "date": "2026-12-17",
+          "nav": 524897.51
         }
       ],
       "bt_return_pct": 70.49,
       "bt_cagr_pct": 5.95,
-      "bt_sharpe": 1.157,
+      "bt_sharpe": 1.156,
       "bt_mdd_pct": -7.11,
       "bt_nav_points": [
         {
@@ -1511,8 +1511,8 @@
           "nav": 843001.66
         },
         {
-          "date": "2026-12-16",
-          "nav": 852450.73
+          "date": "2026-12-17",
+          "nav": 852452.68
         }
       ]
     },
@@ -1524,12 +1524,12 @@
       "architecture": "98% Pure A-Share Stocks (14-Stock PIT DivYield + OCF/P + Low-Beta + Low-Crowding RMT-ERC, Zero ETFs)",
       "regime": "A20_PURE_STOCK_FORTRESS",
       "ytd_return_pct": 4.37,
-      "cagr_pct": 4.59,
-      "ytd_sharpe": 0.298,
+      "cagr_pct": 4.57,
+      "ytd_sharpe": 0.296,
       "ytd_mdd_pct": -10.49,
-      "calmar": 0.437,
+      "calmar": 0.435,
       "positive_years": "1/1",
-      "end_equity": 521861.92,
+      "end_equity": 521864.27,
       "stock_weight_pct": 98.0,
       "etf_weight_pct": 0.0,
       "cash_weight_pct": 2.0,
@@ -1611,13 +1611,13 @@
           "nav": 535466.77
         },
         {
-          "date": "2026-12-16",
-          "nav": 521861.92
+          "date": "2026-12-17",
+          "nav": 521864.27
         }
       ],
       "bt_return_pct": 199.13,
-      "bt_cagr_pct": 12.61,
-      "bt_sharpe": 0.751,
+      "bt_cagr_pct": 12.6,
+      "bt_sharpe": 0.75,
       "bt_mdd_pct": -19.86,
       "bt_nav_points": [
         {
@@ -2061,8 +2061,8 @@
           "nav": 1534842.46
         },
         {
-          "date": "2026-12-16",
-          "nav": 1495667.84
+          "date": "2026-12-17",
+          "nav": 1495672.85
         }
       ]
     },
@@ -2074,14 +2074,14 @@
       "architecture": "RMT-Denoised Orthogonal Bucket HRP/ERC + Macro-Adaptive PIT CashFlow/Div/ROE + CN10Y Curve Switch",
       "regime": "A17_ALLWEATHER_ON",
       "ytd_return_pct": 2.91,
-      "cagr_pct": 3.05,
-      "ytd_sharpe": 0.422,
+      "cagr_pct": 3.03,
+      "ytd_sharpe": 0.419,
       "ytd_mdd_pct": -1.76,
-      "calmar": 1.731,
+      "calmar": 1.723,
       "positive_years": "1/1",
-      "end_equity": 514528.31,
-      "stock_weight_pct": 6.0,
-      "etf_weight_pct": 92.0,
+      "end_equity": 514530.04,
+      "stock_weight_pct": 5.9,
+      "etf_weight_pct": 92.2,
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
@@ -2161,12 +2161,12 @@
           "nav": 511821.2
         },
         {
-          "date": "2026-12-16",
-          "nav": 514528.31
+          "date": "2026-12-17",
+          "nav": 514530.04
         }
       ],
       "bt_return_pct": 100.11,
-      "bt_cagr_pct": 7.81,
+      "bt_cagr_pct": 7.8,
       "bt_sharpe": 1.314,
       "bt_mdd_pct": -7.35,
       "bt_nav_points": [
@@ -2611,8 +2611,8 @@
           "nav": 994609.89
         },
         {
-          "date": "2026-12-16",
-          "nav": 1000560.5
+          "date": "2026-12-17",
+          "nav": 1000563.28
         }
       ]
     },
@@ -2625,11 +2625,11 @@
       "regime": "A20_STOCK_FORTRESS_TILT",
       "ytd_return_pct": 1.31,
       "cagr_pct": 1.37,
-      "ytd_sharpe": -0.0,
+      "ytd_sharpe": -0.001,
       "ytd_mdd_pct": -8.16,
-      "calmar": 0.168,
+      "calmar": 0.167,
       "positive_years": "1/1",
-      "end_equity": 506545.2,
+      "end_equity": 506545.92,
       "stock_weight_pct": 47.5,
       "etf_weight_pct": 50.5,
       "cash_weight_pct": 2.0,
@@ -2711,13 +2711,13 @@
           "nav": 511327.27
         },
         {
-          "date": "2026-12-16",
-          "nav": 506545.2
+          "date": "2026-12-17",
+          "nav": 506545.92
         }
       ],
       "bt_return_pct": 222.77,
-      "bt_cagr_pct": 13.54,
-      "bt_sharpe": 1.004,
+      "bt_cagr_pct": 13.53,
+      "bt_sharpe": 1.003,
       "bt_mdd_pct": -13.28,
       "bt_nav_points": [
         {
@@ -3161,8 +3161,8 @@
           "nav": 1629022.43
         },
         {
-          "date": "2026-12-16",
-          "nav": 1613825.98
+          "date": "2026-12-17",
+          "nav": 1613828.28
         }
       ]
     },
@@ -3175,11 +3175,11 @@
       "regime": "A17_DEFENSIVE_RATES",
       "ytd_return_pct": 1.25,
       "cagr_pct": 1.31,
-      "ytd_sharpe": -0.144,
+      "ytd_sharpe": -0.147,
       "ytd_mdd_pct": -1.85,
-      "calmar": 0.709,
+      "calmar": 0.706,
       "positive_years": "1/1",
-      "end_equity": 506267.27,
+      "end_equity": 506269.99,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -3261,13 +3261,13 @@
           "nav": 503006.53
         },
         {
-          "date": "2026-12-16",
-          "nav": 506267.27
+          "date": "2026-12-17",
+          "nav": 506269.99
         }
       ],
       "bt_return_pct": 81.43,
       "bt_cagr_pct": 6.67,
-      "bt_sharpe": 1.3,
+      "bt_sharpe": 1.299,
       "bt_mdd_pct": -3.64,
       "bt_nav_points": [
         {
@@ -3711,8 +3711,8 @@
           "nav": 900742.16
         },
         {
-          "date": "2026-12-16",
-          "nav": 907148.56
+          "date": "2026-12-17",
+          "nav": 907153.28
         }
       ]
     },
@@ -3724,15 +3724,15 @@
       "architecture": "Dual-Core A-Share Stock Barbell (Fortress Div/CF + SUE Growth RMT-ERC) + 15%-35% Bond/Gold Cushion",
       "regime": "A20_STOCK_FORTRESS_TILT",
       "ytd_return_pct": 1.04,
-      "cagr_pct": 1.09,
+      "cagr_pct": 1.08,
       "ytd_sharpe": -0.018,
       "ytd_mdd_pct": -8.61,
       "calmar": 0.126,
       "positive_years": "1/1",
-      "end_equity": 505183.36,
-      "stock_weight_pct": 63.5,
+      "end_equity": 505184.09,
+      "stock_weight_pct": 63.6,
       "etf_weight_pct": 33.0,
-      "cash_weight_pct": 3.5,
+      "cash_weight_pct": 3.4,
       "top_holdings": [
         {
           "ticker": "511090.SH",
@@ -3811,11 +3811,11 @@
           "nav": 509793.86
         },
         {
-          "date": "2026-12-16",
-          "nav": 505183.36
+          "date": "2026-12-17",
+          "nav": 505184.09
         }
       ],
-      "bt_return_pct": 219.42,
+      "bt_return_pct": 219.43,
       "bt_cagr_pct": 13.41,
       "bt_sharpe": 0.899,
       "bt_mdd_pct": -15.15,
@@ -4198,71 +4198,71 @@
         },
         {
           "date": "2025-08-29",
-          "nav": 1519161.61
+          "nav": 1519165.19
         },
         {
           "date": "2025-09-30",
-          "nav": 1499092.01
+          "nav": 1499093.13
         },
         {
           "date": "2025-10-31",
-          "nav": 1532641.81
+          "nav": 1532643.98
         },
         {
           "date": "2025-11-28",
-          "nav": 1553959.0
+          "nav": 1553962.01
         },
         {
           "date": "2025-12-31",
-          "nav": 1640325.97
+          "nav": 1640329.23
         },
         {
           "date": "2026-01-30",
-          "nav": 1680158.16
+          "nav": 1680162.87
         },
         {
           "date": "2026-02-27",
-          "nav": 1620481.18
+          "nav": 1620486.01
         },
         {
           "date": "2026-03-31",
-          "nav": 1550007.22
+          "nav": 1550010.89
         },
         {
           "date": "2026-04-30",
-          "nav": 1605575.25
+          "nav": 1605578.57
         },
         {
           "date": "2026-05-29",
-          "nav": 1596723.92
+          "nav": 1596727.11
         },
         {
           "date": "2026-06-30",
-          "nav": 1478739.25
+          "nav": 1478741.33
         },
         {
           "date": "2026-07-31",
-          "nav": 1644029.28
+          "nav": 1644031.85
         },
         {
           "date": "2026-08-31",
-          "nav": 1665081.83
+          "nav": 1665084.41
         },
         {
           "date": "2026-09-30",
-          "nav": 1620902.66
+          "nav": 1620905.17
         },
         {
           "date": "2026-10-30",
-          "nav": 1602889.05
+          "nav": 1602891.55
         },
         {
           "date": "2026-11-30",
-          "nav": 1612152.99
+          "nav": 1612155.53
         },
         {
-          "date": "2026-12-16",
-          "nav": 1597122.43
+          "date": "2026-12-17",
+          "nav": 1597128.34
         }
       ]
     },
@@ -4275,11 +4275,11 @@
       "regime": "A18_SOFT_ERC_ALLWEATHER",
       "ytd_return_pct": 0.95,
       "cagr_pct": 1.0,
-      "ytd_sharpe": -0.087,
+      "ytd_sharpe": -0.088,
       "ytd_mdd_pct": -4.12,
-      "calmar": 0.243,
+      "calmar": 0.242,
       "positive_years": "1/1",
-      "end_equity": 504771.57,
+      "end_equity": 504772.3,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -4361,13 +4361,13 @@
           "nav": 502123.32
         },
         {
-          "date": "2026-12-16",
-          "nav": 504771.57
+          "date": "2026-12-17",
+          "nav": 504772.3
         }
       ],
       "bt_return_pct": 111.12,
-      "bt_cagr_pct": 8.44,
-      "bt_sharpe": 1.426,
+      "bt_cagr_pct": 8.43,
+      "bt_sharpe": 1.425,
       "bt_mdd_pct": -5.15,
       "bt_nav_points": [
         {
@@ -4668,151 +4668,151 @@
         },
         {
           "date": "2023-12-29",
-          "nav": 778607.51
+          "nav": 778607.1
         },
         {
           "date": "2024-01-31",
-          "nav": 787173.32
+          "nav": 787170.88
         },
         {
           "date": "2024-02-29",
-          "nav": 803057.79
+          "nav": 803054.57
         },
         {
           "date": "2024-03-29",
-          "nav": 825503.23
+          "nav": 825501.31
         },
         {
           "date": "2024-04-30",
-          "nav": 830271.83
+          "nav": 830270.49
         },
         {
           "date": "2024-05-31",
-          "nav": 840634.77
+          "nav": 840633.95
         },
         {
           "date": "2024-06-28",
-          "nav": 852075.67
+          "nav": 852074.28
         },
         {
           "date": "2024-07-31",
-          "nav": 853635.64
+          "nav": 853633.87
         },
         {
           "date": "2024-08-30",
-          "nav": 854557.86
+          "nav": 854555.79
         },
         {
           "date": "2024-09-30",
-          "nav": 866661.17
+          "nav": 866659.45
         },
         {
           "date": "2024-10-31",
-          "nav": 879818.05
+          "nav": 879816.13
         },
         {
           "date": "2024-11-29",
-          "nav": 890716.68
+          "nav": 890714.71
         },
         {
           "date": "2024-12-31",
-          "nav": 912517.28
+          "nav": 912514.18
         },
         {
           "date": "2025-01-27",
-          "nav": 927748.19
+          "nav": 927744.8
         },
         {
           "date": "2025-02-28",
-          "nav": 922363.03
+          "nav": 922359.68
         },
         {
           "date": "2025-03-31",
-          "nav": 925403.4
+          "nav": 925400.55
         },
         {
           "date": "2025-04-30",
-          "nav": 946121.01
+          "nav": 946118.51
         },
         {
           "date": "2025-05-30",
-          "nav": 950186.9
+          "nav": 950184.87
         },
         {
           "date": "2025-06-30",
-          "nav": 958320.93
+          "nav": 958319.03
         },
         {
           "date": "2025-07-31",
-          "nav": 962845.11
+          "nav": 962843.4
         },
         {
           "date": "2025-08-29",
-          "nav": 963362.86
+          "nav": 963361.04
         },
         {
           "date": "2025-09-30",
-          "nav": 985653.61
+          "nav": 985651.27
         },
         {
           "date": "2025-10-31",
-          "nav": 1010509.26
+          "nav": 1010507.35
         },
         {
           "date": "2025-11-28",
-          "nav": 1014065.45
+          "nav": 1014063.52
         },
         {
           "date": "2025-12-31",
-          "nav": 1014131.72
+          "nav": 1014129.69
         },
         {
           "date": "2026-01-30",
-          "nav": 1045440.02
+          "nav": 1045438.08
         },
         {
           "date": "2026-02-27",
-          "nav": 1045626.96
+          "nav": 1045624.99
         },
         {
           "date": "2026-03-31",
-          "nav": 1019362.9
+          "nav": 1019360.64
         },
         {
           "date": "2026-04-30",
-          "nav": 1041894.55
+          "nav": 1041892.87
         },
         {
           "date": "2026-05-29",
-          "nav": 1051460.48
+          "nav": 1051459.08
         },
         {
           "date": "2026-06-30",
-          "nav": 1030543.41
+          "nav": 1030541.63
         },
         {
           "date": "2026-07-31",
-          "nav": 1045054.53
+          "nav": 1045053.05
         },
         {
           "date": "2026-08-31",
-          "nav": 1067600.69
+          "nav": 1067599.65
         },
         {
           "date": "2026-09-30",
-          "nav": 1067690.95
+          "nav": 1067689.91
         },
         {
           "date": "2026-10-30",
-          "nav": 1060003.06
+          "nav": 1060001.91
         },
         {
           "date": "2026-11-30",
-          "nav": 1050998.24
+          "nav": 1050996.94
         },
         {
-          "date": "2026-12-16",
-          "nav": 1055615.52
+          "date": "2026-12-17",
+          "nav": 1055623.98
         }
       ]
     },
@@ -4824,12 +4824,12 @@
       "architecture": "45% Dividend LowVol + 35% Hard-Tech Policy ETFs + 20% Gold/Bond",
       "regime": "BEAR_BARBELL_DEF",
       "ytd_return_pct": 0.85,
-      "cagr_pct": 0.89,
-      "ytd_sharpe": -0.024,
+      "cagr_pct": 0.88,
+      "ytd_sharpe": -0.025,
       "ytd_mdd_pct": -7.13,
       "calmar": 0.124,
       "positive_years": "1/1",
-      "end_equity": 504228.29,
+      "end_equity": 504229.01,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -4901,8 +4901,8 @@
           "nav": 500662.73
         },
         {
-          "date": "2026-12-16",
-          "nav": 504228.29
+          "date": "2026-12-17",
+          "nav": 504229.01
         }
       ],
       "bt_return_pct": 176.95,
@@ -5351,8 +5351,8 @@
           "nav": 1374951.84
         },
         {
-          "date": "2026-12-16",
-          "nav": 1384743.79
+          "date": "2026-12-17",
+          "nav": 1384745.77
         }
       ]
     },
@@ -5365,13 +5365,13 @@
       "regime": "A17_ALLWEATHER_ON",
       "ytd_return_pct": 0.54,
       "cagr_pct": 0.56,
-      "ytd_sharpe": -0.351,
+      "ytd_sharpe": -0.353,
       "ytd_mdd_pct": -2.75,
-      "calmar": 0.205,
+      "calmar": 0.204,
       "positive_years": "1/1",
-      "end_equity": 502690.98,
-      "stock_weight_pct": 8.0,
-      "etf_weight_pct": 90.0,
+      "end_equity": 502692.96,
+      "stock_weight_pct": 7.8,
+      "etf_weight_pct": 90.2,
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
@@ -5400,8 +5400,8 @@
           "weight_pct": 2.6
         },
         {
-          "ticker": "601398.SH",
-          "name": "工商银行",
+          "ticker": "601688.SH",
+          "name": "华泰证券",
           "weight_pct": 2.6
         }
       ],
@@ -5451,12 +5451,12 @@
           "nav": 500990.39
         },
         {
-          "date": "2026-12-16",
-          "nav": 502690.98
+          "date": "2026-12-17",
+          "nav": 502692.96
         }
       ],
       "bt_return_pct": 89.25,
-      "bt_cagr_pct": 7.16,
+      "bt_cagr_pct": 7.15,
       "bt_sharpe": 1.32,
       "bt_mdd_pct": -3.7,
       "bt_nav_points": [
@@ -5901,8 +5901,8 @@
           "nav": 942264.74
         },
         {
-          "date": "2026-12-16",
-          "nav": 946236.34
+          "date": "2026-12-17",
+          "nav": 946241.98
         }
       ]
     },
@@ -5917,11 +5917,11 @@
       "cagr_pct": -0.68,
       "ytd_sharpe": -0.225,
       "ytd_mdd_pct": -6.15,
-      "calmar": -0.111,
+      "calmar": -0.11,
       "positive_years": "0/1",
-      "end_equity": 496755.44,
-      "stock_weight_pct": 13.8,
-      "etf_weight_pct": 84.2,
+      "end_equity": 496756.15,
+      "stock_weight_pct": 13.5,
+      "etf_weight_pct": 84.6,
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
@@ -6001,12 +6001,12 @@
           "nav": 500278.37
         },
         {
-          "date": "2026-12-16",
-          "nav": 496755.44
+          "date": "2026-12-17",
+          "nav": 496756.15
         }
       ],
       "bt_return_pct": 146.78,
-      "bt_cagr_pct": 10.29,
+      "bt_cagr_pct": 10.28,
       "bt_sharpe": 1.25,
       "bt_mdd_pct": -11.28,
       "bt_nav_points": [
@@ -6451,8 +6451,8 @@
           "nav": 1242945.51
         },
         {
-          "date": "2026-12-16",
-          "nav": 1233906.18
+          "date": "2026-12-17",
+          "nav": 1233911.88
         }
       ]
     },
@@ -6467,9 +6467,9 @@
       "cagr_pct": -0.78,
       "ytd_sharpe": -0.383,
       "ytd_mdd_pct": -5.55,
-      "calmar": -0.141,
+      "calmar": -0.14,
       "positive_years": "0/1",
-      "end_equity": 496266.35,
+      "end_equity": 496269.2,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -6551,13 +6551,13 @@
           "nav": 492949.91
         },
         {
-          "date": "2026-12-16",
-          "nav": 496266.35
+          "date": "2026-12-17",
+          "nav": 496269.2
         }
       ],
       "bt_return_pct": 97.32,
       "bt_cagr_pct": 7.64,
-      "bt_sharpe": 1.232,
+      "bt_sharpe": 1.231,
       "bt_mdd_pct": -4.95,
       "bt_nav_points": [
         {
@@ -7001,8 +7001,8 @@
           "nav": 981936.0
         },
         {
-          "date": "2026-12-16",
-          "nav": 986617.03
+          "date": "2026-12-17",
+          "nav": 986618.44
         }
       ]
     },
@@ -7017,9 +7017,9 @@
       "cagr_pct": -1.0,
       "ytd_sharpe": -0.277,
       "ytd_mdd_pct": -5.91,
-      "calmar": -0.17,
+      "calmar": -0.169,
       "positive_years": "0/1",
-      "end_equity": 495206.07,
+      "end_equity": 495206.78,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -7101,13 +7101,13 @@
           "nav": 494700.46
         },
         {
-          "date": "2026-12-16",
-          "nav": 495206.07
+          "date": "2026-12-17",
+          "nav": 495206.78
         }
       ],
       "bt_return_pct": 140.15,
       "bt_cagr_pct": 9.96,
-      "bt_sharpe": 1.248,
+      "bt_sharpe": 1.247,
       "bt_mdd_pct": -9.14,
       "bt_nav_points": [
         {
@@ -7551,8 +7551,8 @@
           "nav": 1200888.97
         },
         {
-          "date": "2026-12-16",
-          "nav": 1200751.21
+          "date": "2026-12-17",
+          "nav": 1200757.39
         }
       ]
     },
@@ -7569,7 +7569,7 @@
       "ytd_mdd_pct": -15.41,
       "calmar": -0.086,
       "positive_years": "0/1",
-      "end_equity": 493676.91,
+      "end_equity": 493677.62,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -7631,8 +7631,8 @@
           "nav": 492878.92
         },
         {
-          "date": "2026-12-16",
-          "nav": 493676.91
+          "date": "2026-12-17",
+          "nav": 493677.62
         }
       ],
       "bt_return_pct": 87.54,
@@ -8081,8 +8081,8 @@
           "nav": 936179.43
         },
         {
-          "date": "2026-12-16",
-          "nav": 937695.14
+          "date": "2026-12-17",
+          "nav": 937696.48
         }
       ]
     },
@@ -8095,11 +8095,11 @@
       "regime": "BEAR_DEFENSIVE",
       "ytd_return_pct": -1.37,
       "cagr_pct": -1.43,
-      "ytd_sharpe": -0.343,
+      "ytd_sharpe": -0.344,
       "ytd_mdd_pct": -7.34,
-      "calmar": -0.195,
+      "calmar": -0.194,
       "positive_years": "0/1",
-      "end_equity": 493155.86,
+      "end_equity": 493156.85,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -8166,12 +8166,12 @@
           "nav": 488557.96
         },
         {
-          "date": "2026-12-16",
-          "nav": 493155.86
+          "date": "2026-12-17",
+          "nav": 493156.85
         }
       ],
       "bt_return_pct": 176.65,
-      "bt_cagr_pct": 11.66,
+      "bt_cagr_pct": 11.65,
       "bt_sharpe": 0.919,
       "bt_mdd_pct": -12.99,
       "bt_nav_points": [
@@ -8616,8 +8616,8 @@
           "nav": 1370357.62
         },
         {
-          "date": "2026-12-16",
-          "nav": 1383254.27
+          "date": "2026-12-17",
+          "nav": 1383257.07
         }
       ]
     },
@@ -8629,14 +8629,14 @@
       "architecture": "Tobin Core-Shield 6-Pillar RMT-ERC + CH-4 PIT + Hard-Inf Satellite + Asymmetric Bear Shield (Bimonthly, 5% Deadband)",
       "regime": "A19_BEAR_SHIELD_ACTIVE",
       "ytd_return_pct": -1.93,
-      "cagr_pct": -2.03,
+      "cagr_pct": -2.02,
       "ytd_sharpe": -0.333,
       "ytd_mdd_pct": -7.61,
-      "calmar": -0.266,
+      "calmar": -0.265,
       "positive_years": "0/1",
-      "end_equity": 490329.47,
+      "end_equity": 490330.27,
       "stock_weight_pct": 3.2,
-      "etf_weight_pct": 94.0,
+      "etf_weight_pct": 94.1,
       "cash_weight_pct": 2.8,
       "top_holdings": [
         {
@@ -8716,13 +8716,13 @@
           "nav": 490127.99
         },
         {
-          "date": "2026-12-16",
-          "nav": 490329.47
+          "date": "2026-12-17",
+          "nav": 490330.27
         }
       ],
-      "bt_return_pct": 195.61,
+      "bt_return_pct": 195.62,
       "bt_cagr_pct": 12.46,
-      "bt_sharpe": 1.294,
+      "bt_sharpe": 1.293,
       "bt_mdd_pct": -12.18,
       "bt_nav_points": [
         {
@@ -9166,8 +9166,8 @@
           "nav": 1476512.72
         },
         {
-          "date": "2026-12-16",
-          "nav": 1478070.96
+          "date": "2026-12-17",
+          "nav": 1478079.93
         }
       ]
     },
@@ -9179,12 +9179,12 @@
       "architecture": "Pure SMA200 ±1.5% Hysteresis Gate on 510300.SH / 511260.SH",
       "regime": "BEAR_BOND_CASH",
       "ytd_return_pct": -2.93,
-      "cagr_pct": -3.07,
+      "cagr_pct": -3.06,
       "ytd_sharpe": -0.754,
       "ytd_mdd_pct": -5.35,
-      "calmar": -0.574,
+      "calmar": -0.572,
       "positive_years": "0/1",
-      "end_equity": 485332.67,
+      "end_equity": 485333.36,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -9246,8 +9246,8 @@
           "nav": 483598.45
         },
         {
-          "date": "2026-12-16",
-          "nav": 485332.67
+          "date": "2026-12-17",
+          "nav": 485333.36
         }
       ],
       "bt_return_pct": 16.38,
@@ -9696,8 +9696,8 @@
           "nav": 579801.23
         },
         {
-          "date": "2026-12-16",
-          "nav": 581880.43
+          "date": "2026-12-17",
+          "nav": 581881.26
         }
       ]
     },
@@ -9709,13 +9709,13 @@
       "architecture": "0% Permanent Bond Drag + 6-Pillar RMT-ERC + Asymmetric Bear-Only Duration Shield (Bimonthly)",
       "regime": "A19_BEAT_M2_ON",
       "ytd_return_pct": -2.98,
-      "cagr_pct": -3.12,
+      "cagr_pct": -3.11,
       "ytd_sharpe": -0.399,
       "ytd_mdd_pct": -8.35,
-      "calmar": -0.374,
+      "calmar": -0.372,
       "positive_years": "0/1",
-      "end_equity": 485078.07,
-      "stock_weight_pct": 3.6,
+      "end_equity": 485080.01,
+      "stock_weight_pct": 3.5,
       "etf_weight_pct": 93.6,
       "cash_weight_pct": 2.9,
       "top_holdings": [
@@ -9796,12 +9796,12 @@
           "nav": 486336.89
         },
         {
-          "date": "2026-12-16",
-          "nav": 485078.07
+          "date": "2026-12-17",
+          "nav": 485080.01
         }
       ],
       "bt_return_pct": 217.51,
-      "bt_cagr_pct": 13.34,
+      "bt_cagr_pct": 13.33,
       "bt_sharpe": 1.233,
       "bt_mdd_pct": -15.06,
       "bt_nav_points": [
@@ -10246,8 +10246,8 @@
           "nav": 1590090.16
         },
         {
-          "date": "2026-12-16",
-          "nav": 1587542.82
+          "date": "2026-12-17",
+          "nav": 1587551.85
         }
       ]
     },
@@ -10259,12 +10259,12 @@
       "architecture": "Low-Idio-IVOL + Trend-Filtered Top-12 A-Share Stocks + SMA200 Bear Gate",
       "regime": "BEAR_DEFENSIVE",
       "ytd_return_pct": -3.61,
-      "cagr_pct": -3.78,
-      "ytd_sharpe": -0.67,
+      "cagr_pct": -3.76,
+      "ytd_sharpe": -0.669,
       "ytd_mdd_pct": -8.45,
-      "calmar": -0.447,
+      "calmar": -0.445,
       "positive_years": "0/1",
-      "end_equity": 481953.16,
+      "end_equity": 481953.84,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -10331,12 +10331,12 @@
           "nav": 477197.02
         },
         {
-          "date": "2026-12-16",
-          "nav": 481953.16
+          "date": "2026-12-17",
+          "nav": 481953.84
         }
       ],
       "bt_return_pct": 91.34,
-      "bt_cagr_pct": 7.29,
+      "bt_cagr_pct": 7.28,
       "bt_sharpe": 0.594,
       "bt_mdd_pct": -16.78,
       "bt_nav_points": [
@@ -10358,431 +10358,431 @@
         },
         {
           "date": "2018-02-28",
-          "nav": 524343.94
+          "nav": 524344.1
         },
         {
           "date": "2018-03-30",
-          "nav": 523948.45
+          "nav": 523948.71
         },
         {
           "date": "2018-04-27",
-          "nav": 525822.78
+          "nav": 525823.04
         },
         {
           "date": "2018-05-31",
-          "nav": 560072.12
+          "nav": 560072.4
         },
         {
           "date": "2018-06-29",
-          "nav": 559239.49
+          "nav": 559239.76
         },
         {
           "date": "2018-07-31",
-          "nav": 560662.07
+          "nav": 560662.35
         },
         {
           "date": "2018-08-31",
-          "nav": 562785.38
+          "nav": 562785.66
         },
         {
           "date": "2018-09-28",
-          "nav": 562342.34
+          "nav": 562342.62
         },
         {
           "date": "2018-10-31",
-          "nav": 562533.87
+          "nav": 562534.14
         },
         {
           "date": "2018-11-30",
-          "nav": 564440.7
+          "nav": 564440.97
         },
         {
           "date": "2018-12-28",
-          "nav": 578019.33
+          "nav": 578019.61
         },
         {
           "date": "2019-01-31",
-          "nav": 579758.92
+          "nav": 579759.2
         },
         {
           "date": "2019-02-28",
-          "nav": 585708.95
+          "nav": 585709.24
         },
         {
           "date": "2019-03-29",
-          "nav": 585229.61
+          "nav": 585229.9
         },
         {
           "date": "2019-04-30",
-          "nav": 602396.12
+          "nav": 602396.42
         },
         {
           "date": "2019-05-31",
-          "nav": 593101.3
+          "nav": 593101.59
         },
         {
           "date": "2019-06-28",
-          "nav": 630131.72
+          "nav": 630132.03
         },
         {
           "date": "2019-07-31",
-          "nav": 634774.24
+          "nav": 634774.55
         },
         {
           "date": "2019-08-30",
-          "nav": 634365.17
+          "nav": 634365.48
         },
         {
           "date": "2019-09-30",
-          "nav": 630996.37
+          "nav": 630996.68
         },
         {
           "date": "2019-10-31",
-          "nav": 652719.89
+          "nav": 652720.21
         },
         {
           "date": "2019-11-29",
-          "nav": 643183.56
+          "nav": 643183.87
         },
         {
           "date": "2019-12-31",
-          "nav": 659775.79
+          "nav": 659776.12
         },
         {
           "date": "2020-01-23",
-          "nav": 646640.0
+          "nav": 646640.32
         },
         {
           "date": "2020-02-28",
-          "nav": 626433.61
+          "nav": 626433.92
         },
         {
           "date": "2020-03-31",
-          "nav": 581928.77
+          "nav": 581929.06
         },
         {
           "date": "2020-04-30",
-          "nav": 572534.52
+          "nav": 572534.8
         },
         {
           "date": "2020-05-29",
-          "nav": 573606.43
+          "nav": 573606.71
         },
         {
           "date": "2020-06-30",
-          "nav": 605487.65
+          "nav": 605487.94
         },
         {
           "date": "2020-07-31",
-          "nav": 672176.35
+          "nav": 672176.68
         },
         {
           "date": "2020-08-31",
-          "nav": 688650.18
+          "nav": 688650.51
         },
         {
           "date": "2020-09-30",
-          "nav": 672363.39
+          "nav": 672363.72
         },
         {
           "date": "2020-10-30",
-          "nav": 682215.48
+          "nav": 682215.82
         },
         {
           "date": "2020-11-30",
-          "nav": 751253.56
+          "nav": 751253.93
         },
         {
           "date": "2020-12-31",
-          "nav": 722249.71
+          "nav": 722250.07
         },
         {
           "date": "2021-01-29",
-          "nav": 716982.09
+          "nav": 716982.44
         },
         {
           "date": "2021-02-26",
-          "nav": 745118.65
+          "nav": 745119.01
         },
         {
           "date": "2021-03-31",
-          "nav": 744901.05
+          "nav": 744901.42
         },
         {
           "date": "2021-04-30",
-          "nav": 733057.74
+          "nav": 733058.1
         },
         {
           "date": "2021-05-31",
-          "nav": 747300.95
+          "nav": 747301.31
         },
         {
           "date": "2021-06-30",
-          "nav": 742443.03
+          "nav": 742443.39
         },
         {
           "date": "2021-07-30",
-          "nav": 699738.13
+          "nav": 699738.48
         },
         {
           "date": "2021-08-31",
-          "nav": 710317.17
+          "nav": 710317.52
         },
         {
           "date": "2021-09-30",
-          "nav": 740183.46
+          "nav": 740183.82
         },
         {
           "date": "2021-10-29",
-          "nav": 704500.45
+          "nav": 704500.79
         },
         {
           "date": "2021-11-30",
-          "nav": 666813.06
+          "nav": 666813.39
         },
         {
           "date": "2021-12-31",
-          "nav": 679709.44
+          "nav": 679709.77
         },
         {
           "date": "2022-01-28",
-          "nav": 683416.13
+          "nav": 683416.46
         },
         {
           "date": "2022-02-28",
-          "nav": 695099.99
+          "nav": 695100.33
         },
         {
           "date": "2022-03-31",
-          "nav": 701496.35
+          "nav": 701496.7
         },
         {
           "date": "2022-04-29",
-          "nav": 707330.61
+          "nav": 707330.95
         },
         {
           "date": "2022-05-31",
-          "nav": 706108.81
+          "nav": 706109.16
         },
         {
           "date": "2022-06-30",
-          "nav": 699540.35
+          "nav": 699540.69
         },
         {
           "date": "2022-07-29",
-          "nav": 696278.26
+          "nav": 696278.6
         },
         {
           "date": "2022-08-31",
-          "nav": 709884.38
+          "nav": 709884.73
         },
         {
           "date": "2022-09-30",
-          "nav": 718956.34
+          "nav": 718956.69
         },
         {
           "date": "2022-10-31",
-          "nav": 724069.02
+          "nav": 724069.38
         },
         {
           "date": "2022-11-30",
-          "nav": 735983.29
+          "nav": 735983.65
         },
         {
           "date": "2022-12-30",
-          "nav": 740567.23
+          "nav": 740567.6
         },
         {
           "date": "2023-01-31",
-          "nav": 744880.7
+          "nav": 744881.07
         },
         {
           "date": "2023-02-28",
-          "nav": 752652.04
+          "nav": 752652.41
         },
         {
           "date": "2023-03-31",
-          "nav": 764420.02
+          "nav": 764420.4
         },
         {
           "date": "2023-04-28",
-          "nav": 778472.15
+          "nav": 778472.53
         },
         {
           "date": "2023-05-31",
-          "nav": 761015.67
+          "nav": 761016.04
         },
         {
           "date": "2023-06-30",
-          "nav": 758315.47
+          "nav": 758315.84
         },
         {
           "date": "2023-07-31",
-          "nav": 774883.27
+          "nav": 774883.65
         },
         {
           "date": "2023-08-31",
-          "nav": 764147.36
+          "nav": 764147.73
         },
         {
           "date": "2023-09-28",
-          "nav": 757641.82
+          "nav": 757642.19
         },
         {
           "date": "2023-10-31",
-          "nav": 769043.73
+          "nav": 769044.11
         },
         {
           "date": "2023-11-30",
-          "nav": 766977.58
+          "nav": 766977.96
         },
         {
           "date": "2023-12-29",
-          "nav": 773138.34
+          "nav": 773138.72
         },
         {
           "date": "2024-01-31",
-          "nav": 786641.7
+          "nav": 786642.09
         },
         {
           "date": "2024-02-29",
-          "nav": 803321.92
+          "nav": 803322.31
         },
         {
           "date": "2024-03-29",
-          "nav": 837045.59
+          "nav": 837046.0
         },
         {
           "date": "2024-04-30",
-          "nav": 867688.06
+          "nav": 867688.48
         },
         {
           "date": "2024-05-31",
-          "nav": 880731.35
+          "nav": 880731.79
         },
         {
           "date": "2024-06-28",
-          "nav": 863339.46
+          "nav": 863339.88
         },
         {
           "date": "2024-07-31",
-          "nav": 873853.76
+          "nav": 873854.19
         },
         {
           "date": "2024-08-30",
-          "nav": 872945.19
+          "nav": 872945.62
         },
         {
           "date": "2024-09-30",
-          "nav": 884994.99
+          "nav": 884995.42
         },
         {
           "date": "2024-10-31",
-          "nav": 884094.68
+          "nav": 884095.11
         },
         {
           "date": "2024-11-29",
-          "nav": 874334.89
+          "nav": 874335.32
         },
         {
           "date": "2024-12-31",
-          "nav": 900892.77
+          "nav": 900893.21
         },
         {
           "date": "2025-01-27",
-          "nav": 887339.77
+          "nav": 887340.21
         },
         {
           "date": "2025-02-28",
-          "nav": 883706.51
+          "nav": 883706.94
         },
         {
           "date": "2025-03-31",
-          "nav": 895408.47
+          "nav": 895408.91
         },
         {
           "date": "2025-04-30",
-          "nav": 896105.81
+          "nav": 896106.25
         },
         {
           "date": "2025-05-30",
-          "nav": 897058.34
+          "nav": 897058.78
         },
         {
           "date": "2025-06-30",
-          "nav": 895641.79
+          "nav": 895642.23
         },
         {
           "date": "2025-07-31",
-          "nav": 907770.04
+          "nav": 907770.49
         },
         {
           "date": "2025-08-29",
-          "nav": 918708.66
+          "nav": 918709.11
         },
         {
           "date": "2025-09-30",
-          "nav": 912455.12
+          "nav": 912455.57
         },
         {
           "date": "2025-10-31",
-          "nav": 944101.78
+          "nav": 944102.25
         },
         {
           "date": "2025-11-28",
-          "nav": 951752.21
+          "nav": 951752.68
         },
         {
           "date": "2025-12-31",
-          "nav": 945783.74
+          "nav": 945784.2
         },
         {
           "date": "2026-01-30",
-          "nav": 940362.03
+          "nav": 940362.22
         },
         {
           "date": "2026-02-27",
-          "nav": 938917.83
+          "nav": 938918.1
         },
         {
           "date": "2026-03-31",
-          "nav": 943803.75
+          "nav": 943803.62
         },
         {
           "date": "2026-04-30",
-          "nav": 959126.73
+          "nav": 959126.35
         },
         {
           "date": "2026-05-29",
-          "nav": 948224.55
+          "nav": 948223.97
         },
         {
           "date": "2026-06-30",
-          "nav": 894268.54
+          "nav": 894268.08
         },
         {
           "date": "2026-07-31",
-          "nav": 947090.34
+          "nav": 947089.83
         },
         {
           "date": "2026-08-31",
-          "nav": 949715.63
+          "nav": 949714.81
         },
         {
           "date": "2026-09-30",
-          "nav": 935870.93
+          "nav": 935870.33
         },
         {
           "date": "2026-10-30",
-          "nav": 953674.01
+          "nav": 953673.39
         },
         {
           "date": "2026-11-30",
-          "nav": 947266.71
+          "nav": 947266.09
         },
         {
-          "date": "2026-12-16",
-          "nav": 956707.95
+          "date": "2026-12-17",
+          "nav": 956708.69
         }
       ]
     },
@@ -10793,16 +10793,16 @@
       "status": "SHADOW_CHALLENGER",
       "architecture": "100% Pure RMB ETFs (5-Pillar + Hard-Inf Top-1) + Asymmetric Bear Shield + 15% Duration Bond Ballast",
       "regime": "A19_BEAT_M2_ON",
-      "ytd_return_pct": -3.74,
-      "cagr_pct": -3.91,
-      "ytd_sharpe": -0.509,
+      "ytd_return_pct": -3.73,
+      "cagr_pct": -3.89,
+      "ytd_sharpe": -0.508,
       "ytd_mdd_pct": -6.92,
-      "calmar": -0.565,
+      "calmar": -0.562,
       "positive_years": "0/1",
-      "end_equity": 481324.23,
+      "end_equity": 481325.18,
       "stock_weight_pct": 0.0,
-      "etf_weight_pct": 97.0,
-      "cash_weight_pct": 3.0,
+      "etf_weight_pct": 97.1,
+      "cash_weight_pct": 2.9,
       "top_holdings": [
         {
           "ticker": "511090.SH",
@@ -10881,12 +10881,12 @@
           "nav": 481155.65
         },
         {
-          "date": "2026-12-16",
-          "nav": 481324.23
+          "date": "2026-12-17",
+          "nav": 481325.18
         }
       ],
       "bt_return_pct": 180.31,
-      "bt_cagr_pct": 11.82,
+      "bt_cagr_pct": 11.81,
       "bt_sharpe": 1.196,
       "bt_mdd_pct": -12.5,
       "bt_nav_points": [
@@ -11331,8 +11331,8 @@
           "nav": 1404259.57
         },
         {
-          "date": "2026-12-16",
-          "nav": 1401559.54
+          "date": "2026-12-17",
+          "nav": 1401567.18
         }
       ]
     },
@@ -11344,12 +11344,12 @@
       "architecture": "5F Risk Thermometer + PW-Corr45 + 10-Sector SemiCov + CTA-MinVar (Zero Policy Overlay)",
       "regime": "BEAR_DEFENSIVE",
       "ytd_return_pct": -4.11,
-      "cagr_pct": -4.31,
+      "cagr_pct": -4.29,
       "ytd_sharpe": -0.671,
       "ytd_mdd_pct": -9.89,
-      "calmar": -0.435,
+      "calmar": -0.433,
       "positive_years": "0/1",
-      "end_equity": 479426.61,
+      "end_equity": 479427.29,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -11416,13 +11416,13 @@
           "nav": 474695.4
         },
         {
-          "date": "2026-12-16",
-          "nav": 479426.61
+          "date": "2026-12-17",
+          "nav": 479427.29
         }
       ],
       "bt_return_pct": 138.68,
-      "bt_cagr_pct": 9.89,
-      "bt_sharpe": 0.764,
+      "bt_cagr_pct": 9.88,
+      "bt_sharpe": 0.763,
       "bt_mdd_pct": -13.86,
       "bt_nav_points": [
         {
@@ -11866,8 +11866,8 @@
           "nav": 1181638.14
         },
         {
-          "date": "2026-12-16",
-          "nav": 1193415.32
+          "date": "2026-12-17",
+          "nav": 1193417.02
         }
       ]
     },
@@ -11879,12 +11879,12 @@
       "architecture": "COMP_CN (10-Sector 85% SemiCov) + CTA-MinVar + Multi-Horizon 40d/126d Tangency",
       "regime": "BEAR_DEFENSIVE",
       "ytd_return_pct": -4.17,
-      "cagr_pct": -4.37,
+      "cagr_pct": -4.35,
       "ytd_sharpe": -0.684,
       "ytd_mdd_pct": -9.9,
-      "calmar": -0.441,
+      "calmar": -0.439,
       "positive_years": "0/1",
-      "end_equity": 479138.22,
+      "end_equity": 479138.9,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -11951,8 +11951,8 @@
           "nav": 474409.86
         },
         {
-          "date": "2026-12-16",
-          "nav": 479138.22
+          "date": "2026-12-17",
+          "nav": 479138.9
         }
       ],
       "bt_return_pct": 146.93,
@@ -12401,8 +12401,8 @@
           "nav": 1222445.97
         },
         {
-          "date": "2026-12-16",
-          "nav": 1234629.87
+          "date": "2026-12-17",
+          "nav": 1234631.63
         }
       ]
     },
@@ -12414,12 +12414,12 @@
       "architecture": "A15_APEX_CN + Breadth50<32% Top-Divergence Shield",
       "regime": "BEAR_DEFENSIVE",
       "ytd_return_pct": -4.21,
-      "cagr_pct": -4.4,
-      "ytd_sharpe": -0.687,
+      "cagr_pct": -4.38,
+      "ytd_sharpe": -0.686,
       "ytd_mdd_pct": -9.89,
-      "calmar": -0.445,
+      "calmar": -0.443,
       "positive_years": "0/1",
-      "end_equity": 478972.34,
+      "end_equity": 478973.02,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -12486,8 +12486,8 @@
           "nav": 474245.62
         },
         {
-          "date": "2026-12-16",
-          "nav": 478972.34
+          "date": "2026-12-17",
+          "nav": 478973.02
         }
       ],
       "bt_return_pct": 147.77,
@@ -12665,279 +12665,279 @@
         },
         {
           "date": "2021-04-30",
-          "nav": 948785.1
+          "nav": 948797.59
         },
         {
           "date": "2021-05-31",
-          "nav": 973074.42
+          "nav": 973077.68
         },
         {
           "date": "2021-06-30",
-          "nav": 973783.6
+          "nav": 973787.06
         },
         {
           "date": "2021-07-30",
-          "nav": 922314.11
+          "nav": 922317.38
         },
         {
           "date": "2021-08-31",
-          "nav": 936496.23
+          "nav": 936499.56
         },
         {
           "date": "2021-09-30",
-          "nav": 975872.54
+          "nav": 975876.01
         },
         {
           "date": "2021-10-29",
-          "nav": 928827.35
+          "nav": 928830.65
         },
         {
           "date": "2021-11-30",
-          "nav": 879139.55
+          "nav": 879142.68
         },
         {
           "date": "2021-12-31",
-          "nav": 896142.4
+          "nav": 896145.58
         },
         {
           "date": "2022-01-28",
-          "nav": 901029.37
+          "nav": 901032.57
         },
         {
           "date": "2022-02-28",
-          "nav": 916433.6
+          "nav": 916436.86
         },
         {
           "date": "2022-03-31",
-          "nav": 924866.7
+          "nav": 924869.98
         },
         {
           "date": "2022-04-29",
-          "nav": 932558.69
+          "nav": 932562.0
         },
         {
           "date": "2022-05-31",
-          "nav": 930947.85
+          "nav": 930951.16
         },
         {
           "date": "2022-06-30",
-          "nav": 922287.86
+          "nav": 922291.14
         },
         {
           "date": "2022-07-29",
-          "nav": 917987.06
+          "nav": 917990.32
         },
         {
           "date": "2022-08-31",
-          "nav": 935925.64
+          "nav": 935928.97
         },
         {
           "date": "2022-09-30",
-          "nav": 947886.29
+          "nav": 947889.66
         },
         {
           "date": "2022-10-31",
-          "nav": 954626.95
+          "nav": 954630.34
         },
         {
           "date": "2022-11-30",
-          "nav": 970334.95
+          "nav": 970338.4
         },
         {
           "date": "2022-12-30",
-          "nav": 976378.52
+          "nav": 976381.99
         },
         {
           "date": "2023-01-31",
-          "nav": 982065.48
+          "nav": 982068.97
         },
         {
           "date": "2023-02-28",
-          "nav": 1009041.56
+          "nav": 1009045.15
         },
         {
           "date": "2023-03-31",
-          "nav": 1016177.94
+          "nav": 1016181.55
         },
         {
           "date": "2023-04-28",
-          "nav": 1035392.54
+          "nav": 1035396.22
         },
         {
           "date": "2023-05-31",
-          "nav": 1000965.85
+          "nav": 1000969.41
         },
         {
           "date": "2023-06-30",
-          "nav": 997856.23
+          "nav": 997859.77
         },
         {
           "date": "2023-07-31",
-          "nav": 1019657.56
+          "nav": 1019661.18
         },
         {
           "date": "2023-08-31",
-          "nav": 1008683.26
+          "nav": 1008686.84
         },
         {
           "date": "2023-09-28",
-          "nav": 1000590.19
+          "nav": 1000593.75
         },
         {
           "date": "2023-10-31",
-          "nav": 1015648.29
+          "nav": 1015651.9
         },
         {
           "date": "2023-11-30",
-          "nav": 1012919.59
+          "nav": 1012923.19
         },
         {
           "date": "2023-12-29",
-          "nav": 1021055.89
+          "nav": 1021059.52
         },
         {
           "date": "2024-01-31",
-          "nav": 1038889.29
+          "nav": 1038892.98
         },
         {
           "date": "2024-02-29",
-          "nav": 1060918.25
+          "nav": 1060922.02
         },
         {
           "date": "2024-03-29",
-          "nav": 1105455.89
+          "nav": 1105459.82
         },
         {
           "date": "2024-04-30",
-          "nav": 1145924.28
+          "nav": 1145928.36
         },
         {
           "date": "2024-05-31",
-          "nav": 1163150.09
+          "nav": 1163154.23
         },
         {
           "date": "2024-06-28",
-          "nav": 1157881.92
+          "nav": 1157886.04
         },
         {
           "date": "2024-07-31",
-          "nav": 1166229.99
+          "nav": 1166234.14
         },
         {
           "date": "2024-08-30",
-          "nav": 1144036.12
+          "nav": 1144040.18
         },
         {
           "date": "2024-09-30",
-          "nav": 1160272.95
+          "nav": 1160277.07
         },
         {
           "date": "2024-10-31",
-          "nav": 1158151.86
+          "nav": 1158155.98
         },
         {
           "date": "2024-11-29",
-          "nav": 1143273.19
+          "nav": 1143277.26
         },
         {
           "date": "2024-12-31",
-          "nav": 1189629.96
+          "nav": 1189634.19
         },
         {
           "date": "2025-01-27",
-          "nav": 1164543.49
+          "nav": 1164547.62
         },
         {
           "date": "2025-02-28",
-          "nav": 1170219.7
+          "nav": 1170223.86
         },
         {
           "date": "2025-03-31",
-          "nav": 1179013.9
+          "nav": 1179018.09
         },
         {
           "date": "2025-04-30",
-          "nav": 1169369.34
+          "nav": 1169373.49
         },
         {
           "date": "2025-05-30",
-          "nav": 1172550.65
+          "nav": 1172554.82
         },
         {
           "date": "2025-06-30",
-          "nav": 1175606.78
+          "nav": 1175610.96
         },
         {
           "date": "2025-07-31",
-          "nav": 1186720.31
+          "nav": 1186724.53
         },
         {
           "date": "2025-08-29",
-          "nav": 1207930.02
+          "nav": 1207934.31
         },
         {
           "date": "2025-09-30",
-          "nav": 1212027.39
+          "nav": 1212031.7
         },
         {
           "date": "2025-10-31",
-          "nav": 1237822.54
+          "nav": 1237826.94
         },
         {
           "date": "2025-11-28",
-          "nav": 1246989.32
+          "nav": 1246993.75
         },
         {
           "date": "2025-12-31",
-          "nav": 1270609.35
+          "nav": 1270613.86
         },
         {
           "date": "2026-01-30",
-          "nav": 1281459.37
+          "nav": 1281463.92
         },
         {
           "date": "2026-02-27",
-          "nav": 1300461.31
+          "nav": 1300465.93
         },
         {
           "date": "2026-03-31",
-          "nav": 1256268.82
+          "nav": 1256273.29
         },
         {
           "date": "2026-04-30",
-          "nav": 1253569.25
+          "nav": 1253573.7
         },
         {
           "date": "2026-05-29",
-          "nav": 1226297.79
+          "nav": 1226302.15
         },
         {
           "date": "2026-06-30",
-          "nav": 1181456.13
+          "nav": 1181460.33
         },
         {
           "date": "2026-07-31",
-          "nav": 1228424.67
+          "nav": 1228429.03
         },
         {
           "date": "2026-08-31",
-          "nav": 1230650.78
+          "nav": 1230655.15
         },
         {
           "date": "2026-09-30",
-          "nav": 1211285.05
+          "nav": 1211289.36
         },
         {
           "date": "2026-10-30",
-          "nav": 1234898.84
+          "nav": 1234903.23
         },
         {
           "date": "2026-11-30",
-          "nav": 1226602.12
+          "nav": 1226606.48
         },
         {
-          "date": "2026-12-16",
-          "nav": 1238827.44
+          "date": "2026-12-17",
+          "nav": 1238833.62
         }
       ]
     },
@@ -12949,12 +12949,12 @@
       "architecture": "6F Policy+Risk Thermometer + PW-Corr45 + 10-Sector SemiCov + CTA-MinVar + ±15% Policy Tilt",
       "regime": "BEAR_DEFENSIVE",
       "ytd_return_pct": -4.48,
-      "cagr_pct": -4.69,
-      "ytd_sharpe": -0.714,
+      "cagr_pct": -4.67,
+      "ytd_sharpe": -0.713,
       "ytd_mdd_pct": -10.25,
-      "calmar": -0.458,
+      "calmar": -0.456,
       "positive_years": "0/1",
-      "end_equity": 477577.38,
+      "end_equity": 477578.07,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -13021,12 +13021,12 @@
           "nav": 472864.43
         },
         {
-          "date": "2026-12-16",
-          "nav": 477577.38
+          "date": "2026-12-17",
+          "nav": 477578.07
         }
       ],
       "bt_return_pct": 139.7,
-      "bt_cagr_pct": 9.94,
+      "bt_cagr_pct": 9.93,
       "bt_sharpe": 0.77,
       "bt_mdd_pct": -13.86,
       "bt_nav_points": [
@@ -13471,8 +13471,8 @@
           "nav": 1186689.51
         },
         {
-          "date": "2026-12-16",
-          "nav": 1198517.04
+          "date": "2026-12-17",
+          "nav": 1198518.75
         }
       ]
     },
@@ -13484,12 +13484,12 @@
       "architecture": "65% COMP_CN (SemiCov) + 35% CTA-MinVar + 3d Bear Purge",
       "regime": "BEAR_DEFENSIVE",
       "ytd_return_pct": -4.58,
-      "cagr_pct": -4.79,
-      "ytd_sharpe": -0.726,
+      "cagr_pct": -4.77,
+      "ytd_sharpe": -0.725,
       "ytd_mdd_pct": -10.21,
-      "calmar": -0.469,
+      "calmar": -0.467,
       "positive_years": "0/1",
-      "end_equity": 477104.22,
+      "end_equity": 477107.71,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -13517,51 +13517,51 @@
         },
         {
           "date": "2026-02-27",
-          "nav": 504228.16
+          "nav": 504228.71
         },
         {
           "date": "2026-03-31",
-          "nav": 487505.21
+          "nav": 487508.07
         },
         {
           "date": "2026-04-30",
-          "nav": 495014.98
+          "nav": 495017.88
         },
         {
           "date": "2026-05-29",
-          "nav": 483874.83
+          "nav": 483877.68
         },
         {
           "date": "2026-06-30",
-          "nav": 464527.41
+          "nav": 464530.14
         },
         {
           "date": "2026-07-31",
-          "nav": 479683.93
+          "nav": 479686.75
         },
         {
           "date": "2026-08-31",
-          "nav": 480336.64
+          "nav": 480339.46
         },
         {
           "date": "2026-09-30",
-          "nav": 465572.26
+          "nav": 465575.0
         },
         {
           "date": "2026-10-30",
-          "nav": 475591.22
+          "nav": 475594.01
         },
         {
           "date": "2026-11-30",
-          "nav": 472395.94
+          "nav": 472398.71
         },
         {
-          "date": "2026-12-16",
-          "nav": 477104.22
+          "date": "2026-12-17",
+          "nav": 477107.71
         }
       ],
-      "bt_return_pct": 148.65,
-      "bt_cagr_pct": 10.38,
+      "bt_return_pct": 148.66,
+      "bt_cagr_pct": 10.37,
       "bt_sharpe": 0.795,
       "bt_mdd_pct": -14.29,
       "bt_nav_points": [
@@ -13575,439 +13575,439 @@
         },
         {
           "date": "2017-12-29",
-          "nav": 518496.31
+          "nav": 518493.0
         },
         {
           "date": "2018-01-31",
-          "nav": 553497.0
+          "nav": 553494.28
         },
         {
           "date": "2018-02-28",
-          "nav": 535120.28
+          "nav": 535130.77
         },
         {
           "date": "2018-03-30",
-          "nav": 532707.31
+          "nav": 532722.69
         },
         {
           "date": "2018-04-27",
-          "nav": 541759.05
+          "nav": 541775.71
         },
         {
           "date": "2018-05-31",
-          "nav": 576083.57
+          "nav": 576101.99
         },
         {
           "date": "2018-06-29",
-          "nav": 575069.77
+          "nav": 575088.16
         },
         {
           "date": "2018-07-31",
-          "nav": 576532.62
+          "nav": 576551.06
         },
         {
           "date": "2018-08-31",
-          "nav": 578716.03
+          "nav": 578734.54
         },
         {
           "date": "2018-09-28",
-          "nav": 578260.46
+          "nav": 578278.95
         },
         {
           "date": "2018-10-31",
-          "nav": 578457.4
+          "nav": 578475.9
         },
         {
           "date": "2018-11-30",
-          "nav": 580418.21
+          "nav": 580436.77
         },
         {
           "date": "2018-12-28",
-          "nav": 594381.21
+          "nav": 594400.21
         },
         {
           "date": "2019-01-31",
-          "nav": 596170.04
+          "nav": 596189.1
         },
         {
           "date": "2019-02-28",
-          "nav": 602288.5
+          "nav": 602307.76
         },
         {
           "date": "2019-03-29",
-          "nav": 615745.55
+          "nav": 615765.24
         },
         {
           "date": "2019-04-30",
-          "nav": 627725.43
+          "nav": 627745.16
         },
         {
           "date": "2019-05-31",
-          "nav": 635322.36
+          "nav": 635358.3
         },
         {
           "date": "2019-06-28",
-          "nav": 665372.81
+          "nav": 665410.18
         },
         {
           "date": "2019-07-31",
-          "nav": 667431.87
+          "nav": 667469.36
         },
         {
           "date": "2019-08-30",
-          "nav": 683595.64
+          "nav": 683634.03
         },
         {
           "date": "2019-09-30",
-          "nav": 670797.73
+          "nav": 670837.59
         },
         {
           "date": "2019-10-31",
-          "nav": 686503.82
+          "nav": 686543.68
         },
         {
           "date": "2019-11-29",
-          "nav": 671935.39
+          "nav": 671969.28
         },
         {
           "date": "2019-12-31",
-          "nav": 693806.1
+          "nav": 693840.4
         },
         {
           "date": "2020-01-23",
-          "nav": 686817.46
+          "nav": 686851.04
         },
         {
           "date": "2020-02-28",
-          "nav": 671989.79
+          "nav": 672021.9
         },
         {
           "date": "2020-03-31",
-          "nav": 654570.55
+          "nav": 654601.85
         },
         {
           "date": "2020-04-30",
-          "nav": 644396.01
+          "nav": 644426.82
         },
         {
           "date": "2020-05-29",
-          "nav": 645611.87
+          "nav": 645642.74
         },
         {
           "date": "2020-06-30",
-          "nav": 669836.73
+          "nav": 669868.76
         },
         {
           "date": "2020-07-31",
-          "nav": 742835.63
+          "nav": 742871.15
         },
         {
           "date": "2020-08-31",
-          "nav": 769655.29
+          "nav": 769683.15
         },
         {
           "date": "2020-09-30",
-          "nav": 738060.93
+          "nav": 738088.01
         },
         {
           "date": "2020-10-30",
-          "nav": 777345.82
+          "nav": 777374.34
         },
         {
           "date": "2020-11-30",
-          "nav": 884837.08
+          "nav": 884869.54
         },
         {
           "date": "2020-12-31",
-          "nav": 943923.97
+          "nav": 943975.16
         },
         {
           "date": "2021-01-29",
-          "nav": 952715.56
+          "nav": 952756.34
         },
         {
           "date": "2021-02-26",
-          "nav": 974347.74
+          "nav": 974389.24
         },
         {
           "date": "2021-03-31",
-          "nav": 957449.38
+          "nav": 957490.17
         },
         {
           "date": "2021-04-30",
-          "nav": 962178.1
+          "nav": 962220.96
         },
         {
           "date": "2021-05-31",
-          "nav": 984997.56
+          "nav": 985033.52
         },
         {
           "date": "2021-06-30",
-          "nav": 987095.68
+          "nav": 987132.77
         },
         {
           "date": "2021-07-30",
-          "nav": 933792.96
+          "nav": 933827.64
         },
         {
           "date": "2021-08-31",
-          "nav": 948078.76
+          "nav": 948113.96
         },
         {
           "date": "2021-09-30",
-          "nav": 987942.08
+          "nav": 987978.75
         },
         {
           "date": "2021-10-29",
-          "nav": 940315.03
+          "nav": 940349.94
         },
         {
           "date": "2021-11-30",
-          "nav": 890012.7
+          "nav": 890045.74
         },
         {
           "date": "2021-12-31",
-          "nav": 907225.84
+          "nav": 907259.52
         },
         {
           "date": "2022-01-28",
-          "nav": 912173.25
+          "nav": 912207.11
         },
         {
           "date": "2022-02-28",
-          "nav": 927768.0
+          "nav": 927802.44
         },
         {
           "date": "2022-03-31",
-          "nav": 936305.39
+          "nav": 936340.15
         },
         {
           "date": "2022-04-29",
-          "nav": 944092.52
+          "nav": 944127.57
         },
         {
           "date": "2022-05-31",
-          "nav": 942461.76
+          "nav": 942496.75
         },
         {
           "date": "2022-06-30",
-          "nav": 933694.67
+          "nav": 933729.33
         },
         {
           "date": "2022-07-29",
-          "nav": 929340.67
+          "nav": 929375.17
         },
         {
           "date": "2022-08-31",
-          "nav": 947501.12
+          "nav": 947536.29
         },
         {
           "date": "2022-09-30",
-          "nav": 959609.69
+          "nav": 959645.31
         },
         {
           "date": "2022-10-31",
-          "nav": 966433.72
+          "nav": 966469.6
         },
         {
           "date": "2022-11-30",
-          "nav": 982336.0
+          "nav": 982372.47
         },
         {
           "date": "2022-12-30",
-          "nav": 988454.31
+          "nav": 988491.01
         },
         {
           "date": "2023-01-31",
-          "nav": 994211.61
+          "nav": 994248.52
         },
         {
           "date": "2023-02-28",
-          "nav": 1022947.63
+          "nav": 1022985.6
         },
         {
           "date": "2023-03-31",
-          "nav": 1029590.11
+          "nav": 1029616.54
         },
         {
           "date": "2023-04-28",
-          "nav": 1048959.45
+          "nav": 1048985.53
         },
         {
           "date": "2023-05-31",
-          "nav": 1012888.23
+          "nav": 1012913.41
         },
         {
           "date": "2023-06-30",
-          "nav": 1009632.31
+          "nav": 1009657.42
         },
         {
           "date": "2023-07-31",
-          "nav": 1031690.93
+          "nav": 1031716.58
         },
         {
           "date": "2023-08-31",
-          "nav": 1019638.36
+          "nav": 1019663.72
         },
         {
           "date": "2023-09-28",
-          "nav": 1011342.21
+          "nav": 1011367.36
         },
         {
           "date": "2023-10-31",
-          "nav": 1026562.12
+          "nav": 1026587.64
         },
         {
           "date": "2023-11-30",
-          "nav": 1023804.1
+          "nav": 1023829.56
         },
         {
           "date": "2023-12-29",
-          "nav": 1032027.83
+          "nav": 1032053.49
         },
         {
           "date": "2024-01-31",
-          "nav": 1050052.86
+          "nav": 1050078.97
         },
         {
           "date": "2024-02-29",
-          "nav": 1072318.54
+          "nav": 1072345.2
         },
         {
           "date": "2024-03-29",
-          "nav": 1117334.76
+          "nav": 1117362.54
         },
         {
           "date": "2024-04-30",
-          "nav": 1158238.02
+          "nav": 1158266.82
         },
         {
           "date": "2024-05-31",
-          "nav": 1175648.93
+          "nav": 1175678.16
         },
         {
           "date": "2024-06-28",
-          "nav": 1169582.29
+          "nav": 1169611.37
         },
         {
           "date": "2024-07-31",
-          "nav": 1179391.46
+          "nav": 1179420.78
         },
         {
           "date": "2024-08-30",
-          "nav": 1155486.58
+          "nav": 1155515.31
         },
         {
           "date": "2024-09-30",
-          "nav": 1171767.52
+          "nav": 1171796.65
         },
         {
           "date": "2024-10-31",
-          "nav": 1169205.47
+          "nav": 1169248.12
         },
         {
           "date": "2024-11-29",
-          "nav": 1153755.16
+          "nav": 1153796.56
         },
         {
           "date": "2024-12-31",
-          "nav": 1201535.15
+          "nav": 1201551.4
         },
         {
           "date": "2025-01-27",
-          "nav": 1173828.62
+          "nav": 1173858.76
         },
         {
           "date": "2025-02-28",
-          "nav": 1180581.3
+          "nav": 1180617.7
         },
         {
           "date": "2025-03-31",
-          "nav": 1188730.56
+          "nav": 1188775.87
         },
         {
           "date": "2025-04-30",
-          "nav": 1177996.21
+          "nav": 1178049.17
         },
         {
           "date": "2025-05-30",
-          "nav": 1180606.67
+          "nav": 1180660.51
         },
         {
           "date": "2025-06-30",
-          "nav": 1182977.4
+          "nav": 1183031.3
         },
         {
           "date": "2025-07-31",
-          "nav": 1194309.71
+          "nav": 1194364.12
         },
         {
           "date": "2025-08-29",
-          "nav": 1216314.23
+          "nav": 1216369.65
         },
         {
           "date": "2025-09-30",
-          "nav": 1220074.56
+          "nav": 1220130.15
         },
         {
           "date": "2025-10-31",
-          "nav": 1247059.55
+          "nav": 1247116.37
         },
         {
           "date": "2025-11-28",
-          "nav": 1256118.94
+          "nav": 1256176.17
         },
         {
           "date": "2025-12-31",
-          "nav": 1280059.17
+          "nav": 1280117.5
         },
         {
           "date": "2026-01-30",
-          "nav": 1292316.69
+          "nav": 1292382.46
         },
         {
           "date": "2026-02-27",
-          "nav": 1311553.25
+          "nav": 1311619.47
         },
         {
           "date": "2026-03-31",
-          "nav": 1264932.86
+          "nav": 1264996.01
         },
         {
           "date": "2026-04-30",
-          "nav": 1261088.37
+          "nav": 1261149.02
         },
         {
           "date": "2026-05-29",
-          "nav": 1233855.46
+          "nav": 1233917.29
         },
         {
           "date": "2026-06-30",
-          "nav": 1186112.45
+          "nav": 1186180.5
         },
         {
           "date": "2026-07-31",
-          "nav": 1232989.12
+          "nav": 1233059.02
         },
         {
           "date": "2026-08-31",
-          "nav": 1235078.89
+          "nav": 1235148.92
         },
         {
           "date": "2026-09-30",
-          "nav": 1215665.58
+          "nav": 1215734.51
         },
         {
           "date": "2026-10-30",
-          "nav": 1239283.89
+          "nav": 1239354.16
         },
         {
           "date": "2026-11-30",
-          "nav": 1230957.7
+          "nav": 1231027.5
         },
         {
-          "date": "2026-12-16",
-          "nav": 1243226.44
+          "date": "2026-12-17",
+          "nav": 1243298.71
         }
       ]
     },
@@ -14019,12 +14019,12 @@
       "architecture": "Top-4 Policy Sector ETFs + Policy Pulse Tilt + Gold/Bond Haven Routing",
       "regime": "BEAR_DEFENSIVE",
       "ytd_return_pct": -5.26,
-      "cagr_pct": -5.5,
+      "cagr_pct": -5.48,
       "ytd_sharpe": -0.461,
       "ytd_mdd_pct": -10.56,
-      "calmar": -0.521,
+      "calmar": -0.518,
       "positive_years": "0/1",
-      "end_equity": 473723.61,
+      "end_equity": 473724.28,
       "stock_weight_pct": 0.0,
       "etf_weight_pct": 98.0,
       "cash_weight_pct": 2.0,
@@ -14091,12 +14091,12 @@
           "nav": 469048.68
         },
         {
-          "date": "2026-12-16",
-          "nav": 473723.61
+          "date": "2026-12-17",
+          "nav": 473724.28
         }
       ],
       "bt_return_pct": 142.34,
-      "bt_cagr_pct": 10.07,
+      "bt_cagr_pct": 10.06,
       "bt_sharpe": 0.687,
       "bt_mdd_pct": -14.81,
       "bt_nav_points": [
@@ -14541,8 +14541,8 @@
           "nav": 1199750.08
         },
         {
-          "date": "2026-12-16",
-          "nav": 1211707.78
+          "date": "2026-12-17",
+          "nav": 1211709.51
         }
       ]
     }

@@ -4,28 +4,28 @@
   "currency": "CNY",
   "initial_capital": 500000.0,
   "cash": 30797.26,
-  "equity": 498366.06,
+  "equity": 499770.76,
   "realized_pnl": 0.0,
-  "return_pct": -0.33,
+  "return_pct": -0.05,
   "effective_date": "2026-12-17",
-  "last_signal_date": "2026-12-16",
+  "last_signal_date": "2026-12-17",
   "last_trade_date": "2026-12-17",
   "last_mark_date": "2026-12-17",
-  "last_update": "2026-12-17T13:57:26+08:00",
+  "last_update": "2026-12-17T15:45:21+08:00",
   "regime": "A20_STOCK_FORTRESS_TILT",
   "cooldowns": {},
   "last_signals": {
-    "asof_date": "2026-12-16",
+    "asof_date": "2026-12-17",
     "mode": "A20_STK_ALLWEATHER_55",
     "regime": "A20_STOCK_FORTRESS_TILT",
     "is_bull": false,
     "bond_stress": false,
     "corr_gate_active": false,
-    "bench_close": 4.071,
-    "bench_sma200": 4.583,
-    "bench_vs_sma200_pct": -11.17,
-    "policy_pulse_score": 53.1,
-    "policy_stance_zh": "政策中性 / 存量博弈",
+    "bench_close": 4.069,
+    "bench_sma200": 4.58,
+    "bench_vs_sma200_pct": -11.15,
+    "policy_pulse_score": 84.9,
+    "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
       {
         "theme": "资本市场金融",
@@ -38,25 +38,25 @@
         "etf": "512800.SH"
       },
       {
+        "theme": "AI算力通信",
+        "score": 0.983,
+        "etf": "515880.SH"
+      },
+      {
         "theme": "扩内需消费",
         "score": 0.89,
         "etf": "159928.SZ"
-      },
-      {
-        "theme": "顺周期资源",
-        "score": 0.804,
-        "etf": "512400.SH"
       }
     ],
     "thermometer": {
-      "score_100": 53.1,
+      "score_100": 47.4,
       "quant_score_100": 54.5,
-      "policy_pulse_score": 53.1,
+      "policy_pulse_score": 84.9,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
-      "bench_close": 4.071,
-      "bench_sma200": 4.583,
-      "bench_vs_sma200_pct": -11.17,
+      "bench_close": 4.069,
+      "bench_sma200": 4.58,
+      "bench_vs_sma200_pct": -11.15,
       "breadth50": 0.5185,
       "nh_nl_ema10": 0.0617,
       "turnover_ratio": 2.07,
@@ -77,34 +77,34 @@
     "stock_weight_pct": 47.5,
     "etf_weight_pct": 50.5,
     "cash_weight_pct": 2.0,
-    "max_single_stock_pct": 7.8,
+    "max_single_stock_pct": 7.7,
     "max_sector_pct": 13.7,
     "sector_weights_pct": {
       "其他行业": 13.7,
-      "高股息中特估": 13.7,
-      "资本市场金融": 8.1,
-      "扩内需消费": 7.8,
-      "顺周期资源": 4.2
+      "高股息中特估": 13.6,
+      "资本市场金融": 9.1,
+      "扩内需消费": 7.7,
+      "顺周期资源": 3.5
     },
     "qdii_guardrail_notes": [
       "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513100.SH +22.59%），原 513100.SH(11.9%) 暂泊 30年国债+黄金"
     ],
     "lot_filter_notes": [
-      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥38,900，原权重 7.8% 自动再分配至其余可买A股龙头"
+      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥38,582，原权重 7.7% 自动再分配至其余可买A股龙头"
     ]
   },
   "last_target_weights": {
-    "000651.SZ": 0.08549773527931555,
-    "601600.SH": 0.050820332159033726,
-    "601688.SH": 0.05919073980875692,
-    "601288.SH": 0.060147357825868136,
-    "601628.SH": 0.0374276799194766,
-    "601398.SH": 0.07605113236034222,
-    "600887.SH": 0.04113457473578259,
-    "601919.SH": 0.037308102667337695,
-    "601939.SH": 0.027622345244086563,
-    "511090.SH": 0.2347,
-    "511260.SH": 0.1115,
+    "000651.SZ": 0.08537930600955493,
+    "601688.SH": 0.07128873522755846,
+    "601600.SH": 0.04119700779482022,
+    "601288.SH": 0.05910875031430727,
+    "601628.SH": 0.03689818959014332,
+    "601398.SH": 0.07522931858184562,
+    "600887.SH": 0.04095818456122705,
+    "601919.SH": 0.037256424440533065,
+    "601939.SH": 0.027584083480010055,
+    "511090.SH": 0.2348,
+    "511260.SH": 0.1116,
     "511010.SH": 0.0319,
     "518880.SH": 0.1017,
     "511990.SH": 0.025

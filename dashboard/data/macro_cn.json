@@ -1,55 +1,55 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-17T14:45:34+08:00",
-  "asof_date": "2026-12-16",
+  "generated_at": "2026-12-17T15:47:51+08:00",
+  "asof_date": "2026-12-17",
   "pulse": [
     {
       "ticker": "510300.SH",
       "label": "沪深300ETF",
-      "value": 4.067,
-      "change_pct": -0.1,
-      "ret_20d_pct": 0.32,
+      "value": 4.069,
+      "change_pct": -0.05,
+      "ret_20d_pct": 0.22,
       "date": "2026-12-17"
     },
     {
       "ticker": "510500.SH",
       "label": "中证500ETF",
-      "value": 6.573,
-      "change_pct": -0.62,
-      "ret_20d_pct": 4.83,
+      "value": 6.585,
+      "change_pct": -0.44,
+      "ret_20d_pct": 4.76,
       "date": "2026-12-17"
     },
     {
       "ticker": "159915.SZ",
       "label": "创业板ETF",
-      "value": 2.383,
-      "change_pct": 0.21,
+      "value": 2.378,
+      "change_pct": 1.36,
       "ret_20d_pct": 2.15,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     },
     {
       "ticker": "513180.SH",
       "label": "恒生科技ETF",
-      "value": 0.445,
-      "change_pct": 0.23,
+      "value": 0.444,
+      "change_pct": -0.89,
       "ret_20d_pct": -4.93,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     },
     {
       "ticker": "511260.SH",
       "label": "十年国债ETF",
-      "value": 137.139,
-      "change_pct": 0.07,
+      "value": 137.039,
+      "change_pct": 0.02,
       "ret_20d_pct": 0.82,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     },
     {
       "ticker": "518880.SH",
       "label": "黄金ETF",
-      "value": 7.556,
-      "change_pct": 0.13,
+      "value": 7.546,
+      "change_pct": -0.22,
       "ret_20d_pct": -2.09,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     }
   ],
   "sector_etfs": [
@@ -57,91 +57,91 @@
       "ticker": "512480.SH",
       "name": "半导体ETF",
       "theme": "半导体科技",
-      "close": 0.808,
-      "change_pct": -0.12,
+      "close": 0.809,
+      "change_pct": 0.12,
       "ret_20d_pct": 4.93
     },
     {
       "ticker": "515880.SH",
       "name": "通信ETF",
       "theme": "AI算力通信",
-      "close": 0.428,
-      "change_pct": 1.66,
+      "close": 0.421,
+      "change_pct": 2.93,
       "ret_20d_pct": 10.21
     },
     {
       "ticker": "512660.SH",
       "name": "军工ETF",
       "theme": "军工国防",
-      "close": 0.955,
-      "change_pct": 0.21,
+      "close": 0.953,
+      "change_pct": -0.21,
       "ret_20d_pct": 1.06
     },
     {
       "ticker": "512010.SH",
       "name": "医药ETF",
       "theme": "医药创新",
-      "close": 0.381,
-      "change_pct": -1.3,
+      "close": 0.386,
+      "change_pct": 0.26,
       "ret_20d_pct": 1.85
     },
     {
       "ticker": "512880.SH",
       "name": "证券ETF",
       "theme": "资本市场金融",
-      "close": 0.957,
-      "change_pct": -0.52,
+      "close": 0.962,
+      "change_pct": -0.21,
       "ret_20d_pct": -2.04
     },
     {
       "ticker": "512800.SH",
       "name": "银行ETF",
       "theme": "高股息中特估",
-      "close": 0.89,
-      "change_pct": -0.22,
+      "close": 0.892,
+      "change_pct": 0.0,
       "ret_20d_pct": -2.41
     },
     {
       "ticker": "159928.SZ",
       "name": "消费ETF",
       "theme": "扩内需消费",
-      "close": 0.723,
-      "change_pct": -0.96,
+      "close": 0.73,
+      "change_pct": -1.88,
       "ret_20d_pct": 3.25
     },
     {
       "ticker": "516160.SH",
       "name": "新能源ETF",
       "theme": "新能源双碳",
-      "close": 1.842,
-      "change_pct": -0.7,
+      "close": 1.855,
+      "change_pct": 0.54,
       "ret_20d_pct": -2.88
     },
     {
       "ticker": "515220.SH",
       "name": "煤炭ETF",
       "theme": "能源安全红利",
-      "close": 1.215,
-      "change_pct": -0.74,
+      "close": 1.224,
+      "change_pct": 2.0,
       "ret_20d_pct": 3.73
     },
     {
       "ticker": "512400.SH",
       "name": "有色金属ETF",
       "theme": "顺周期资源",
-      "close": 1.337,
-      "change_pct": 0.83,
+      "close": 1.326,
+      "change_pct": 0.08,
       "ret_20d_pct": 2.47
     }
   ],
   "sentiment": {
-    "composite_score": 66.7,
-    "rating_zh": "温和偏暖",
+    "composite_score": 77.3,
+    "rating_zh": "偏热乐观",
     "breadth50_pct": 51.9,
     "turnover_ratio": 2.07,
-    "policy_pulse_score": 53.1,
-    "policy_stance_zh": "政策中性 / 存量博弈",
-    "ai_summary": null
+    "policy_pulse_score": 84.9,
+    "policy_stance_zh": "强政策催化 / 宽松护盘",
+    "ai_summary": "当前政策以结构支持与资本市场稳定为主，交易所明确2027年工作方向、央行以信用修复回应公众诉求，有助于稳定风险偏好；中美经贸安排延期与芯片合作沟通缓和外部压力，但美方汽车禁令、对欧补贴调查显示外部摩擦仍存。"
   },
   "china_macro": [
     {
@@ -762,31 +762,30 @@
     {
       "symbol": "CNH=F",
       "label": "离岸人民币",
-      "value": 6.676,
-      "change_pct": 0.07,
+      "value": 6.674,
+      "change_pct": 0.05,
       "date": "2026-12-17"
     },
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.487,
-      "change_pct": -0.12,
+      "value": 106.502,
+      "change_pct": -0.11,
       "date": "2026-12-17"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3701.2,
-      "change_pct": 1.71,
+      "value": 3703.4,
+      "change_pct": 1.78,
       "date": "2026-12-17"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 79.95,
-      "change_pct": 2.06,
+      "value": 79.9,
+      "change_pct": 1.99,
       "date": "2026-12-17"
     }
-  ],
-  "intraday_updated_at": "2026-12-17T14:45:34+08:00"
+  ]
 }

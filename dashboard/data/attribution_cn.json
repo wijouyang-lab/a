@@ -1,7 +1,7 @@
 {
   "schema_version": "cn_attribution.v2",
-  "generated_at": "2026-12-17T14:00:50+08:00",
-  "asof_date": "2026-12-16",
+  "generated_at": "2026-12-17T15:47:46+08:00",
+  "asof_date": "2026-12-17",
   "regime": "A20_STOCK_FORTRESS_TILT",
   "months": [
     "2026-01",
@@ -86,14 +86,14 @@
       "2026-09": -5.4,
       "2026-10": -8.28,
       "2026-11": 2.9,
-      "2026-12": -2.68
+      "2026-12": -2.73
     }
   },
   "summary": [
     {
       "id": "A20_STK_ALLWEATHER_55",
       "ytd_return_pct": 1.31,
-      "ytd_sharpe": -0.0,
+      "ytd_sharpe": -0.001,
       "ytd_mdd_pct": -8.16,
       "win_months": "4/12"
     },
@@ -107,21 +107,21 @@
     {
       "id": "A18_GLB_SOFT_ERC",
       "ytd_return_pct": 0.95,
-      "ytd_sharpe": -0.087,
+      "ytd_sharpe": -0.088,
       "ytd_mdd_pct": -4.12,
       "win_months": "5/12"
     },
     {
       "id": "A16_POLICY_THERM",
       "ytd_return_pct": -4.48,
-      "ytd_sharpe": -0.714,
+      "ytd_sharpe": -0.713,
       "ytd_mdd_pct": -10.25,
       "win_months": "6/12"
     },
     {
       "id": "CSI300",
-      "ytd_return_pct": -13.77,
-      "ytd_sharpe": -0.903,
+      "ytd_return_pct": -13.81,
+      "ytd_sharpe": -0.905,
       "ytd_mdd_pct": -22.24,
       "win_months": "6/12"
     }
@@ -184,9 +184,9 @@
         "nav": 511327.27
       },
       {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "dd_pct": -2.53,
-        "nav": 506545.2
+        "nav": 506545.92
       }
     ],
     "A19_GLB6_M2_APEX": [
@@ -246,9 +246,9 @@
         "nav": 490127.99
       },
       {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "dd_pct": -2.07,
-        "nav": 490329.47
+        "nav": 490330.27
       }
     ],
     "A18_GLB_SOFT_ERC": [
@@ -308,9 +308,9 @@
         "nav": 502123.32
       },
       {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "dd_pct": -1.64,
-        "nav": 504771.57
+        "nav": 504772.3
       }
     ],
     "A16_POLICY_THERM": [
@@ -370,9 +370,9 @@
         "nav": 472864.43
       },
       {
-        "date": "2026-12-16",
+        "date": "2026-12-17",
         "dd_pct": -5.29,
-        "nav": 477577.38
+        "nav": 477578.07
       }
     ],
     "CSI300": [
@@ -432,9 +432,9 @@
         "nav": 443020.55
       },
       {
-        "date": "2026-12-16",
-        "dd_pct": -18.89,
-        "nav": 431158.65
+        "date": "2026-12-17",
+        "dd_pct": -18.93,
+        "nav": 430946.83
       }
     ]
   },
@@ -445,14 +445,14 @@
       "industry": "其他行业",
       "is_etf": false,
       "shares": 1000,
-      "weight_pct": 7.89,
+      "weight_pct": 7.93,
       "entry_price": 39.559,
-      "last_price": 39.31,
-      "stop_price": 35.164,
-      "stop_cushion_pct": 11.79,
+      "last_price": 39.62,
+      "stop_price": 35.218,
+      "stop_cushion_pct": 12.5,
       "limit_pct": 10,
-      "market_value": 39310.0,
-      "unrealized_pnl": -249.3,
+      "market_value": 39620.0,
+      "unrealized_pnl": 60.7,
       "hold_days": 0
     },
     {
@@ -461,14 +461,14 @@
       "industry": "rates_5y",
       "is_etf": true,
       "shares": 100,
-      "weight_pct": 2.85,
+      "weight_pct": 2.84,
       "entry_price": 142.294,
-      "last_price": 142.11,
+      "last_price": 142.081,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 14211.0,
-      "unrealized_pnl": -18.41,
+      "market_value": 14208.1,
+      "unrealized_pnl": -21.31,
       "hold_days": 0
     },
     {
@@ -477,14 +477,14 @@
       "industry": "rates_30y",
       "is_etf": true,
       "shares": 900,
-      "weight_pct": 22.43,
+      "weight_pct": 22.36,
       "entry_price": 124.487,
-      "last_price": 124.206,
+      "last_price": 124.142,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 111785.4,
-      "unrealized_pnl": -252.45,
+      "market_value": 111727.8,
+      "unrealized_pnl": -310.05,
       "hold_days": 0
     },
     {
@@ -493,14 +493,14 @@
       "industry": "rates_10y",
       "is_etf": true,
       "shares": 400,
-      "weight_pct": 11.0,
+      "weight_pct": 10.97,
       "entry_price": 137.228,
-      "last_price": 137.046,
+      "last_price": 137.039,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 54818.4,
-      "unrealized_pnl": -73.0,
+      "market_value": 54815.6,
+      "unrealized_pnl": -75.8,
       "hold_days": 0
     },
     {
@@ -509,14 +509,14 @@
       "industry": "cash",
       "is_etf": true,
       "shares": 100,
-      "weight_pct": 2.01,
+      "weight_pct": 2.0,
       "entry_price": 100.148,
-      "last_price": 99.997,
+      "last_price": 99.998,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 9999.7,
-      "unrealized_pnl": -15.1,
+      "market_value": 9999.8,
+      "unrealized_pnl": -15.0,
       "hold_days": 0
     },
     {
@@ -525,14 +525,14 @@
       "industry": "gold",
       "is_etf": true,
       "shares": 6700,
-      "weight_pct": 10.15,
+      "weight_pct": 10.12,
       "entry_price": 7.537,
-      "last_price": 7.549,
+      "last_price": 7.546,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 50578.3,
-      "unrealized_pnl": 78.39,
+      "market_value": 50558.2,
+      "unrealized_pnl": 58.29,
       "hold_days": 0
     },
     {
@@ -541,14 +541,14 @@
       "industry": "其他行业",
       "is_etf": false,
       "shares": 600,
-      "weight_pct": 4.02,
+      "weight_pct": 4.09,
       "entry_price": 33.851,
-      "last_price": 33.35,
-      "stop_price": 29.9,
-      "stop_cushion_pct": 11.54,
+      "last_price": 34.06,
+      "stop_price": 30.085,
+      "stop_cushion_pct": 13.21,
       "limit_pct": 10,
-      "market_value": 20010.0,
-      "unrealized_pnl": -300.42,
+      "market_value": 20436.0,
+      "unrealized_pnl": 125.58,
       "hold_days": 0
     },
     {
@@ -557,14 +557,14 @@
       "industry": "高股息中特估",
       "is_etf": false,
       "shares": 4000,
-      "weight_pct": 5.86,
+      "weight_pct": 5.87,
       "entry_price": 7.331,
-      "last_price": 7.3,
-      "stop_price": 6.488,
-      "stop_cushion_pct": 12.52,
+      "last_price": 7.34,
+      "stop_price": 6.496,
+      "stop_cushion_pct": 12.99,
       "limit_pct": 10,
-      "market_value": 29200.0,
-      "unrealized_pnl": -124.0,
+      "market_value": 29360.0,
+      "unrealized_pnl": 36.0,
       "hold_days": 0
     },
     {
@@ -573,14 +573,14 @@
       "industry": "高股息中特估",
       "is_etf": false,
       "shares": 4300,
-      "weight_pct": 7.48,
+      "weight_pct": 7.55,
       "entry_price": 8.743,
-      "last_price": 8.67,
-      "stop_price": 7.733,
-      "stop_cushion_pct": 12.11,
+      "last_price": 8.77,
+      "stop_price": 7.757,
+      "stop_cushion_pct": 13.06,
       "limit_pct": 10,
-      "market_value": 37281.0,
-      "unrealized_pnl": -314.33,
+      "market_value": 37711.0,
+      "unrealized_pnl": 115.67,
       "hold_days": 0
     },
     {
@@ -591,12 +591,12 @@
       "shares": 3200,
       "weight_pct": 4.98,
       "entry_price": 7.782,
-      "last_price": 7.76,
+      "last_price": 7.77,
       "stop_price": 6.66,
-      "stop_cushion_pct": 16.52,
+      "stop_cushion_pct": 16.67,
       "limit_pct": 10,
-      "market_value": 24832.0,
-      "unrealized_pnl": -69.44,
+      "market_value": 24864.0,
+      "unrealized_pnl": -37.44,
       "hold_days": 0
     },
     {
@@ -605,14 +605,14 @@
       "industry": "资本市场金融",
       "is_etf": false,
       "shares": 500,
-      "weight_pct": 3.44,
+      "weight_pct": 3.45,
       "entry_price": 34.422,
-      "last_price": 34.3,
-      "stop_price": 29.382,
-      "stop_cushion_pct": 16.74,
+      "last_price": 34.52,
+      "stop_price": 29.466,
+      "stop_cushion_pct": 17.15,
       "limit_pct": 10,
-      "market_value": 17150.0,
-      "unrealized_pnl": -60.8,
+      "market_value": 17260.0,
+      "unrealized_pnl": 49.2,
       "hold_days": 0
     },
     {
@@ -621,7 +621,7 @@
       "industry": "资本市场金融",
       "is_etf": false,
       "shares": 1700,
-      "weight_pct": 5.72,
+      "weight_pct": 5.7,
       "entry_price": 16.795,
       "last_price": 16.76,
       "stop_price": 14.815,
@@ -637,14 +637,14 @@
       "industry": "其他行业",
       "is_etf": false,
       "shares": 1000,
-      "weight_pct": 3.48,
+      "weight_pct": 3.45,
       "entry_price": 17.316,
-      "last_price": 17.35,
+      "last_price": 17.26,
       "stop_price": 14.895,
-      "stop_cushion_pct": 16.48,
+      "stop_cushion_pct": 15.88,
       "limit_pct": 10,
-      "market_value": 17350.0,
-      "unrealized_pnl": 34.1,
+      "market_value": 17260.0,
+      "unrealized_pnl": -55.9,
       "hold_days": 0
     },
     {
@@ -653,14 +653,14 @@
       "industry": "高股息中特估",
       "is_etf": false,
       "shares": 1100,
-      "weight_pct": 2.52,
+      "weight_pct": 2.53,
       "entry_price": 11.487,
-      "last_price": 11.41,
-      "stop_price": 10.056,
-      "stop_cushion_pct": 13.47,
+      "last_price": 11.51,
+      "stop_price": 10.076,
+      "stop_cushion_pct": 14.23,
       "limit_pct": 10,
-      "market_value": 12551.0,
-      "unrealized_pnl": -84.92,
+      "market_value": 12661.0,
+      "unrealized_pnl": 25.08,
       "hold_days": 0
     }
   ],
@@ -717,16 +717,16 @@
         "A19_GLB6_M2_APEX": 6.85,
         "A18_GLB_SOFT_ERC": 4.09,
         "A16_POLICY_THERM": -2.6,
-        "CSI300": -12.07
+        "CSI300": -12.12
       }
     }
   ],
   "risk_tearsheet": [
     {
-      "cagr_pct": 13.54,
-      "sharpe": 1.004,
+      "cagr_pct": 13.53,
+      "sharpe": 1.003,
       "mdd_pct": -13.28,
-      "calmar": 1.02,
+      "calmar": 1.019,
       "win_month_pct": 61.8,
       "profit_factor": 2.57,
       "monthly_var95_pct": -3.32,
@@ -739,9 +739,9 @@
     },
     {
       "cagr_pct": 12.46,
-      "sharpe": 1.294,
+      "sharpe": 1.293,
       "mdd_pct": -12.18,
-      "calmar": 1.024,
+      "calmar": 1.023,
       "win_month_pct": 70.9,
       "profit_factor": 3.58,
       "monthly_var95_pct": -2.6,
@@ -753,10 +753,10 @@
       "id": "A19_GLB6_M2_APEX"
     },
     {
-      "cagr_pct": 8.44,
-      "sharpe": 1.426,
+      "cagr_pct": 8.43,
+      "sharpe": 1.425,
       "mdd_pct": -5.15,
-      "calmar": 1.638,
+      "calmar": 1.637,
       "win_month_pct": 74.5,
       "profit_factor": 4.3,
       "monthly_var95_pct": -1.23,
@@ -768,10 +768,10 @@
       "id": "A18_GLB_SOFT_ERC"
     },
     {
-      "cagr_pct": 9.94,
+      "cagr_pct": 9.93,
       "sharpe": 0.77,
       "mdd_pct": -13.86,
-      "calmar": 0.717,
+      "calmar": 0.716,
       "win_month_pct": 68.2,
       "profit_factor": 2.44,
       "monthly_var95_pct": -3.55,

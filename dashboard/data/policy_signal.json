@@ -1,28 +1,28 @@
 {
   "schema_version": "cn_policy_signal.v1",
   "asof_date": "2026-12-17",
-  "generated_at": "2026-12-17T12:32:37+08:00",
-  "policy_pulse_score": 53.1,
-  "stance": "POLICY_NEUTRAL",
-  "stance_zh": "政策中性 / 存量博弈",
+  "generated_at": "2026-12-17T15:45:17+08:00",
+  "policy_pulse_score": 84.9,
+  "stance": "POLICY_STIMULUS",
+  "stance_zh": "强政策催化 / 宽松护盘",
   "counts": {
-    "total_items": 105,
-    "s_level": 37,
-    "a_level": 3,
-    "bullish_policy": 5,
+    "total_items": 104,
+    "s_level": 40,
+    "a_level": 9,
+    "bullish_policy": 6,
     "bearish_policy": 3
   },
   "theme_tilts": {
-    "半导体科技": 0.779,
-    "AI算力通信": 0.767,
-    "军工国防": 0.192,
+    "半导体科技": 0.182,
+    "AI算力通信": 0.983,
+    "军工国防": 0.179,
     "医药创新": 0.013,
     "资本市场金融": 1.0,
     "高股息中特估": 1.0,
     "扩内需消费": 0.89,
-    "新能源双碳": 0.05,
-    "能源安全红利": 0.025,
-    "顺周期资源": 0.804
+    "新能源双碳": 0.038,
+    "能源安全红利": 0.14,
+    "顺周期资源": 0.013
   },
   "top_bull_themes": [
     {
@@ -36,17 +36,27 @@
       "etf": "512800.SH"
     },
     {
+      "theme": "AI算力通信",
+      "score": 0.983,
+      "etf": "515880.SH"
+    },
+    {
       "theme": "扩内需消费",
       "score": 0.89,
       "etf": "159928.SZ"
-    },
-    {
-      "theme": "顺周期资源",
-      "score": 0.804,
-      "etf": "512400.SH"
     }
   ],
   "top_bear_themes": [],
-  "ai_summary": null,
-  "ai_model": null
+  "ai_summary": "当前政策以结构支持与资本市场稳定为主，交易所明确2027年工作方向、央行以信用修复回应公众诉求，有助于稳定风险偏好；中美经贸安排延期与芯片合作沟通缓和外部压力，但美方汽车禁令、对欧补贴调查显示外部摩擦仍存。",
+  "ai_model": "deepseek-flash",
+  "ai_regime": "结构支持",
+  "ai_beneficiaries": [
+    "半导体科技",
+    "资本市场金融",
+    "能源安全红利"
+  ],
+  "ai_risks": [
+    "外部贸易与科技限制升级",
+    "中欧经贸摩擦升温"
+  ]
 }

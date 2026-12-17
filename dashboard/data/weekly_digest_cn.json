@@ -1,19 +1,19 @@
 {
   "schema_version": "cn_weekly_digest.v1",
-  "generated_at": "2026-12-17T14:00:51+08:00",
-  "asof_date": "2026-12-16",
+  "generated_at": "2026-12-17T15:47:46+08:00",
+  "asof_date": "2026-12-17",
   "regime": "A20_STOCK_FORTRESS_TILT",
-  "thermometer_score_100": 53.1,
-  "policy_pulse_score": 53.1,
-  "policy_stance_zh": "政策中性 / 存量博弈",
-  "headline_zh": "截至 2026-12-16，A股主策略 A20_STK_ALLWEATHER_55 处于 A20_STOCK_FORTRESS_TILT 状态（6因子温度计 53.1/100，政策脉冲 53.1/100 · 政策中性 / 存量博弈），年内收益 +1.31%（相对沪深300 +15.08%）。 政策倾斜 vs 纯量化对照 +5.42%；已实盘观察 1/90 天。",
+  "thermometer_score_100": 47.4,
+  "policy_pulse_score": 84.9,
+  "policy_stance_zh": "强政策催化 / 宽松护盘",
+  "headline_zh": "截至 2026-12-17，A股主策略 A20_STK_ALLWEATHER_55 处于 A20_STOCK_FORTRESS_TILT 状态（6因子温度计 47.4/100，政策脉冲 84.9/100 · 强政策催化 / 宽松护盘），年内收益 +1.31%（相对沪深300 +15.12%）。 政策倾斜 vs 纯量化对照 +5.42%；已实盘观察 1/90 天。",
   "standings": {
     "active_id": "A20_STK_ALLWEATHER_55",
     "active_ytd_pct": 1.31,
     "pure_quant_ytd_pct": -4.11,
     "policy_etf_ytd_pct": -5.26,
-    "csi300_ytd_pct": -13.77,
-    "alpha_vs_csi300_pct": 15.08,
+    "csi300_ytd_pct": -13.81,
+    "alpha_vs_csi300_pct": 15.12,
     "policy_alpha_edge_pct": 5.42
   },
   "observation": {
