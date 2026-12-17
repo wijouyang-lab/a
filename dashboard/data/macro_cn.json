@@ -1,55 +1,55 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-17T11:45:29+08:00",
+  "generated_at": "2026-12-17T12:32:47+08:00",
   "asof_date": "2026-12-16",
   "pulse": [
     {
       "ticker": "510300.SH",
       "label": "沪深300ETF",
-      "value": 4.069,
-      "change_pct": -0.05,
+      "value": 4.071,
+      "change_pct": 0.15,
       "ret_20d_pct": 0.32,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     },
     {
       "ticker": "510500.SH",
       "label": "中证500ETF",
-      "value": 6.599,
-      "change_pct": -0.23,
+      "value": 6.614,
+      "change_pct": 0.21,
       "ret_20d_pct": 4.83,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     },
     {
       "ticker": "159915.SZ",
       "label": "创业板ETF",
-      "value": 2.381,
-      "change_pct": 0.13,
+      "value": 2.378,
+      "change_pct": 1.36,
       "ret_20d_pct": 2.15,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     },
     {
       "ticker": "513180.SH",
       "label": "恒生科技ETF",
       "value": 0.444,
-      "change_pct": 0.0,
+      "change_pct": -0.89,
       "ret_20d_pct": -4.93,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     },
     {
       "ticker": "511260.SH",
       "label": "十年国债ETF",
-      "value": 137.034,
-      "change_pct": -0.0,
+      "value": 137.039,
+      "change_pct": 0.02,
       "ret_20d_pct": 0.82,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     },
     {
       "ticker": "518880.SH",
       "label": "黄金ETF",
-      "value": 7.551,
-      "change_pct": 0.07,
+      "value": 7.546,
+      "change_pct": -0.22,
       "ret_20d_pct": -2.09,
-      "date": "2026-12-17"
+      "date": "2026-12-16"
     }
   ],
   "sector_etfs": [
@@ -57,24 +57,24 @@
       "ticker": "512480.SH",
       "name": "半导体ETF",
       "theme": "半导体科技",
-      "close": 0.806,
-      "change_pct": -0.37,
+      "close": 0.809,
+      "change_pct": 0.12,
       "ret_20d_pct": 4.93
     },
     {
       "ticker": "515880.SH",
       "name": "通信ETF",
       "theme": "AI算力通信",
-      "close": 0.426,
-      "change_pct": 1.19,
+      "close": 0.421,
+      "change_pct": 2.93,
       "ret_20d_pct": 10.21
     },
     {
       "ticker": "512660.SH",
       "name": "军工ETF",
       "theme": "军工国防",
-      "close": 0.955,
-      "change_pct": 0.21,
+      "close": 0.953,
+      "change_pct": -0.21,
       "ret_20d_pct": 1.06
     },
     {
@@ -82,66 +82,66 @@
       "name": "医药ETF",
       "theme": "医药创新",
       "close": 0.386,
-      "change_pct": 0.0,
+      "change_pct": 0.26,
       "ret_20d_pct": 1.85
     },
     {
       "ticker": "512880.SH",
       "name": "证券ETF",
       "theme": "资本市场金融",
-      "close": 0.959,
-      "change_pct": -0.31,
+      "close": 0.962,
+      "change_pct": -0.21,
       "ret_20d_pct": -2.04
     },
     {
       "ticker": "512800.SH",
       "name": "银行ETF",
       "theme": "高股息中特估",
-      "close": 0.888,
-      "change_pct": -0.45,
+      "close": 0.892,
+      "change_pct": 0.0,
       "ret_20d_pct": -2.41
     },
     {
       "ticker": "159928.SZ",
       "name": "消费ETF",
       "theme": "扩内需消费",
-      "close": 0.729,
-      "change_pct": -0.14,
+      "close": 0.73,
+      "change_pct": -1.88,
       "ret_20d_pct": 3.25
     },
     {
       "ticker": "516160.SH",
       "name": "新能源ETF",
       "theme": "新能源双碳",
-      "close": 1.843,
-      "change_pct": -0.65,
+      "close": 1.855,
+      "change_pct": 0.54,
       "ret_20d_pct": -2.88
     },
     {
       "ticker": "515220.SH",
       "name": "煤炭ETF",
       "theme": "能源安全红利",
-      "close": 1.216,
-      "change_pct": -0.65,
+      "close": 1.224,
+      "change_pct": 2.0,
       "ret_20d_pct": 3.73
     },
     {
       "ticker": "512400.SH",
       "name": "有色金属ETF",
       "theme": "顺周期资源",
-      "close": 1.338,
-      "change_pct": 0.9,
+      "close": 1.326,
+      "change_pct": 0.08,
       "ret_20d_pct": 2.47
     }
   ],
   "sentiment": {
-    "composite_score": 80.5,
-    "rating_zh": "偏热乐观",
-    "breadth50_pct": 52.5,
-    "turnover_ratio": 4.8,
-    "policy_pulse_score": 94.1,
-    "policy_stance_zh": "强政策催化 / 宽松护盘",
-    "ai_summary": "政策基调以稳市场、建机制为主，证监会将机制建设置于首位，中长期资金入市与两融新规推动杠杆资金回流近千亿，市场生态与风险偏好边际改善，但整体仍属结构性支持而非全面刺激。杠杆资金偏好硬科技，资本市场金融、半导体科技与医药创新受益相对明确；美元指数走高叠加关税不确定性、私募产品逾期暴露的信用风险与个别标的退市风险，需警惕外部承压与局部风险扩散。"
+    "composite_score": 66.7,
+    "rating_zh": "温和偏暖",
+    "breadth50_pct": 51.9,
+    "turnover_ratio": 2.07,
+    "policy_pulse_score": 53.1,
+    "policy_stance_zh": "政策中性 / 存量博弈",
+    "ai_summary": null
   },
   "china_macro": [
     {
@@ -220,6 +220,17 @@
       "period": "2026-12-16",
       "note": "无风险利率锚；低位强化红利与权益ERP性价比",
       "signal": "positive"
+    },
+    {
+      "id": "cn_us_spread",
+      "name": "中美 10Y 国债利差",
+      "category": "汇率与外资约束",
+      "value": -3.4,
+      "prev": null,
+      "unit": "%",
+      "period": "2026-12-16",
+      "note": "中 1.50% - 美 4.90%；影响人民币汇率与北向资金",
+      "signal": "warn"
     }
   ],
   "m2_m1_series": [
@@ -317,191 +328,191 @@
   "turnover_series": [
     {
       "date": "2026-10-15",
-      "amount_yi": 2328.5
+      "amount_yi": 2339.3
     },
     {
       "date": "2026-10-16",
-      "amount_yi": 1935.8
+      "amount_yi": 1945.8
     },
     {
       "date": "2026-10-19",
-      "amount_yi": 1672.7
+      "amount_yi": 1679.8
     },
     {
       "date": "2026-10-20",
-      "amount_yi": 1898.3
+      "amount_yi": 1907.6
     },
     {
       "date": "2026-10-21",
-      "amount_yi": 1953.7
+      "amount_yi": 1960.3
     },
     {
       "date": "2026-10-22",
-      "amount_yi": 2264.1
+      "amount_yi": 2272.6
     },
     {
       "date": "2026-10-23",
-      "amount_yi": 2924.5
+      "amount_yi": 2935.7
     },
     {
       "date": "2026-10-26",
-      "amount_yi": 2211.7
+      "amount_yi": 2218.8
     },
     {
       "date": "2026-10-27",
-      "amount_yi": 1840.7
+      "amount_yi": 1853.3
     },
     {
       "date": "2026-10-28",
-      "amount_yi": 2184.5
+      "amount_yi": 2191.2
     },
     {
       "date": "2026-10-29",
-      "amount_yi": 1993.5
+      "amount_yi": 2002.4
     },
     {
       "date": "2026-10-30",
-      "amount_yi": 2265.9
+      "amount_yi": 2274.5
     },
     {
       "date": "2026-11-02",
-      "amount_yi": 2573.4
+      "amount_yi": 2588.4
     },
     {
       "date": "2026-11-03",
-      "amount_yi": 2725.3
+      "amount_yi": 2737.0
     },
     {
       "date": "2026-11-04",
-      "amount_yi": 3010.3
+      "amount_yi": 3024.6
     },
     {
       "date": "2026-11-05",
-      "amount_yi": 3043.5
+      "amount_yi": 3050.8
     },
     {
       "date": "2026-11-06",
-      "amount_yi": 2381.5
+      "amount_yi": 2387.3
     },
     {
       "date": "2026-11-09",
-      "amount_yi": 1819.9
+      "amount_yi": 1824.5
     },
     {
       "date": "2026-11-10",
-      "amount_yi": 1729.7
+      "amount_yi": 1740.5
     },
     {
       "date": "2026-11-11",
-      "amount_yi": 2088.0
+      "amount_yi": 2093.7
     },
     {
       "date": "2026-11-12",
-      "amount_yi": 2275.3
+      "amount_yi": 2282.9
     },
     {
       "date": "2026-11-13",
-      "amount_yi": 2098.7
+      "amount_yi": 2111.4
     },
     {
       "date": "2026-11-16",
-      "amount_yi": 2051.6
+      "amount_yi": 2057.9
     },
     {
       "date": "2026-11-17",
-      "amount_yi": 1965.5
+      "amount_yi": 1976.9
     },
     {
       "date": "2026-11-18",
-      "amount_yi": 1841.0
+      "amount_yi": 1846.0
     },
     {
       "date": "2026-11-19",
-      "amount_yi": 2043.2
+      "amount_yi": 2048.9
     },
     {
       "date": "2026-11-20",
-      "amount_yi": 2327.3
+      "amount_yi": 2335.9
     },
     {
       "date": "2026-11-23",
-      "amount_yi": 2289.3
+      "amount_yi": 2295.7
     },
     {
       "date": "2026-11-24",
-      "amount_yi": 2472.2
+      "amount_yi": 2479.7
     },
     {
       "date": "2026-11-25",
-      "amount_yi": 2024.2
+      "amount_yi": 2032.2
     },
     {
       "date": "2026-11-26",
-      "amount_yi": 1843.7
+      "amount_yi": 1850.2
     },
     {
       "date": "2026-11-27",
-      "amount_yi": 3135.6
+      "amount_yi": 3152.9
     },
     {
       "date": "2026-11-30",
-      "amount_yi": 3401.4
+      "amount_yi": 3412.7
     },
     {
       "date": "2026-12-01",
-      "amount_yi": 2294.3
+      "amount_yi": 2301.0
     },
     {
       "date": "2026-12-02",
-      "amount_yi": 2181.0
+      "amount_yi": 2188.6
     },
     {
       "date": "2026-12-03",
-      "amount_yi": 1654.6
+      "amount_yi": 1659.0
     },
     {
       "date": "2026-12-04",
-      "amount_yi": 2472.6
+      "amount_yi": 2479.4
     },
     {
       "date": "2026-12-07",
-      "amount_yi": 2065.1
+      "amount_yi": 2071.2
     },
     {
       "date": "2026-12-08",
-      "amount_yi": 1914.7
+      "amount_yi": 1920.2
     },
     {
       "date": "2026-12-09",
-      "amount_yi": 1781.3
+      "amount_yi": 1785.6
     },
     {
       "date": "2026-12-10",
-      "amount_yi": 2131.1
+      "amount_yi": 2136.5
     },
     {
       "date": "2026-12-11",
-      "amount_yi": 26132.0
+      "amount_yi": 2309.3
     },
     {
       "date": "2026-12-14",
-      "amount_yi": 16599.3
+      "amount_yi": 1673.1
     },
     {
       "date": "2026-12-15",
-      "amount_yi": 16435.9
+      "amount_yi": 1593.9
     },
     {
       "date": "2026-12-16",
-      "amount_yi": 16712.6
+      "amount_yi": 16716.7
     }
   ],
   "global_markets": [
     {
       "symbol": "^GSPC",
       "label": "标普 500",
-      "value": 6893.46,
-      "change_pct": -1.3,
+      "value": 6974.08,
+      "change_pct": 1.17,
       "date": "2026-12-16"
     },
     {
@@ -514,31 +525,30 @@
     {
       "symbol": "CNH=F",
       "label": "离岸人民币",
-      "value": 6.67,
-      "change_pct": 0.19,
-      "date": "2026-12-16"
+      "value": 6.675,
+      "change_pct": 0.07,
+      "date": "2026-12-17"
     },
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.586,
-      "change_pct": 0.82,
-      "date": "2026-12-16"
+      "value": 106.477,
+      "change_pct": -0.13,
+      "date": "2026-12-17"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3681.0,
-      "change_pct": -1.53,
+      "value": 3701.4,
+      "change_pct": 1.72,
       "date": "2026-12-17"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 78.75,
-      "change_pct": 3.51,
+      "value": 79.93,
+      "change_pct": 2.03,
       "date": "2026-12-17"
     }
-  ],
-  "intraday_updated_at": "2026-12-17T11:45:29+08:00"
+  ]
 }
