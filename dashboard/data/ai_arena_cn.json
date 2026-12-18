@@ -1,11 +1,11 @@
 {
   "schema_version": "cn_ai_arena.v1",
   "initial_capital_cny": 500000.0,
-  "updated_at": "2026-12-18T08:33:15+08:00",
+  "updated_at": "2026-12-18T12:33:13+08:00",
   "contestants": {
     "BASELINE_A20_STK_ALLWEATHER_55": {
       "model_label": "🏆 冻结主策略 (A20_STK_ALLWEATHER_55)",
-      "nav_cny": 499770.76,
+      "nav_cny": 499260.36,
       "entries": 1,
       "last_asof": "2026-12-17",
       "last_mode": "A20_STOCK_FORTRESS_TILT",
@@ -16,7 +16,7 @@
         {
           "ticker": "511090.SH",
           "name": "30年国债ETF",
-          "weight_pct": 22.36
+          "weight_pct": 22.35
         },
         {
           "ticker": "511260.SH",
@@ -31,12 +31,12 @@
         {
           "ticker": "000651.SZ",
           "name": "格力电器",
-          "weight_pct": 7.93
+          "weight_pct": 7.89
         },
         {
           "ticker": "601398.SH",
           "name": "工商银行",
-          "weight_pct": 7.55
+          "weight_pct": 7.48
         }
       ]
     }
@@ -45,8 +45,8 @@
     {
       "contestant_id": "BASELINE_A20_STK_ALLWEATHER_55",
       "model_label": "🏆 冻结主策略 (A20_STK_ALLWEATHER_55)",
-      "nav_cny": 499770.76,
-      "return_pct": -0.05,
+      "nav_cny": 499260.36,
+      "return_pct": -0.15,
       "entries": 1,
       "last_asof": "2026-12-17",
       "last_mode": "A20_STOCK_FORTRESS_TILT",
@@ -57,7 +57,7 @@
         {
           "ticker": "511090.SH",
           "name": "30年国债ETF",
-          "weight_pct": 22.36
+          "weight_pct": 22.35
         },
         {
           "ticker": "511260.SH",
@@ -72,12 +72,12 @@
         {
           "ticker": "000651.SZ",
           "name": "格力电器",
-          "weight_pct": 7.93
+          "weight_pct": 7.89
         },
         {
           "ticker": "601398.SH",
           "name": "工商银行",
-          "weight_pct": 7.55
+          "weight_pct": 7.48
         }
       ]
     }
