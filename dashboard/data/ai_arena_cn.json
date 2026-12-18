@@ -1,7 +1,7 @@
 {
   "schema_version": "cn_ai_arena.v1",
   "initial_capital_cny": 500000.0,
-  "updated_at": "2026-12-18T15:49:02+08:00",
+  "updated_at": "2026-12-18T18:33:13+08:00",
   "contestants": {
     "BASELINE_A20_STK_ALLWEATHER_55": {
       "model_label": "🏆 冻结主策略 (A20_STK_ALLWEATHER_55)",
