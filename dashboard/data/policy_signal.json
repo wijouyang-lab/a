@@ -1,20 +1,20 @@
 {
   "schema_version": "cn_policy_signal.v1",
   "asof_date": "2026-12-18",
-  "generated_at": "2026-12-18T08:33:01+08:00",
-  "policy_pulse_score": 20.3,
+  "generated_at": "2026-12-18T08:38:51+08:00",
+  "policy_pulse_score": 18.4,
   "stance": "POLICY_TIGHTENING",
   "stance_zh": "政策收紧 / 外部冲击警戒",
   "counts": {
-    "total_items": 104,
+    "total_items": 103,
     "s_level": 35,
     "a_level": 3,
     "bullish_policy": 4,
     "bearish_policy": 5
   },
   "theme_tilts": {
-    "半导体科技": -0.4,
-    "AI算力通信": 0.694,
+    "半导体科技": -0.55,
+    "AI算力通信": 0.682,
     "军工国防": 0.329,
     "医药创新": 0.0,
     "资本市场金融": 1.0,
@@ -37,7 +37,7 @@
     },
     {
       "theme": "AI算力通信",
-      "score": 0.694,
+      "score": 0.682,
       "etf": "515880.SH"
     },
     {
@@ -59,7 +59,7 @@
     },
     {
       "theme": "半导体科技",
-      "score": -0.4,
+      "score": -0.55,
       "etf": "512480.SH"
     }
   ],

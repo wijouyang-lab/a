@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-18T08:33:04+08:00",
+  "generated_at": "2026-12-18T08:38:54+08:00",
   "asof_date": "2026-12-18",
   "sources": [
     "中国政府网(20)",
@@ -9,7 +9,7 @@
     "东方财富焦点(35)"
   ],
   "policy_signal": {
-    "policy_pulse_score": 20.3,
+    "policy_pulse_score": 18.4,
     "stance": "POLICY_TIGHTENING",
     "stance_zh": "政策收紧 / 外部冲击警戒",
     "top_bull_themes": [
@@ -25,7 +25,7 @@
       },
       {
         "theme": "AI算力通信",
-        "score": 0.694,
+        "score": 0.682,
         "etf": "515880.SH"
       },
       {
@@ -47,7 +47,7 @@
       },
       {
         "theme": "半导体科技",
-        "score": -0.4,
+        "score": -0.55,
         "etf": "512480.SH"
       }
     ],
@@ -690,6 +690,69 @@
   ],
   "market_news": [
     {
+      "headline": "大厂下场、年轻人入行：陪诊师站上风口",
+      "summary": "【大厂下场、年轻人入行：陪诊师站上风口】早上6点44分，陪诊师杨杨就到了医院门口。这又是她扎根门诊大厅的一天：帮助预约的老人挂号、签到、陪同检查、取药。短短几个字背后，考验的是陪诊师的专业服务和口碑。最近，这份工作迎来了新变化。11月1日起，陪诊行业首个国家标准《社会化陪同就医服务基本要求》正式实施，“陪人看病”成为一门有标准可依的职业。陪诊也从一种零散的个人服务，逐渐变成一个有国家标准的新兴行业。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173958152487.html",
+      "published_at": "2026-12-18T08:36:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "连涨七周、创近21个月新高！强美元行情还有多少“下半场”空间",
+      "summary": "【连涨七周、创近21个月新高！强美元行情还有多少“下半场”空间】在连续第七周收涨之后，美元指数已创下年内新高。“本轮美元走强，受到美联储政策收紧带来的美元利差优势，以及避险需求的共同推动。”东方金诚研究发展部高级副总监白雪表示。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612173958229093.html",
+      "published_at": "2026-12-18T08:35:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "美光科技和Wolfspeed达成6亿美元合作，联合开发300毫米碳化硅解决方案",
+      "summary": "【美光科技和Wolfspeed达成6亿美元合作，联合开发300毫米碳化硅解决方案】12月17日，Wolfspeed与美光科技宣布达成6亿美元战略合作，其中包括美光科技的2亿美元股权投资，双方将联合开发用于先进封装的300毫米碳化硅（SiC）解决方案。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612183958599984.html",
+      "published_at": "2026-12-18T08:33:58+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "中国商业航天的2026",
+      "summary": "不过，中国商业航天在资本市场却颇为煎熬。作为“商业火箭第一股”的热门标的，拟募资75亿元的蓝箭航天在3月和9月两度因财报过期中止审核；3月底获科创板受理的中科宇航拟募资41.8亿元，同样止步于9月30日。",
+      "source": "21世纪经济报道",
+      "url": "https://finance.eastmoney.com/a/202612183958363012.html",
+      "published_at": "2026-12-18T08:33:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "军工国防",
+        "资本市场金融"
+      ],
+      "rationale": "关联主线：军工国防, 资本市场金融",
+      "is_policy": false
+    },
+    {
       "headline": "深圳老板转行光模块，干出130亿",
       "summary": "【深圳老板转行光模块，干出130亿】深圳，一位投资人转行做实业，带出一家估值130亿元的光模块龙头。昂纳科技董事长那庆林，投行出身，毕业于北京大学国际经济学专业，曾在所罗门兄弟从事亚太地区企业融资。他刚接手时，昂纳一度发不出工资；经营20多年后，AI浪潮涌来，昂纳科技站在“光”里，身价暴涨。",
       "source": "东方财富快讯",
@@ -1091,72 +1154,6 @@
       "is_policy": false
     },
     {
-      "headline": "中信建投：高价值API抬升收入密度 自研芯片改善算力回报",
-      "summary": "【中信建投：高价值API抬升收入密度 自研芯片改善算力回报】中信建投指出，按基准部署与计费条件，1GW园区的Anthropic纯API年化收入约729亿美元，Opus 5.5单柜推理营业利润率为64.3%。DeepSeek V4.1 Flash在昇腾950DT上的基准租用模式营业利润率约63.3%。自研芯片的部署密度和采购成本优势继续支撑资本回报，谷歌TPU v7自建MaaS和阿里真武M890P自建MaaS的基准ROIC分别为56.2%和30.5%。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612183958552731.html",
-      "published_at": "2026-12-18T08:05:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "半导体科技",
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：半导体科技, AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "有软件公司能攻破微信安卓版本？腾讯：影响有限 目前已全面修复",
-      "summary": "【有软件公司能攻破微信安卓版本？腾讯：影响有限 目前已全面修复】12月18日路透社报道，加拿大研究机构公民实验室（Citizen Lab）表示，以色列间谍软件公司Candiru开发了一款功能强大的监控软件，能够攻破中国广泛使用的微信应用程序的安卓版本。微信母公司腾讯在声明中表示，已获悉公民实验室的报告，并称：“影响有限，目前已全面修复。”",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612183958551939.html",
-      "published_at": "2026-12-18T08:04:14+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "Anthropic推出跨应用语音输入功能Quick Write",
-      "summary": "【Anthropic推出跨应用语音输入功能Quick Write】当地时间12月17日，Anthropic宣布在Claude桌面应用中以测试版推出Quick Write（快捷书写）功能。用户可以用它在电脑上几乎所有应用或网站里通过语音输入，或者让Claude帮其写作/编辑。Claude同时以测试版推出LiveTranslation（实时翻译），借助该功能，用户和说另一种语言的人可以共用一部手机，Claude为双方出声翻译。该功能以测试版在iPhone、Android上向Pro、Max、Ultra套餐用户开放，支持语",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612183958552680.html",
-      "published_at": "2026-12-18T08:03:36+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "中信建投：重新认识射频电源成长空间",
-      "summary": "【中信建投：重新认识射频电源成长空间】中信建投证券指出，市场已经关注到射频电源（RF Generator）的国产替代，中信建投证券认为还有两点预期差：（1）市场关注点目前更多集中于半导体设备新增投资及新机配套需求，而对射频电源较强的耗材属性、持续产生的维修替换需求关注不足；（2）国内相关企业业务进一步向更多类型产品如ESC电源、RPS、DC/Pulsed DC等产品延伸，国产企业未来有望从单品供应商成长为平台型电源企业。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612183958551349.html",
-      "published_at": "2026-12-18T08:03:14+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "bullish",
-      "policy_delta": 5.5,
-      "themes": [
-        "半导体科技",
-        "资本市场金融"
-      ],
-      "rationale": "政策/催化关键词：国产替代",
-      "is_policy": false
-    },
-    {
       "headline": "大摩：AI融资热潮2027年或见顶",
       "summary": "【大摩：AI融资热潮2027年或见顶】12月18日，据摩根士丹利预计，AI领域的借贷热潮将在2027年达到新的高峰，但此后这一融资狂潮可能逐渐降温。",
       "source": "东方财富宏观",
@@ -1302,24 +1299,6 @@
       "is_policy": false
     },
     {
-      "headline": "中国商业航天的2026",
-      "summary": "不过，中国商业航天在资本市场却颇为煎熬。作为“商业火箭第一股”的热门标的，拟募资75亿元的蓝箭航天在3月和9月两度因财报过期中止审核；3月底获科创板受理的中科宇航拟募资41.8亿元，同样止步于9月30日。",
-      "source": "21世纪经济报道",
-      "url": "https://finance.eastmoney.com/a/202612183958363012.html",
-      "published_at": "2026-12-18T07:00:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "军工国防",
-        "资本市场金融"
-      ],
-      "rationale": "关联主线：军工国防, 资本市场金融",
-      "is_policy": false
-    },
-    {
       "headline": "贵州茅台拟今日发放320亿元现金红利",
       "summary": "【贵州茅台拟今日发放320亿元现金红利】贵州茅台（600519.SH）日前公告，公司实施2026年中期权益分派。以总股本12.5亿股为基数，每股派发现金红利25.6元（含税），共计拟派发现金红利320.02亿元（含税）。除权（息）日及现金红利发放日为2026年12月18日。截至12月17日收盘，贵州茅台股价报1512元/股，为A股最高价股。",
       "source": "东方财富宏观",
@@ -1332,6 +1311,23 @@
       "policy_delta": 0.0,
       "themes": [],
       "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "电网设备迎度冬催化 机构扎堆调研多股(名单)",
+      "summary": "【电网设备迎度冬催化 机构扎堆调研多股(名单)】全国用电负荷连创冬季历史新高，电网设备赛道迎来密集催化。机构普遍认为，特高压招标放量与\"十五五\"电网投资提速共振，板块高景气有望延续。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612183958356079.html",
+      "published_at": "2026-12-18T06:39:31+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "新能源双碳"
+      ],
+      "rationale": "关联主线：新能源双碳",
       "is_policy": false
     }
   ],
