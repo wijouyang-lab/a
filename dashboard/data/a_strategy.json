@@ -101,13 +101,13 @@
     "portfolio_id": "CN-500000-001",
     "currency": "CNY",
     "initial_capital": 500000.0,
-    "equity": 500156.06,
+    "equity": 488997.66,
     "cash": 30797.26,
     "realized_pnl": 0.0,
-    "return_pct": 0.03,
+    "return_pct": -2.2,
     "positions_count": 14,
     "last_trade_date": "2026-12-17",
-    "last_update": "2026-12-21T09:01:06+08:00",
+    "last_update": "2026-12-21T09:15:33+08:00",
     "positions": [
       {
         "ticker": "511090.SH",
@@ -119,11 +119,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 124.4865,
         "stop_price": 0.0,
-        "last_price": 123.96,
-        "market_value": 111564.0,
-        "unrealized_pnl": -473.85,
-        "unrealized_pnl_pct": -0.42,
-        "weight_pct": 22.31,
+        "last_price": 112.014,
+        "market_value": 100812.6,
+        "unrealized_pnl": -11225.25,
+        "unrealized_pnl_pct": -10.02,
+        "weight_pct": 20.62,
         "status": "OPEN"
       },
       {
@@ -136,11 +136,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 137.2285,
         "stop_price": 0.0,
-        "last_price": 136.981,
-        "market_value": 54792.4,
-        "unrealized_pnl": -99.0,
-        "unrealized_pnl_pct": -0.18,
-        "weight_pct": 10.96,
+        "last_price": 136.55,
+        "market_value": 54620.0,
+        "unrealized_pnl": -271.4,
+        "unrealized_pnl_pct": -0.49,
+        "weight_pct": 11.17,
         "status": "OPEN"
       },
       {
@@ -157,7 +157,7 @@
         "market_value": 50404.1,
         "unrealized_pnl": -95.81,
         "unrealized_pnl_pct": -0.19,
-        "weight_pct": 10.08,
+        "weight_pct": 10.31,
         "status": "OPEN"
       },
       {
@@ -174,7 +174,7 @@
         "market_value": 39570.0,
         "unrealized_pnl": 10.7,
         "unrealized_pnl_pct": 0.03,
-        "weight_pct": 7.91,
+        "weight_pct": 8.09,
         "status": "OPEN"
       },
       {
@@ -187,11 +187,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 8.77,
         "stop_price": 7.7571,
-        "last_price": 8.73,
-        "market_value": 37539.0,
-        "unrealized_pnl": -56.33,
-        "unrealized_pnl_pct": -0.15,
-        "weight_pct": 7.51,
+        "last_price": 8.72,
+        "market_value": 37496.0,
+        "unrealized_pnl": -99.33,
+        "unrealized_pnl_pct": -0.26,
+        "weight_pct": 7.67,
         "status": "OPEN"
       },
       {
@@ -208,7 +208,7 @@
         "market_value": 29520.0,
         "unrealized_pnl": 196.0,
         "unrealized_pnl_pct": 0.67,
-        "weight_pct": 5.9,
+        "weight_pct": 6.04,
         "status": "OPEN"
       },
       {
@@ -221,11 +221,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 16.7952,
         "stop_price": 14.815,
-        "last_price": 16.85,
-        "market_value": 28645.0,
-        "unrealized_pnl": 93.16,
-        "unrealized_pnl_pct": 0.33,
-        "weight_pct": 5.73,
+        "last_price": 16.77,
+        "market_value": 28509.0,
+        "unrealized_pnl": -42.84,
+        "unrealized_pnl_pct": -0.15,
+        "weight_pct": 5.83,
         "status": "OPEN"
       },
       {
@@ -238,11 +238,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 7.7817,
         "stop_price": 6.6596,
-        "last_price": 7.84,
-        "market_value": 25088.0,
-        "unrealized_pnl": 186.56,
-        "unrealized_pnl_pct": 0.75,
-        "weight_pct": 5.02,
+        "last_price": 7.82,
+        "market_value": 25024.0,
+        "unrealized_pnl": 122.56,
+        "unrealized_pnl_pct": 0.49,
+        "weight_pct": 5.12,
         "status": "OPEN"
       },
       {
@@ -259,7 +259,7 @@
         "market_value": 20340.0,
         "unrealized_pnl": 29.58,
         "unrealized_pnl_pct": 0.15,
-        "weight_pct": 4.07,
+        "weight_pct": 4.16,
         "status": "OPEN"
       },
       {
@@ -276,7 +276,7 @@
         "market_value": 17250.0,
         "unrealized_pnl": 39.2,
         "unrealized_pnl_pct": 0.23,
-        "weight_pct": 3.45,
+        "weight_pct": 3.53,
         "status": "OPEN"
       },
       {
@@ -293,7 +293,7 @@
         "market_value": 17740.0,
         "unrealized_pnl": 424.1,
         "unrealized_pnl_pct": 2.45,
-        "weight_pct": 3.55,
+        "weight_pct": 3.63,
         "status": "OPEN"
       },
       {
@@ -306,11 +306,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 142.2941,
         "stop_price": 0.0,
-        "last_price": 142.013,
-        "market_value": 14201.3,
-        "unrealized_pnl": -28.11,
-        "unrealized_pnl_pct": -0.2,
-        "weight_pct": 2.84,
+        "last_price": 141.989,
+        "market_value": 14198.9,
+        "unrealized_pnl": -30.51,
+        "unrealized_pnl_pct": -0.21,
+        "weight_pct": 2.9,
         "status": "OPEN"
       },
       {
@@ -323,11 +323,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 11.51,
         "stop_price": 10.0759,
-        "last_price": 11.55,
-        "market_value": 12705.0,
-        "unrealized_pnl": 69.08,
-        "unrealized_pnl_pct": 0.55,
-        "weight_pct": 2.54,
+        "last_price": 11.56,
+        "market_value": 12716.0,
+        "unrealized_pnl": 80.08,
+        "unrealized_pnl_pct": 0.63,
+        "weight_pct": 2.6,
         "status": "OPEN"
       },
       {
@@ -340,11 +340,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 100.148,
         "stop_price": 0.0,
-        "last_price": 100.0,
-        "market_value": 10000.0,
-        "unrealized_pnl": -14.8,
+        "last_price": 99.998,
+        "market_value": 9999.8,
+        "unrealized_pnl": -15.0,
         "unrealized_pnl_pct": -0.15,
-        "weight_pct": 2.0,
+        "weight_pct": 2.04,
         "status": "OPEN"
       }
     ],
@@ -861,22 +861,32 @@
       "alert_level": "red"
     },
     {
-      "ticker": "159655.SZ",
-      "name": "标普ETF华夏",
-      "market_price": 1.906,
-      "nav": 1.7603,
-      "nav_date": "2026-12-17",
-      "premium_pct": 8.28,
+      "ticker": "511090.SH",
+      "name": "30年国债ETF",
+      "market_price": 112.014,
+      "nav": 123.8908,
+      "nav_date": "2026-12-18",
+      "premium_pct": -9.59,
       "sub_status": "场内买入",
       "alert_level": "red"
     },
     {
       "ticker": "513650.SH",
       "name": "标普500ETF南方",
-      "market_price": 1.882,
+      "market_price": 1.9,
       "nav": 1.7402,
       "nav_date": "2026-12-17",
-      "premium_pct": 8.15,
+      "premium_pct": 9.18,
+      "sub_status": "场内买入",
+      "alert_level": "red"
+    },
+    {
+      "ticker": "159655.SZ",
+      "name": "标普ETF华夏",
+      "market_price": 1.919,
+      "nav": 1.7603,
+      "nav_date": "2026-12-17",
+      "premium_pct": 9.02,
       "sub_status": "场内买入",
       "alert_level": "red"
     },
@@ -891,6 +901,26 @@
       "alert_level": "warn"
     },
     {
+      "ticker": "515220.SH",
+      "name": "煤炭ETF",
+      "market_price": 1.225,
+      "nav": 1.218,
+      "nav_date": "2026-12-18",
+      "premium_pct": 0.57,
+      "sub_status": "场内买入",
+      "alert_level": "ok"
+    },
+    {
+      "ticker": "511260.SH",
+      "name": "十年国债ETF",
+      "market_price": 136.55,
+      "nav": 136.946,
+      "nav_date": "2026-12-18",
+      "premium_pct": -0.29,
+      "sub_status": "限制大额申购",
+      "alert_level": "ok"
+    },
+    {
       "ticker": "518880.SH",
       "name": "黄金ETF",
       "market_price": 7.523,
@@ -901,52 +931,22 @@
       "alert_level": "ok"
     },
     {
-      "ticker": "511090.SH",
-      "name": "30年国债ETF",
-      "market_price": 123.96,
-      "nav": 123.8908,
-      "nav_date": "2026-12-18",
-      "premium_pct": 0.06,
-      "sub_status": "场内买入",
-      "alert_level": "ok"
-    },
-    {
-      "ticker": "511260.SH",
-      "name": "十年国债ETF",
-      "market_price": 136.981,
-      "nav": 136.946,
-      "nav_date": "2026-12-18",
-      "premium_pct": 0.03,
-      "sub_status": "限制大额申购",
-      "alert_level": "ok"
-    },
-    {
       "ticker": "512890.SH",
       "name": "红利低波ETF",
-      "market_price": 1.237,
+      "market_price": 1.236,
       "nav": 1.2367,
       "nav_date": "2026-12-18",
-      "premium_pct": 0.02,
+      "premium_pct": -0.06,
       "sub_status": "场内买入",
       "alert_level": "ok"
     },
     {
       "ticker": "511010.SH",
       "name": "国债ETF",
-      "market_price": 142.013,
+      "market_price": 141.989,
       "nav": 142.013,
       "nav_date": "2026-12-18",
-      "premium_pct": 0.0,
-      "sub_status": "场内买入",
-      "alert_level": "ok"
-    },
-    {
-      "ticker": "515220.SH",
-      "name": "煤炭ETF",
-      "market_price": 1.218,
-      "nav": 1.218,
-      "nav_date": "2026-12-18",
-      "premium_pct": 0.0,
+      "premium_pct": -0.02,
       "sub_status": "场内买入",
       "alert_level": "ok"
     }
@@ -964,20 +964,20 @@
     },
     {
       "group": "标普500",
-      "cheapest_ticker": "513650.SH",
-      "cheapest_name": "标普500ETF南方",
-      "cheapest_premium_pct": 8.15,
+      "cheapest_ticker": "159655.SZ",
+      "cheapest_name": "标普ETF华夏",
+      "cheapest_premium_pct": 9.02,
       "priciest_ticker": "513500.SH",
       "priciest_premium_pct": 10.34,
-      "spread_pct": 2.19,
+      "spread_pct": 1.32,
       "all_bubble": true
     }
   ],
   "runtime": {
     "generated_at": "2026-12-21T08:39:20+08:00",
     "model_lock": "deepseek-flash (官方 DeepSeek V4.1 · 仅政策与宏观解读)",
-    "intraday_quote_at": "2026-12-21T09:01:06+08:00",
-    "intraday_refreshed_at": "2026-12-21T09:01:06+08:00",
+    "intraday_quote_at": "2026-12-21T09:15:33+08:00",
+    "intraday_refreshed_at": "2026-12-21T09:15:33+08:00",
     "intraday_quotes_count": 50
   }
 }
