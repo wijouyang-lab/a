@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-21T08:32:57+08:00",
+  "generated_at": "2026-12-21T08:39:27+08:00",
   "asof_date": "2026-12-18",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2026-12-21T08:32:57+08:00",
+    "updated_at": "2026-12-21T08:39:27+08:00",
     "total": 31,
     "up_sectors": 7,
     "down_sectors": 24,
@@ -687,7 +687,7 @@
         "chg_10d": 1.85,
         "chg_60d": -12.14,
         "chg_ytd": -18.52,
-        "turnover_pct": 3.0,
+        "turnover_pct": 3.01,
         "cap_yi": 12040.0,
         "main_flow_yi": -8.68,
         "up_count": 29,
@@ -1537,22 +1537,22 @@
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.314,
-      "change_pct": 0.02,
+      "value": 106.297,
+      "change_pct": 0.01,
       "date": "2026-12-21"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3698.4,
-      "change_pct": 0.56,
+      "value": 3702.1,
+      "change_pct": 0.66,
       "date": "2026-12-21"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 81.28,
-      "change_pct": 0.04,
+      "value": 81.25,
+      "change_pct": 0.0,
       "date": "2026-12-21"
     }
   ]

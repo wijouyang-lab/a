@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-21T08:32:48+08:00",
+  "generated_at": "2026-12-21T08:38:51+08:00",
   "asof_date": "2026-12-21",
   "sources": [
     "中国政府网(20)",
@@ -19,19 +19,19 @@
         "etf": "512880.SH"
       },
       {
-        "theme": "高股息中特估",
-        "score": 1.0,
-        "etf": "512800.SH"
-      },
-      {
         "theme": "扩内需消费",
         "score": 1.0,
         "etf": "159928.SZ"
       },
       {
-        "theme": "新能源双碳",
-        "score": 0.249,
-        "etf": "516160.SH"
+        "theme": "高股息中特估",
+        "score": 0.787,
+        "etf": "512800.SH"
+      },
+      {
+        "theme": "AI算力通信",
+        "score": 0.412,
+        "etf": "515880.SH"
       }
     ],
     "top_bear_themes": [
@@ -45,6 +45,42 @@
     "ai_model": null
   },
   "policy_items": [
+    {
+      "headline": "美国将包括Megaspeed印尼公司在内的47家实体列入贸易黑名单",
+      "summary": "【美国将包括Megaspeed印尼公司在内的47家实体列入贸易黑名单】12月21日路透社报道，美国商务部公布的《联邦公报》显示，出于国家安全及防范技术转移的考虑，美国已将47家实体列入贸易黑名单，其中包括Megaspeed印尼公司。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612213959982763.html",
+      "published_at": "2026-12-21T08:36:21+08:00",
+      "raw_importance": "normal",
+      "policy_level": "A",
+      "authorities": [
+        "商务部"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "中国12月LPR报价将出炉丨一周前瞻",
+      "summary": "基金由中央网信办、财政部联合发起，由9家机构共同出资设立，总规模1000亿元，首期认缴301亿元，重点投向互联网基础关键技术与设施、网络安全、云计算、大数据、人工智能、产业数字化等领域。",
+      "source": "21世纪经济报道",
+      "url": "https://forex.eastmoney.com/a/202612213959980626.html",
+      "published_at": "2026-12-21T08:30:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "财政部"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": true
+    },
     {
       "headline": "美国司法部就英伟达芯片走私案调查约谈商务部副部长",
       "summary": "【美国司法部就英伟达芯片走私案调查约谈商务部副部长】12月21日路透社报道，消息人士表示，美国司法部官员数月前曾试图问询商务部副部长Jeffrey Kessler有关其参与调查英伟达芯片走私的情况，但他拒绝回答问题。Kessler和司法部未就此事作出回应。商务部发言人没有就此事置评，但称该部与司法部“保持着牢固的合作伙伴关系，并致力于严格执行我们的出口法律”。",
@@ -302,23 +338,6 @@
       "is_policy": true
     },
     {
-      "headline": "深水规院：深圳市国资委筹划将深投控所持公司部分股权无偿划转至深圳环水集团",
-      "summary": "【深水规院：深圳市国资委筹划将深投控所持公司部分股权无偿划转至深圳环水集团】深水规院(301038)12月21日早间公告，公司于近日收到控股股东深圳市投资控股有限公司（简称“深投控”）的通知，深圳市国资委正在筹划将深投控持有的公司部分股权无偿划转至深圳市环境水务集团有限公司（简称“深圳环水集团”），具体的划转股数和比例，将在后续各方签署的划转协议中明确。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612213959968613.html",
-      "published_at": "2026-12-21T07:57:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "A",
-      "authorities": [
-        "国资委"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": true
-    },
-    {
       "headline": "读创财经晨汇｜①长鑫科技拟以26.44亿港元入股中兴通讯②担忧AI安全，美主要科技企业接连出现员工离职",
       "summary": "【国际财经新闻】 日本央行加息，利率创31年来最高 当地时间12月18日，日本央行宣布12月货币政策会议结果。日本央行以7比2的投票结果决定，将政策利率从1.25%上调至1.5%，符合市场预期，政策利率也达到31年来的最高水平。",
       "source": "深圳商报·读创",
@@ -397,40 +416,42 @@
     },
     {
       "headline": "东方财富财经早餐 12月21日周一",
-      "summary": "热点题材 医药： 国务院总理李强12月18日主持召开国务院常务会议。会议指出，要认真贯彻落实全国卫生与健康大会精神，进一步深化公立医院改革，提高卫生与健康服务稳定性、普惠性、可及性，更好满足人民群众健康需求。",
-      "source": "东方财富Choice数据",
+      "summary": "【东方财富财经早餐 12月21日周一】1、证监会贯彻中央经济工作会议精神，召开专家企业家座谈会。2、安徽江淮汽车集团股份有限公司召回部分尊界汽车。3、证监会严肃查处中昊芯英、天普股份及相关主体重大违法案件。",
+      "source": "东方财富宏观",
       "url": "https://finance.eastmoney.com/a/202612203959905436.html",
       "published_at": "2026-12-21T06:00:52+08:00",
       "raw_importance": "high",
       "policy_level": "S",
       "authorities": [
-        "国务院常务会议",
-        "国务院"
+        "中央经济工作会议",
+        "证监会"
       ],
       "sentiment": "neutral",
       "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
+      "themes": [
+        "扩内需消费"
+      ],
+      "rationale": "关联主线：扩内需消费",
       "is_policy": true
     },
     {
       "headline": "“国家队”稳市如何加力才能事半功倍？",
-      "summary": "比如，2008年国际金融危机爆发，美国财政部实施逾2000亿美元资产购买计划，购买银行优先股。又如，2003年韩国爆发“信用卡债务危机”，韩交所等设立4000亿韩元的投资基金以稳定股市。日本股市也有多次政府出手救市经验，主要表现为央行直接下场购买ETF。",
-      "source": "证券时报",
+      "summary": "【“国家队”稳市如何加力才能事半功倍？】网友留言：为什么“国家队”的动向总给人一种神秘感？能不能打明牌，免得各种“小作文”猜来猜去？“国家队”的稳市动向，一直以来都是投资者关注的。从2015年市场异常波动时“国家队”资金入场，到2025年4月外部冲击加大时“中国版平准基金”出手，再到近期国务院常务会议首次提出“加力发挥‘国家队’稳市作用”，进一步优化中央汇金公司的类“平准基金”功能，“国家队”的稳市动作正从临时性政策走向制度化安排。",
+      "source": "东方财富宏观",
       "url": "https://finance.eastmoney.com/a/202612213959933966.html",
       "published_at": "2026-12-21T02:06:26+08:00",
       "raw_importance": "high",
       "policy_level": "S",
       "authorities": [
-        "央行",
-        "财政部"
+        "国务院常务会议",
+        "国务院",
+        "汇金",
+        "平准基金"
       ],
       "sentiment": "bullish",
-      "policy_delta": 9.0,
-      "themes": [
-        "高股息中特估"
-      ],
-      "rationale": "政策/催化关键词：稳定股市",
+      "policy_delta": 11.0,
+      "themes": [],
+      "rationale": "政策/催化关键词：平准基金",
       "is_policy": true
     },
     {
@@ -677,26 +698,109 @@
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": true
+    }
+  ],
+  "market_news": [
+    {
+      "headline": "瑞银：大幅下调标普500指数目标位",
+      "summary": "【瑞银：大幅下调标普500指数目标位】12月21日路透社报道，瑞银全球财富管理将标普500指数的2027年底目标位从8200点下调至7700点，理由是AI投资支出面临的不确定性日益加剧、网络安全风险上升，以及美联储立场前景更趋鹰派。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612213959983348.html",
+      "published_at": "2026-12-21T08:37:24+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
     },
     {
-      "headline": "国务院关于辽宁等9省区国家级自然保护区和国家级风景名胜区整合优化方案的批复",
-      "summary": "国务院关于辽宁等9省区国家级自然保护区和国家级风景名胜区整合优化方案的批复",
-      "source": "中国政府网·国务院",
-      "url": "https://www.gov.cn/zhengce/content/202611/content_7085109.htm",
-      "published_at": "2026-11-05T09:00:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "国务院"
-      ],
+      "headline": "特朗普：希望解雇美联储理事库克",
+      "summary": "【特朗普：希望解雇美联储理事库克】12月21日路透社报道，特朗普表示，他希望解雇美联储理事库克。白宫经济顾问哈西特表示，在本周稍早举行白宫听证会后，白宫将很快准备一份有关美联储理事库克的报告，供特朗普审阅，并补充称，总统将决定下一步行动。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612213959983281.html",
+      "published_at": "2026-12-21T08:36:55+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [],
       "rationale": "常规市场跟踪",
-      "is_policy": true
-    }
-  ],
-  "market_news": [
+      "is_policy": false
+    },
+    {
+      "headline": "中信证券：预计2027年上市银行净息差降幅在4bps左右",
+      "summary": "【中信证券：预计2027年上市银行净息差降幅在4bps左右】中信证券研报指出，2027年，虽政策利率调整预计存在空间，但考虑存贷两端对称方式、存款自律约束推进等因素，料银行业经营的利率条件变化总体温和。结合存贷收付息率以及投资与同业业务变化，预计2027年上市银行净息差降幅在4bps左右，延续平稳运行态势，为银行业绩稳定打下坚实基础。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612213959981582.html",
+      "published_at": "2026-12-21T08:32:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "资本市场金融",
+        "高股息中特估"
+      ],
+      "rationale": "关联主线：资本市场金融, 高股息中特估",
+      "is_policy": false
+    },
+    {
+      "headline": "就在明年？阿波罗首席：AI基建盛宴拐点将至 支出节奏将主导市场！",
+      "summary": "【就在明年？阿波罗首席：AI基建盛宴拐点将至 支出节奏将主导市场！】阿波罗全球管理公司首席经济学家托斯滕·斯洛克在最新报告中写道：“数据中心建设速度在2027年可能会放缓，风险正在上升”。斯洛克列出了六个原因，包括贷款机构向科技公司收取更高的贷款费用、电网压力、政治阻力以及“英伟达事件”。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612213959979291.html",
+      "published_at": "2026-12-21T08:31:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信",
+        "新能源双碳"
+      ],
+      "rationale": "关联主线：AI算力通信, 新能源双碳",
+      "is_policy": false
+    },
+    {
+      "headline": "歌礼制药：已启动ASC36_37o FDC在美国的I期临床研究",
+      "summary": "【歌礼制药：已启动ASC36_37o FDC在美国的I期临床研究】歌礼制药在港交所公告，在获得美国食品药品监督管理局(FDA)新药临床试验申请(IND)批准后，公司已启动ASC36_37o FDC在美国的I期临床研究。ASC36_37o FDC是一款有望成为同类首创(first-in-class)的每周一次口服固定剂量复方制剂(FDC)片剂，由胰淀素受体激动剂多肽ASC36与GLP-1R/GIPR/GCGR三靶点激动剂多肽ASC37组成，用于治疗肥胖症。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612213959980351.html",
+      "published_at": "2026-12-21T08:30:05+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "早报丨美参议院未通过国防授权法投票；纳斯达克100年度重组、标普500再平衡今日生效；Anthropic遭遇抵制浪潮，SpaceX推迟星舰试飞",
+      "summary": "这名以色列官员表示，埃森科特已指示国家安全团队启动对伊朗政策的审查，并希望几周后再次前往华盛顿进行进一步会谈。他希望与新团队以及以色列安全体系负责人共同制定一项更加全面的计划。",
+      "source": "东方财富(国际)",
+      "url": "https://hk.eastmoney.com/a/202612213959983536.html",
+      "published_at": "2026-12-21T08:30:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "军工国防"
+      ],
+      "rationale": "关联主线：军工国防",
+      "is_policy": false
+    },
     {
       "headline": "胖东来24年老店推迟闭店 该店年利润超亿元 于东来曾称“个别租户租金涨到无法想象的地步”",
       "summary": "【胖东来24年老店推迟闭店 该店年利润超亿元 于东来曾称“个别租户租金涨到无法想象的地步”】12月20日，胖东来在旗下公众号“胖东来超市”发文宣布，原计划2026年12月底关闭许昌市胖东来生活广场店，现延迟至2027年2月22日关闭。",
@@ -1077,24 +1181,6 @@
       "is_policy": false
     },
     {
-      "headline": "红利指数消费板块成份股数量翻倍 18只高股息潜力股出炉",
-      "summary": "【红利指数消费板块成份股数量翻倍 18只高股息潜力股出炉】中信证券表示，红利策略的配置思路正在从静态高股息向着现金回报、盈利质量与组合效率延伸。长周期看，红利、低波、质量与低估值因子在历史样本中表现相对稳健，优化底层风格结构比依赖持续的轮动择时更具配置意义。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612213959968993.html",
-      "published_at": "2026-12-21T07:59:18+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融",
-        "高股息中特估"
-      ],
-      "rationale": "关联主线：资本市场金融, 高股息中特估",
-      "is_policy": false
-    },
-    {
       "headline": "北京商报侃股：莫把机构调研当投资背书",
       "summary": "【北京商报侃股：莫把机构调研当投资背书】近期，多家上市公司披露投资者关系活动记录表，一旦其中涉及公募、私募、券商集中调研，相关个股的市场热度就会骤然升温，甚至个别股票股价短期还会大幅上涨。部分投资者把调研热度理解为机构看好，盲目跟风买入。机构调研可以作为投资参考，但不能当作投资背书。",
       "source": "东方财富宏观",
@@ -1109,53 +1195,6 @@
         "资本市场金融"
       ],
       "rationale": "关联主线：资本市场金融",
-      "is_policy": false
-    },
-    {
-      "headline": "北京商报：募资长期“躺平”不可取",
-      "summary": "【北京商报：募资长期“躺平”不可取】近期，部分上市公司披露公告，拟使用暂时闲置的募集资金购买低风险理财产品，额度从数亿元到数十亿元不等。合规的短期现金管理本无可厚非，但个别上市公司的募投项目推进缓慢，募资长期“躺”在理财账户中吃利息，降低了资金使用效率。募集资金不是普通“闲钱”，长期沉淀也是一种资源浪费。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612203959916195.html",
-      "published_at": "2026-12-21T07:57:17+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "人形机器人标准体系深读：全链条规范如何重构产业链分工",
-      "summary": "【人形机器人标准体系深读：全链条规范如何重构产业链分工】近日，工业和信息化部等九部门联合印发《国家人形机器人产业标准体系建设指南（2026版）》，首次系统构建人形机器人产业全链条标准体系，明确到2028年完成至少100项关键标准制定，开展标准宣贯和实施推广的企事业单位超过200家。资深专家表示，当前，人形机器人产业正处于从标准供给不足过渡到标准项目密集启动阶段，《指南》既要加快填补空白，也要防止和破解重复立项、口径冲突、接口不兼容、实施验证不足等产业痛点。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612203959914318.html",
-      "published_at": "2026-12-21T07:54:10+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "信达生物：拟15亿元现金全资收购浦合医药",
-      "summary": "【信达生物：拟15亿元现金全资收购浦合医药】信达生物公告，公司将全资收购苏州浦合医药科技有限公司，交易对价包含15亿元现金付款及未来与对外授权收入相关的潜在有条件付款。本次交易完成后，浦合医药将成为公司全资附属公司，公司将获得涵盖RAS资产组合、合成致死通路主要靶点PRMT5和MAT2A、STAT6等前沿靶点的早期管线资产组合及小分子药化研发团队。本次交易须待常规交割条件达成后方告完成。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612213959968289.html",
-      "published_at": "2026-12-21T07:53:37+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
       "is_policy": false
     },
     {
@@ -1302,40 +1341,6 @@
       "policy_delta": 0.0,
       "themes": [],
       "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "A股突发！广大特材董事长兼总经理徐卫明被取保候审",
-      "summary": "【A股突发！广大特材董事长兼总经理徐卫明被取保候审】12月20日晚间，广大特材（证券代码：688186）发布公告称，公司于12月19日收到公司实际控制人之一、董事长兼总经理徐卫明的通知，徐卫明因涉嫌内幕交易案，常州市公安局对其出具了《取保候审决定书》，期限自2026年12月18日起算。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612203959874560.html",
-      "published_at": "2026-12-21T00:39:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "关联主线：资本市场金融",
-      "is_policy": false
-    },
-    {
-      "headline": "网络安全“攻防战”已打响 重塑网络信任迫在眉睫",
-      "summary": "【网络安全“攻防战”已打响 重塑网络信任迫在眉睫】12月20日，国家安全部披露了一起网络安全事件：攻击者利用网站优化平台Optimizely的注册机制漏洞，向BBC（英国广播公司）、CNN（美国有线电视新闻网）、汇丰银行、宜家等178家机构官网注入恶意代码。攻击者只需在平台项目自定义代码字段做一次手脚，脚本便经官方CDN（内容分发网络）分发，域名、证书皆可信。用户在“官网”上复制地址、填写表单、支付时，加密货币收款地址、银行卡信息和登录凭据就可能悄然改道或外泄。公开监测显示，事发当日载荷被改写26次，并预置备用链路",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612203959882459.html",
-      "published_at": "2026-12-21T00:32:59+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "高股息中特估"
-      ],
-      "rationale": "关联主线：高股息中特估",
       "is_policy": false
     }
   ],
