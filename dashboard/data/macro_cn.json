@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-18T18:33:12+08:00",
+  "generated_at": "2026-12-21T08:32:57+08:00",
   "asof_date": "2026-12-18",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2026-12-18T18:33:12+08:00",
+    "updated_at": "2026-12-21T08:32:57+08:00",
     "total": 31,
     "up_sectors": 7,
     "down_sectors": 24,
@@ -910,12 +910,12 @@
     ]
   },
   "sentiment": {
-    "composite_score": 52.3,
-    "rating_zh": "中性震荡",
+    "composite_score": 80.6,
+    "rating_zh": "偏热乐观",
     "breadth50_pct": 51.9,
     "turnover_ratio": 2.07,
-    "policy_pulse_score": 10.0,
-    "policy_stance_zh": "政策收紧 / 外部冲击警戒",
+    "policy_pulse_score": 95.0,
+    "policy_stance_zh": "强政策催化 / 宽松护盘",
     "ai_summary": null
   },
   "china_macro": [
@@ -995,6 +995,17 @@
       "period": "2026-12-18",
       "note": "无风险利率锚；低位强化红利与权益ERP性价比",
       "signal": "positive"
+    },
+    {
+      "id": "cn_us_spread",
+      "name": "中美 10Y 国债利差",
+      "category": "汇率与外资约束",
+      "value": -3.47,
+      "prev": null,
+      "unit": "%",
+      "period": "2026-12-18",
+      "note": "中 1.51% - 美 4.98%；影响人民币汇率与北向资金",
+      "signal": "warn"
     }
   ],
   "valuation_erp": {
@@ -1512,37 +1523,37 @@
     {
       "symbol": "^GSPC",
       "label": "标普 500",
-      "value": 7196.6,
-      "change_pct": 3.19,
-      "date": "2026-12-17"
+      "value": 7301.33,
+      "change_pct": 1.46,
+      "date": "2026-12-18"
     },
     {
       "symbol": "^IXIC",
       "label": "纳斯达克",
-      "value": 24420.18,
-      "change_pct": 4.14,
-      "date": "2026-12-17"
+      "value": 24888.18,
+      "change_pct": 1.92,
+      "date": "2026-12-18"
     },
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.107,
-      "change_pct": 0.05,
-      "date": "2026-12-18"
+      "value": 106.314,
+      "change_pct": 0.02,
+      "date": "2026-12-21"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3663.8,
-      "change_pct": -1.9,
-      "date": "2026-12-18"
+      "value": 3698.4,
+      "change_pct": 0.56,
+      "date": "2026-12-21"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 80.31,
-      "change_pct": -1.47,
-      "date": "2026-12-18"
+      "value": 81.28,
+      "change_pct": 0.04,
+      "date": "2026-12-21"
     }
   ]
 }
