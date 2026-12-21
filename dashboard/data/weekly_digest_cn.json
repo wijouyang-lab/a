@@ -1,12 +1,12 @@
 {
   "schema_version": "cn_weekly_digest.v1",
-  "generated_at": "2026-12-18T15:48:54+08:00",
+  "generated_at": "2026-12-21T15:48:21+08:00",
   "asof_date": "2026-12-18",
   "regime": "A20_STOCK_FORTRESS_TILT",
-  "thermometer_score_100": 60.9,
-  "policy_pulse_score": 10.0,
-  "policy_stance_zh": "政策收紧 / 外部冲击警戒",
-  "headline_zh": "截至 2026-12-18，A股主策略 A20_STK_ALLWEATHER_55 处于 A20_STOCK_FORTRESS_TILT 状态（6因子温度计 60.9/100，政策脉冲 10.0/100 · 政策收紧 / 外部冲击警戒），年内收益 +1.20%（相对沪深300 +14.82%）。 政策倾斜 vs 纯量化对照 +5.18%；已实盘观察 2/90 天。",
+  "thermometer_score_100": 45.6,
+  "policy_pulse_score": 95.0,
+  "policy_stance_zh": "强政策催化 / 宽松护盘",
+  "headline_zh": "截至 2026-12-18，A股主策略 A20_STK_ALLWEATHER_55 处于 A20_STOCK_FORTRESS_TILT 状态（6因子温度计 45.6/100，政策脉冲 95.0/100 · 强政策催化 / 宽松护盘），年内收益 +1.20%（相对沪深300 +14.82%）。 政策倾斜 vs 纯量化对照 +5.18%；已实盘观察 2/90 天。",
   "standings": {
     "active_id": "A20_STK_ALLWEATHER_55",
     "active_ytd_pct": 1.2,

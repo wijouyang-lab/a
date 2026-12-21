@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_shadow_race.v2",
-  "generated_at": "2026-12-18T15:48:54+08:00",
+  "generated_at": "2026-12-21T15:48:20+08:00",
   "asof_date": "2026-12-18",
   "year": "2026",
   "initial_capital": 500000.0,
@@ -2080,8 +2080,8 @@
       "calmar": 1.848,
       "positive_years": "1/1",
       "end_equity": 515677.59,
-      "stock_weight_pct": 6.1,
-      "etf_weight_pct": 91.9,
+      "stock_weight_pct": 5.9,
+      "etf_weight_pct": 92.1,
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
@@ -2110,8 +2110,8 @@
           "weight_pct": 4.3
         },
         {
-          "ticker": "000651.SZ",
-          "name": "格力电器",
+          "ticker": "600887.SH",
+          "name": "伊利股份",
           "weight_pct": 2.9
         }
       ],
@@ -4285,13 +4285,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "511260.SH",
+          "name": "十年国债ETF",
           "weight_pct": 24.3
         },
         {
-          "ticker": "511260.SH",
-          "name": "十年国债ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 24.3
         },
         {
@@ -5370,8 +5370,8 @@
       "calmar": 0.283,
       "positive_years": "1/1",
       "end_equity": 503747.09,
-      "stock_weight_pct": 8.1,
-      "etf_weight_pct": 89.9,
+      "stock_weight_pct": 7.9,
+      "etf_weight_pct": 90.1,
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
@@ -5395,13 +5395,13 @@
           "weight_pct": 2.7
         },
         {
-          "ticker": "000651.SZ",
-          "name": "格力电器",
+          "ticker": "601688.SH",
+          "name": "华泰证券",
           "weight_pct": 2.6
         },
         {
-          "ticker": "601688.SH",
-          "name": "华泰证券",
+          "ticker": "600887.SH",
+          "name": "伊利股份",
           "weight_pct": 2.6
         }
       ],
@@ -5920,8 +5920,8 @@
       "calmar": -0.062,
       "positive_years": "0/1",
       "end_equity": 498147.5,
-      "stock_weight_pct": 13.6,
-      "etf_weight_pct": 84.5,
+      "stock_weight_pct": 13.8,
+      "etf_weight_pct": 84.2,
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
@@ -5930,13 +5930,13 @@
           "weight_pct": 14.8
         },
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "511260.SH",
+          "name": "十年国债ETF",
           "weight_pct": 11.6
         },
         {
-          "ticker": "511260.SH",
-          "name": "十年国债ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 11.6
         },
         {
@@ -6475,13 +6475,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "511260.SH",
+          "name": "十年国债ETF",
           "weight_pct": 22.8
         },
         {
-          "ticker": "511260.SH",
-          "name": "十年国债ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 22.8
         },
         {
@@ -7025,13 +7025,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "511260.SH",
+          "name": "十年国债ETF",
           "weight_pct": 15.4
         },
         {
-          "ticker": "511260.SH",
-          "name": "十年国债ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 15.4
         },
         {
@@ -8636,7 +8636,7 @@
       "positive_years": "0/1",
       "end_equity": 491373.03,
       "stock_weight_pct": 3.2,
-      "etf_weight_pct": 94.1,
+      "etf_weight_pct": 94.0,
       "cash_weight_pct": 2.8,
       "top_holdings": [
         {
@@ -9185,8 +9185,8 @@
       "calmar": -0.353,
       "positive_years": "0/1",
       "end_equity": 485756.76,
-      "stock_weight_pct": 3.5,
-      "etf_weight_pct": 93.6,
+      "stock_weight_pct": 3.6,
+      "etf_weight_pct": 93.5,
       "cash_weight_pct": 2.9,
       "top_holdings": [
         {
@@ -10270,13 +10270,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "512890.SH",
+          "name": "红利低波ETF",
           "weight_pct": 44.1
         },
         {
-          "ticker": "512890.SH",
-          "name": "红利低波ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 44.1
         },
         {
@@ -11355,13 +11355,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "512890.SH",
+          "name": "红利低波ETF",
           "weight_pct": 44.1
         },
         {
-          "ticker": "512890.SH",
-          "name": "红利低波ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 44.1
         },
         {
@@ -11890,13 +11890,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "512890.SH",
+          "name": "红利低波ETF",
           "weight_pct": 44.1
         },
         {
-          "ticker": "512890.SH",
-          "name": "红利低波ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 44.1
         },
         {
@@ -12425,13 +12425,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "512890.SH",
+          "name": "红利低波ETF",
           "weight_pct": 44.1
         },
         {
-          "ticker": "512890.SH",
-          "name": "红利低波ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 44.1
         },
         {
@@ -12960,13 +12960,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "512890.SH",
+          "name": "红利低波ETF",
           "weight_pct": 44.1
         },
         {
-          "ticker": "512890.SH",
-          "name": "红利低波ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 44.1
         },
         {
@@ -13495,13 +13495,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "512890.SH",
+          "name": "红利低波ETF",
           "weight_pct": 44.1
         },
         {
-          "ticker": "512890.SH",
-          "name": "红利低波ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 44.1
         },
         {
@@ -14030,13 +14030,13 @@
       "cash_weight_pct": 2.0,
       "top_holdings": [
         {
-          "ticker": "511090.SH",
-          "name": "30年国债ETF",
+          "ticker": "512890.SH",
+          "name": "红利低波ETF",
           "weight_pct": 44.1
         },
         {
-          "ticker": "512890.SH",
-          "name": "红利低波ETF",
+          "ticker": "511090.SH",
+          "name": "30年国债ETF",
           "weight_pct": 44.1
         },
         {
