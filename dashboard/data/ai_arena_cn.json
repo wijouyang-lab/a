@@ -1,13 +1,13 @@
 {
   "schema_version": "cn_ai_arena.v1",
   "initial_capital_cny": 500000.0,
-  "updated_at": "2026-12-22T08:33:26+08:00",
+  "updated_at": "2026-12-22T12:33:33+08:00",
   "contestants": {
     "BASELINE_A20_STK_ALLWEATHER_55": {
       "model_label": "🏆 冻结主策略 (A20_STK_ALLWEATHER_55)",
-      "nav_cny": 499770.76,
+      "nav_cny": 497882.76,
       "entries": 1,
-      "last_asof": "2026-12-18",
+      "last_asof": "2026-12-21",
       "last_mode": "A20_STOCK_FORTRESS_TILT",
       "last_confidence": 1.0,
       "last_passed": true,
@@ -16,27 +16,27 @@
         {
           "ticker": "511090.SH",
           "name": "30年国债ETF",
-          "weight_pct": 22.36
+          "weight_pct": 22.43
         },
         {
           "ticker": "511260.SH",
           "name": "十年国债ETF",
-          "weight_pct": 10.97
+          "weight_pct": 10.83
         },
         {
           "ticker": "518880.SH",
           "name": "黄金ETF",
-          "weight_pct": 10.12
+          "weight_pct": 10.01
         },
         {
           "ticker": "000651.SZ",
           "name": "格力电器",
-          "weight_pct": 7.93
+          "weight_pct": 7.91
         },
         {
           "ticker": "601398.SH",
           "name": "工商银行",
-          "weight_pct": 7.55
+          "weight_pct": 7.47
         }
       ]
     }
@@ -45,10 +45,10 @@
     {
       "contestant_id": "BASELINE_A20_STK_ALLWEATHER_55",
       "model_label": "🏆 冻结主策略 (A20_STK_ALLWEATHER_55)",
-      "nav_cny": 499770.76,
-      "return_pct": -0.05,
+      "nav_cny": 497882.76,
+      "return_pct": -0.42,
       "entries": 1,
-      "last_asof": "2026-12-18",
+      "last_asof": "2026-12-21",
       "last_mode": "A20_STOCK_FORTRESS_TILT",
       "last_confidence": 1.0,
       "last_passed": true,
@@ -57,27 +57,27 @@
         {
           "ticker": "511090.SH",
           "name": "30年国债ETF",
-          "weight_pct": 22.36
+          "weight_pct": 22.43
         },
         {
           "ticker": "511260.SH",
           "name": "十年国债ETF",
-          "weight_pct": 10.97
+          "weight_pct": 10.83
         },
         {
           "ticker": "518880.SH",
           "name": "黄金ETF",
-          "weight_pct": 10.12
+          "weight_pct": 10.01
         },
         {
           "ticker": "000651.SZ",
           "name": "格力电器",
-          "weight_pct": 7.93
+          "weight_pct": 7.91
         },
         {
           "ticker": "601398.SH",
           "name": "工商银行",
-          "weight_pct": 7.55
+          "weight_pct": 7.47
         }
       ]
     }
