@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-22T08:33:05+08:00",
+  "generated_at": "2026-12-22T08:38:53+08:00",
   "asof_date": "2026-12-22",
   "sources": [
     "中国政府网(20)",
@@ -39,6 +39,26 @@
     "ai_model": null
   },
   "policy_items": [
+    {
+      "headline": "多路资金积极入市 坚定长期投资信心",
+      "summary": "【多路资金积极入市 坚定长期投资信心】今年的中央经济工作会议提出，完善资本市场稳市机制，促进资本市场平稳健康发展，这也是“稳市机制”第一次被写进中央经济工作会议的年度工作部署。今年下半年，从中央汇金等“国家队”发挥稳市作用，到保险资金、社保基金等中长期资金逆势加仓，各类资金正在以实际行动参与市场。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612223960632575.html",
+      "published_at": "2026-12-22T08:35:09+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "中央经济工作会议",
+        "汇金"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "资本市场金融"
+      ],
+      "rationale": "关联主线：资本市场金融",
+      "is_policy": true
+    },
     {
       "headline": "创新药首发定价机制重大调整 行业有望迎内需修复+出海加速共振",
       "summary": "【创新药首发定价机制重大调整 行业有望迎内需修复+出海加速共振】12月21日晚间，国家医保局发布《关于建立创新药等新上市药品首发价格形成机制分类优化平台挂网服务的通知》。《通知》明确，除麻醉药品和第一类精神药品外，其他新上市药品依法实行市场调节价，由企业综合临床价值、市场供求、竞争格局、社会承受能力等因素，自主合理确定省级医药采购平台挂网首发价格。",
@@ -685,26 +705,39 @@
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": true
-    },
+    }
+  ],
+  "market_news": [
     {
-      "headline": "国务院办公厅关于2027年部分节假日安排的通知",
-      "summary": "国务院办公厅关于2027年部分节假日安排的通知",
-      "source": "中国政府网·国务院",
-      "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
-      "published_at": "2026-11-05T09:00:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "国务院"
-      ],
+      "headline": "硬控年轻人的造景贴纸火到海外！企业订单排到半年后",
+      "summary": "【硬控年轻人的造景贴纸火到海外！企业订单排到半年后】不用胶水、不用剪刀，一张贴纸就能“打造”出一个微缩世界。近期，“造景贴纸”等手工文创产品在年轻消费群体中持续走红。社交媒体上造景贴纸相关视频成了不少人的下饭解压、睡前陪伴的“电子榨菜”，播放量动辄几十万。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612213960509513.html",
+      "published_at": "2026-12-22T08:36:23+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [],
       "rationale": "常规市场跟踪",
-      "is_policy": true
-    }
-  ],
-  "market_news": [
+      "is_policy": false
+    },
+    {
+      "headline": "索尼撤回将腾龙纳为全资子公司的提议，相关审查结束",
+      "summary": "【索尼撤回将腾龙纳为全资子公司的提议，相关审查结束】12月22日，日本光学设备制造商腾龙（Tamron）宣布，索尼已决定撤回将其纳为索尼集团全资子公司的非约束性提议，腾龙据此结束相关审查。腾龙表示，此前已成立由独立外部董事组成的特别委员会，对提议及索尼提出的企业价值提升措施进行审慎评估，并与索尼多次沟通。双方长期在可更换镜头等产品的供应和研发领域开展合作。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612223960865633.html",
+      "published_at": "2026-12-22T08:34:45+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
     {
       "headline": "上周美国战略石油储备原油库存减少约370万桶 为1982年有记录以来最低水平",
       "summary": "【上周美国战略石油储备原油库存减少约370万桶 为1982年有记录以来最低水平】12月22日路透社报道，美国能源部数据显示，上周美国战略石油储备（SPR）原油库存减少约370万桶，至2.594亿桶，这是自1982年有记录以来的最低水平。",
@@ -1158,51 +1191,6 @@
       "is_policy": false
     },
     {
-      "headline": "上海清退几万辆网约车？官方回应",
-      "summary": "【上海清退几万辆网约车？官方回应】伴随网约车平台加快清退不合规车辆，社交媒体上关于打车难的讨论有所增加，甚至传出“一夜之间清退8万辆网约车”的不实消息。针对近日网传打车难的问题，上海市交通委客运处处长王建军回应，交通主管部门已引起关注，要求平台和企业落实主体责任，加强运力调度，尤其是平台要优化派单机制，激励驾驶员在高峰时期出车。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612213960536138.html",
-      "published_at": "2026-12-22T07:55:31+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "机器聪明了，人的价值仍在",
-      "summary": "【机器聪明了，人的价值仍在】走访调研广东工厂过程中，记者常有一种感受：机器越来越聪明了，但制造业许多关键节点依然离不开人的判断。一路走下来，看到的不是机器简单替代人，而是一种带有共性的转换：经验正从手感变成数据，判断正从个体让渡给系统，人则从重复劳动中解放，转向复核、处置与优化。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612223960612493.html",
-      "published_at": "2026-12-22T07:54:59+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "应付账款不是“免费资金池”",
-      "summary": "【应付账款不是“免费资金池”】近年来，中小企业应收账款规模持续增长、账期有所拉长。回款难的原因，需要一分为二看：一方面是经济周期、产业结构调整等因素带来的真实困难，生意不好做，现金流趋紧，账款周转自然慢；另一方面则是有些大企业并不缺钱，只是钱留在自己账上更“划算”。前者要随着经济结构调整逐步化解；后者是规则问题、诚信问题，一天都不该拖。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612223960612916.html",
-      "published_at": "2026-12-22T07:54:01+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
       "headline": "黄仁勋内部年终信：I’m all in（附全文）",
       "summary": "【黄仁勋内部年终信：I’m all in（附全文）】12月22日CNBC报道，当地时间12月21日，英伟达CEO黄仁勋在岁末之际向全体员工发出内部备忘录。根据CNBC获取的节日邮件，黄仁勋就过去数周的风波向全体员工致歉，并承诺自己将“全力以赴”（I’m all in）。",
       "source": "东方财富宏观",
@@ -1350,6 +1338,21 @@
         "AI算力通信"
       ],
       "rationale": "关联主线：AI算力通信",
+      "is_policy": false
+    },
+    {
+      "headline": "比特币或首次连续两年收跌 美国现货ETF年内净流出74亿美元",
+      "summary": "【比特币或首次连续两年收跌 美国现货ETF年内净流出74亿美元】在12月新一轮抛售潮的冲击下，比特币已回吐自2024年1月美国首批现货比特币交易所交易基金（ETF）上市以来的全部涨幅。目前，贝莱德管理着美国规模最大的现货比特币ETF。该公司数字资产主管Robbie Mitchnick表示，“比特币仍是一种新兴资产，价格波动很大。我们从未指望机构入场能消除这种波动。”",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612223960596788.html",
+      "published_at": "2026-12-22T03:01:02+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
       "is_policy": false
     }
   ],
