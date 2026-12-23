@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cn-ashare-quant": {
+      "command": "python",
+      "args": [
+        "ai_pm_cn/mcp_server_cn.py"
+      ],
+      "cwd": "C:/Users/ouyan/.gemini/antigravity/scratch/a",
+      "description": "Strictly read-only A-Share Quant & Policy MCP Server (12 tools: portfolio, 31 sectors, evergreen radar, Euler VaR, 10-rule risk dry-run, QMT blueprint; ZERO broker execution)"
+    }
+  }
+}

@@ -266,6 +266,24 @@ def test_ast_guard_and_dryrun_t1():
     assert (not b_ok["t1_locked"]) and b_ok["status"] == "READY_DRY_RUN" and b_ok["limit_band_pct"] == 10
 
 
+def test_cn_mcp_readonly_server():
+    from ai_pm_cn.mcp_server_cn import handle_jsonrpc_request
+    init = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 1, "method": "initialize"})
+    assert init["result"]["serverInfo"]["name"] == "cn-ashare-quant-mcp"
+    lst = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+    tools = lst["result"]["tools"]
+    assert len(tools) == 12
+    # Physically isolated: zero live broker order tools
+    assert not any("place_order" in t["name"] or "execute_trade" in t["name"] for t in tools)
+    # Notifications return None cleanly
+    assert handle_jsonrpc_request({"jsonrpc": "2.0", "method": "notifications/initialized"}) is None
+    # Sample live calls
+    r1 = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 3, "method": "tools/call", "params": {"name": "get_cn_portfolio_snapshot", "arguments": {}}})
+    assert r1["result"]["structuredContent"]["positions_count"] > 0
+    r2 = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 4, "method": "tools/call", "params": {"name": "simulate_cn_whatif_crash", "arguments": {"csi300_crash_pct": -20}}})
+    assert r2["result"]["structuredContent"]["est_saved_by_shield_and_stops_cny"] > 0
+
+
 if __name__ == "__main__":
     import tempfile
     test_calendar_and_month_end()
@@ -276,6 +294,7 @@ if __name__ == "__main__":
     test_lot_affordability_filter()
     test_all_31_sectors_scoring()
     test_ast_guard_and_dryrun_t1()
+    test_cn_mcp_readonly_server()
     test_all_12_strategies_respect_hard_caps()
     with tempfile.TemporaryDirectory() as td:
         test_end_to_end_causal_t1_ledger_and_race(Path(td))
