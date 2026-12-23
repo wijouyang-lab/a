@@ -1,7 +1,7 @@
 {
   "schema_version": "cn_attribution.v2",
-  "generated_at": "2026-12-22T15:48:08+08:00",
-  "asof_date": "2026-12-22",
+  "generated_at": "2026-12-23T15:50:36+08:00",
+  "asof_date": "2026-12-23",
   "regime": "A20_STOCK_FORTRESS_TILT",
   "months": [
     "2026-01",
@@ -30,7 +30,7 @@
       "2026-09": -0.99,
       "2026-10": -0.76,
       "2026-11": 0.54,
-      "2026-12": -0.89
+      "2026-12": -0.91
     },
     "A19_GLB6_M2_APEX": {
       "2026-01": 0.0,
@@ -44,7 +44,7 @@
       "2026-09": -0.09,
       "2026-10": -0.75,
       "2026-11": -0.83,
-      "2026-12": -0.18
+      "2026-12": -0.2
     },
     "A18_GLB_SOFT_ERC": {
       "2026-01": 0.0,
@@ -58,7 +58,7 @@
       "2026-09": -0.32,
       "2026-10": -0.64,
       "2026-11": -1.22,
-      "2026-12": 0.42
+      "2026-12": 0.37
     },
     "A16_POLICY_THERM": {
       "2026-01": 0.0,
@@ -72,7 +72,7 @@
       "2026-09": -3.1,
       "2026-10": 2.15,
       "2026-11": -0.67,
-      "2026-12": 1.0
+      "2026-12": 1.52
     },
     "CSI300": {
       "2026-01": 0.0,
@@ -86,42 +86,42 @@
       "2026-09": -5.4,
       "2026-10": -8.28,
       "2026-11": 2.9,
-      "2026-12": -3.61
+      "2026-12": -4.3
     }
   },
   "summary": [
     {
       "id": "A20_STK_ALLWEATHER_55",
-      "ytd_return_pct": 1.2,
-      "ytd_sharpe": -0.017,
+      "ytd_return_pct": 1.18,
+      "ytd_sharpe": -0.02,
       "ytd_mdd_pct": -8.16,
       "win_months": "4/12"
     },
     {
       "id": "A19_GLB6_M2_APEX",
-      "ytd_return_pct": -1.95,
-      "ytd_sharpe": -0.34,
+      "ytd_return_pct": -1.97,
+      "ytd_sharpe": -0.343,
       "ytd_mdd_pct": -7.64,
       "win_months": "4/12"
     },
     {
       "id": "A18_GLB_SOFT_ERC",
-      "ytd_return_pct": 0.82,
-      "ytd_sharpe": -0.113,
+      "ytd_return_pct": 0.77,
+      "ytd_sharpe": -0.122,
       "ytd_mdd_pct": -4.13,
       "win_months": "5/12"
     },
     {
       "id": "A16_POLICY_THERM",
-      "ytd_return_pct": -4.24,
-      "ytd_sharpe": -0.684,
+      "ytd_return_pct": -3.75,
+      "ytd_sharpe": -0.619,
       "ytd_mdd_pct": -9.88,
       "win_months": "6/12"
     },
     {
       "id": "CSI300",
-      "ytd_return_pct": -14.59,
-      "ytd_sharpe": -0.953,
+      "ytd_return_pct": -15.21,
+      "ytd_sharpe": -0.994,
       "ytd_mdd_pct": -22.24,
       "win_months": "6/12"
     }
@@ -184,9 +184,9 @@
         "nav": 510573.99
       },
       {
-        "date": "2026-12-22",
-        "dd_pct": -2.1,
-        "nav": 506017.92
+        "date": "2026-12-23",
+        "dd_pct": -2.11,
+        "nav": 505921.34
       }
     ],
     "A19_GLB6_M2_APEX": [
@@ -246,9 +246,9 @@
         "nav": 491099.68
       },
       {
-        "date": "2026-12-22",
-        "dd_pct": -1.95,
-        "nav": 490227.71
+        "date": "2026-12-23",
+        "dd_pct": -1.97,
+        "nav": 490128.7
       }
     ],
     "A18_GLB_SOFT_ERC": [
@@ -308,9 +308,9 @@
         "nav": 502023.76
       },
       {
-        "date": "2026-12-22",
-        "dd_pct": -1.76,
-        "nav": 504115.03
+        "date": "2026-12-23",
+        "dd_pct": -1.81,
+        "nav": 503856.32
       }
     ],
     "A16_POLICY_THERM": [
@@ -370,9 +370,9 @@
         "nav": 474074.55
       },
       {
-        "date": "2026-12-22",
-        "dd_pct": -5.04,
-        "nav": 478802.3
+        "date": "2026-12-23",
+        "dd_pct": -4.55,
+        "nav": 481271.44
       }
     ],
     "CSI300": [
@@ -432,9 +432,9 @@
         "nav": 443020.55
       },
       {
-        "date": "2026-12-22",
-        "dd_pct": -19.67,
-        "nav": 427028.17
+        "date": "2026-12-23",
+        "dd_pct": -20.24,
+        "nav": 423956.79
       }
     ]
   },
@@ -453,7 +453,7 @@
       "limit_pct": 10,
       "market_value": 39620.0,
       "unrealized_pnl": 60.7,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "511010.SH",
@@ -461,15 +461,15 @@
       "industry": "rates_5y",
       "is_etf": true,
       "shares": 100,
-      "weight_pct": 2.84,
+      "weight_pct": 2.82,
       "entry_price": 142.294,
-      "last_price": 142.081,
+      "last_price": 140.726,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 14208.1,
-      "unrealized_pnl": -21.31,
-      "hold_days": 5
+      "market_value": 14072.6,
+      "unrealized_pnl": -156.81,
+      "hold_days": 6
     },
     {
       "ticker": "511090.SH",
@@ -485,7 +485,7 @@
       "limit_pct": 10,
       "market_value": 111727.8,
       "unrealized_pnl": -310.05,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "511260.SH",
@@ -501,7 +501,7 @@
       "limit_pct": 10,
       "market_value": 54815.6,
       "unrealized_pnl": -75.8,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "511990.SH",
@@ -517,7 +517,7 @@
       "limit_pct": 10,
       "market_value": 9999.8,
       "unrealized_pnl": -15.0,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "518880.SH",
@@ -533,7 +533,7 @@
       "limit_pct": 10,
       "market_value": 50558.2,
       "unrealized_pnl": 58.29,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "600887.SH",
@@ -549,7 +549,7 @@
       "limit_pct": 10,
       "market_value": 20436.0,
       "unrealized_pnl": 125.58,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "601288.SH",
@@ -557,7 +557,7 @@
       "industry": "高股息中特估",
       "is_etf": false,
       "shares": 4000,
-      "weight_pct": 5.87,
+      "weight_pct": 5.88,
       "entry_price": 7.331,
       "last_price": 7.34,
       "stop_price": 6.496,
@@ -565,7 +565,7 @@
       "limit_pct": 10,
       "market_value": 29360.0,
       "unrealized_pnl": 36.0,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "601398.SH",
@@ -581,7 +581,7 @@
       "limit_pct": 10,
       "market_value": 37711.0,
       "unrealized_pnl": 115.67,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "601600.SH",
@@ -597,7 +597,7 @@
       "limit_pct": 10,
       "market_value": 24864.0,
       "unrealized_pnl": -37.44,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "601628.SH",
@@ -613,7 +613,7 @@
       "limit_pct": 10,
       "market_value": 17260.0,
       "unrealized_pnl": 49.2,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "601688.SH",
@@ -629,7 +629,7 @@
       "limit_pct": 10,
       "market_value": 28492.0,
       "unrealized_pnl": -59.84,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "601919.SH",
@@ -645,7 +645,7 @@
       "limit_pct": 10,
       "market_value": 17260.0,
       "unrealized_pnl": -55.9,
-      "hold_days": 5
+      "hold_days": 6
     },
     {
       "ticker": "601939.SH",
@@ -661,7 +661,7 @@
       "limit_pct": 10,
       "market_value": 12661.0,
       "unrealized_pnl": 25.08,
-      "hold_days": 5
+      "hold_days": 6
     }
   ],
   "crisis_stress_tests": [
@@ -713,17 +713,17 @@
       "crisis": "2026 黄金闪崩与A股调整",
       "window": "2025-12 → 2026-12",
       "returns_pct": {
-        "A20_STK_ALLWEATHER_55": -1.81,
-        "A19_GLB6_M2_APEX": 7.56,
-        "A18_GLB_SOFT_ERC": 4.06,
-        "A16_POLICY_THERM": -2.78,
-        "CSI300": -12.92
+        "A20_STK_ALLWEATHER_55": -1.83,
+        "A19_GLB6_M2_APEX": 7.54,
+        "A18_GLB_SOFT_ERC": 4.01,
+        "A16_POLICY_THERM": -2.28,
+        "CSI300": -13.54
       }
     }
   ],
   "risk_tearsheet": [
     {
-      "cagr_pct": 13.1,
+      "cagr_pct": 13.09,
       "sharpe": 0.963,
       "mdd_pct": -13.09,
       "calmar": 1.0,
@@ -738,8 +738,8 @@
       "id": "A20_STK_ALLWEATHER_55"
     },
     {
-      "cagr_pct": 12.51,
-      "sharpe": 1.304,
+      "cagr_pct": 12.5,
+      "sharpe": 1.303,
       "mdd_pct": -12.16,
       "calmar": 1.028,
       "win_month_pct": 70.0,
@@ -753,10 +753,10 @@
       "id": "A19_GLB6_M2_APEX"
     },
     {
-      "cagr_pct": 8.42,
-      "sharpe": 1.423,
+      "cagr_pct": 8.41,
+      "sharpe": 1.421,
       "mdd_pct": -5.15,
-      "calmar": 1.634,
+      "calmar": 1.632,
       "win_month_pct": 74.5,
       "profit_factor": 4.29,
       "monthly_var95_pct": -1.23,
@@ -768,12 +768,12 @@
       "id": "A18_GLB_SOFT_ERC"
     },
     {
-      "cagr_pct": 10.45,
-      "sharpe": 0.824,
+      "cagr_pct": 10.51,
+      "sharpe": 0.829,
       "mdd_pct": -14.88,
-      "calmar": 0.702,
+      "calmar": 0.706,
       "win_month_pct": 67.3,
-      "profit_factor": 2.51,
+      "profit_factor": 2.52,
       "monthly_var95_pct": -3.51,
       "monthly_cvar95_pct": -4.65,
       "tail_ratio": 1.42,
@@ -788,7 +788,7 @@
       "mdd_pct": -38.91,
       "calmar": null,
       "win_month_pct": 54.5,
-      "profit_factor": 1.18,
+      "profit_factor": 1.17,
       "monthly_var95_pct": -8.11,
       "monthly_cvar95_pct": -8.71,
       "tail_ratio": 1.25,

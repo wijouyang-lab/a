@@ -4,59 +4,59 @@
   "currency": "CNY",
   "initial_capital": 500000.0,
   "cash": 30797.26,
-  "equity": 499770.76,
+  "equity": 499635.26,
   "realized_pnl": 0.0,
-  "return_pct": -0.05,
+  "return_pct": -0.07,
   "effective_date": "2026-12-17",
-  "last_signal_date": "2026-12-22",
+  "last_signal_date": "2026-12-23",
   "last_trade_date": "2026-12-17",
-  "last_mark_date": "2026-12-22",
-  "last_update": "2026-12-23T08:39:25+08:00",
+  "last_mark_date": "2026-12-23",
+  "last_update": "2026-12-23T15:45:36+08:00",
   "regime": "A20_STOCK_FORTRESS_TILT",
   "cooldowns": {},
   "last_signals": {
-    "asof_date": "2026-12-22",
+    "asof_date": "2026-12-23",
     "mode": "A20_STK_ALLWEATHER_55",
     "regime": "A20_STOCK_FORTRESS_TILT",
     "is_bull": false,
     "bond_stress": false,
     "corr_gate_active": false,
-    "bench_close": 4.032,
-    "bench_sma200": 4.569,
-    "bench_vs_sma200_pct": -11.76,
-    "policy_pulse_score": 59.9,
-    "policy_stance_zh": "政策偏暖 / 结构支持",
+    "bench_close": 4.003,
+    "bench_sma200": 4.566,
+    "bench_vs_sma200_pct": -12.33,
+    "policy_pulse_score": 84.1,
+    "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
       {
         "theme": "资本市场金融",
-        "score": 0.899,
+        "score": 1.0,
         "etf": "512880.SH"
       },
       {
-        "theme": "高股息中特估",
-        "score": 0.562,
-        "etf": "512800.SH"
-      },
-      {
         "theme": "AI算力通信",
-        "score": 0.508,
+        "score": 0.962,
         "etf": "515880.SH"
       },
       {
         "theme": "扩内需消费",
-        "score": 0.396,
+        "score": 0.758,
         "etf": "159928.SZ"
+      },
+      {
+        "theme": "顺周期资源",
+        "score": 0.369,
+        "etf": "512400.SH"
       }
     ],
     "thermometer": {
-      "score_100": 51.9,
+      "score_100": 47.6,
       "quant_score_100": 54.5,
-      "policy_pulse_score": 59.9,
+      "policy_pulse_score": 84.1,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
-      "bench_close": 4.032,
-      "bench_sma200": 4.569,
-      "bench_vs_sma200_pct": -11.76,
+      "bench_close": 4.003,
+      "bench_sma200": 4.566,
+      "bench_vs_sma200_pct": -12.33,
       "breadth50": 0.5185,
       "nh_nl_ema10": 0.0617,
       "turnover_ratio": 2.07,
@@ -74,38 +74,38 @@
       "macro_equity_score": 0.48313421689715047,
       "bond_bull": true
     },
-    "stock_weight_pct": 49.07,
+    "stock_weight_pct": 48.89,
     "etf_weight_pct": 48.0,
-    "cash_weight_pct": 2.93,
-    "max_single_stock_pct": 8.73,
-    "max_sector_pct": 18.0,
+    "cash_weight_pct": 3.11,
+    "max_single_stock_pct": 8.92,
+    "max_sector_pct": 19.1,
     "sector_weights_pct": {
-      "高股息中特估": 18.5,
-      "扩内需消费": 13.3,
-      "资本市场金融": 10.1,
-      "顺周期资源": 5.2,
-      "能源安全红利": 2.0
+      "高股息中特估": 17.4,
+      "扩内需消费": 13.7,
+      "资本市场金融": 10.3,
+      "顺周期资源": 5.3,
+      "能源安全红利": 2.1
     },
     "qdii_guardrail_notes": [
-      "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513110.SH +14.20%），原 513100.SH(11.9%) 暂泊 30年国债+黄金"
+      "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513110.SH +12.85%），原 513100.SH(11.9%) 暂泊 30年国债+黄金"
     ],
     "lot_filter_notes": [
-      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥35,384，原权重 7.1% 自动再分配至其余可买A股龙头",
-      "单手门槛过滤：603259.SH(药明康德) 1手(100股)约¥15,050 超出目标预算¥8,896，原权重 1.8% 自动再分配至其余可买A股龙头"
+      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥40,321，原权重 8.1% 自动再分配至其余可买A股龙头",
+      "单手门槛过滤：603259.SH(药明康德) 1手(100股)约¥15,050 超出目标预算¥8,044，原权重 1.6% 自动再分配至其余可买A股龙头"
     ],
-    "max_single_sector_pct": 18.48
+    "max_single_sector_pct": 17.44
   },
   "last_target_weights": {
-    "000651.SZ": 0.08725453867197214,
-    "601600.SH": 0.05186458592389953,
-    "601688.SH": 0.06040698831136533,
-    "601628.SH": 0.04100353145983586,
-    "601288.SH": 0.057844267595125586,
-    "601398.SH": 0.05003407112658543,
-    "601919.SH": 0.04698321313106192,
-    "600887.SH": 0.04576286993285252,
-    "601939.SH": 0.029898408356130318,
-    "601225.SH": 0.01964752549117135,
+    "000651.SZ": 0.08915161948482529,
+    "601600.SH": 0.052992221372098955,
+    "601688.SH": 0.061720351951032905,
+    "601628.SH": 0.04177033919918388,
+    "601288.SH": 0.05236878347360367,
+    "601398.SH": 0.05137128283601122,
+    "600887.SH": 0.0480047181841367,
+    "601919.SH": 0.040024713083397084,
+    "601939.SH": 0.030673144605967866,
+    "601225.SH": 0.02082282580974241,
     "511090.SH": 0.2348,
     "511260.SH": 0.1116,
     "511010.SH": 0.0319,
