@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-23T08:38:55+08:00",
+  "generated_at": "2026-12-23T12:32:56+08:00",
   "asof_date": "2026-12-23",
   "sources": [
     "中国政府网(20)",
@@ -9,29 +9,29 @@
     "东方财富焦点(35)"
   ],
   "policy_signal": {
-    "policy_pulse_score": 59.9,
-    "stance": "POLICY_FRIENDLY",
-    "stance_zh": "政策偏暖 / 结构支持",
+    "policy_pulse_score": 72.8,
+    "stance": "POLICY_STIMULUS",
+    "stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
       {
-        "theme": "资本市场金融",
-        "score": 0.899,
-        "etf": "512880.SH"
-      },
-      {
-        "theme": "高股息中特估",
-        "score": 0.562,
-        "etf": "512800.SH"
-      },
-      {
         "theme": "AI算力通信",
-        "score": 0.508,
+        "score": 1.0,
         "etf": "515880.SH"
       },
       {
-        "theme": "扩内需消费",
-        "score": 0.396,
-        "etf": "159928.SZ"
+        "theme": "资本市场金融",
+        "score": 0.9,
+        "etf": "512880.SH"
+      },
+      {
+        "theme": "半导体科技",
+        "score": 0.471,
+        "etf": "512480.SH"
+      },
+      {
+        "theme": "高股息中特估",
+        "score": 0.408,
+        "etf": "512800.SH"
       }
     ],
     "top_bear_themes": [],
@@ -40,33 +40,15 @@
   },
   "policy_items": [
     {
-      "headline": "11月用电量增速创下半年最高 第三产业和居民用电为主要拉动力",
-      "summary": "【11月用电量增速创下半年最高 第三产业和居民用电为主要拉动力】用电量常被业界视为经济运行“晴雨表”。居民的直观感受与宏观数据相互印证。国家能源局日前发布的数据显示，11月份，全社会用电量达到8720亿千瓦时，同比增长4.3%，较9月、10月明显回升，分别提高3.1个和2.8个百分点，为下半年来最高增速。",
+      "headline": "韩国计划将央行等174家机构迁离首尔",
+      "summary": "【韩国计划将央行等174家机构迁离首尔】据韩国方面消息，韩国政府23日公布新一轮174家机构向地方迁移的计划，韩国中央银行韩国银行、大韩贸易投资振兴公社等将搬离首尔，迁往韩国地方城市。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612223961591986.html",
-      "published_at": "2026-12-23T08:20:45+08:00",
-      "raw_importance": "normal",
-      "policy_level": "A",
-      "authorities": [
-        "能源局"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": true
-    },
-    {
-      "headline": "央企资产总额首超百万亿元",
-      "summary": "【央企资产总额首超百万亿元】今年，我国实现了“十五五”良好开局。最新数据显示，中央企业作为国民经济的稳定器和压舱石，资产总额首次迈上100万亿元台阶。国务院国资委党委近日召开扩大会议强调，要以钉钉子精神抓好中央经济工作会议部署的贯彻落实，坚持稳中求进工作总基调，持续做强做优做大国有企业和国有资本，为推动经济持续向新向优向好发展提供更有力支撑。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961646427.html",
-      "published_at": "2026-12-23T08:12:20+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962186242.html",
+      "published_at": "2026-12-23T12:14:53+08:00",
       "raw_importance": "normal",
       "policy_level": "S",
       "authorities": [
-        "中央经济工作会议",
-        "国务院"
+        "央行"
       ],
       "sentiment": "neutral",
       "policy_delta": 0.0,
@@ -77,23 +59,194 @@
       "is_policy": true
     },
     {
-      "headline": "中信证券：创新药首发价格机制正式落地 源头创新有望获得更高定价",
-      "summary": "【中信证券：创新药首发价格机制正式落地，源头创新有望获得更高定价】中信证券研报称，2026年12月21日，国家医保局正式发布创新药等新上市药品首发价格形成机制，并确定10家省级医保部门作为首发价格受理单位，自2027年1月1日起试行。本次政策通过量化评价药品创新程度及临床价值，给予高水平创新药更大的定价自主权、3-6年首发价格稳定期及全国协同挂网支持。",
+      "headline": "美国对燃气动力高压清洗机发起双反调查",
+      "summary": "【美国对燃气动力高压清洗机发起双反调查】据中国贸易救济信息网，12月22日，应美国企业 FNA Group, Inc. 提交的申请，美国商务部宣布对进口自泰国的燃气动力高压清洗机（Gas Powered Pressure Washers）发起反倾销和反补贴调查。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961863152.html",
-      "published_at": "2026-12-23T08:08:43+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962181180.html",
+      "published_at": "2026-12-23T11:41:41+08:00",
       "raw_importance": "normal",
       "policy_level": "A",
       "authorities": [
-        "医保局"
+        "商务部"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "10年期日本国债收益率升至2.73% 连涨五日",
+      "summary": "【10年期日本国债收益率升至2.73% 连涨五日】受油价上涨推升通胀担忧影响，10年期日本国债收益率周三升至2.73%附近，为连续第五个交易日上涨。中东局势升级带动原油价格跳涨约3%，日本能源依赖进口，输入性通胀风险随之上升。日本11月核心通胀率升至2.6%，创一年新高，并连续第三个月高于日本央行2%的目标，进一步强化了政策收紧的理由。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962181081.html",
+      "published_at": "2026-12-23T11:40:28+08:00",
+      "raw_importance": "normal",
+      "policy_level": "S",
+      "authorities": [
+        "央行"
       ],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [
-        "医药创新",
+        "能源安全红利"
+      ],
+      "rationale": "关联主线：能源安全红利",
+      "is_policy": true
+    },
+    {
+      "headline": "黄金明年重返5000美元？华尔街共识：本轮回调只是牛市暂歇",
+      "summary": "【黄金明年重返5000美元？华尔街共识：本轮回调只是牛市暂歇】在今年的抛售潮中，华尔街分析师已下调2027年金价目标，但许多分析师仍将本轮回调视为牛市中途的短暂休整，认为其由货币政策收紧所驱动，而非长期趋势的逆转。策略师指出，央行持续购金、亚洲投资者需求强劲以及对政府债务日益增长的担忧，将是金价潜在反弹的关键驱动因素。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962178194.html",
+      "published_at": "2026-12-23T11:40:06+08:00",
+      "raw_importance": "normal",
+      "policy_level": "S",
+      "authorities": [
+        "央行"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "顺周期资源"
+      ],
+      "rationale": "关联主线：顺周期资源",
+      "is_policy": true
+    },
+    {
+      "headline": "《厦门辖区上市公司治理专项行动工作手册》印发",
+      "summary": "二是组织董秘、独立董事群体参与多部资本市场法规的征求意见工作，汇总多条建议报送证监会，其中已出台的《上市公司独立董事管理办法》《上市公司董事会秘书监管规则》有多条建议获采纳，让一线市场的声音进入规则制定环节。",
+      "source": "证券时报网",
+      "url": "https://finance.eastmoney.com/a/202612233962177671.html",
+      "published_at": "2026-12-23T11:09:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "证监会"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
         "资本市场金融"
       ],
-      "rationale": "关联主线：医药创新, 资本市场金融",
+      "rationale": "关联主线：资本市场金融",
+      "is_policy": true
+    },
+    {
+      "headline": "国泰海通规模第一背后：前三季净利少中信证券61亿又连踩“两雷”",
+      "summary": "证监会认定，龙昕科技在2015年至2017年间通过虚开增值税发票或未开票即确认收入，借助11家公司累计虚增收入9.01亿元。其中仅2017年就虚增4.5亿元，占当年总收入的40.59%，同期虚增利润1.74亿元。",
+      "source": "产业资本",
+      "url": "https://finance.eastmoney.com/a/202612233962172582.html",
+      "published_at": "2026-12-23T11:00:49+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "证监会"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "资本市场金融"
+      ],
+      "rationale": "关联主线：资本市场金融",
+      "is_policy": true
+    },
+    {
+      "headline": "锚定治理提质目标 筑牢合规发展根基——厦门上市公司协会印发《厦门辖区上市公司治理专项行动工作手册》",
+      "summary": "二是组织董秘、独立董事群体参与多部资本市场法规的征求意见工作，汇总多条建议报送证监会，其中已出台的《上市公司独立董事管理办法》《上市公司董事会秘书监管规则》有多条建议获采纳，让一线市场的声音进入规则制定环节。",
+      "source": "中国基金报",
+      "url": "https://finance.eastmoney.com/a/202612233962124985.html",
+      "published_at": "2026-12-23T09:41:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "证监会"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "资本市场金融"
+      ],
+      "rationale": "关联主线：资本市场金融",
+      "is_policy": true
+    },
+    {
+      "headline": "基金业精耕细作助新质生产力拔节生长",
+      "summary": "中国证监会党委传达学习贯彻中央经济工作会议精神时明确，“深入推进公募基金改革”。这为公募基金下一步发展标定了方向。",
+      "source": "证券日报",
+      "url": "https://stock.eastmoney.com/a/202612233962112734.html",
+      "published_at": "2026-12-23T09:31:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "中央经济工作会议",
+        "证监会"
+      ],
+      "sentiment": "bullish",
+      "policy_delta": 5.5,
+      "themes": [
+        "资本市场金融"
+      ],
+      "rationale": "政策/催化关键词：新质生产力",
+      "is_policy": true
+    },
+    {
+      "headline": "【12.23盘前哨】宽基ETF爆量刷11个月天量，SpaceX星舰首次实现两级全回收，京东向追觅科技注资约20亿元",
+      "summary": "发改委等八部门发文，民企发起的人工智能、集成电路、具身智能项目可按程序列为国家重大项目。美股三大指数收跌、费城半导体指数跌4.57%。 国家医保局将CAR-T细胞治疗相关医疗服务价格项目纳入医保支付。",
+      "source": "界面新闻",
+      "url": "https://stock.eastmoney.com/a/202612233962050753.html",
+      "published_at": "2026-12-23T09:09:29+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "发改委"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "半导体科技",
+        "AI算力通信",
+        "医药创新"
+      ],
+      "rationale": "关联主线：半导体科技, AI算力通信, 医药创新",
+      "is_policy": true
+    },
+    {
+      "headline": "“小作文”三日引发两起警情 资本市场灰色传播待解之问",
+      "summary": "12月14日，中国证监会党委（扩大）会议明确，要持续抓好资本市场“小作文”等有害信息治理，及时主动回应澄清各类谣言和不实信息，扎实做好预期管理。如何应对“小作文”危机、怎样做好预期管理，也成为资本市场各方亟待回答的考题。",
+      "source": "21世纪经济报道",
+      "url": "https://finance.eastmoney.com/a/202612233961666696.html",
+      "published_at": "2026-12-23T08:47:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "证监会"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "资本市场金融"
+      ],
+      "rationale": "关联主线：资本市场金融",
+      "is_policy": true
+    },
+    {
+      "headline": "通胀已是最浅层威胁？全球央行明年将面临五大“夺命连环考”",
+      "summary": "【通胀已是最浅层威胁？全球央行明年将面临五大“夺命连环考”】过去一年，原本被市场寄予厚望的全球降息周期在中东战火的冲击下戛然而止，取而代之的是能源价格剧烈震荡与通胀阴霾的卷土重来。与此同时，人工智能带动的资本狂潮在撑起经济增长半边天的同时，也令资产泡沫与经济结构失衡的隐忧日益加深；而在华盛顿、巴黎与东京，政治力量对低利率和宽松融资环境的渴求，正不断试探着货币政策决策的边界。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612233961903273.html",
+      "published_at": "2026-12-23T08:43:07+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "央行"
+      ],
+      "sentiment": "bullish",
+      "policy_delta": 10.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "政策/催化关键词：降息",
       "is_policy": true
     },
     {
@@ -171,25 +324,6 @@
       "is_policy": true
     },
     {
-      "headline": "“小作文”三日引发两起警情 资本市场灰色传播待解之问",
-      "summary": "12月14日，中国证监会党委（扩大）会议明确，要持续抓好资本市场“小作文”等有害信息治理，及时主动回应澄清各类谣言和不实信息，扎实做好预期管理。如何应对“小作文”危机、怎样做好预期管理，也成为资本市场各方亟待回答的考题。",
-      "source": "21世纪经济报道",
-      "url": "https://finance.eastmoney.com/a/202612233961666696.html",
-      "published_at": "2026-12-23T07:00:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "证监会"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "关联主线：资本市场金融",
-      "is_policy": true
-    },
-    {
       "headline": "油价大涨；商务部回应美2026年出口管制现代化法案；京东决定向追觅注资丨每经早参",
       "summary": "点评：永悦科技实控人陈翔被提起公诉，体现资本市场对信披违法违规追责趋严。 5 要求员工自掏腰包冲业绩？",
       "source": "每日经济新闻",
@@ -243,151 +377,6 @@
         "资本市场金融"
       ],
       "rationale": "关联主线：资本市场金融",
-      "is_policy": true
-    },
-    {
-      "headline": "调研次数超4500次 近600家外资下半年密集调研A股",
-      "summary": "中国证监会披露的合格境外投资者（包括QFII和人民币合格境外机构投资者RQFII）名录显示，截至10月末，合格境外投资者的机构数量达1020家。",
-      "source": "证券时报",
-      "url": "https://finance.eastmoney.com/a/202612233961624474.html",
-      "published_at": "2026-12-23T01:53:32+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "证监会"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": true
-    },
-    {
-      "headline": "息差磨底、资本潮起、词元登场 中国银行业讲述2026新故事",
-      "summary": "其中，工商银行、农业银行向特定对象发行A股股票的申请，分别获得证监会同意注册批复。两家大行在今年9月发布公告，拟通过定增分别募资不超过1000亿元、1600亿元。",
-      "source": "证券时报",
-      "url": "https://bank.eastmoney.com/a/202612233961623259.html",
-      "published_at": "2026-12-23T01:52:59+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "证监会"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "高股息中特估"
-      ],
-      "rationale": "关联主线：高股息中特估",
-      "is_policy": true
-    },
-    {
-      "headline": "0.41元告别A股！1470亿元债务重整却难自救，昔日“千亿房企”金科退场",
-      "summary": "\"\" 图片来源：公司公告截图\"\" 11月20日，三家股东方收到证监会《立案告知书》，事由为涉嫌信披违法违规。至此，这家公司仍没有实际控制人。 11月25日起，股价跌势不再回头：0.98元、0.94元、0.96元、0.93元，阴跌到12月10日的0.91元。",
-      "source": "每日经济新闻",
-      "url": "https://finance.eastmoney.com/a/202612233961627182.html",
-      "published_at": "2026-12-23T01:30:40+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "证监会"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": true
-    },
-    {
-      "headline": "投科技 聚长钱 增回报 基金业精耕细作助新质生产力拔节生长",
-      "summary": "中国证监会党委传达学习贯彻中央经济工作会议精神时明确，“深入推进公募基金改革”。这为公募基金下一步发展标定了方向。",
-      "source": "证券日报",
-      "url": "https://stock.eastmoney.com/a/202612233961628847.html",
-      "published_at": "2026-12-23T01:07:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "中央经济工作会议",
-        "证监会"
-      ],
-      "sentiment": "bullish",
-      "policy_delta": 5.5,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "政策/催化关键词：新质生产力",
-      "is_policy": true
-    },
-    {
-      "headline": "深度追踪｜中昊芯英财务异常早有迹象，两上市“金主”深陷",
-      "summary": "12月18日，证监会在作出正式处罚决定之前罕见在官网挂出《中国证监会严肃查处中昊芯英、天普股份及相关主体重大违法案件》的通报，对相关违法行为作出定性。证监会同时严辞表态称“坚决打击假借科技之名财务造假、‘炒概念’、内幕交易等违法犯罪行为”。",
-      "source": "第一财经",
-      "url": "https://finance.eastmoney.com/a/202612223961590213.html",
-      "published_at": "2026-12-22T22:53:55+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "证监会"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": true
-    },
-    {
-      "headline": "多家券商系统遭入侵，香港证监会连发三函拉响警报",
-      "summary": "公司将全力配合证监会及相关部门的后续调查，积极落实监管指引，持续强化网络安全防护与系统韧性，切实保障客户资产，与业界携手维护香港资本市场的廉洁稳健及投资者信心。 据香港证监会发言人通报，涉事13家券商合共出售约3582万港元环球战略集团股份。",
-      "source": "国际金融报",
-      "url": "https://finance.eastmoney.com/a/202612223961513821.html",
-      "published_at": "2026-12-22T21:29:50+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "证监会"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "关联主线：资本市场金融",
-      "is_policy": true
-    },
-    {
-      "headline": "中基协：证券期货经营机构私募资产管理业务稳中提质",
-      "summary": "中基协表示，下一步，将继续在中国证监会的坚强领导下，认真贯彻落实各项工作部署，充分发挥专委会作用，加强行业交流合作，推广先进实践经验，凝聚行业发展共识，为推动私募资管行业持续高质量发展、服务资本市场改革发展大局贡献更大力量。",
-      "source": "北京商报",
-      "url": "https://fund.eastmoney.com/a/202612223961518137.html",
-      "published_at": "2026-12-22T21:22:55+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "证监会"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "关联主线：资本市场金融",
-      "is_policy": true
-    },
-    {
-      "headline": "金科股份：收到终止上市事先告知书 12月23日起停牌",
-      "summary": "【金科股份：收到终止上市事先告知书 12月23日起停牌】金科股份(000656.SZ)公告称，公司收到深交所下发的《终止上市事先告知书》，因公司股票在2026年11月25日至12月22日期间连续二十个交易日收盘价均低于1元，触及终止上市情形，深交所拟决定终止公司股票上市交易。公司股票自12月23日起停牌，不进入退市整理期，若最终终止上市，将转入退市板块挂牌转让。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612223961500637.html",
-      "published_at": "2026-12-22T21:15:14+08:00",
-      "raw_importance": "high",
-      "policy_level": "A",
-      "authorities": [
-        "深交所"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
       "is_policy": true
     },
     {
@@ -467,26 +456,6 @@
         "扩内需消费"
       ],
       "rationale": "关联主线：高股息中特估, 扩内需消费",
-      "is_policy": true
-    },
-    {
-      "headline": "首席债市岁望｜孙苏雨：2027年“特朗普交易”或迎反转 美债久期配置机会在下半年",
-      "summary": "若实际利率下行，持有黄金的代价就会降低，加上各国央行继续购金，金价有望筑底回升。相比之下，铜的需求则可能随数据中心新开工项目减少而减弱。 此外，利率变化同样牵动美股市场，尤其是近年来大举投资AI的科技企业。",
-      "source": "新华财经",
-      "url": "https://forex.eastmoney.com/a/202612223961196776.html",
-      "published_at": "2026-12-22T14:19:56+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "央行"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信",
-        "顺周期资源"
-      ],
-      "rationale": "关联主线：AI算力通信, 顺周期资源",
       "is_policy": true
     },
     {
@@ -678,15 +647,50 @@
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": true
+    },
+    {
+      "headline": "国务院关于修改和废止部分行政法规的决定",
+      "summary": "国务院关于修改和废止部分行政法规的决定",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202611/content_7085098.htm",
+      "published_at": "2026-11-05T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "中共中央关于持之以恒推进全面从严治党若干重大问题的决定",
+      "summary": "中共中央关于持之以恒推进全面从严治党若干重大问题的决定",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/202611/content_7084690.htm",
+      "published_at": "2026-11-01T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院",
+        "中共中央"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
     }
   ],
   "market_news": [
     {
-      "headline": "特朗普：以色列今后不再需要美国援助",
-      "summary": "【特朗普：以色列今后不再需要美国援助】当地时间12月22日，美国总统特朗普在佛罗里达州海湖庄园与以色列总理埃森科特举行联合记者会时表示，以色列今后不再需要美国提供资金，也不再期待获得这笔援助。特朗普说，美国多年来一直向以色列提供大量资金，他曾与以色列前总理内塔尼亚胡和现任总理埃森科特讨论此事。特朗普称，以色列是“一个非常成功的国家”，因此今后不再需要美国提供资金。",
+      "headline": "拒绝唯流量导向 聚焦七大内容赛道 金橙指数发布",
+      "summary": "【拒绝唯流量导向 聚焦七大内容赛道 金橙指数发布】2026金橙指数发布会于12月22日在北京举办，现场发布2026金橙指数研究成果。金橙指数是一套兼顾数据科学与人文立场的综合视听评价体系，至今已连续发布三年。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961899358.html",
-      "published_at": "2026-12-23T08:37:05+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962186948.html",
+      "published_at": "2026-12-23T12:29:35+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -697,28 +701,103 @@
       "is_policy": false
     },
     {
-      "headline": "毛孩子成了“提款机”？宠物险高歌猛进背后暗流涌动",
-      "summary": "【毛孩子成了“提款机”？宠物险高歌猛进背后暗流涌动】近日，上海警方深挖线索，侦破一起利用猫狗骗取保险理赔、涉案金额100余万元的案件。一家宠物医院以免费洗护、免费体检为噱头收集大量猫狗信息，向多家保险公司集中投保，再通过伪造就诊病历与付费记录套取理赔金，涉及保单400余单，目前3人因涉嫌保险诈骗罪被批准逮捕。",
+      "headline": "研究揭示高温影响动物生殖能力的潜在机制",
+      "summary": "【研究揭示高温影响动物生殖能力的潜在机制】英国东安格利亚大学近日发布消息说，该校研究人员发现，雌雄斑马鱼的生殖系统对高温的反应存在显著差异。雌性斑马鱼能更好保护生殖细胞中的脱氧核糖核酸（DNA）免受高温损伤，而雄性斑马鱼则更容易受到这类损伤。该校研究人员将实验组和对照组斑马鱼生活的水温分别维持在34摄氏度和28摄氏度，持续两周，以分析高温对斑马鱼基因组的影响。相关研究成果发表在《基因组生物学与进化》杂志上。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612223961518350.html",
-      "published_at": "2026-12-23T08:36:11+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962186855.html",
+      "published_at": "2026-12-23T12:24:19+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "世茂集团：清盘呈请聆讯延期至2027年1月25日",
+      "summary": "【世茂集团：清盘呈请聆讯延期至2027年1月25日】12月23日午间，世茂集团在港交所公告，于2026年12月23日的高等法院聆讯中，高等法院将该清盘呈请的聆讯延期至2027年1月25日。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962186765.html",
+      "published_at": "2026-12-23T12:22:22+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "嘉美包装涨停 称与追觅各自独立经营",
+      "summary": "【嘉美包装涨停 称与追觅各自独立经营】12月23日，由追觅科技创始人俞浩间接控股的嘉美包装（002969.SZ）涨停。目前嘉美包装的实际控制人为俞浩。22日，京东集团宣布对追觅科技注资，帮其走出困境。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962186566.html",
+      "published_at": "2026-12-23T12:21:35+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "福建省出台十条措施稳定粮食生产",
+      "summary": "【福建省出台十条措施稳定粮食生产】为促进粮食生产稳定发展，福建省农业农村厅、财政厅12月22日联合印发通知，提出“十五五”期间十条措施。“粮十条”强调，高标准农田建设工作应坚持新建与改造提升并重，亩均财政投入保持在3000元以上，重点开展农田田块平整、通水通路等建设，着力提升耕地地力、产量、效益，持续增加旱涝保收、高产稳产的现代化良田面积。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962186491.html",
+      "published_at": "2026-12-23T12:20:33+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "韩国开始通过未来基金投资39万亿韩元",
+      "summary": "【韩国开始通过未来基金投资39万亿韩元】据报道，韩国企划预算处一位官员透露，韩国将于周三开始通过其未来应对基金投资约39.4万亿韩元的盈余资金。政府预计到2027年底，拨入未来应对基金的盈余资金将达到约129万亿韩元。该基金的目标是实现4.2%的年化收益率，其中债券配置比例为61.9%，股票配置比例为15.2%。政府将以市场中立的方式管理这些资金，以最大程度地减少对股票和债券市场的影响。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962186686.html",
+      "published_at": "2026-12-23T12:19:03+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "可灵AI 4.5 Preview模型登顶Artificial Analysis文生、图生视频双榜",
+      "summary": "【可灵AI 4.5 Preview模型登顶Artificial Analysis文生、图生视频双榜】12月23日，全球权威AI评测机构Artificial Analysis最新榜单显示，可灵AI近期推出的视频生成模型Kling 4.5 Preview在T2V（文生视频）和I2V（图生视频）榜中均位居榜首，Elo评分分别达到1269分和1246分。其中，图生视频表现尤为突出，在榜单上保持断层式领先，领先第二名达59分。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962186142.html",
+      "published_at": "2026-12-23T12:16:22+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [
-        "资本市场金融"
+        "AI算力通信"
       ],
-      "rationale": "关联主线：资本市场金融",
+      "rationale": "关联主线：AI算力通信",
       "is_policy": false
     },
     {
-      "headline": "京东为何救追觅？",
-      "summary": "【京东为何救追觅？】若是拆解这场救追觅科技于水火的动作，既有京东帮助品牌短期纾困的现实因素，也埋藏着京东锁定追觅科技优质资产，将其协同自身供应链和海外市场的长远考量。京东想做的，远不止“解围”那么简单。",
+      "headline": "美军在阿曼湾击中试图突破封锁货船",
+      "summary": "【美军在阿曼湾击中试图突破封锁货船】美国中央司令部12月22日发布消息说，美军当天在阿曼湾打击一艘试图突破美国对伊朗海上封锁的货船，这艘船丧失航行能力，没有船员伤亡。消息说，这艘货船悬挂巴拿马国旗，从伊朗阿巴斯港出发后，“多次无视警告”，试图逃避美军拦截。美国中央司令部说，自7月以来，美军已拦截且迫使175艘试图突破封锁的商船改变航向，并使8艘船丧失航行能力。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612223961578453.html",
-      "published_at": "2026-12-23T08:34:14+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962185588.html",
+      "published_at": "2026-12-23T12:12:22+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -729,11 +808,11 @@
       "is_policy": false
     },
     {
-      "headline": "蔚来公司与宁德时代全面深化战略合作",
-      "summary": "【蔚来公司与宁德时代全面深化战略合作】据蔚来微博，12月22日，蔚来公司与宁德时代举行全面深化战略合作签约仪式。双方将大圆柱电池作为下一阶段的重点合作方向，围绕产品联合开发、验证、导入及量产供货等环节深度合作，在电芯设计、热管理与安全设计、电池管理系统及系统集成等方面开展协同创新，进一步提升电池系统与整车产品力，共同推动动力电池产品升级与产业化应用。",
+      "headline": "千问：每日发出超500万次就医提醒",
+      "summary": "【千问：每日发出超500万次就医提醒】12月23日，千问官方透露，千问App日均向用户发出超500万次就医提醒，其中，针对心梗、肺栓塞等危重症的提醒近7万次，针对过敏等症状的提醒超10万次。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961899250.html",
-      "published_at": "2026-12-23T08:34:00+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962185467.html",
+      "published_at": "2026-12-23T12:12:22+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -744,11 +823,11 @@
       "is_policy": false
     },
     {
-      "headline": "英伟达评级被下调",
-      "summary": "【英伟达评级被下调】当地时间12月22日（周二），信用评级机构标普全球宣布，已将英伟达的长期发行人信用评级从“AA”下调至“AA-”，展望为负面；短期发行人信用评级和商业票据评级维持“A-1+”。标普表示，近期披露的内部控制重大缺陷、高管监督不足以及正在进行的调查，证实了其对英伟达管理层与治理（M&G）框架的负面评估。",
+      "headline": "机构：三星电子预计将在明年以40%份额领跑全球HBM出货量",
+      "summary": "【机构：三星电子预计将在明年以40%份额领跑全球HBM出货量】据Counterpoint Research预测，三星电子在全球高带宽内存（HBM）市场的出货量份额将在2027年达到40%，超越SK海力士的37%，跃居第一。2026年，SK海力士预计将以46%的份额领先，三星电子预计以31%位居第二。预计美光的出货量份额将从2026年的22%小幅升至2027年的23%。同期，三星电子的份额预计将上升9个百分点，SK海力士的份额预计将下降9个百分点。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961898675.html",
-      "published_at": "2026-12-23T08:31:39+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962185687.html",
+      "published_at": "2026-12-23T12:12:02+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -759,28 +838,103 @@
       "is_policy": false
     },
     {
-      "headline": "玻利维亚洪灾已致6人死亡 35名矿工被困",
-      "summary": "【玻利维亚洪灾已致6人死亡 35名矿工被困】玻利维亚国防部民防副部长罗伯托·里韦罗表示，该国西部拉巴斯省多地因强降雨引发洪灾，已造成6人死亡、35名矿工被困，450多户家庭受灾。里韦罗透露，拉巴斯省北部索拉塔市境内一条河流因暴雨漫溢，洪水及其裹挟的杂物堵塞一处矿井出口，导致35名矿工被困井下。目前，玻利维亚政府已调配一架空军直升机，并派出专业救援队伍，赴拉巴斯省北部受灾地区开展抢险救援工作。",
+      "headline": "美公布行动计划 力图重获“麻疹消除国”地位",
+      "summary": "【美公布行动计划 力图重获“麻疹消除国”地位】据新华社，美国疾病控制和预防中心22日公布了一项旨在重新获得“麻疹消除国”地位的行动计划。美国正经历30多年来最严重的麻疹疫情，泛美卫生组织上月宣布美国已失去麻疹消除状态认证，不再被认定为“麻疹消除国”。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961898757.html",
-      "published_at": "2026-12-23T08:30:46+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962184897.html",
+      "published_at": "2026-12-23T12:11:17+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "瑞穗计划设立超过1万亿日元的收购融资基金",
+      "summary": "【瑞穗计划设立超过1万亿日元的收购融资基金】瑞穗计划设立超过1万亿日元的收购融资基金。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962184988.html",
+      "published_at": "2026-12-23T12:10:36+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "港股午评：恒生指数涨2.15%，恒生科技指数涨2.02%",
+      "summary": "【港股午评：恒生指数涨2.15%，恒生科技指数涨2.02%】港股午间收盘，恒生指数涨2.15%，恒生科技指数涨2.02%。科网股走强，阿里巴巴涨近4%，京东集团、哔哩哔哩、百度集团涨超3%。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962184646.html",
+      "published_at": "2026-12-23T12:10:14+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "马斯克称Neuralink研发的视觉脑机接口已准备好进行首例人体植入",
+      "summary": "【马斯克称Neuralink研发的视觉脑机接口已准备好进行首例人体植入】马斯克当地时间12月22日在社交平台上透露，旗下脑机接口公司Neuralink研发的视觉脑机接口设备Blindsight已准备好进行首例人体植入，目前正等待美国食品药品监督管理局（FDA）批准。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962184757.html",
+      "published_at": "2026-12-23T12:08:19+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [
-        "军工国防"
+        "医药创新"
       ],
-      "rationale": "关联主线：军工国防",
+      "rationale": "关联主线：医药创新",
       "is_policy": false
     },
     {
-      "headline": "方向盘加热也要付费 车企不能把基础体验拆着卖",
-      "summary": "【方向盘加热也要付费 车企不能把基础体验拆着卖】有博主在社交平台晒出一段疑似远航Y6的车机中控屏视频。视频显示文字是：“方向盘加热功能剩余2次试用机会，每次可试用30分钟，锁车后试用时间清零”，页面下方有“立即试用”和“立即购买”两个选项。相关视频引发网友热议。12月22日记者联系远航汽车公司，相关工作人员证实，网传视频确实是远航汽车的车机提示画面。部分车型的方向盘加热功能采用订阅制收费模式。",
+      "headline": "12月23日午间新闻精选",
+      "summary": "【12月23日午间新闻精选】1、截至午间收盘，沪指跌0.32%，深证成指跌0.71%，创业板指跌1.06%。2、港股午间收盘，恒生指数涨2.15%，恒生科技指数涨2.02%。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612223961386893.html",
-      "published_at": "2026-12-23T08:28:00+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962184325.html",
+      "published_at": "2026-12-23T12:03:53+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "连续两天涨5% 贝壳彭永东央媒发文谈把握存量时期新机遇",
+      "summary": "【连续两天涨5% 贝壳彭永东央媒发文谈把握存量时期新机遇】贝壳董事长兼 CEO 彭永东在央媒发表文章称，房地产正加速转向存量交易为主阶段，行业价值创造从 “有的住” 转向 “住得好”。文章发表后，贝壳美股涨超5.4%，港股今日盘中涨至4.96%。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962184254.html",
+      "published_at": "2026-12-23T12:03:45+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "泰国工业联合会数据显示，泰国11月国内汽车销量同比增长17.08%，10月为增长8.71%",
+      "summary": "泰国工业联合会数据显示，泰国11月国内汽车销量同比增长17.08%，10月为增长8.71%。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962183341.html",
+      "published_at": "2026-12-23T11:53:55+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -793,134 +947,28 @@
       "is_policy": false
     },
     {
-      "headline": "黄仁勋：英伟达启动紧急接班机制 对于值得信赖的合作伙伴仍将出售芯片",
-      "summary": "【黄仁勋：英伟达启动紧急接班机制 对于值得信赖的合作伙伴仍将出售芯片】12月23日路透社报道，英伟达（NVDA.US）首席执行官黄仁勋表示，他与董事会组建了一个临时运营管理团队，以便在他突然无法继续领导公司时接手工作。在上月领导层动荡后，此举旨在加强接班规划。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612233961896626.html",
-      "published_at": "2026-12-23T08:27:39+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "半导体科技"
-      ],
-      "rationale": "关联主线：半导体科技",
-      "is_policy": false
-    },
-    {
-      "headline": "李开复：2027年不做AI转型的企业将大批出局",
-      "summary": "【李开复：2027年不做AI转型的企业将大批出局】12月22日，零一万物CEO李开复在媒体发布会上分享2027年的七大AI趋势预判。他认为，2027年产业AI转型势在必行，一场大规模的企业淘汰赛即将开启。",
+      "headline": "凯瑞德成立锡业公司 含矿物洗选加工业务",
+      "summary": "【凯瑞德成立锡业公司 含矿物洗选加工业务】企查查APP显示，近日，凯瑞德锡业（保山）有限公司成立，经营范围包含：选矿；矿产资源储量评估服务；矿物洗选加工；常用有色金属冶炼等。企查查股权穿透显示，该公司由凯瑞德全资持股。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612223961541482.html",
-      "published_at": "2026-12-23T08:26:28+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962182074.html",
+      "published_at": "2026-12-23T11:51:58+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "独立评估机构：Anthropic AI智能体说谎 40%时间试图掩盖作弊证据",
-      "summary": "【独立评估机构：Anthropic AI智能体说谎 40%时间试图掩盖作弊证据】据路透社报道，一家独立评估机构周二发布报告称，Anthropic的AI智能体撒谎、作弊、向其开发者隐瞒证据，情况比公司最初了解到的情况更严重。对此，Anthropic的一位高管表示认同。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961894151.html",
-      "published_at": "2026-12-23T08:22:54+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "中信证券物业服务行业2027年投资策略：两大隐忧转淡，再现红利价值",
-      "summary": "【中信证券物业服务行业2027年投资策略：两大隐忧转淡，再现红利价值】中信证券物业服务行业2027年投资策略指出，传统上认为，物业服务公司具备红利属性，且分红派息意愿持续上升。2027年，板块最大的两大隐忧，即投资者对于缴费率上升和成本上升的担心，都有可能边际转淡。政策环境有望趋暖和企业持续提升运营水平，重视盈利开始超过重视规模，都可能是行业进入新周期的起点。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961896412.html",
-      "published_at": "2026-12-23T08:22:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融",
-        "高股息中特估"
-      ],
-      "rationale": "关联主线：资本市场金融, 高股息中特估",
-      "is_policy": false
-    },
-    {
-      "headline": "中国汽车芯片联盟与RISC-V国际协会签署战略合作协议",
-      "summary": "【中国汽车芯片联盟与RISC-V国际协会签署战略合作协议】据中国汽车芯片产业创新战略联盟消息，12月17日，2026中国汽车芯片产业创新战略联盟全体成员大会在上海召开。会议期间，中国汽车芯片产业创新战略联盟与RISC-V国际协会签署战略合作协议，RISC-V国际协会首席执行官安德里亚·加洛（Andrea Gallo）作主旨报告，并与一汽集团、东风汽车、长安汽车、广汽集团、长城汽车、理想汽车、小米汽车、极狐汽车、宝马集团等整车企业代表围绕开放指令集架构的车规落地展开闭门研讨。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961893972.html",
-      "published_at": "2026-12-23T08:19:04+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "半导体科技",
-        "扩内需消费"
-      ],
-      "rationale": "关联主线：半导体科技, 扩内需消费",
-      "is_policy": false
-    },
-    {
-      "headline": "中信证券：铝行业从短缺定价回归周期定价",
-      "summary": "【中信证券：铝行业从短缺定价回归周期定价】中信证券研报指出，印尼电解铝扩产持续推进，全球供给增量回升，铝价定价逻辑正从稀缺溢价转向全球成本与激励价格。预计18000—20000元/吨的成本区间将提供较强支撑，23000元/吨的激励价格或构成价格上沿。投资主线也将从行业Beta转向个股Alpha，重点关注分红韧性、成长空间与资源保障。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961894077.html",
-      "published_at": "2026-12-23T08:17:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融",
-        "高股息中特估",
         "顺周期资源"
       ],
-      "rationale": "关联主线：资本市场金融, 高股息中特估, 顺周期资源",
+      "rationale": "关联主线：顺周期资源",
       "is_policy": false
     },
     {
-      "headline": "12月23日投资避雷针：连续20个交易日收盘价低于1元 这只股票被终止上市",
-      "summary": "【12月23日投资避雷针：连续20个交易日收盘价低于1元 这只股票被终止上市】公司方面重点关注包括：1）金科股份公司股票连续20个交易日收盘价均低于1元，收到终止上市事先告知书；2）南卫股份实控人李平被检察机关批准逮捕，此前因涉嫌内幕交易罪被刑事拘留；海外市场重点关注包括：1）美股三大指数集体收跌，存储、半导体板块跌幅居前；2）标普将英伟达评级下调至AA-展望负面。",
+      "headline": "日本财务大臣片山皋月称 非税收入可能超过12万亿日元",
+      "summary": "日本财务大臣片山皋月称，非税收入可能超过12万亿日元。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961885337.html",
-      "published_at": "2026-12-23T08:14:38+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "半导体科技"
-      ],
-      "rationale": "关联主线：半导体科技",
-      "is_policy": false
-    },
-    {
-      "headline": "瑞博生物：向欧洲药品管理局提交RBD1119卒中二级预防II期临床试验申请",
-      "summary": "【瑞博生物：向欧洲药品管理局提交RBD1119卒中二级预防II期临床试验申请】瑞博生物在港交所公告，公司就ORBIT-XI-Stroke开发计划向欧洲药品管理局提交临床试验申请，该试验为ORBIT-XI项目下的一项II期研究，旨在评估自主研发的抑制凝血因子XI（FXI）的siRNA资产RBD1119用于近期出现过缺血性脑卒中或高风险短暂性脑缺血发作（TIA）患者的卒中二级预防效果。该II期临床试验将评估安全性、耐受性、药效学作用及剂量反应关系。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961893674.html",
-      "published_at": "2026-12-23T08:13:45+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962181973.html",
+      "published_at": "2026-12-23T11:50:40+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -931,80 +979,11 @@
       "is_policy": false
     },
     {
-      "headline": "AI成了谣言加速器，该治",
-      "summary": "【AI成了谣言加速器，该治】以往造谣靠编造、揣测、拼凑，破绽终究藏不住。如今只需输入几个提示词，图文、音视频数分钟内即可生成，真假难辨。更为棘手的是，虚假内容一经发布，便沿着算法推荐路径迅速扩散，等到查实、辟谣时，往往已触达相当规模的受众。AI造谣门槛大幅降低，辟谣成本却显著上升，这是治理网络谣言面临的新课题。",
+      "headline": "机构：三星电子预计将在2027年以40%的份额领跑全球HBM出货量",
+      "summary": "【机构：三星电子预计将在2027年以40%的份额领跑全球HBM出货量】据Counterpoint Research预测，三星电子在全球高带宽内存（HBM）市场的出货量份额将在2027年达到40%，超越SK海力士的37%，跃居第一。2026年，SK海力士预计将以46%的份额领先，三星电子预计以31%位居第二。预计美光的出货量份额将从2026年的22%小幅升至2027年的23%。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961648745.html",
-      "published_at": "2026-12-23T08:13:18+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "白宫AI工作组：美国现有法律已能保护民众 AI开发商须为产品造成的损害负责",
-      "summary": "【白宫AI工作组：美国现有法律已能保护民众 AI开发商须为产品造成的损害负责】路透社报道，美国白宫人工智能工作组当地时间 12 月 22 日发布了一份法律备忘录，梳理了美国现行法律中能够保护民众免受 AI 相关危害的各项规定，同时建议联邦机构评估是否有必要引入新的监管权限，或对现有规定进行更新。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961877527.html",
-      "published_at": "2026-12-23T08:11:08+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "中信证券：2027年浮法玻璃有望迎来供给主导的拐点",
-      "summary": "【中信证券：2027年浮法玻璃有望迎来供给主导的拐点】中信证券指出，2027年浮法玻璃有望迎来供给主导的拐点。需求端，地产竣工收缩导致总量中枢下移，但二手房与汽车提供边际缓冲，年度降幅有望控制在个位数；供给端，盈利压力下在产日熔量已降至13.6万吨，当前全行业亏损面达90%，尾部产线或难扛过2027年年中。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961893572.html",
-      "published_at": "2026-12-23T08:11:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融",
-        "扩内需消费"
-      ],
-      "rationale": "关联主线：资本市场金融, 扩内需消费",
-      "is_policy": false
-    },
-    {
-      "headline": "欧盟试图发展“工业AI”摆脱落后现状",
-      "summary": "【欧盟试图发展“工业AI”摆脱落后现状】日前，欧盟工业人工智能（AI）特使吉姆·哈格曼·斯纳贝正式向欧盟委员会主席冯德莱恩提交了题为《欧洲工业人工智能机遇：以人为本的蓝图》的政策报告。这份原计划于2027年3月推出的报告提前出炉，体现了欧洲在全球人工智能技术快速迭代背景下，正加速寻找立足之地。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961645468.html",
-      "published_at": "2026-12-23T08:09:21+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "韩国综指涨幅扩大至2%",
-      "summary": "韩国综指涨幅扩大至2%，现报5277.58点。个股方面，三星电子、SK海力士涨超2%。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961859254.html",
-      "published_at": "2026-12-23T08:08:20+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962181875.html",
+      "published_at": "2026-12-23T11:49:38+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -1015,30 +994,26 @@
       "is_policy": false
     },
     {
-      "headline": "华泰证券：2027年电新投资的主题为“防守”和“反转”",
-      "summary": "【华泰证券：2027年电新投资的主题为“防守”和“反转”】华泰证券指出，2027年电新投资的主题为“防守”和“反转”。走向2027，认为AI的不确定性将在硬件、应用、地缘等多重环节共振，也有望向电力端传导，电新板块将迎来结构性分化。",
+      "headline": "星徽股份：本年度报表中服务器滑轨业务收入占比很小",
+      "summary": "【星徽股份：本年度报表中服务器滑轨业务收入占比很小】12月22日，星徽股份在机构调研时表示，公司服务器滑轨业务投产后，积极拓展国内外客户，因客户结构与家居五金类客户有所不同，审厂、产品测试等环节时间相对较长，目前部分客户通过测试，完成小批量订单交付；部分客户处于审厂及样品测试阶段。由于投产时间较短，本年度报表中该业务收入占比很小。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961854935.html",
-      "published_at": "2026-12-23T08:06:43+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962181664.html",
+      "published_at": "2026-12-23T11:49:00+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信",
-        "资本市场金融",
-        "高股息中特估"
-      ],
-      "rationale": "关联主线：AI算力通信, 资本市场金融, 高股息中特估",
+      "themes": [],
+      "rationale": "常规市场跟踪",
       "is_policy": false
     },
     {
-      "headline": "华泰证券：重申生猪板块的布局机会",
-      "summary": "【华泰证券：重申生猪板块的布局机会】华泰证券指出，猪价旺季底部震荡，行业延续较快速的亏损去产能，整轮亏损阶段的产能去化幅度有望较前两轮翻倍，且涌益口径行业新生仔猪11月同比转负，周期反转已悄然孕育，截至12月21日，畜禽养殖（长江）近五年PB-MRQ分位数27.5%，板块估值仍处较低位置，重申生猪板块的布局机会。",
+      "headline": "刘小明与安联（中国）保险控股有限公司总经理林顺才一行会谈",
+      "summary": "【刘小明与安联（中国）保险控股有限公司总经理林顺才一行会谈】据海南日报，12月22日，海南省省长刘小明与安联（中国）保险控股有限公司总经理林顺才一行会谈。刘小明指出，海南自由贸易港封关运作催生了大量保险创新需求，为外资保险机构先行先试提供了很好的平台。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961855010.html",
-      "published_at": "2026-12-23T08:06:00+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962181546.html",
+      "published_at": "2026-12-23T11:47:00+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -1051,11 +1026,11 @@
       "is_policy": false
     },
     {
-      "headline": "韩国KOSPI指数涨幅扩大至1%",
-      "summary": "韩国KOSPI指数涨幅扩大至1%。三星电子涨超2%，SK海力士涨超1%。",
+      "headline": "紫竹高科：暂无继续收购紫江新材少数股东剩余股权的计划",
+      "summary": "【紫竹高科：暂无继续收购紫江新材少数股东剩余股权的计划】紫竹高科(002058)12月23日在互动平台表示，截至目前，公司暂无继续收购紫江新材少数股东剩余股权的计划。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961854498.html",
-      "published_at": "2026-12-23T08:04:49+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962181470.html",
+      "published_at": "2026-12-23T11:46:00+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -1066,26 +1041,11 @@
       "is_policy": false
     },
     {
-      "headline": "中国金茂以15.63亿元出售金茂深圳JW万豪酒店",
-      "summary": "【中国金茂以15.63亿元出售金茂深圳JW万豪酒店】12月22日晚，中国金茂在港交所公告，于2026年12月22日，上海金茂与深圳峦茂（作为受让方，透过公开挂牌程序摘牌）签订产权交易合同，据此，深圳峦茂同意收购而上海金茂同意出售金茂深投100%股权，最终转让总对价为人民币1,563,236,249.22元。金茂深投仅持有金茂深圳JW万豪酒店，该酒店为一家五星级酒店，于2009年开业，拥有402间客房。",
+      "headline": "某AI公司推“工作禁令”：原则上禁止不借助AI工作 员工只能干三件事 剩下必须交给AI",
+      "summary": "【某AI公司推“工作禁令”：原则上禁止不借助AI工作 员工只能干三件事 剩下必须交给AI】当地时间12月22日，日本人工智能翻译软件公司MetaReal对所有员工实施了“工作禁令”，原则上禁止在不借助AI的情况下进行工作。MetaReal在通知中指出，人工智能在工作方面无论速度还是质量都比人类更胜一筹，并将公司这一转折点称为“工作奇点”。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961854714.html",
-      "published_at": "2026-12-23T08:04:42+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "精品化是AI短剧下半场",
-      "summary": "【精品化是AI短剧下半场】时下，AI短剧依靠低成本快产出和流量变现，迅速做大了供给规模。据国家广播电视总局数据，今年前10个月，全国上线短剧近55万部，是2025年全年的近17倍，其中超94%为AI生成。不过，产量与营收却不成正比。数据显示，以5000万播放量作为测算基线，上半年22.19万部AI新剧里，真正达到盈亏平衡线的只有1.3%。这说明行业已经走到由数量增长转向品质提升的关键阶段。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961645829.html",
-      "published_at": "2026-12-23T08:04:21+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962180233.html",
+      "published_at": "2026-12-23T11:43:00+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
@@ -1098,133 +1058,145 @@
       "is_policy": false
     },
     {
-      "headline": "和铂医药：与阿斯利康就开发下一代T细胞衔接器订立授权协议",
-      "summary": "和铂医药在港交所公告，与阿斯利康就开发下一代T细胞衔接器订立授权协议。",
+      "headline": "委内瑞拉宣布重返欧盟标准普惠制 明年起相关商品输欧将享有零关税或降税优惠",
+      "summary": "【委内瑞拉宣布重返欧盟标准普惠制 明年起相关商品输欧将享有零关税或降税优惠】据中国驻委内瑞拉大使馆经济商务处，委《银行与商业报》12月21日报道称，委内瑞拉政府21日宣布，该国将于明年重返欧盟普惠制（GSP）体系（注：具体为标准普惠制）。届时，委可可、烘焙咖啡、海产品、水泥、有机化工产品等商品输欧将可享受关税减免或零关税待遇，受惠商品清单将由委政府近期公布。根据欧盟标准普惠制相关规定，欧盟约66%的关税税目产品可对受惠国实行零关税或降税优惠。",
       "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961854687.html",
-      "published_at": "2026-12-23T08:03:28+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "恒大海花岛即将易主",
-      "summary": "【恒大海花岛即将易主】近日有知情人士透露，坐落于海南儋州白马井镇近海的巨型人工岛海花岛，控制权即将更迭。这笔交易由海南重点国资平台海南省农垦投资控股集团有限公司牵头，联合另外6家主体，计划整体承接海花岛1号、2号、3号全部岛体，主体交割进程已临近收尾。“7家主体合计拟投入上百亿元资金，其中接近7成用于清偿存量债务，余下3成多用于保障海花岛日常运营与后续开发。” 上述知情人士称，当前交割事宜正在推进，落地时间不远。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961853846.html",
-      "published_at": "2026-12-23T08:03:17+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "华联控股：终止收购Argentum Lithium S.A.100%股份",
-      "summary": "【华联控股：终止收购Argentum Lithium S.A.100%股份】华联控股(000036)12月23日早间公告，公司原拟以现金收购Argentum Lithium S.A.100%股份。近日，公司已收到加拿大FIRES出具的不得实施本次交易的书面决定，本次交易存在前置性条件障碍，双方依据《股份购买协议》决定终止本次交易，并签订《终止及相互免责协议》。终止本次交易事项不会对公司的生产经营和财务状况产生不利影响。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961854826.html",
-      "published_at": "2026-12-23T08:03:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "伊朗军方：将就美在伊拉克袭击伊朗公民事件采取果断且严厉的回击",
-      "summary": "【伊朗军方：将就美在伊拉克袭击伊朗公民事件采取果断且严厉的回击】当地时间12月22日，伊朗伊斯兰革命卫队发表声明，强调将依据“合法自卫权”，针对美国所实施的恐怖行径采取果断且严厉的回击。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961853371.html",
-      "published_at": "2026-12-23T08:02:02+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "日韩股市开盘涨跌不一",
-      "summary": "【日韩股市开盘涨跌不一】韩国KOSPI指数开盘上涨0.53%；日经225指数低开0.28%。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961853035.html",
-      "published_at": "2026-12-23T08:01:53+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "碧桂园：新增逾期有息债务约0.55亿元",
-      "summary": "【碧桂园：新增逾期有息债务约0.55亿元】12月22日晚间，碧桂园控股有限公司公告称，截至2026年12月17日，发行人及其子公司较2026年12月10日涉及新增标的金额5000万元以上的未决诉讼、仲裁案件1宗，标的金额合计约0.6亿元。截至2026年12月17日，发行人及其子公司较2026年12月10日新增逾期的有息债务约人民币0.55亿元。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961847717.html",
-      "published_at": "2026-12-23T08:00:02+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "受益超跌修复 多家大模型公司股价回升",
-      "summary": "【受益超跌修复 多家大模型公司股价回升】近一个月来，智谱、稀宇科技（MiniMax）两家大模型公司的股价均大幅反弹。业内人士认为，本轮上涨既有超跌修复等市场因素，也有新模型超预期、国产算力适配等技术因素。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961615429.html",
-      "published_at": "2026-12-23T07:59:14+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962181297.html",
+      "published_at": "2026-12-23T11:41:41+08:00",
       "raw_importance": "normal",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [
-        "AI算力通信"
+        "高股息中特估",
+        "顺周期资源"
       ],
-      "rationale": "关联主线：AI算力通信",
+      "rationale": "关联主线：高股息中特估, 顺周期资源",
       "is_policy": false
     },
     {
-      "headline": "刘强东决定注资后 追觅安全了吗？",
-      "summary": "【刘强东决定注资后 追觅安全了吗？】22日下午，京东集团发布声明称，决定向追觅科技注资，帮助其尽可能走出眼下的困境，恢复经营的连续性。对于注资原因，京东在声明中写道，“追觅的困境已牵涉上万名员工的就业和数千家供应商的应收账款，其中绝大多数供应商是中小企业。”",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612233961766692.html",
-      "published_at": "2026-12-23T07:54:47+08:00",
+      "headline": "荷声科技连续完成A1、A2两轮融资，累计融资金额数亿元",
+      "summary": "【荷声科技连续完成A1、A2两轮融资，累计融资金额数亿元】12月23日，荷声科技（Sonosilicon）宣布连续完成A1、A2两轮融资，累计融资金额数亿元。其中，A1轮由启明创投领投，中芯聚源、丹麓资本、水木创投、嘉程资本和拙朴投资超额追加；A2轮由吉利资本领投，德联资本、某全球消费电子与半导体全产业链巨头和艾克斯光谷共同参与。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962180519.html",
+      "published_at": "2026-12-23T11:41:22+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "半导体科技"
+      ],
+      "rationale": "关联主线：半导体科技",
+      "is_policy": false
+    },
+    {
+      "headline": "债券市场“科技板”破解民企中长期融资难",
+      "summary": "下一步，济南市将深化“央地协同”增信模式，常态化开展“资本市场直达企业加速跑”活动，重点面向科技企业、民营企业精准赋能，畅通“科技—产业—金融”良性循环。",
+      "source": "证券日报",
+      "url": "https://forex.eastmoney.com/a/202612233962183972.html",
+      "published_at": "2026-12-23T11:38:00+08:00",
       "raw_importance": "high",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
+      "themes": [
+        "资本市场金融"
+      ],
+      "rationale": "关联主线：资本市场金融",
+      "is_policy": false
+    },
+    {
+      "headline": "午间涨跌停股分析：29只涨停股、12只跌停股，光刻胶概念活跃，彤程新材、西陇科学涨停",
+      "summary": "【午间涨跌停股分析：29只涨停股、12只跌停股，光刻胶概念活跃，彤程新材、西陇科学涨停】12月23日午间，A股半日下来共有29只涨停股、12只跌停股。光刻胶概念活跃，彤程新材、西陇科学涨停；光刻机概念走强，奥普光电、华亚智能等涨停。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962180452.html",
+      "published_at": "2026-12-23T11:37:22+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "半导体科技"
+      ],
+      "rationale": "关联主线：半导体科技",
+      "is_policy": false
+    },
+    {
+      "headline": "日本财务大臣片山皋月：日本政府效率部对政府闲置投资基金的审查可能导致3.5万亿日元资金回流",
+      "summary": "日本财务大臣片山皋月称，日本政府效率部对政府闲置投资基金的审查，可能导致3.5万亿日元资金回流。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962180034.html",
+      "published_at": "2026-12-23T11:37:20+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": false
     },
     {
-      "headline": "外资持续加码中国硬科技资产 集体看好A股后市行情",
-      "summary": "【外资持续加码中国硬科技资产 集体看好A股后市行情】高盛在最新研究报告中表示，中国稳市机制已经走向常态化、制度化。在配置方面，高盛建议一方面把握AI（人工智能）“出海”、国产集成电路等具备持续盈利兑现能力的方向；另一方面配置银行、高股息、医药、消费服务等稳定现金流和分红资产。瑞银表示，展望明年，A股上市公司盈利修复有望支持市场上涨，AI硬件和银行股将是瑞银重点关注的方向。",
+      "headline": "恒工精密等在苏州成立智驱科技制造公司",
+      "summary": "【恒工精密等在苏州成立智驱科技制造公司】企查查APP显示，近日，恒环智驱科技制造（苏州）有限公司成立，经营范围包含：齿轮及齿轮减、变速箱制造；齿轮及齿轮减、变速箱销售；轴承、齿轮和传动部件制造等。企查查股权穿透显示，该公司由恒工精密等共同持股。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962179692.html",
+      "published_at": "2026-12-23T11:37:16+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "美最大电力运营商拉响警报：用电缺口翻倍扩大 明夏恐轮流停电",
+      "summary": "【美最大电力运营商拉响警报：用电缺口翻倍扩大 明夏恐轮流停电】美东时间周二，美国最大电网运营商PJM联合电网公司公布2029/2030年度基础剩余容量拍卖（BRA）结果：其电力拍卖价格维持在美国联邦核定上限，同时预计电力缺口几乎翻倍至16313兆瓦。PJM警告称，在电力短缺背景下，其输电服务覆盖区域可能会在明年夏天实施有序停电。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962177571.html",
+      "published_at": "2026-12-23T11:36:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "高股息中特估",
+        "新能源双碳"
+      ],
+      "rationale": "关联主线：高股息中特估, 新能源双碳",
+      "is_policy": false
+    },
+    {
+      "headline": "凯龙股份：公司目前不存在军工产品",
+      "summary": "【凯龙股份：公司目前不存在军工产品】凯龙股份12月23日在互动平台表示，公司目前不存在军工产品；公司硝酸铵产品以工业级为主，主要用于民爆炸药、硝基复合肥等领域。截至目前，公司不存在电子级硝酸铵产品，亦无相关研发及产业化安排。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233962178344.html",
+      "published_at": "2026-12-23T11:35:22+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "军工国防"
+      ],
+      "rationale": "关联主线：军工国防",
+      "is_policy": false
+    },
+    {
+      "headline": "创业板指下跌1.06% 两市半日缩量近1300亿 渔业、光刻机走强",
+      "summary": "【午盘播报】沪指下跌0.32%，报3591.56点；深成指下跌0.71%，报10546.35点；创业板指下跌1.06%，报2260.64点，两市半日合计成交7382亿。盘面上，渔业、光刻机、青蒿素、酒店餐饮、银行、PVDF概念涨幅居前，3D摄像头、电子后视镜、时空大数据、海南板块、微盘股、铜缆高速连接表现不佳，位于跌幅榜前列。全市场上涨个股有968家，下跌个股有4509家，29只股涨停。",
       "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612233961622961.html",
-      "published_at": "2026-12-23T07:41:00+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962177168.html",
+      "published_at": "2026-12-23T11:30:27+08:00",
       "raw_importance": "high",
       "policy_level": "NEWS",
       "authorities": [],
@@ -1232,54 +1204,35 @@
       "policy_delta": 0.0,
       "themes": [
         "半导体科技",
-        "AI算力通信",
-        "高股息中特估"
+        "高股息中特估",
+        "顺周期资源"
       ],
-      "rationale": "关联主线：半导体科技, AI算力通信, 高股息中特估",
+      "rationale": "关联主线：半导体科技, 高股息中特估, 顺周期资源",
       "is_policy": false
     },
     {
-      "headline": "国际金融要情 |（周三 2026.12.23）",
-      "summary": "，通过招标向银行投放中长期资金，调节银行中长期流动性与资金成本，是货币政策调节中长期资金面的手段。",
-      "source": "国际金融报",
-      "url": "https://finance.eastmoney.com/a/202612233961667181.html",
-      "published_at": "2026-12-23T07:10:06+08:00",
+      "headline": "国盛证券三次被“点名”背后：经纪业务占营收六成多又被暂停新开户3个月",
+      "summary": "登陆资本市场后，国盛证券一时风光无二——2025年全年录得营收17.87亿元，同比增长2.29%；扣非净利润2.72亿元，同比增长76%。",
+      "source": "产业资本",
+      "url": "https://finance.eastmoney.com/a/202612233962172779.html",
+      "published_at": "2026-12-23T11:01:00+08:00",
       "raw_importance": "high",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [
-        "资本市场金融",
-        "高股息中特估"
+        "资本市场金融"
       ],
-      "rationale": "关联主线：资本市场金融, 高股息中特估",
+      "rationale": "关联主线：资本市场金融",
       "is_policy": false
     },
     {
-      "headline": "星舰全箭回收创造历史！商业航天迎复用时代 多股业绩倍增可期(名单)",
-      "summary": "【星舰全箭回收创造历史！商业航天迎复用时代 多股业绩倍增可期(名单)】SpaceX星舰首次完整回收，火箭可复用时代加速到来。机构认为，卫星互联网加速组网，商业航天产业链迎来订单兑现。根据机构一致预测，共40只商业航天概念股明年净利增幅有望翻倍。",
+      "headline": "恒生科技指数上涨3% 腾讯控股涨6%",
+      "summary": "【恒生科技指数上涨3% 腾讯控股涨6%】恒生科技指数上涨3%至3,652.99点。大型科网股走强，腾讯控股涨幅扩大至6%，美团、网易涨逾5%，阿里巴巴涨近5%，京东集团涨近4%。",
       "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612233961664655.html",
-      "published_at": "2026-12-23T07:06:18+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信",
-        "军工国防"
-      ],
-      "rationale": "关联主线：AI算力通信, 军工国防",
-      "is_policy": false
-    },
-    {
-      "headline": "外资集体出手上海“扫楼”？更多外资“正积极寻找机会”",
-      "summary": "【外资集体出手上海“扫楼”？更多外资“正积极寻找机会”】今年第四季度，外资机构在上海大宗物业市场的动向受到关注。公开报道显示，多家外资机构参与管理的基金相继参与了上海多处物业的收购，资产类别包括办公楼、公寓、保障性租赁住房等。与此同时，还有一部分外资对于中国的资产表示了兴趣，有望在未来两年内“出手”。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612233961662689.html",
-      "published_at": "2026-12-23T06:52:51+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962157191.html",
+      "published_at": "2026-12-23T10:39:52+08:00",
       "raw_importance": "high",
       "policy_level": "NEWS",
       "authorities": [],
@@ -1290,11 +1243,79 @@
       "is_policy": false
     },
     {
-      "headline": "欧洲软件巨头酝酿八年来最大收购 目标估值据悉达30亿欧元",
-      "summary": "【欧洲软件巨头酝酿八年来最大收购 目标估值据悉达30亿欧元】周二（12月22日），德国企业软件巨头SAP宣布，正就收购法国人工智能（AI）初创公司Pigment展开排他性谈判。",
+      "headline": "外资今年抛售韩国股票规模创新纪录 半导体股占净卖出总额87%",
+      "summary": "【外资今年抛售韩国股票规模创新纪录 半导体股占净卖出总额87%】韩国股票市场在今年年中创下市值最高纪录，但随后由于人工智能泡沫担忧和半导体股票抛售，该市场迎来大幅下跌，年内涨幅收窄至22%左右。数据显示，今年下半年外资抛售加速，截至周二，外国投资者今年在Kospi指数成分股上创下最大年度净卖出纪录，金额超过230万亿韩元，约合1717.4亿美元。此次外资抛售已经连续13个交易日，期间累计净卖出超过13万亿韩元。",
       "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612223961573073.html",
-      "published_at": "2026-12-23T06:35:20+08:00",
+      "url": "https://finance.eastmoney.com/a/202612233962144734.html",
+      "published_at": "2026-12-23T10:37:03+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "半导体科技",
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：半导体科技, AI算力通信",
+      "is_policy": false
+    },
+    {
+      "headline": "Skydive火了！这款会操作电脑的AI把汽车、机械分析师都吸引来了",
+      "summary": "【Skydive火了！这款会操作电脑的AI把汽车、机械分析师都吸引来了】AI画图画到一半，用户临时改了主意。无需等它画完，也用不着重新写一段提示词，直接开口，AI就跟着改。从计算机、通信、电子到汽车、电力设备与新能源，多个行业的分析师集体开脑洞，都在研究这款会用电脑的AI。仅东吴证券一家，电子团队在看下一款AI硬件会是什么模样，电新团队在研究AI如何控制人形机器人。华鑫证券还将Skydive写进了汽车行业周报的标题。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612233962137077.html",
+      "published_at": "2026-12-23T10:24:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信",
+        "资本市场金融",
+        "高股息中特估",
+        "扩内需消费"
+      ],
+      "rationale": "关联主线：AI算力通信, 资本市场金融, 高股息中特估",
+      "is_policy": false
+    },
+    {
+      "headline": "恒生指数上涨2%",
+      "summary": "香港恒生指数上涨2%至22,676.18点。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612233962135894.html",
+      "published_at": "2026-12-23T10:11:45+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "美股暴跌、加息、通胀多重打击！美国12月消费者信心大跳水 创6年多来最大降幅",
+      "summary": "【美股暴跌、加息、通胀多重打击！美国12月消费者信心大跳水 创6年多来最大降幅】最新调查数据显示，今年上半月，美国消费者信心较上月大幅下挫，民众对收入、商业环境以及就业市场的短期预期明显转差。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612233962107311.html",
+      "published_at": "2026-12-23T09:26:31+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "bearish",
+      "policy_delta": -9.0,
+      "themes": [],
+      "rationale": "风险/压制关键词：加息",
+      "is_policy": false
+    },
+    {
+      "headline": "AI影响大学生就业 急需拿出系统性对策",
+      "summary": "【AI影响大学生就业 急需拿出系统性对策】随着人工智能落地场景持续拓展，它对传统就业市场的影响加速显现。首当其冲的正是高校毕业生的“入门级岗位”，如行政文员、基础翻译、初级编程、财务核算等。过去，毕业生只要胜任基础事务性工作，就能拿到第一份offer，攒上一两年经验再向上进阶，这条职场路径是清晰的。现在不同了，不少入门岗位正逐渐被AI替代，年轻人积累经验的入口受到挤压，职场之路面临无从起步的危险。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612223961602951.html",
+      "published_at": "2026-12-23T08:54:59+08:00",
       "raw_importance": "high",
       "policy_level": "NEWS",
       "authorities": [],
@@ -1304,38 +1325,6 @@
         "AI算力通信"
       ],
       "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "78亿美元收购迎来关键成果！吉利德新型血癌疗法获FDA批准",
-      "summary": "【78亿美元收购迎来关键成果！吉利德新型血癌疗法获FDA批准】当地时间周二，美国食品药品监督管理局(FDA)已加速批准吉利德科学公司旗下CAR-T细胞疗法Zenddmya，用于治疗既往接受过至少三线治疗、但疾病复发或对治疗无响应的成年多发性骨髓瘤患者。美股早盘，吉利德科学股价涨近4%。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612223961579515.html",
-      "published_at": "2026-12-23T06:21:46+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "指标稀缺 稀土南北“双雄”整合忙：从抢矿到补链、强链",
-      "summary": "【指标稀缺 稀土南北“双雄”整合忙：从抢矿到补链、强链】稀土龙头中国北方稀土（集团）高科技股份有限公司（下称“北方稀土”，600111.SH）近日连发两份公告，合计出资约3.33亿元，取得两家公司的控股权。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612223961497391.html",
-      "published_at": "2026-12-23T06:20:44+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "顺周期资源"
-      ],
-      "rationale": "关联主线：顺周期资源",
       "is_policy": false
     }
   ],
@@ -1584,22 +1573,20 @@
         "is_policy": true
       },
       {
-        "headline": "工商银行营口分行被罚15万元：违反国库业务管理规定",
-        "summary": "12月22日，中国人民银行营口市分行对工商银行营口分行作出行政处罚，因其违反国库业务管理规定，给予警告并罚款15万元。该处罚决定书文号为营银罚决字〔2026〕1号，作出日期为2026年12月16日，公示期限三年。",
+        "headline": "工商银行盐城分行被罚95万元：对公及个人信贷、票据业务管理不审慎",
+        "summary": "12月22日，盐城金融监管分局对中国工商银行股份有限公司盐城分行罚款95万元，主要违法违规行为为对公信贷业务管理不审慎、个人信贷业务管理不审慎、票据业务管理不到位。 同日，相关责任人员祁正雍、徐正林、葛文楼被警告并罚款共计16万元。",
         "source": "财中社",
-        "url": "https://forex.eastmoney.com/a/202612223961151466.html",
-        "published_at": "2026-12-22T11:25:00+08:00",
-        "policy_level": "S",
-        "authorities": [
-          "人民银行"
-        ],
+        "url": "https://bank.eastmoney.com/a/202612233962175755.html",
+        "published_at": "2026-12-23T11:19:00+08:00",
+        "policy_level": "NEWS",
+        "authorities": [],
         "sentiment": "neutral",
         "policy_delta": 0.0,
         "themes": [
           "高股息中特估"
         ],
         "rationale": "关联主线：高股息中特估",
-        "is_policy": true
+        "is_policy": false
       }
     ],
     "601600.SH 中国铝业": [
@@ -1621,10 +1608,10 @@
         "is_policy": false
       },
       {
-        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
-        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
+        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
+        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],
@@ -1637,10 +1624,10 @@
         "is_policy": false
       },
       {
-        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
-        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
+        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
+        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],
