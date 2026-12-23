@@ -1,0 +1,53 @@
+{
+  "schema_version": "cn_factor_ic.v1",
+  "generated_at": "2026-12-24T01:39:55+08:00",
+  "asof_date": "2026-12-16",
+  "horizon_days": 20,
+  "universe_stocks": 81,
+  "factors": [
+    {
+      "id": "LOW_VOL_60D",
+      "name": "60日低波防御因子",
+      "samples": 103,
+      "ic_mean": 0.0541,
+      "ic_ir": 0.158,
+      "ic_60d": 0.4148,
+      "ic_252d": 0.136,
+      "positive_pct": 53.4,
+      "status": "健康有效"
+    },
+    {
+      "id": "MOM_60D",
+      "name": "60日中期趋势动量",
+      "samples": 103,
+      "ic_mean": -0.0123,
+      "ic_ir": -0.047,
+      "ic_60d": 0.2552,
+      "ic_252d": 0.0288,
+      "positive_pct": 54.4,
+      "status": "温和有效"
+    },
+    {
+      "id": "PIT_QUALITY_ROE",
+      "name": "PIT财报质量与业绩增速 (notice_date)",
+      "samples": 103,
+      "ic_mean": -0.0178,
+      "ic_ir": -0.081,
+      "ic_60d": -0.2847,
+      "ic_252d": -0.056,
+      "positive_pct": 48.5,
+      "status": "阶段性反转/承压"
+    },
+    {
+      "id": "REV_20D",
+      "name": "20日短期均值回归 (A股反转)",
+      "samples": 103,
+      "ic_mean": -0.0478,
+      "ic_ir": -0.215,
+      "ic_60d": -0.1625,
+      "ic_252d": -0.0574,
+      "positive_pct": 30.1,
+      "status": "阶段性反转/承压"
+    }
+  ]
+}

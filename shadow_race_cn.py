@@ -88,7 +88,7 @@ def _simulate_strategy(
         # 1. Apply T+1 pending rebalance with turnover deadband + exact net-of-cost deduction
         cost_rate = 0.0
         if pending_weights is not None:
-            deadband = 0.05 if mode.startswith(("A18_", "A19_")) else (0.04 if mode.startswith("A17_") else (0.03 if mode.startswith("A20_") else 0.02))
+            deadband = 0.05 if mode.startswith(("A18_", "A19_")) else (0.04 if mode.startswith("A17_") else (0.03 if mode.startswith(("A20_", "A21_")) else 0.02))
             new_w = {}
             for tk in set(weights.keys()) | set(pending_weights.keys()):
                 pw, cw = pending_weights.get(tk, 0.0), weights.get(tk, 0.0)
@@ -131,8 +131,8 @@ def _simulate_strategy(
         is_first = (idx_i == 0)
         is_me = cal.is_month_end_session(d)
         is_last = (idx_i == len(sim_dates) - 1)
-        is_bimonthly_mode = mode in ("A18_GLB_SOFT_ERC", "A18_GLB_HIGH_CAGR") or mode.startswith(("A19_", "A20_"))
-        no_panic_gate = mode.startswith(("A18_", "A19_", "A20_"))
+        is_bimonthly_mode = mode in ("A18_GLB_SOFT_ERC", "A18_GLB_HIGH_CAGR") or mode.startswith(("A19_", "A20_", "A21_"))
+        no_panic_gate = mode.startswith(("A18_", "A19_", "A20_", "A21_"))
         rebal_due = is_first or (is_me and ((not is_bimonthly_mode) or (int(d[5:7]) % 2 == 1)))
         # Check bull/bear switch periodically or on month-end / first / last
         if rebal_due or is_last or (not no_panic_gate and check_step > 0 and idx_i % check_step == 0):
@@ -325,7 +325,46 @@ def _load_full_backtest_matrices(root: Path) -> Tuple[pd.DataFrame, pd.DataFrame
     adj_stk = df[~etf_mask].pivot_table(index="date", columns="ticker", values="adj_close", aggfunc="last").sort_index()
     amt_stk = df[~etf_mask].pivot_table(index="date", columns="ticker", values="amount", aggfunc="last").sort_index().fillna(0.0)
     etf_adj = df[etf_mask].pivot_table(index="date", columns="ticker", values="adj_close", aggfunc="last").sort_index()
+    adj_stk = _idempotent_crsp_qfq_guard(adj_stk)
+    etf_adj = _idempotent_crsp_qfq_guard(etf_adj)
     return adj_stk, amt_stk, etf_adj
+
+
+def _idempotent_crsp_qfq_guard(panel: pd.DataFrame) -> pd.DataFrame:
+    """Idempotent anti-double-adjust CRSP-style forward-adjustment fallback.
+
+    Already-qfq series have max single-day drops within A-share price limits (<=22%).
+    Only if a raw unadjusted split/bonus gap (>35% overnight drop) slips into a CSV does
+    this guard smoothly rescale prior history by the split ratio — strictly idempotent so
+    already-adjusted series are untouched (zero double-adjustment!).
+    """
+    if panel.empty or len(panel) < 3:
+        return panel
+    out = panel.copy()
+    for col in out.columns:
+        s = out[col].dropna()
+        if len(s) < 3:
+            continue
+        r = s.pct_change()
+        # A-share real max daily drop is -20% (ChiNext/STAR); < -0.35 implies unadjusted split/bonus
+        bad_idx = r[r < -0.35].index
+        if len(bad_idx) == 0:
+            continue
+        vals = out[col].values.astype(float)
+        idx_list = list(out.index)
+        for bi in bad_idx:
+            pos = idx_list.index(bi)
+            if pos <= 0:
+                continue
+            prev_valid = vals[:pos]
+            prev_valid = prev_valid[np.isfinite(prev_valid)]
+            cur_v = vals[pos]
+            if len(prev_valid) and np.isfinite(cur_v) and prev_valid[-1] > 0 and cur_v > 0:
+                ratio = cur_v / prev_valid[-1]
+                if 0.05 < ratio < 0.65:
+                    vals[:pos] = vals[:pos] * ratio
+        out[col] = vals
+    return out
 
 
 def run_shadow_race(root: Path = ROOT) -> dict:

@@ -44,6 +44,7 @@ ETF_SPECS: List[EtfSpec] = [
     EtfSpec("511090.SH", "30年国债ETF", "bond", "rates_30y", "511090.SS"),
     EtfSpec("511010.SH", "国债ETF", "bond", "rates_5y", "511010.SS"),
     EtfSpec("511990.SH", "华宝添益ETF", "cash", "cash", "511990.SS"),
+    EtfSpec("511880.SH", "银华日利ETF", "cash", "cash_yh", "511880.SS"),
     EtfSpec("159985.SZ", "豆粕ETF", "commodity", "agri", "159985.SZ"),
     EtfSpec("159980.SZ", "有色ETF", "commodity", "metals", "159980.SZ"),
     EtfSpec("159981.SZ", "能源化工ETF", "commodity", "energy_chem", "159981.SZ"),

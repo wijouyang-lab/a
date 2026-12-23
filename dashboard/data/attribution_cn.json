@@ -1,6 +1,6 @@
 {
-  "schema_version": "cn_attribution.v2",
-  "generated_at": "2026-12-23T15:50:36+08:00",
+  "schema_version": "cn_attribution.v3",
+  "generated_at": "2026-12-24T01:42:57+08:00",
   "asof_date": "2026-12-23",
   "regime": "A20_STOCK_FORTRESS_TILT",
   "months": [
@@ -669,10 +669,10 @@
       "crisis": "2018 贸易战熊市",
       "window": "2017-12 → 2018-12",
       "returns_pct": {
-        "A20_STK_ALLWEATHER_55": -3.17,
-        "A19_GLB6_M2_APEX": 0.45,
-        "A18_GLB_SOFT_ERC": 3.92,
-        "A16_POLICY_THERM": 11.83,
+        "A20_STK_ALLWEATHER_55": -3.39,
+        "A19_GLB6_M2_APEX": 0.43,
+        "A18_GLB_SOFT_ERC": 4.35,
+        "A16_POLICY_THERM": 11.96,
         "CSI300": -28.41
       }
     },
@@ -680,9 +680,9 @@
       "crisis": "2020 新冠疫情冲击",
       "window": "2019-12 → 2020-03",
       "returns_pct": {
-        "A20_STK_ALLWEATHER_55": -4.26,
-        "A19_GLB6_M2_APEX": -4.33,
-        "A18_GLB_SOFT_ERC": 1.14,
+        "A20_STK_ALLWEATHER_55": -4.25,
+        "A19_GLB6_M2_APEX": -4.44,
+        "A18_GLB_SOFT_ERC": 1.0,
         "A16_POLICY_THERM": -5.08,
         "CSI300": -11.84
       }
@@ -692,8 +692,8 @@
       "window": "2021-12 → 2022-10",
       "returns_pct": {
         "A20_STK_ALLWEATHER_55": -6.8,
-        "A19_GLB6_M2_APEX": -3.24,
-        "A18_GLB_SOFT_ERC": 2.48,
+        "A19_GLB6_M2_APEX": -3.21,
+        "A18_GLB_SOFT_ERC": 2.58,
         "A16_POLICY_THERM": 6.53,
         "CSI300": -29.81
       }
@@ -704,7 +704,7 @@
       "returns_pct": {
         "A20_STK_ALLWEATHER_55": 5.65,
         "A19_GLB6_M2_APEX": 10.62,
-        "A18_GLB_SOFT_ERC": 7.9,
+        "A18_GLB_SOFT_ERC": 7.78,
         "A16_POLICY_THERM": -0.15,
         "CSI300": -19.6
       }
@@ -715,7 +715,7 @@
       "returns_pct": {
         "A20_STK_ALLWEATHER_55": -1.83,
         "A19_GLB6_M2_APEX": 7.54,
-        "A18_GLB_SOFT_ERC": 4.01,
+        "A18_GLB_SOFT_ERC": 3.98,
         "A16_POLICY_THERM": -2.28,
         "CSI300": -13.54
       }
@@ -723,60 +723,60 @@
   ],
   "risk_tearsheet": [
     {
-      "cagr_pct": 13.09,
-      "sharpe": 0.963,
+      "cagr_pct": 13.64,
+      "sharpe": 1.011,
       "mdd_pct": -13.09,
-      "calmar": 1.0,
-      "win_month_pct": 60.9,
-      "profit_factor": 2.49,
-      "monthly_var95_pct": -3.54,
-      "monthly_cvar95_pct": -4.9,
-      "tail_ratio": 1.76,
+      "calmar": 1.042,
+      "win_month_pct": 61.9,
+      "profit_factor": 2.58,
+      "monthly_var95_pct": -3.69,
+      "monthly_cvar95_pct": -4.89,
+      "tail_ratio": 1.89,
       "best_month_pct": 12.55,
       "worst_month_pct": -6.63,
       "max_underwater_months": 17,
       "id": "A20_STK_ALLWEATHER_55"
     },
     {
-      "cagr_pct": 12.5,
-      "sharpe": 1.303,
-      "mdd_pct": -12.16,
-      "calmar": 1.028,
-      "win_month_pct": 70.0,
-      "profit_factor": 3.61,
-      "monthly_var95_pct": -2.61,
+      "cagr_pct": 12.59,
+      "sharpe": 1.325,
+      "mdd_pct": -12.28,
+      "calmar": 1.025,
+      "win_month_pct": 70.8,
+      "profit_factor": 3.69,
+      "monthly_var95_pct": -2.6,
       "monthly_cvar95_pct": -3.54,
-      "tail_ratio": 1.68,
-      "best_month_pct": 6.19,
-      "worst_month_pct": -5.14,
+      "tail_ratio": 1.66,
+      "best_month_pct": 6.18,
+      "worst_month_pct": -5.2,
       "max_underwater_months": 12,
       "id": "A19_GLB6_M2_APEX"
     },
     {
-      "cagr_pct": 8.41,
-      "sharpe": 1.421,
-      "mdd_pct": -5.15,
-      "calmar": 1.632,
-      "win_month_pct": 74.5,
-      "profit_factor": 4.29,
-      "monthly_var95_pct": -1.23,
-      "monthly_cvar95_pct": -1.83,
-      "tail_ratio": 2.03,
-      "best_month_pct": 3.29,
-      "worst_month_pct": -2.51,
+      "cagr_pct": 8.33,
+      "sharpe": 1.439,
+      "mdd_pct": -5.17,
+      "calmar": 1.611,
+      "win_month_pct": 74.3,
+      "profit_factor": 4.45,
+      "monthly_var95_pct": -1.18,
+      "monthly_cvar95_pct": -1.81,
+      "tail_ratio": 2.09,
+      "best_month_pct": 3.28,
+      "worst_month_pct": -2.49,
       "max_underwater_months": 7,
       "id": "A18_GLB_SOFT_ERC"
     },
     {
-      "cagr_pct": 10.51,
-      "sharpe": 0.829,
+      "cagr_pct": 11.69,
+      "sharpe": 0.929,
       "mdd_pct": -14.88,
-      "calmar": 0.706,
+      "calmar": 0.785,
       "win_month_pct": 67.3,
-      "profit_factor": 2.52,
-      "monthly_var95_pct": -3.51,
+      "profit_factor": 2.72,
+      "monthly_var95_pct": -3.5,
       "monthly_cvar95_pct": -4.65,
-      "tail_ratio": 1.42,
+      "tail_ratio": 1.47,
       "best_month_pct": 13.29,
       "worst_month_pct": -6.86,
       "max_underwater_months": 19,
@@ -787,17 +787,804 @@
       "sharpe": null,
       "mdd_pct": -38.91,
       "calmar": null,
-      "win_month_pct": 54.5,
-      "profit_factor": 1.17,
-      "monthly_var95_pct": -8.11,
+      "win_month_pct": 54.9,
+      "profit_factor": 1.21,
+      "monthly_var95_pct": -8.07,
       "monthly_cvar95_pct": -8.71,
-      "tail_ratio": 1.25,
+      "tail_ratio": 1.23,
       "best_month_pct": 26.44,
       "worst_month_pct": -10.46,
       "max_underwater_months": 64,
       "id": "CSI300"
     }
   ],
+  "annual_years": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+  ],
+  "annual_matrix": [
+    {
+      "id": "A20_STK_ALLWEATHER_55",
+      "positive_years": "7/10",
+      "years": {
+        "2017": {
+          "ret_pct": 13.58,
+          "sharpe": 2.62,
+          "mdd_pct": 0.0
+        },
+        "2018": {
+          "ret_pct": -3.39,
+          "sharpe": -0.38,
+          "mdd_pct": -10.36
+        },
+        "2019": {
+          "ret_pct": 28.38,
+          "sharpe": 2.25,
+          "mdd_pct": -1.29
+        },
+        "2020": {
+          "ret_pct": 33.62,
+          "sharpe": 1.86,
+          "mdd_pct": -4.25
+        },
+        "2021": {
+          "ret_pct": 11.52,
+          "sharpe": 1.11,
+          "mdd_pct": -3.0
+        },
+        "2022": {
+          "ret_pct": -4.42,
+          "sharpe": -0.68,
+          "mdd_pct": -6.8
+        },
+        "2023": {
+          "ret_pct": 12.17,
+          "sharpe": 1.23,
+          "mdd_pct": -3.2
+        },
+        "2024": {
+          "ret_pct": 28.3,
+          "sharpe": 1.83,
+          "mdd_pct": -3.22
+        },
+        "2025": {
+          "ret_pct": 18.91,
+          "sharpe": 1.97,
+          "mdd_pct": -3.32
+        },
+        "2026": {
+          "ret_pct": -1.83,
+          "sharpe": -0.18,
+          "mdd_pct": -10.85
+        }
+      }
+    },
+    {
+      "id": "A19_GLB6_M2_APEX",
+      "positive_years": "9/10",
+      "years": {
+        "2017": {
+          "ret_pct": 6.57,
+          "sharpe": 2.86,
+          "mdd_pct": 0.0
+        },
+        "2018": {
+          "ret_pct": 0.43,
+          "sharpe": -0.17,
+          "mdd_pct": -4.96
+        },
+        "2019": {
+          "ret_pct": 22.84,
+          "sharpe": 3.02,
+          "mdd_pct": -1.44
+        },
+        "2020": {
+          "ret_pct": 13.3,
+          "sharpe": 0.98,
+          "mdd_pct": -5.83
+        },
+        "2021": {
+          "ret_pct": 10.76,
+          "sharpe": 2.04,
+          "mdd_pct": -1.89
+        },
+        "2022": {
+          "ret_pct": -1.36,
+          "sharpe": -0.47,
+          "mdd_pct": -4.14
+        },
+        "2023": {
+          "ret_pct": 16.85,
+          "sharpe": 2.82,
+          "mdd_pct": -1.47
+        },
+        "2024": {
+          "ret_pct": 22.89,
+          "sharpe": 3.31,
+          "mdd_pct": -0.8
+        },
+        "2025": {
+          "ret_pct": 22.85,
+          "sharpe": 4.84,
+          "mdd_pct": -0.17
+        },
+        "2026": {
+          "ret_pct": 7.54,
+          "sharpe": 0.67,
+          "mdd_pct": -3.56
+        }
+      }
+    },
+    {
+      "id": "A18_GLB_SOFT_ERC",
+      "positive_years": "10/10",
+      "years": {
+        "2017": {
+          "ret_pct": 1.93,
+          "sharpe": 1.93,
+          "mdd_pct": 0.0
+        },
+        "2018": {
+          "ret_pct": 4.35,
+          "sharpe": 0.81,
+          "mdd_pct": -1.9
+        },
+        "2019": {
+          "ret_pct": 11.85,
+          "sharpe": 2.37,
+          "mdd_pct": -0.95
+        },
+        "2020": {
+          "ret_pct": 7.53,
+          "sharpe": 1.04,
+          "mdd_pct": -2.75
+        },
+        "2021": {
+          "ret_pct": 8.15,
+          "sharpe": 1.61,
+          "mdd_pct": -1.5
+        },
+        "2022": {
+          "ret_pct": 3.55,
+          "sharpe": 0.44,
+          "mdd_pct": -2.19
+        },
+        "2023": {
+          "ret_pct": 10.34,
+          "sharpe": 2.87,
+          "mdd_pct": -1.16
+        },
+        "2024": {
+          "ret_pct": 17.12,
+          "sharpe": 5.01,
+          "mdd_pct": 0.0
+        },
+        "2025": {
+          "ret_pct": 11.09,
+          "sharpe": 2.49,
+          "mdd_pct": -0.56
+        },
+        "2026": {
+          "ret_pct": 3.98,
+          "sharpe": 0.39,
+          "mdd_pct": -2.49
+        }
+      }
+    },
+    {
+      "id": "A17_DOM_HRP_PIT",
+      "positive_years": "10/10",
+      "years": {
+        "2017": {
+          "ret_pct": 7.36,
+          "sharpe": 1.43,
+          "mdd_pct": -0.48
+        },
+        "2018": {
+          "ret_pct": 11.71,
+          "sharpe": 0.91,
+          "mdd_pct": -2.04
+        },
+        "2019": {
+          "ret_pct": 4.74,
+          "sharpe": 0.91,
+          "mdd_pct": -1.14
+        },
+        "2020": {
+          "ret_pct": 15.38,
+          "sharpe": 1.31,
+          "mdd_pct": -2.06
+        },
+        "2021": {
+          "ret_pct": 7.29,
+          "sharpe": 1.96,
+          "mdd_pct": -1.24
+        },
+        "2022": {
+          "ret_pct": 3.74,
+          "sharpe": 1.51,
+          "mdd_pct": -0.26
+        },
+        "2023": {
+          "ret_pct": 4.79,
+          "sharpe": 1.66,
+          "mdd_pct": -0.57
+        },
+        "2024": {
+          "ret_pct": 11.43,
+          "sharpe": 5.21,
+          "mdd_pct": 0.0
+        },
+        "2025": {
+          "ret_pct": 6.08,
+          "sharpe": 1.88,
+          "mdd_pct": -0.47
+        },
+        "2026": {
+          "ret_pct": 3.96,
+          "sharpe": 0.8,
+          "mdd_pct": -0.96
+        }
+      }
+    },
+    {
+      "id": "A21_MATH_ENTROPY_COPULA",
+      "positive_years": "8/10",
+      "years": {
+        "2017": {
+          "ret_pct": 4.82,
+          "sharpe": 1.33,
+          "mdd_pct": -1.77
+        },
+        "2018": {
+          "ret_pct": 0.08,
+          "sharpe": -0.32,
+          "mdd_pct": -4.04
+        },
+        "2019": {
+          "ret_pct": 28.66,
+          "sharpe": 2.97,
+          "mdd_pct": -0.94
+        },
+        "2020": {
+          "ret_pct": 19.96,
+          "sharpe": 1.65,
+          "mdd_pct": -3.68
+        },
+        "2021": {
+          "ret_pct": -5.07,
+          "sharpe": -1.7,
+          "mdd_pct": -6.45
+        },
+        "2022": {
+          "ret_pct": -1.24,
+          "sharpe": -0.53,
+          "mdd_pct": -3.84
+        },
+        "2023": {
+          "ret_pct": 11.49,
+          "sharpe": 1.42,
+          "mdd_pct": -2.02
+        },
+        "2024": {
+          "ret_pct": 17.48,
+          "sharpe": 2.78,
+          "mdd_pct": -0.64
+        },
+        "2025": {
+          "ret_pct": 18.06,
+          "sharpe": 2.24,
+          "mdd_pct": -1.76
+        },
+        "2026": {
+          "ret_pct": 2.43,
+          "sharpe": 0.11,
+          "mdd_pct": -7.16
+        }
+      }
+    },
+    {
+      "id": "A21_MATH_KALMAN_MAHAL",
+      "positive_years": "7/10",
+      "years": {
+        "2017": {
+          "ret_pct": 8.48,
+          "sharpe": 2.09,
+          "mdd_pct": -1.18
+        },
+        "2018": {
+          "ret_pct": -10.7,
+          "sharpe": -1.26,
+          "mdd_pct": -13.62
+        },
+        "2019": {
+          "ret_pct": 37.94,
+          "sharpe": 2.77,
+          "mdd_pct": -1.5
+        },
+        "2020": {
+          "ret_pct": 31.16,
+          "sharpe": 1.99,
+          "mdd_pct": -3.82
+        },
+        "2021": {
+          "ret_pct": -5.26,
+          "sharpe": -0.93,
+          "mdd_pct": -8.54
+        },
+        "2022": {
+          "ret_pct": -8.56,
+          "sharpe": -1.43,
+          "mdd_pct": -9.78
+        },
+        "2023": {
+          "ret_pct": 7.16,
+          "sharpe": 0.79,
+          "mdd_pct": -3.75
+        },
+        "2024": {
+          "ret_pct": 18.33,
+          "sharpe": 2.36,
+          "mdd_pct": -1.75
+        },
+        "2025": {
+          "ret_pct": 18.07,
+          "sharpe": 1.65,
+          "mdd_pct": -2.82
+        },
+        "2026": {
+          "ret_pct": 1.2,
+          "sharpe": -0.03,
+          "mdd_pct": -6.55
+        }
+      }
+    },
+    {
+      "id": "A21_MATH_HMM3_SHIELD",
+      "positive_years": "7/10",
+      "years": {
+        "2017": {
+          "ret_pct": 5.3,
+          "sharpe": 1.47,
+          "mdd_pct": -1.35
+        },
+        "2018": {
+          "ret_pct": -4.4,
+          "sharpe": -0.96,
+          "mdd_pct": -7.34
+        },
+        "2019": {
+          "ret_pct": 35.17,
+          "sharpe": 3.1,
+          "mdd_pct": -1.85
+        },
+        "2020": {
+          "ret_pct": 35.23,
+          "sharpe": 2.06,
+          "mdd_pct": -4.07
+        },
+        "2021": {
+          "ret_pct": -7.7,
+          "sharpe": -1.69,
+          "mdd_pct": -9.68
+        },
+        "2022": {
+          "ret_pct": -5.37,
+          "sharpe": -0.99,
+          "mdd_pct": -7.72
+        },
+        "2023": {
+          "ret_pct": 9.41,
+          "sharpe": 1.04,
+          "mdd_pct": -3.79
+        },
+        "2024": {
+          "ret_pct": 14.64,
+          "sharpe": 2.47,
+          "mdd_pct": -1.88
+        },
+        "2025": {
+          "ret_pct": 15.93,
+          "sharpe": 1.97,
+          "mdd_pct": -1.67
+        },
+        "2026": {
+          "ret_pct": 1.6,
+          "sharpe": 0.02,
+          "mdd_pct": -6.7
+        }
+      }
+    },
+    {
+      "id": "A21_PIT_PEAD_CN",
+      "positive_years": "7/10",
+      "years": {
+        "2017": {
+          "ret_pct": 9.32,
+          "sharpe": 1.59,
+          "mdd_pct": -1.95
+        },
+        "2018": {
+          "ret_pct": -9.24,
+          "sharpe": -1.21,
+          "mdd_pct": -12.58
+        },
+        "2019": {
+          "ret_pct": 55.86,
+          "sharpe": 3.21,
+          "mdd_pct": -1.57
+        },
+        "2020": {
+          "ret_pct": 51.81,
+          "sharpe": 2.0,
+          "mdd_pct": -4.42
+        },
+        "2021": {
+          "ret_pct": 1.67,
+          "sharpe": 0.06,
+          "mdd_pct": -9.55
+        },
+        "2022": {
+          "ret_pct": -11.02,
+          "sharpe": -0.95,
+          "mdd_pct": -13.42
+        },
+        "2023": {
+          "ret_pct": 4.75,
+          "sharpe": 0.35,
+          "mdd_pct": -7.43
+        },
+        "2024": {
+          "ret_pct": 24.53,
+          "sharpe": 1.27,
+          "mdd_pct": -5.75
+        },
+        "2025": {
+          "ret_pct": 71.9,
+          "sharpe": 2.81,
+          "mdd_pct": -1.88
+        },
+        "2026": {
+          "ret_pct": -14.86,
+          "sharpe": -0.89,
+          "mdd_pct": -21.2
+        }
+      }
+    },
+    {
+      "id": "A_DIVIDEND_DEF",
+      "positive_years": "9/10",
+      "years": {
+        "2017": {
+          "ret_pct": -0.79,
+          "sharpe": -1.96,
+          "mdd_pct": -1.46
+        },
+        "2018": {
+          "ret_pct": 5.19,
+          "sharpe": 1.55,
+          "mdd_pct": -0.34
+        },
+        "2019": {
+          "ret_pct": 8.05,
+          "sharpe": 1.79,
+          "mdd_pct": -1.18
+        },
+        "2020": {
+          "ret_pct": 1.54,
+          "sharpe": -0.02,
+          "mdd_pct": -4.75
+        },
+        "2021": {
+          "ret_pct": 4.66,
+          "sharpe": 0.97,
+          "mdd_pct": -0.96
+        },
+        "2022": {
+          "ret_pct": 3.38,
+          "sharpe": 0.82,
+          "mdd_pct": -0.61
+        },
+        "2023": {
+          "ret_pct": 7.91,
+          "sharpe": 2.3,
+          "mdd_pct": -0.84
+        },
+        "2024": {
+          "ret_pct": 16.31,
+          "sharpe": 4.64,
+          "mdd_pct": -0.03
+        },
+        "2025": {
+          "ret_pct": 4.96,
+          "sharpe": 0.85,
+          "mdd_pct": -0.99
+        },
+        "2026": {
+          "ret_pct": 5.13,
+          "sharpe": 1.02,
+          "mdd_pct": -1.51
+        }
+      }
+    },
+    {
+      "id": "CSI300",
+      "positive_years": "5/10",
+      "years": {
+        "2017": {
+          "ret_pct": 13.03,
+          "sharpe": 2.29,
+          "mdd_pct": -0.24
+        },
+        "2018": {
+          "ret_pct": -28.41,
+          "sharpe": -1.73,
+          "mdd_pct": -33.12
+        },
+        "2019": {
+          "ret_pct": 47.32,
+          "sharpe": 1.77,
+          "mdd_pct": -7.9
+        },
+        "2020": {
+          "ret_pct": 33.04,
+          "sharpe": 1.28,
+          "mdd_pct": -11.84
+        },
+        "2021": {
+          "ret_pct": -4.32,
+          "sharpe": -0.45,
+          "mdd_pct": -9.66
+        },
+        "2022": {
+          "ret_pct": -21.68,
+          "sharpe": -0.95,
+          "mdd_pct": -29.81
+        },
+        "2023": {
+          "ret_pct": -10.43,
+          "sharpe": -0.8,
+          "mdd_pct": -17.01
+        },
+        "2024": {
+          "ret_pct": 18.39,
+          "sharpe": 0.62,
+          "mdd_pct": -6.51
+        },
+        "2025": {
+          "ret_pct": 21.49,
+          "sharpe": 1.37,
+          "mdd_pct": -4.09
+        },
+        "2026": {
+          "ret_pct": -13.54,
+          "sharpe": -0.87,
+          "mdd_pct": -20.24
+        }
+      }
+    },
+    {
+      "id": "CN_M2",
+      "positive_years": "10/10",
+      "years": {
+        "2017": {
+          "ret_pct": 3.54,
+          "sharpe": 5.22,
+          "mdd_pct": 0.0
+        },
+        "2018": {
+          "ret_pct": 8.27,
+          "sharpe": 91.13,
+          "mdd_pct": 0.0
+        },
+        "2019": {
+          "ret_pct": 8.37,
+          "sharpe": 111.6,
+          "mdd_pct": 0.0
+        },
+        "2020": {
+          "ret_pct": 10.32,
+          "sharpe": 34.45,
+          "mdd_pct": 0.0
+        },
+        "2021": {
+          "ret_pct": 8.74,
+          "sharpe": 40.35,
+          "mdd_pct": 0.0
+        },
+        "2022": {
+          "ret_pct": 11.16,
+          "sharpe": 30.51,
+          "mdd_pct": 0.0
+        },
+        "2023": {
+          "ret_pct": 11.25,
+          "sharpe": 29.59,
+          "mdd_pct": 0.0
+        },
+        "2024": {
+          "ret_pct": 7.28,
+          "sharpe": 22.02,
+          "mdd_pct": 0.0
+        },
+        "2025": {
+          "ret_pct": 7.99,
+          "sharpe": 33.11,
+          "mdd_pct": 0.0
+        },
+        "2026": {
+          "ret_pct": 7.95,
+          "sharpe": 28.73,
+          "mdd_pct": 0.0
+        }
+      }
+    }
+  ],
+  "carino_attribution": {
+    "total_return_pct": -0.073,
+    "carino_k": 1.000365,
+    "sum_check_pct": -0.072,
+    "rows": [
+      {
+        "ticker": "600887.SH",
+        "name": "伊利股份",
+        "is_etf": false,
+        "industry": "扩内需消费",
+        "weight_pct": 4.09,
+        "asset_return_pct": 0.62,
+        "pnl_cny": 125.58,
+        "carino_contrib_pct": 0.025
+      },
+      {
+        "ticker": "601398.SH",
+        "name": "工商银行",
+        "is_etf": false,
+        "industry": "高股息中特估",
+        "weight_pct": 7.55,
+        "asset_return_pct": 0.31,
+        "pnl_cny": 115.67,
+        "carino_contrib_pct": 0.023
+      },
+      {
+        "ticker": "000651.SZ",
+        "name": "格力电器",
+        "is_etf": false,
+        "industry": "扩内需消费",
+        "weight_pct": 7.93,
+        "asset_return_pct": 0.15,
+        "pnl_cny": 60.7,
+        "carino_contrib_pct": 0.012
+      },
+      {
+        "ticker": "518880.SH",
+        "name": "黄金ETF",
+        "is_etf": true,
+        "industry": "gold",
+        "weight_pct": 10.12,
+        "asset_return_pct": 0.12,
+        "pnl_cny": 58.29,
+        "carino_contrib_pct": 0.012
+      },
+      {
+        "ticker": "601628.SH",
+        "name": "中国人寿",
+        "is_etf": false,
+        "industry": "资本市场金融",
+        "weight_pct": 3.45,
+        "asset_return_pct": 0.28,
+        "pnl_cny": 49.2,
+        "carino_contrib_pct": 0.01
+      },
+      {
+        "ticker": "601288.SH",
+        "name": "农业银行",
+        "is_etf": false,
+        "industry": "高股息中特估",
+        "weight_pct": 5.88,
+        "asset_return_pct": 0.12,
+        "pnl_cny": 36.0,
+        "carino_contrib_pct": 0.007
+      },
+      {
+        "ticker": "601939.SH",
+        "name": "建设银行",
+        "is_etf": false,
+        "industry": "高股息中特估",
+        "weight_pct": 2.53,
+        "asset_return_pct": 0.2,
+        "pnl_cny": 25.08,
+        "carino_contrib_pct": 0.005
+      },
+      {
+        "ticker": "511990.SH",
+        "name": "华宝添益ETF",
+        "is_etf": true,
+        "industry": "cash",
+        "weight_pct": 2.0,
+        "asset_return_pct": -0.15,
+        "pnl_cny": -15.0,
+        "carino_contrib_pct": -0.003
+      },
+      {
+        "ticker": "601600.SH",
+        "name": "中国铝业",
+        "is_etf": false,
+        "industry": "顺周期资源",
+        "weight_pct": 4.98,
+        "asset_return_pct": -0.15,
+        "pnl_cny": -37.44,
+        "carino_contrib_pct": -0.007
+      },
+      {
+        "ticker": "601919.SH",
+        "name": "中远海控",
+        "is_etf": false,
+        "industry": "高股息中特估",
+        "weight_pct": 3.45,
+        "asset_return_pct": -0.32,
+        "pnl_cny": -55.9,
+        "carino_contrib_pct": -0.011
+      },
+      {
+        "ticker": "601688.SH",
+        "name": "华泰证券",
+        "is_etf": false,
+        "industry": "资本市场金融",
+        "weight_pct": 5.7,
+        "asset_return_pct": -0.21,
+        "pnl_cny": -59.84,
+        "carino_contrib_pct": -0.012
+      },
+      {
+        "ticker": "511260.SH",
+        "name": "十年国债ETF",
+        "is_etf": true,
+        "industry": "rates_10y",
+        "weight_pct": 10.97,
+        "asset_return_pct": -0.14,
+        "pnl_cny": -75.8,
+        "carino_contrib_pct": -0.015
+      },
+      {
+        "ticker": "CASH_FEES",
+        "name": "现金利息 / 佣金印花税 / 已实现损益",
+        "is_etf": true,
+        "industry": "交易成本与现金",
+        "weight_pct": 6.17,
+        "asset_return_pct": 0.0,
+        "pnl_cny": -124.42,
+        "carino_contrib_pct": -0.025
+      },
+      {
+        "ticker": "511010.SH",
+        "name": "国债ETF",
+        "is_etf": true,
+        "industry": "rates_5y",
+        "weight_pct": 2.82,
+        "asset_return_pct": -1.1,
+        "pnl_cny": -156.81,
+        "carino_contrib_pct": -0.031
+      },
+      {
+        "ticker": "511090.SH",
+        "name": "30年国债ETF",
+        "is_etf": true,
+        "industry": "rates_30y",
+        "weight_pct": 22.36,
+        "asset_return_pct": -0.28,
+        "pnl_cny": -310.05,
+        "carino_contrib_pct": -0.062
+      }
+    ]
+  },
   "legacy_archive": {
     "rows": 489,
     "date_min": "2026-05-27",

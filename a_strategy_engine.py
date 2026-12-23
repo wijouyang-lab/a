@@ -38,6 +38,7 @@ import a17_rmt_hrp_engine as a17
 import a18_soft_allweather as a18
 import a19_beat_m2_engine as a19
 import a20_stock_alpha_engine as a20
+import a21_math_trinity_engine as a21
 import a_universe as au
 
 SAFE = au.SAFE_CASH_ETF           # 511990.SH 华宝添益货币ETF
@@ -49,6 +50,34 @@ PRUNE_FLOOR = 0.015               # 1.5% min weight (ensures clean 100-share lot
 POLLET_WILSON_THRESH = 0.45       # systemic lockstep correlation crisis threshold
 
 STRATEGY_CATALOG: List[Dict[str, str]] = [
+    {
+        "id": "A21_MATH_ENTROPY_COPULA",
+        "name": "A21_MATH_ENTROPY_COPULA (Round7 香农谱熵+下尾Copula · 511880/511090/518880盾)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 7 Math Trinity #1 (FFT香农谱熵 + 经验下尾Copula崩盘共振检测 · 危急切换银华日利/30年国债/黄金三盾)",
+        "architecture": "Shannon Spectral Entropy (FFT) + Empirical Lower-Tail Copula + 511880/511090/518880 Triad",
+    },
+    {
+        "id": "A21_MATH_KALMAN_MAHAL",
+        "name": "A21_MATH_KALMAN_MAHAL (Round7 卡尔曼趋势+马氏距离 · 511880/511090/518880盾)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 7 Math Trinity #2 (1D卡尔曼滤波趋势斜率 + 跨资产协方差马氏距离湍流盾 · 银华日利/30年国债/黄金三盾)",
+        "architecture": "1D Scalar Kalman Trend Filter + Cross-Asset Rolling Mahalanobis Turbulence Shield",
+    },
+    {
+        "id": "A21_MATH_HMM3_SHIELD",
+        "name": "A21_MATH_HMM3_SHIELD (Round7 3态高斯HMM状态机 · 511880/511090/518880盾)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 7 Math Trinity #3 (纯NumPy 3态高斯隐马尔可夫牛/震荡/崩盘前向滤波 · 银华日利/30年国债/黄金三盾)",
+        "architecture": "Pure-NumPy 3-State Gaussian HMM Forward Filter (Bull/Sideways/Crash) + Defensive Triad",
+    },
+    {
+        "id": "A21_PIT_PEAD_CN",
+        "name": "A21_PIT_PEAD_CN (Round7 严格PIT业绩超预期漂移 · notice_date零前视)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 7 Strictly PIT Earnings Drift (严格锁定公告日notice_date<=asof · 业绩增速+ROE+公告后趋势漂移 + 三盾防守)",
+        "architecture": "Strictly Point-in-Time PEAD (notice_date <= asof) + 511880/511090/518880 Ballast",
+    },
     {
         "id": "A20_STK_BARBELL_75",
         "name": "A20_STK_BARBELL_75 (Round6 个股双核杠铃 · 实持77%A股 · 年化15.6%)",
@@ -809,8 +838,15 @@ def compute_a_targets(
     cta_w = sleeve_cta_cn(etf_close, bond_stress=bond_stress, minvar=True, include_qdii=(mode == "A16_GLOBAL_QDII"))
 
     # --- Strategy-specific routing ---
-    if mode in a17.A17_MODES or mode in a18.A18_MODES or mode in a19.A19_MODES or mode in a20.A20_MODES:
-        if mode in a20.A20_MODES:
+    if mode in a17.A17_MODES or mode in a18.A18_MODES or mode in a19.A19_MODES or mode in a20.A20_MODES or mode in a21.A21_MODES:
+        if mode in a21.A21_MODES:
+            final_w, regime, macro_st = a21.compute_a21_targets(
+                close_stk, amount_stk, etf_close, theme_map, mode=mode,
+                root=Path(__file__).resolve().parent,
+                enforce_fn=_enforce_caps_and_prune,
+                policy_signal=policy_signal,
+            )
+        elif mode in a20.A20_MODES:
             final_w, regime, macro_st = a20.compute_a20_targets(
                 close_stk, amount_stk, etf_close, theme_map, mode=mode,
                 root=Path(__file__).resolve().parent,

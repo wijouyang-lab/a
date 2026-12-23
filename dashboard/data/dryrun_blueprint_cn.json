@@ -1,0 +1,140 @@
+{
+  "schema_version": "cn_qmt_dryrun.v1",
+  "generated_at": "2026-12-24T01:42:59+08:00",
+  "broker_mode": "READ_ONLY_DRY_RUN (未连接真实 QMT/PTrade 柜台)",
+  "blueprint_mode": "IDLE_REHEARSAL_SIM",
+  "orders_count": 5,
+  "ready_count": 5,
+  "blocked_count": 0,
+  "total_est_gross_cny": 120947.0,
+  "total_est_fee_cny": 44.16,
+  "chasing_state_machine": [
+    {
+      "state": "S0_INIT_LIMIT",
+      "rule": "按买一/卖一 ±0.05% 下达初始限价单（严禁市价扫单）",
+      "timeout_s": 15
+    },
+    {
+      "state": "S1_WAIT_15S",
+      "rule": "等待 15 秒成交回报；全部成交 -> DONE",
+      "timeout_s": 15
+    },
+    {
+      "state": "S2_STEP_2TICKS",
+      "rule": "未成交则撤单并按 2 个最小价位（¥0.02 / ETF ¥0.002）微步追单，最多 3 轮",
+      "timeout_s": 45
+    },
+    {
+      "state": "S3_SLIPPAGE_CAP",
+      "rule": "累计追价严格锁死在基准价 ±15 bps 以内，超限立即停止追价",
+      "timeout_s": 0
+    },
+    {
+      "state": "S4_LIMIT_COLLAR_GUARD",
+      "rule": "触及涨跌停板(±10%/±20%)或停牌 -> 挂起并顺延至次日开盘(T+1)",
+      "timeout_s": 0
+    }
+  ],
+  "orders": [
+    {
+      "ticker": "000651.SZ",
+      "name": "格力电器",
+      "side": "SELL",
+      "is_etf": false,
+      "shares": 500,
+      "lot_valid": true,
+      "t1_locked": false,
+      "ref_price": 39.62,
+      "init_limit_price": 39.6,
+      "max_chase_price": 39.56,
+      "limit_up": 43.58,
+      "limit_down": 35.66,
+      "limit_band_pct": 10,
+      "est_gross_cny": 19810.0,
+      "est_fee_cny": 14.9,
+      "status": "READY_DRY_RUN",
+      "blocks": [],
+      "reason": "空挂单日只读演练（不下单）"
+    },
+    {
+      "ticker": "511010.SH",
+      "name": "国债ETF",
+      "side": "BUY",
+      "is_etf": true,
+      "shares": 100,
+      "lot_valid": true,
+      "t1_locked": false,
+      "ref_price": 140.726,
+      "init_limit_price": 140.796,
+      "max_chase_price": 140.937,
+      "limit_up": 154.799,
+      "limit_down": 126.653,
+      "limit_band_pct": 10,
+      "est_gross_cny": 14072.6,
+      "est_fee_cny": 5.0,
+      "status": "READY_DRY_RUN",
+      "blocks": [],
+      "reason": "空挂单日只读演练（不下单）"
+    },
+    {
+      "ticker": "511090.SH",
+      "name": "30年国债ETF",
+      "side": "BUY",
+      "is_etf": true,
+      "shares": 400,
+      "lot_valid": true,
+      "t1_locked": false,
+      "ref_price": 124.142,
+      "init_limit_price": 124.204,
+      "max_chase_price": 124.328,
+      "limit_up": 136.556,
+      "limit_down": 111.728,
+      "limit_band_pct": 10,
+      "est_gross_cny": 49656.8,
+      "est_fee_cny": 12.41,
+      "status": "READY_DRY_RUN",
+      "blocks": [],
+      "reason": "空挂单日只读演练（不下单）"
+    },
+    {
+      "ticker": "511260.SH",
+      "name": "十年国债ETF",
+      "side": "BUY",
+      "is_etf": true,
+      "shares": 200,
+      "lot_valid": true,
+      "t1_locked": false,
+      "ref_price": 137.039,
+      "init_limit_price": 137.108,
+      "max_chase_price": 137.245,
+      "limit_up": 150.743,
+      "limit_down": 123.335,
+      "limit_band_pct": 10,
+      "est_gross_cny": 27407.8,
+      "est_fee_cny": 6.85,
+      "status": "READY_DRY_RUN",
+      "blocks": [],
+      "reason": "空挂单日只读演练（不下单）"
+    },
+    {
+      "ticker": "511990.SH",
+      "name": "华宝添益ETF",
+      "side": "BUY",
+      "is_etf": true,
+      "shares": 100,
+      "lot_valid": true,
+      "t1_locked": false,
+      "ref_price": 99.998,
+      "init_limit_price": 100.048,
+      "max_chase_price": 100.148,
+      "limit_up": 109.998,
+      "limit_down": 89.998,
+      "limit_band_pct": 10,
+      "est_gross_cny": 9999.8,
+      "est_fee_cny": 5.0,
+      "status": "READY_DRY_RUN",
+      "blocks": [],
+      "reason": "空挂单日只读演练（不下单）"
+    }
+  ]
+}

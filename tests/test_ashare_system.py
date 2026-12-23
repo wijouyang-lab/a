@@ -172,7 +172,7 @@ def test_end_to_end_causal_t1_ledger_and_race(tmp_path):
 
     # 3. Shadow race + attribution + weekly digest
     r_out = race.run_shadow_race(tmp_path)
-    assert len(r_out["strategies"]) == 25
+    assert len(r_out["strategies"]) == 29
     assert (tmp_path / "strategy_registry.json").exists()
 
     at_out = attr.build_attribution(tmp_path)
@@ -253,6 +253,19 @@ def test_all_31_sectors_scoring():
     assert packed["top_1d"][0]["name"] == "通信" and packed["bottom_1d"][0]["name"] == "煤炭"
 
 
+def test_ast_guard_and_dryrun_t1():
+    from scripts.ast_lookahead_guard_cn import run_ast_guard
+    from scripts.qmt_ptrade_dryrun_cn import simulate_order_blueprint
+    ok, findings, cnt = run_ast_guard()
+    assert ok and cnt >= 6, f"AST violations: {findings}"
+    # Same-day sell of A-share stock must be T+1 blocked!
+    b_lock = simulate_order_blueprint("601398.SH", "工商银行", "SELL", 1000, 8.65, "2026-12-23", "2026-12-23")
+    assert b_lock["t1_locked"] and b_lock["status"] == "BLOCKED"
+    # Next-day sell must be READY_DRY_RUN with 100-share integer lots
+    b_ok = simulate_order_blueprint("601398.SH", "工商银行", "SELL", 1000, 8.65, "2026-12-22", "2026-12-23")
+    assert (not b_ok["t1_locked"]) and b_ok["status"] == "READY_DRY_RUN" and b_ok["limit_band_pct"] == 10
+
+
 if __name__ == "__main__":
     import tempfile
     test_calendar_and_month_end()
@@ -262,6 +275,7 @@ if __name__ == "__main__":
     test_qdii_premium_guardrail()
     test_lot_affordability_filter()
     test_all_31_sectors_scoring()
+    test_ast_guard_and_dryrun_t1()
     test_all_12_strategies_respect_hard_caps()
     with tempfile.TemporaryDirectory() as td:
         test_end_to_end_causal_t1_ledger_and_race(Path(td))

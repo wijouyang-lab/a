@@ -891,6 +891,24 @@ def run_mark(root: Path = ROOT) -> dict:
     meta["return_pct"] = ret_pct
     meta["last_mark_date"] = asof
     meta["last_update"] = now_bj_iso()
+
+    # NAV Drift Kill-Switch check with verified ex-dividend cash exemption
+    div_data = load_json(root / "dashboard" / "data" / "dividends_cn.json", default={}) or {}
+    ex_div_exempt = float(div_data.get("ex_div_cash_exempt_cny") or 0.0)
+    prev_eq = float(hist_df.iloc[-2]["equity"]) if len(hist_df) >= 2 else INITIAL_CAPITAL
+    eff_eq = equity + ex_div_exempt
+    raw_day_chg = ((equity / prev_eq) - 1.0) * 100.0 if prev_eq > 0 else 0.0
+    adj_day_chg = ((eff_eq / prev_eq) - 1.0) * 100.0 if prev_eq > 0 else 0.0
+    drift_alert = adj_day_chg <= -6.0
+    meta["nav_drift_guard"] = {
+        "asof": asof,
+        "raw_day_pct": round(raw_day_chg, 2),
+        "ex_div_cash_exempt_cny": round(ex_div_exempt, 2),
+        "effective_day_pct": round(adj_day_chg, 2),
+        "kill_switch_triggered": drift_alert,
+        "status_zh": "异常漂移熔断预警" if drift_alert else ("除息现金在途已豁免" if ex_div_exempt > 0 else "净值正常"),
+    }
+
     save_json(meta_p, meta)
     print(f"[Mark] {asof} Equity=¥{equity:,.2f} ({ret_pct:+.2f}%), Cash=¥{cash:,.2f}, Pos={len(updated_rows)}")
     return meta

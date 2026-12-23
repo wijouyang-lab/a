@@ -411,7 +411,25 @@
     }
   });
 
-  // Weekly Digest & Legacy Archive
+  // Weekly Digest, Dividend Shield & Legacy Archive
+  fetchJson('./dashboard/data/dividends_cn.json').then(dv => {
+    const el = document.getElementById('divShieldBanner');
+    if (!el || !dv) return;
+    const evs = dv.events || [];
+    const exempt = Number(dv.ex_div_cash_exempt_cny || 0);
+    if (!evs.length) {
+      el.innerHTML = `<div style="padding:8px 12px;border-radius:10px;background:#f0fdf4;border:1px solid #bbf7d0;font-size:12px;color:#166534;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><span>🛡️ <strong>除权除息护盾已就绪</strong>：已监控 ${dv.tracked_stock_count || 0} 只实持 A 股分红送转公告，当前无临近除权除息事件（在途免熔断现金 ¥0.00）。</span><span style="opacity:.8">${esc(dv.source || '')}</span></div>`;
+      return;
+    }
+    const itemsHtml = evs.slice(0, 6).map(e =>
+      `<span class="pill ${e.in_transit_exempt ? 'policy-s' : 'policy-b'}" style="margin-right:6px;margin-top:4px">${esc(e.name)}(${esc(e.ticker)}) · 每10股派¥${e.cash_per_10}${e.bonus_per_10 > 0 ? '+送转' + e.bonus_per_10 : ''} · 除息日 ${esc(e.ex_dividend_date || '待定')} · ${esc(e.status_zh)} (预计¥${e.expected_cash_cny})</span>`
+    ).join('');
+    el.innerHTML = `<div style="padding:10px 13px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;font-size:12px;color:#92400e">
+      <div><strong>🛡️ 持仓在途分红 / 除权除息护盾（检测到 ${evs.length} 条 · 净值熔断已豁免在途现金 ¥${exempt.toFixed(2)}）</strong></div>
+      <div style="margin-top:4px;display:flex;flex-wrap:wrap">${itemsHtml}</div>
+    </div>`;
+  });
+
   fetchJson('./dashboard/data/weekly_digest_cn.json').then(wd => {
     const el = document.getElementById('momWeeklyDigestBox');
     if (!el || !wd || !wd.headline_zh) return;
@@ -429,6 +447,10 @@
 
   // -------------------- 4. Shadow Race (Tab 2 + Tab 1 Preview) --------------------
   const RACE_COLORS = {
+    A21_MATH_ENTROPY_COPULA: '#0891b2',
+    A21_MATH_KALMAN_MAHAL: '#db2777',
+    A21_MATH_HMM3_SHIELD: '#65a30d',
+    A21_PIT_PEAD_CN: '#f97316',
     A20_STK_BARBELL_75: '#e11d48',
     A20_STK_DIV_PURE98: '#c026d3',
     A20_STK_ALLWEATHER_55: '#4f46e5',
@@ -488,7 +510,8 @@
     }
 
     // Interactive SVG Chart (supports 9.2Y Full Cycle with China M2 Benchmark + YTD Live toggle!)
-    const coreSet = new Set(['A20_STK_BARBELL_75', 'A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A16_POLICY_THERM', 'A_CSI300_ANCHOR', 'CSI300', 'CN_M2']);
+    // Core visible set includes A21 Math Trinity + PIT-PEAD
+    const coreSet = new Set(['A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A21_MATH_ENTROPY_COPULA', 'A21_MATH_HMM3_SHIELD', 'A21_PIT_PEAD_CN', 'CSI300', 'CN_M2']);
     const BASE = Number(r.initial_capital || 500000);
     const has9y = r.strategies.some(s => s.bt_nav_points && s.bt_nav_points.length > 5);
     let span = has9y ? '9y' : 'ytd', mode = 'pct', geom = null, series = [], allDates = [];
@@ -735,6 +758,34 @@
       }
       erpEl.innerHTML = html || '<div style="color:#64748b">暂无估值与两融数据。</div>';
     }
+
+    // Zero-Hardcoded Evergreen Super-Theme Radar
+    fetchJson('./dashboard/data/evergreen_themes_cn.json').then(er => {
+      const el = document.getElementById('evergreenRadarBody');
+      if (!el || !er || !(er.super_themes || []).length) return;
+      txt('evergreenRadarSub', `${er.methodology || ''} · 截至 ${er.asof_date || '—'}`);
+      const mkCards = (arr, isHot) => arr.map((x, i) => {
+        const bg = isHot ? 'linear-gradient(135deg,#fff5f5,#fff)' : 'linear-gradient(135deg,#f0fdf4,#fff)';
+        const bd = isHot ? '#fca5a5' : '#86efac';
+        const col = isHot ? '#dc2626' : '#15803d';
+        return `<div class="sec-tile" style="background:${bg};border-color:${bd}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px">
+            <strong style="font-size:13.5px;color:${col}">${isHot ? '🔥 #' + (i + 1) : '❄️'} ${esc(x.name)}</strong>
+            <span class="pill ${isHot ? 'policy-s' : 'bear'}" style="font-size:10.5px">${Number(x.radar_score).toFixed(1)}分</span>
+          </div>
+          <div style="font-size:11px;color:#64748b;margin:3px 0">动量${x.momentum_score} · 资金${x.liquidity_score} · 广度${x.breadth_score}${x.has_limit_up_leader ? ' · 🔥涨停龙头' : ''}</div>
+          <div style="font-size:11.5px;display:flex;justify-content:space-between">
+            <span>1D <b class="${chgCls(x.chg_1d)}">${pct(x.chg_1d)}</b> · 5D <b class="${chgCls(x.chg_5d)}">${pct(x.chg_5d)}</b></span>
+            <span>主力 <b class="${chgCls(x.main_flow_yi)}">${x.main_flow_yi !== null && x.main_flow_yi !== undefined ? (Number(x.main_flow_yi) >= 0 ? '+' : '') + Number(x.main_flow_yi).toFixed(1) + '亿' : '—'}</b></span>
+          </div>
+          <div style="font-size:11px;color:#475569;margin-top:2px">领涨：${esc(x.leader_name || '—')} <span class="${chgCls(x.leader_chg)}">${pct(x.leader_chg)}</span></div>
+        </div>`;
+      }).join('');
+      el.innerHTML = `<div style="font-size:12px;font-weight:700;color:#dc2626;margin-bottom:6px">🔥 今日 Top 5 超级主线（零关键词硬编码 · 纯资金+动量+广度共振）</div>
+        <div class="sec-grid" style="margin-bottom:10px">${mkCards(er.super_themes || [], true)}</div>
+        <div style="font-size:12px;font-weight:700;color:#15803d;margin-bottom:6px">❄️ 退潮 / 冷门警示区（Bottom 5）</div>
+        <div class="sec-grid">${mkCards(er.cooling_themes || [], false)}</div>`;
+    });
 
     // All 31 Shenwan L1 Industry Sectors Strength Heatmap & Sortable Leaderboard
     const allSecObj = mc.all_sectors || {};

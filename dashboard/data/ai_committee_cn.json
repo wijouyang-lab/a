@@ -1,0 +1,789 @@
+{
+  "schema_version": "cn_deep_committee.v1",
+  "generated_at": "2026-12-24T01:42:58+08:00",
+  "asof_date": "2026-12-23",
+  "model_used": "quant-deep-committee (确定性量化四角色 · ¥0)",
+  "hot_swap_providers_supported": [
+    "deepseek",
+    "kimi",
+    "openai",
+    "gemini"
+  ],
+  "hot_swap_providers_configured": [],
+  "committee": {
+    "bull_researcher": {
+      "stance": "结构性做多（高股息+主线龙头）",
+      "points": [
+        "沪深300 ERP 达 +6.1%（股债性价比处于历史高安全边际区间），蓝筹红利赔率占优。",
+        "常青超级题材雷达当前指向：交通运输、家用电器、食品饮料，资金呈现结构性聚集。",
+        "当前 A20_STK_ALLWEATHER_55 60D年化波动仅 5.35%、β=0.028，攻守失衡风险极低。"
+      ]
+    },
+    "bear_devils_advocate": {
+      "stance": "严防假突破与拥挤回撤",
+      "points": [
+        "全A宏观仍处「Q3 类滞胀防御 (弱增长+高通胀)」，冷门退潮板块（电子、通信）持续承压。",
+        "场内美股 QDII 溢价依然高企（纳指ETF(+17.64%) / 纳斯达克ETF(+16.65%)），若外汇额度放开将面临溢价急杀。"
+      ],
+      "counter_questions": [
+        "反方拷问 1：若未来 5 日债市出现急调（中债10Y反弹 +15bps），当前 36% 国债仓位回撤能否由红利个股对冲？",
+        "反方拷问 2：若高股息银行/家电抱团瓦解、资金全面切向中小创题材，A20 的双月调仓机制是否存在滞后？",
+        "反方拷问 3：个股持仓是否存在近期除权除息/减持公告风险，是否已被除权护盾与移动止损覆盖？"
+      ]
+    },
+    "macro_liquidity_analyst": {
+      "stance": "Q3 类滞胀防御 (弱增长+高通胀)",
+      "points": [
+        "PMI=49.7 · CPI=0.6% · M2=7.1% · 全A两融余额 ¥2.2231万亿。",
+        "政策脉冲 81.8/100（强政策催化 / 宽松护盘），新闻映射最受益 ETF：证券ETF(512880.SH)",
+        "在途分红护盾跟踪 9 只持仓个股，免熔断在途除息现金 ¥0.00。"
+      ]
+    },
+    "cio_verdict": {
+      "action": "维持冻结主策略 A20_STK_ALLWEATHER_55（零干预 · 保持债金盾与红利个股平衡）",
+      "confidence": 0.78,
+      "summary": "经多/空/宏观三方辩论及反方三问审视，维持 1.0x 零杠杆 50%蓝筹个股 + 50%本土债金盾结构，继续拦截 ≥+8% 高溢价 QDII 新买。",
+      "watchlist_5d": [
+        "Day 1–2：跟踪沪深300放量与全A两融余额能否守住 ¥2.2万亿上方",
+        "Day 2–3：盯紧中债10Y/30Y收益率波动，检验 511090.SH 久期防御盾稳定性",
+        "Day 3–4：观察常青雷达 Top3 主线资金净流入持续性，谨防一日游",
+        "Day 4–5：核查持仓 9 只个股移动止损安全垫与在途分红除息日期",
+        "Day 5 复盘：对比 29 策略影子榜（含 A21 数学三剑客与 PIT-PEAD）超额变化"
+      ]
+    }
+  },
+  "news_to_sector_etf": [
+    {
+      "theme": "资本市场金融",
+      "etf_ticker": "512880.SH",
+      "etf_name": "证券ETF",
+      "policy_tilt_score": 1.0,
+      "bull_hits": 2,
+      "bear_hits": 0,
+      "sample_headlines": [
+        {
+          "title": "A股IPO年终盘点：募资超2300亿元科创板占超4成，最肉新股一签赚近50万元",
+          "dir": "中性"
+        },
+        {
+          "title": "成都天锐星通启动A股IPO辅导 系毫米波有源相控阵厂商 浦东创投集团等投了",
+          "dir": "中性"
+        }
+      ],
+      "net_score": 6.0,
+      "stance_zh": "🔴 偏利好"
+    },
+    {
+      "theme": "高股息中特估",
+      "etf_ticker": "512800.SH",
+      "etf_name": "银行ETF",
+      "policy_tilt_score": 0.811,
+      "bull_hits": 2,
+      "bear_hits": 0,
+      "sample_headlines": [
+        {
+          "title": "央行：11月同业拆借日均成交3152.7亿元 同比减少15.3%",
+          "dir": "中性"
+        },
+        {
+          "title": "北方稀土：控股股东拟增持6亿至12亿元股份",
+          "dir": "利好"
+        }
+      ],
+      "net_score": 5.24,
+      "stance_zh": "🔴 偏利好"
+    },
+    {
+      "theme": "AI算力通信",
+      "etf_ticker": "515880.SH",
+      "etf_name": "通信ETF",
+      "policy_tilt_score": 1.0,
+      "bull_hits": 1,
+      "bear_hits": 0,
+      "sample_headlines": [
+        {
+          "title": "金融机构应在完善AI企业融资支持体系中积极作为",
+          "dir": "利好"
+        },
+        {
+          "title": "通胀已是最浅层威胁？全球央行明年将面临五大“夺命连环考”",
+          "dir": "中性"
+        }
+      ],
+      "net_score": 5.0,
+      "stance_zh": "🔴 偏利好"
+    },
+    {
+      "theme": "扩内需消费",
+      "etf_ticker": "159928.SZ",
+      "etf_name": "消费ETF",
+      "policy_tilt_score": 0.746,
+      "bull_hits": 0,
+      "bear_hits": 0,
+      "sample_headlines": [
+        {
+          "title": "国家发改委加力“四稳”，推动经济持续向好发展，国开债ETF博时(159650)最新资金净流入超6700万元",
+          "dir": "中性"
+        },
+        {
+          "title": "特锐德：公司及子公司预中标9261.10万元国网项目",
+          "dir": "中性"
+        }
+      ],
+      "net_score": 2.98,
+      "stance_zh": "🔴 偏利好"
+    },
+    {
+      "theme": "顺周期资源",
+      "etf_ticker": "512400.SH",
+      "etf_name": "有色金属ETF",
+      "policy_tilt_score": 0.486,
+      "bull_hits": 1,
+      "bear_hits": 0,
+      "sample_headlines": [
+        {
+          "title": "央行：11月上海黄金交易所黄金成交7266.6吨 同比增加57.1%",
+          "dir": "中性"
+        },
+        {
+          "title": "北方稀土：控股股东拟增持6亿至12亿元股份",
+          "dir": "利好"
+        }
+      ],
+      "net_score": 2.94,
+      "stance_zh": "🔴 偏利好"
+    },
+    {
+      "theme": "能源安全红利",
+      "etf_ticker": "515220.SH",
+      "etf_name": "煤炭ETF",
+      "policy_tilt_score": 0.217,
+      "bull_hits": 0,
+      "bear_hits": 0,
+      "sample_headlines": [
+        {
+          "title": "国际金融市场早知道：12月23日",
+          "dir": "中性"
+        },
+        {
+          "title": "俄罗斯12月石油产量将较11月提高",
+          "dir": "中性"
+        }
+      ],
+      "net_score": 0.87,
+      "stance_zh": "🔴 偏利好"
+    },
+    {
+      "theme": "医药创新",
+      "etf_ticker": "512010.SH",
+      "etf_name": "医药ETF",
+      "policy_tilt_score": 0.128,
+      "bull_hits": 0,
+      "bear_hits": 0,
+      "sample_headlines": [
+        {
+          "title": "ST葫芦娃：获得富马酸福莫特罗原料药上市申请批准",
+          "dir": "中性"
+        }
+      ],
+      "net_score": 0.51,
+      "stance_zh": "⚪ 中性观望"
+    },
+    {
+      "theme": "半导体科技",
+      "etf_ticker": "512480.SH",
+      "etf_name": "半导体ETF",
+      "policy_tilt_score": -0.175,
+      "bull_hits": 1,
+      "bear_hits": 0,
+      "sample_headlines": [
+        {
+          "title": "特朗普称仍在考虑是否否决美国芯片出口管制法案 中方回应",
+          "dir": "中性"
+        },
+        {
+          "title": "马斯克曾因芯片价格问题暂停向英伟达采购数周 正推进自研芯片工厂",
+          "dir": "中性"
+        }
+      ],
+      "net_score": 0.3,
+      "stance_zh": "⚪ 中性观望"
+    },
+    {
+      "theme": "新能源双碳",
+      "etf_ticker": "516160.SH",
+      "etf_name": "新能源ETF",
+      "policy_tilt_score": 0.025,
+      "bull_hits": 0,
+      "bear_hits": 0,
+      "sample_headlines": [
+        {
+          "title": "铭利达：应用到机器人、液冷行业的产品在公司营业收入中占比极低",
+          "dir": "中性"
+        },
+        {
+          "title": "特锐德：公司及子公司预中标9261.10万元国网项目",
+          "dir": "中性"
+        }
+      ],
+      "net_score": 0.1,
+      "stance_zh": "⚪ 中性观望"
+    },
+    {
+      "theme": "军工国防",
+      "etf_ticker": "512660.SH",
+      "etf_name": "军工ETF",
+      "policy_tilt_score": 0.0,
+      "bull_hits": 0,
+      "bear_hits": 0,
+      "sample_headlines": [],
+      "net_score": 0.0,
+      "stance_zh": "⚪ 中性观望"
+    }
+  ],
+  "research_workbench_3tab": {
+    "euler_coverage_audit": {
+      "open_positions": 14,
+      "euler_covered": 14,
+      "missing_tickers": [],
+      "all_covered": true
+    },
+    "stocks": [
+      {
+        "ticker": "000651.SZ",
+        "name": "格力电器",
+        "industry": "扩内需消费",
+        "weight_pct": 7.93,
+        "pnl_pct": 0.15,
+        "stop_cushion_pct": 12.5,
+        "euler_risk_pct": 13.86,
+        "impact_bps": 1.0,
+        "roe_pct": 11.43,
+        "np_yoy_pct": -19.5,
+        "pit_notice_date": "2026-10-27",
+        "verdict_zh": "核心蓝筹持有"
+      },
+      {
+        "ticker": "601398.SH",
+        "name": "工商银行",
+        "industry": "高股息中特估",
+        "weight_pct": 7.55,
+        "pnl_pct": 0.31,
+        "stop_cushion_pct": 13.1,
+        "euler_risk_pct": 12.07,
+        "impact_bps": 1.0,
+        "roe_pct": 7.0,
+        "np_yoy_pct": 5.8,
+        "pit_notice_date": "2026-10-31",
+        "verdict_zh": "核心蓝筹持有"
+      },
+      {
+        "ticker": "601288.SH",
+        "name": "农业银行",
+        "industry": "高股息中特估",
+        "weight_pct": 5.88,
+        "pnl_pct": 0.12,
+        "stop_cushion_pct": 13.0,
+        "euler_risk_pct": 9.43,
+        "impact_bps": 1.0,
+        "roe_pct": 8.01,
+        "np_yoy_pct": 7.1,
+        "pit_notice_date": "2026-10-31",
+        "verdict_zh": "核心蓝筹持有"
+      },
+      {
+        "ticker": "601688.SH",
+        "name": "华泰证券",
+        "industry": "资本市场金融",
+        "weight_pct": 5.7,
+        "pnl_pct": -0.21,
+        "stop_cushion_pct": 13.1,
+        "euler_risk_pct": 10.55,
+        "impact_bps": 1.0,
+        "roe_pct": 8.08,
+        "np_yoy_pct": 18.1,
+        "pit_notice_date": "2026-10-31",
+        "verdict_zh": "核心蓝筹持有"
+      },
+      {
+        "ticker": "601600.SH",
+        "name": "中国铝业",
+        "industry": "顺周期资源",
+        "weight_pct": 4.98,
+        "pnl_pct": -0.15,
+        "stop_cushion_pct": 16.7,
+        "euler_risk_pct": 5.57,
+        "impact_bps": 1.0,
+        "roe_pct": 22.29,
+        "np_yoy_pct": 64.8,
+        "pit_notice_date": "2026-10-30",
+        "verdict_zh": "核心蓝筹持有"
+      },
+      {
+        "ticker": "600887.SH",
+        "name": "伊利股份",
+        "industry": "扩内需消费",
+        "weight_pct": 4.09,
+        "pnl_pct": 0.62,
+        "stop_cushion_pct": 13.2,
+        "euler_risk_pct": 6.47,
+        "impact_bps": 1.0,
+        "roe_pct": 15.52,
+        "np_yoy_pct": -15.6,
+        "pit_notice_date": "2026-10-30",
+        "verdict_zh": "核心蓝筹持有"
+      },
+      {
+        "ticker": "601628.SH",
+        "name": "中国人寿",
+        "industry": "资本市场金融",
+        "weight_pct": 3.45,
+        "pnl_pct": 0.29,
+        "stop_cushion_pct": 17.2,
+        "euler_risk_pct": 6.36,
+        "impact_bps": 1.0,
+        "roe_pct": 14.16,
+        "np_yoy_pct": -46.7,
+        "pit_notice_date": "2026-10-31",
+        "verdict_zh": "核心蓝筹持有"
+      },
+      {
+        "ticker": "601919.SH",
+        "name": "中远海控",
+        "industry": "高股息中特估",
+        "weight_pct": 3.45,
+        "pnl_pct": -0.32,
+        "stop_cushion_pct": 15.9,
+        "euler_risk_pct": 4.06,
+        "impact_bps": 1.0,
+        "roe_pct": 12.74,
+        "np_yoy_pct": 13.2,
+        "pit_notice_date": "2026-10-30",
+        "verdict_zh": "核心蓝筹持有"
+      },
+      {
+        "ticker": "601939.SH",
+        "name": "建设银行",
+        "industry": "高股息中特估",
+        "weight_pct": 2.53,
+        "pnl_pct": 0.2,
+        "stop_cushion_pct": 14.2,
+        "euler_risk_pct": 3.32,
+        "impact_bps": 1.0,
+        "roe_pct": 7.54,
+        "np_yoy_pct": 6.5,
+        "pit_notice_date": "2026-10-31",
+        "verdict_zh": "核心蓝筹持有"
+      }
+    ],
+    "core_etfs": [
+      {
+        "ticker": "511090.SH",
+        "name": "30年国债ETF",
+        "role": "rates_30y",
+        "weight_pct": 22.36,
+        "pnl_pct": -0.28,
+        "premium_pct": 0.22,
+        "euler_risk_pct": 9.99,
+        "asset_vol_ann_pct": 5.85,
+        "adv20_yi": 40.49,
+        "verdict_zh": "低溢价防御盾正常"
+      },
+      {
+        "ticker": "511260.SH",
+        "name": "十年国债ETF",
+        "role": "rates_10y",
+        "weight_pct": 10.97,
+        "pnl_pct": -0.14,
+        "premium_pct": 0.02,
+        "euler_risk_pct": 0.98,
+        "asset_vol_ann_pct": 1.66,
+        "adv20_yi": 25.85,
+        "verdict_zh": "低溢价防御盾正常"
+      },
+      {
+        "ticker": "518880.SH",
+        "name": "黄金ETF",
+        "role": "gold",
+        "weight_pct": 10.12,
+        "pnl_pct": 0.12,
+        "premium_pct": -0.18,
+        "euler_risk_pct": 17.22,
+        "asset_vol_ann_pct": 23.53,
+        "adv20_yi": 31.96,
+        "verdict_zh": "低溢价防御盾正常"
+      },
+      {
+        "ticker": "511010.SH",
+        "name": "国债ETF",
+        "role": "rates_5y",
+        "weight_pct": 2.82,
+        "pnl_pct": -1.1,
+        "premium_pct": -0.01,
+        "euler_risk_pct": 0.12,
+        "asset_vol_ann_pct": 1.8,
+        "adv20_yi": 25.86,
+        "verdict_zh": "低溢价防御盾正常"
+      },
+      {
+        "ticker": "511990.SH",
+        "name": "华宝添益ETF",
+        "role": "cash",
+        "weight_pct": 2.0,
+        "pnl_pct": -0.15,
+        "premium_pct": null,
+        "euler_risk_pct": 0.0,
+        "asset_vol_ann_pct": 0.09,
+        "adv20_yi": 109.54,
+        "verdict_zh": "低溢价防御盾正常"
+      },
+      {
+        "ticker": "513100.SH",
+        "name": "纳指ETF",
+        "role": "观察池/比价ETF",
+        "weight_pct": 0.0,
+        "pnl_pct": null,
+        "premium_pct": 17.64,
+        "euler_risk_pct": 0.0,
+        "asset_vol_ann_pct": null,
+        "adv20_yi": null,
+        "verdict_zh": "溢价≥8%护栏禁买"
+      },
+      {
+        "ticker": "513110.SH",
+        "name": "纳指100ETF",
+        "role": "观察池/比价ETF",
+        "weight_pct": 0.0,
+        "pnl_pct": null,
+        "premium_pct": 12.85,
+        "euler_risk_pct": 0.0,
+        "asset_vol_ann_pct": null,
+        "adv20_yi": null,
+        "verdict_zh": "溢价≥8%护栏禁买"
+      },
+      {
+        "ticker": "513500.SH",
+        "name": "标普500ETF",
+        "role": "观察池/比价ETF",
+        "weight_pct": 0.0,
+        "pnl_pct": null,
+        "premium_pct": 10.06,
+        "euler_risk_pct": 0.0,
+        "asset_vol_ann_pct": null,
+        "adv20_yi": null,
+        "verdict_zh": "溢价≥8%护栏禁买"
+      },
+      {
+        "ticker": "513650.SH",
+        "name": "标普500ETF南方",
+        "role": "观察池/比价ETF",
+        "weight_pct": 0.0,
+        "pnl_pct": null,
+        "premium_pct": 8.05,
+        "euler_risk_pct": 0.0,
+        "asset_vol_ann_pct": null,
+        "adv20_yi": null,
+        "verdict_zh": "溢价≥8%护栏禁买"
+      },
+      {
+        "ticker": "512890.SH",
+        "name": "红利低波ETF",
+        "role": "观察池/比价ETF",
+        "weight_pct": 0.0,
+        "pnl_pct": null,
+        "premium_pct": 0.92,
+        "euler_risk_pct": 0.0,
+        "asset_vol_ann_pct": null,
+        "adv20_yi": null,
+        "verdict_zh": "溢价正常可观察"
+      }
+    ],
+    "sectors": [
+      {
+        "code": "BK1210",
+        "name": "交通运输",
+        "group": "公用环保",
+        "radar_score": 82.9,
+        "momentum_score": 94.8,
+        "liquidity_score": 52.2,
+        "breadth_score": 97.7,
+        "chg_1d": -0.39,
+        "chg_5d": 0.69,
+        "chg_60d": -6.24,
+        "main_flow_yi": 1.58,
+        "breadth_pct": 44.3,
+        "turnover_pct": 0.65,
+        "leader_name": "东方嘉盛",
+        "leader_chg": 9.99,
+        "has_limit_up_leader": true,
+        "stage": "🔥 超级主线"
+      },
+      {
+        "code": "BK0456",
+        "name": "家用电器",
+        "group": "大消费",
+        "radar_score": 81.4,
+        "momentum_score": 70.7,
+        "liquidity_score": 88.8,
+        "breadth_score": 88.3,
+        "chg_1d": -1.64,
+        "chg_5d": -1.34,
+        "chg_60d": -8.1,
+        "main_flow_yi": 2.12,
+        "breadth_pct": 22.1,
+        "turnover_pct": 2.38,
+        "leader_name": "德豪润达",
+        "leader_chg": 10.1,
+        "has_limit_up_leader": true,
+        "stage": "🔥 超级主线"
+      },
+      {
+        "code": "BK0438",
+        "name": "食品饮料",
+        "group": "大消费",
+        "radar_score": 80.5,
+        "momentum_score": 90.5,
+        "liquidity_score": 68.5,
+        "breadth_score": 79.0,
+        "chg_1d": -1.57,
+        "chg_5d": -0.14,
+        "chg_60d": -3.06,
+        "main_flow_yi": -1.55,
+        "breadth_pct": 16.7,
+        "turnover_pct": 1.8,
+        "leader_name": "安记食品",
+        "leader_chg": 10.03,
+        "has_limit_up_leader": true,
+        "stage": "🔥 超级主线"
+      },
+      {
+        "code": "BK1212",
+        "name": "轻工制造",
+        "group": "大消费",
+        "radar_score": 78.7,
+        "momentum_score": 73.3,
+        "liquidity_score": 78.5,
+        "breadth_score": 86.0,
+        "chg_1d": -1.21,
+        "chg_5d": -1.15,
+        "chg_60d": -17.57,
+        "main_flow_yi": -0.3,
+        "breadth_pct": 21.8,
+        "turnover_pct": 1.96,
+        "leader_name": "嘉美包装",
+        "leader_chg": 10.03,
+        "has_limit_up_leader": true,
+        "stage": "🔥 超级主线"
+      },
+      {
+        "code": "BK0436",
+        "name": "纺织服饰",
+        "group": "大消费",
+        "radar_score": 70.7,
+        "momentum_score": 72.5,
+        "liquidity_score": 55.3,
+        "breadth_score": 83.7,
+        "chg_1d": -1.52,
+        "chg_5d": -1.26,
+        "chg_60d": -12.16,
+        "main_flow_yi": -0.8,
+        "breadth_pct": 19.0,
+        "turnover_pct": 1.37,
+        "leader_name": "扬州金泉",
+        "leader_chg": 10.0,
+        "has_limit_up_leader": true,
+        "stage": "🔥 超级主线"
+      },
+      {
+        "code": "BK1283",
+        "name": "银行",
+        "group": "金融地产",
+        "radar_score": 69.9,
+        "momentum_score": 95.3,
+        "liquidity_score": 23.8,
+        "breadth_score": 82.0,
+        "chg_1d": 1.18,
+        "chg_5d": 1.41,
+        "chg_60d": 6.6,
+        "main_flow_yi": -7.84,
+        "breadth_pct": 100.0,
+        "turnover_pct": 0.28,
+        "leader_name": "长沙银行",
+        "leader_chg": 2.78,
+        "has_limit_up_leader": false,
+        "stage": "⚡ 活跃扩散"
+      },
+      {
+        "code": "BK1214",
+        "name": "社会服务",
+        "group": "大消费",
+        "radar_score": 68.9,
+        "momentum_score": 61.8,
+        "liquidity_score": 72.8,
+        "breadth_score": 74.3,
+        "chg_1d": -2.25,
+        "chg_5d": -1.47,
+        "chg_60d": -12.81,
+        "main_flow_yi": -6.42,
+        "breadth_pct": 14.9,
+        "turnover_pct": 2.89,
+        "leader_name": "同庆楼",
+        "leader_chg": 10.02,
+        "has_limit_up_leader": true,
+        "stage": "⚡ 活跃扩散"
+      },
+      {
+        "code": "BK0464",
+        "name": "石油石化",
+        "group": "周期资源",
+        "radar_score": 66.5,
+        "momentum_score": 69.0,
+        "liquidity_score": 54.7,
+        "breadth_score": 75.0,
+        "chg_1d": -1.23,
+        "chg_5d": -0.32,
+        "chg_60d": -17.42,
+        "main_flow_yi": 3.93,
+        "breadth_pct": 33.3,
+        "turnover_pct": 0.31,
+        "leader_name": "海油工程",
+        "leader_chg": 4.23,
+        "has_limit_up_leader": false,
+        "stage": "⚡ 活跃扩散"
+      },
+      {
+        "code": "BK0433",
+        "name": "农林牧渔",
+        "group": "大消费",
+        "radar_score": 65.2,
+        "momentum_score": 41.5,
+        "liquidity_score": 97.0,
+        "breadth_score": 65.0,
+        "chg_1d": -1.73,
+        "chg_5d": -2.36,
+        "chg_60d": -15.46,
+        "main_flow_yi": 9.22,
+        "breadth_pct": 13.0,
+        "turnover_pct": 2.79,
+        "leader_name": "东方海洋",
+        "leader_chg": 10.02,
+        "has_limit_up_leader": true,
+        "stage": "⚡ 活跃扩散"
+      },
+      {
+        "code": "BK0486",
+        "name": "传媒",
+        "group": "科技TMT",
+        "radar_score": 63.8,
+        "momentum_score": 72.0,
+        "liquidity_score": 62.5,
+        "breadth_score": 54.0,
+        "chg_1d": -1.71,
+        "chg_5d": -1.08,
+        "chg_60d": -10.28,
+        "main_flow_yi": -8.64,
+        "breadth_pct": 14.7,
+        "turnover_pct": 2.58,
+        "leader_name": "横店影视",
+        "leader_chg": 4.78,
+        "has_limit_up_leader": false,
+        "stage": "⚡ 活跃扩散"
+      },
+      {
+        "code": "BK1211",
+        "name": "汽车",
+        "group": "高端制造",
+        "radar_score": 62.7,
+        "momentum_score": 86.2,
+        "liquidity_score": 40.7,
+        "breadth_score": 53.3,
+        "chg_1d": -2.26,
+        "chg_5d": -1.11,
+        "chg_60d": -12.01,
+        "main_flow_yi": -20.86,
+        "breadth_pct": 10.0,
+        "turnover_pct": 1.81,
+        "leader_name": "广东鸿图",
+        "leader_chg": 9.99,
+        "has_limit_up_leader": true,
+        "stage": "⚡ 活跃扩散"
+      },
+      {
+        "code": "BK1216",
+        "name": "医药生物",
+        "group": "医药医疗",
+        "radar_score": 59.7,
+        "momentum_score": 75.8,
+        "liquidity_score": 35.3,
+        "breadth_score": 62.7,
+        "chg_1d": -1.94,
+        "chg_5d": -0.88,
+        "chg_60d": -16.87,
+        "main_flow_yi": -14.84,
+        "breadth_pct": 11.8,
+        "turnover_pct": 1.5,
+        "leader_name": "南卫股份",
+        "leader_chg": 9.99,
+        "has_limit_up_leader": true,
+        "stage": "⚡ 活跃扩散"
+      },
+      {
+        "code": "BK0728",
+        "name": "环保",
+        "group": "公用环保",
+        "radar_score": 57.3,
+        "momentum_score": 27.8,
+        "liquidity_score": 63.2,
+        "breadth_score": 90.7,
+        "chg_1d": -1.97,
+        "chg_5d": -2.62,
+        "chg_60d": -21.01,
+        "main_flow_yi": -0.73,
+        "breadth_pct": 23.0,
+        "turnover_pct": 1.46,
+        "leader_name": "顺控发展",
+        "leader_chg": 9.98,
+        "has_limit_up_leader": true,
+        "stage": "⚡ 活跃扩散"
+      },
+      {
+        "code": "BK0437",
+        "name": "煤炭",
+        "group": "周期资源",
+        "radar_score": 55.1,
+        "momentum_score": 52.5,
+        "liquidity_score": 36.5,
+        "breadth_score": 77.3,
+        "chg_1d": -0.92,
+        "chg_5d": -3.05,
+        "chg_60d": -14.68,
+        "main_flow_yi": -6.48,
+        "breadth_pct": 39.4,
+        "turnover_pct": 0.87,
+        "leader_name": "广汇能源",
+        "leader_chg": 3.47,
+        "has_limit_up_leader": false,
+        "stage": "⚡ 活跃扩散"
+      },
+      {
+        "code": "BK1213",
+        "name": "商贸零售",
+        "group": "大消费",
+        "radar_score": 52.3,
+        "momentum_score": 50.2,
+        "liquidity_score": 57.0,
+        "breadth_score": 50.5,
+        "chg_1d": -2.1,
+        "chg_5d": -1.71,
+        "chg_60d": -15.01,
+        "main_flow_yi": -5.78,
+        "breadth_pct": 11.3,
+        "turnover_pct": 1.52,
+        "leader_name": "国芳集团",
+        "leader_chg": 6.09,
+        "has_limit_up_leader": false,
+        "stage": "⚡ 活跃扩散"
+      }
+    ]
+  }
+}

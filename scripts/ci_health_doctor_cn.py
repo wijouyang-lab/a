@@ -18,6 +18,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import deepseek_client as ds
+from scripts.ast_lookahead_guard_cn import run_ast_guard
 from scripts.security_audit_cn import run_security_audit
 
 
@@ -46,7 +47,12 @@ def run_health_doctor(root: Path = ROOT) -> List[Tuple[str, bool, str]]:
         "weekly_digest_cn.json",
         "ai_context_packet_cn.json",
         "ai_arena_cn.json",
+        "ai_committee_cn.json",
         "xray_history_cn.json",
+        "dividends_cn.json",
+        "factor_ic_cn.json",
+        "evergreen_themes_cn.json",
+        "dryrun_blueprint_cn.json",
     ]
     loaded = {}
     bad_jsons = []
@@ -78,10 +84,19 @@ def run_health_doctor(root: Path = ROOT) -> List[Tuple[str, bool, str]]:
     sec_cnt = len((mc.get("all_sectors") or {}).get("sectors") or [])
     checks.append(("All_31_Sectors_Populated", sec_cnt >= 25, f"{sec_cnt} industry sectors loaded"))
 
-    # 4. 25-strategy shadow race intact
+    # 4. 29-strategy shadow race intact (includes Round 7 A21 Math Trinity + PIT-PEAD)
     sr = loaded.get("shadow_race_cn.json") or {}
     sr_cnt = len(sr.get("strategies") or [])
-    checks.append(("Shadow_Race_25_Strategies", sr_cnt == 25, f"{sr_cnt}/25 strategies tracked"))
+    checks.append(("Shadow_Race_29_Strategies", sr_cnt == 29, f"{sr_cnt}/29 strategies tracked"))
+
+    # 4b. Static AST Look-Ahead Guard (zero negative shifts / bfill / non-PIT report_date)
+    ast_ok, ast_findings, ast_cnt = run_ast_guard(root)
+    checks.append(("AST_Lookahead_Zero_Violations", ast_ok, f"{ast_cnt} files scanned, {len(ast_findings)} findings" if ast_ok else "; ".join(ast_findings[:3])))
+
+    # 4c. Live Euler risk coverage (0 open positions missed!)
+    comm = loaded.get("ai_committee_cn.json") or {}
+    cov = ((comm.get("research_workbench_3tab") or {}).get("euler_coverage_audit")) or {}
+    checks.append(("Euler_Full_Position_Coverage", bool(cov.get("all_covered")), f"{cov.get('euler_covered', 0)}/{cov.get('open_positions', 0)} positions covered"))
 
     # 5. AI Context Packet & Euler Risk Analytics ready
     pkt = loaded.get("ai_context_packet_cn.json") or {}

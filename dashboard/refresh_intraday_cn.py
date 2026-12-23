@@ -28,6 +28,7 @@ if str(REPO_ROOT) not in sys.path:
 
 import a_universe as au
 from dashboard import fetch_sectors_cn as sec_mod
+from dashboard import evergreen_theme_radar_cn as theme_radar
 
 DATA_DIR = REPO_ROOT / "dashboard" / "data"
 MACRO_PATH = DATA_DIR / "macro_cn.json"
@@ -232,6 +233,10 @@ def main() -> int:
         all_sec = sec_mod.fetch_all_sectors_strength(prev_snapshot=macro.get("all_sectors"))
         if all_sec and all_sec.get("sectors"):
             macro["all_sectors"] = all_sec
+            try:
+                theme_radar.build_evergreen_theme_radar(macro_data=macro)
+            except Exception:
+                pass
         macro["intraday_updated_at"] = now_iso
         macro["generated_at"] = now_iso
         MACRO_PATH.write_text(json.dumps(macro, indent=2, ensure_ascii=False), encoding="utf-8")

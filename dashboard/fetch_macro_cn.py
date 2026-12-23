@@ -39,6 +39,7 @@ if str(REPO_ROOT) not in sys.path:
 
 import a_universe as au
 from dashboard import fetch_sectors_cn as sec_mod
+from dashboard import evergreen_theme_radar_cn as theme_radar
 
 DATA_DIR = REPO_ROOT / "dashboard" / "data"
 OUT_PATH = DATA_DIR / "macro_cn.json"
@@ -601,6 +602,10 @@ def main() -> int:
     }
 
     OUT_PATH.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    try:
+        theme_radar.build_evergreen_theme_radar(macro_data=payload)
+    except Exception:
+        pass
     erp_str = f", ERP={valuation_erp['erp']['erp_pct']}%" if valuation_erp.get("erp") else ""
     mgn_str = f", 两融={margin_balance.get('rzrq_trillion')}万亿" if margin_balance else ""
     print(

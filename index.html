@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Invest Terminal · A股量化与政策投研工作台</title>
-  <link rel="stylesheet" href="app.css?v=cn7">
+  <script>try{if(localStorage.getItem('cn_terminal_theme')==='dark')document.documentElement.classList.add('cn-dark');}catch(e){}</script>
+  <link rel="stylesheet" href="app.css?v=cn9">
   <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
 </head>
 <body>
@@ -15,7 +16,7 @@
       <div class="logo">CN</div>
       <div>
         <h1>Invest Terminal · A股终端</h1>
-        <div class="brand-sub">A股量化多因子 · 政策脉冲引擎 · 25 策略因果模拟盘 (CN-500000-001)</div>
+        <div class="brand-sub">A股量化多因子 · 政策脉冲引擎 · 29 策略因果模拟盘 (CN-500000-001)</div>
       </div>
     </div>
     <div class="brand-r">
@@ -57,7 +58,7 @@
   <!-- Sticky 5-Tab Navigation -->
   <nav id="tabbar" aria-label="主导航">
     <button type="button" class="active" data-tab="strategy">⚡ 策略与模拟盘</button>
-    <button type="button" data-tab="race">📈 25 策略赛马</button>
+    <button type="button" data-tab="race">📈 29 策略赛马</button>
     <button type="button" data-tab="macro">🌍 宏观与全行业板块</button>
     <button type="button" data-tab="news">📰 政策与新闻</button>
     <button type="button" data-tab="screener">🎯 技术选股筛选器</button>
@@ -136,8 +137,9 @@
       <!-- Real-Time Risk Budget & Industry Exposure -->
       <div id="momRiskBudget"></div>
 
-      <!-- Pending Orders / Positions / Transactions / Live Paper Account Card -->
+      <!-- Pending Orders / Dividend Shield / Positions / Transactions / Live Paper Account Card -->
       <div id="cnPaperCardWrap" style="margin-top:12px"></div>
+      <div id="divShieldBanner" style="margin-top:10px"></div>
       <div id="momOrdersWrap"></div>
       <div id="momPositionsWrap"></div>
       <div id="momTxnsWrap"></div>
@@ -242,6 +244,14 @@
         <span class="sec-sub" id="erpMarginSub">沪深300 ERP = 1/PE - 中债10Y · 宽基 PE/PB 分位 · 杠杆资金流向</span>
       </div>
       <div id="erpMarginBody">加载中…</div>
+    </section>
+
+    <section class="card" id="evergreenRadarCard">
+      <div class="sec-h">
+        <h2>🚀 零硬编码「常青超级题材雷达」（纯市场结构每日自动识别主线）</h2>
+        <span class="sec-sub" id="evergreenRadarSub">不写死任何题材词 · 横截面动量(40%) + 主力资金与换手放大(30%) + 板块广度与涨停龙头(30%)</span>
+      </div>
+      <div id="evergreenRadarBody"><div style="color:#64748b;font-size:12.5px">加载中…</div></div>
     </section>
 
     <section class="card" id="allSectorsCard">
@@ -402,9 +412,9 @@
   <footer class="foot">Invest Terminal CN · A20_STK_ALLWEATHER_55 Paper Engine (CN-500000-001) · Zero-Leverage 1.0x · 数据源 腾讯前复权 + Tushare + 权威公开政策源</footer>
 </div>
 
-<script src="dashboard/a_app.js?v=cn8"></script>
-<script src="dashboard/stock_xray_cn.js?v=cn8"></script>
-<script src="dashboard/stock_screener_cn.js?v=cn8"></script>
-<script src="dashboard/theme_toggle_cn.js?v=cn8"></script>
+<script src="dashboard/a_app.js?v=cn9"></script>
+<script src="dashboard/stock_xray_cn.js?v=cn9"></script>
+<script src="dashboard/stock_screener_cn.js?v=cn9"></script>
+<script src="dashboard/theme_toggle_cn.js?v=cn9"></script>
 </body>
 </html>

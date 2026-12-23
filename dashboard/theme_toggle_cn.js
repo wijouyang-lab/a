@@ -3,7 +3,16 @@
   'use strict';
   const KEY = 'cn_terminal_theme';
   const CSS = `
+    html.cn-dark { color-scheme: dark; }
     html.cn-dark, html.cn-dark body { background:#0b1120 !important; color:#e2e8f0 !important; }
+    /* Prevent gradient background-clip:text from turning emojis into solid white boxes in dark mode */
+    html.cn-dark h1, html.cn-dark h2, html.cn-dark h3 {
+      background: none !important;
+      -webkit-background-clip: border-box !important;
+      background-clip: border-box !important;
+      -webkit-text-fill-color: currentColor !important;
+      color: #f1f5f9 !important;
+    }
     html.cn-dark .card, html.cn-dark .kpi, html.cn-dark .mom-kpi, html.cn-dark .mom-box,
     html.cn-dark .mom-risk-box, html.cn-dark .m-card, html.cn-dark .sec-tile,
     html.cn-dark .news-row, html.cn-dark .runtime-strip, html.cn-dark #tabbar,
@@ -41,6 +50,7 @@
       padding:8px 14px; border-radius:999px; font-size:12px; font-weight:700;
       border:1px solid #cbd5e1; background:rgba(255,255,255,.94); color:#0f172a;
       box-shadow:0 6px 20px rgba(15,23,42,.14); cursor:pointer; backdrop-filter:blur(8px);
+      transition:none; will-change:auto;
     }
     html.cn-dark .cn-theme-fab {
       background:rgba(15,23,42,.92); color:#f8fafc; border-color:#38bdf8;

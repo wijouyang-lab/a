@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>A股 AI 投委会指挥塔 · Zero-API Control Tower</title>
+<script>try{if(localStorage.getItem('cn_terminal_theme')==='dark')document.documentElement.classList.add('cn-dark');}catch(e){}</script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;width:100%;max-width:100%;overflow-x:clip;background:#f5f7fb;color:#171b24;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -60,7 +61,7 @@ td.num,th.num{text-align:right}
     <div class="nav-links">
       <a class="btn" href="index.html">← 返回首页看板</a>
       <a class="btn" href="performance.html">📊 绩效归因</a>
-      <a class="btn primary" href="strategy_lab.html">🧪 25 策略实验室</a>
+      <a class="btn primary" href="strategy_lab.html">🧪 29 策略实验室</a>
     </div>
   </div>
 
@@ -120,6 +121,46 @@ td.num,th.num{text-align:right}
     </div>
   </section>
 
+  <!-- Deep 4-Role AI Investment Committee (Bull / Bear with 反方拷问 / Macro -> CIO + 5-Day Watchlist) -->
+  <section class="card" id="deepCommitteeCard">
+    <div class="card-h">
+      <h2>🏛️ 深度四角色 AI 投委会辩论实录（Bull / Bear 含反方拷问 / Macro → CIO 终审 + 5 日观察清单）</h2>
+      <span class="muted small" id="committeeMeta">支持多模型 API 热插拔 (DeepSeek / Kimi / Gemini / OpenAI) · 默认零费用定量投委会</span>
+    </div>
+    <div class="card-body" id="deepCommitteeBody"><div class="muted">加载中…</div></div>
+  </section>
+
+  <!-- News -> Sector ETF Bull/Bear Mapping & 3-Tab Research Workbench -->
+  <section class="card" id="newsEtfMapCard">
+    <div class="card-h">
+      <h2>📡 政策/财经新闻 → 行业 ETF 利好/利空实时映射（零幻觉规则引擎）</h2>
+      <span class="muted small">自动聚合最新部委政策与快讯，映射至 10 大场内行业 ETF 方向与得分</span>
+    </div>
+    <div class="table-wrap" id="newsEtfWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
+
+  <section class="card" id="research3TabCard">
+    <div class="card-h">
+      <h2>🔬 AI 深度三标签研报台（实持个股 / 核心 ETF / 申万行业）</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap" id="resTabBar">
+        <button type="button" class="btn primary" data-rt="stocks">📌 实持个股研报</button>
+        <button type="button" class="btn" data-rt="core_etfs">🛡️ 核心 ETF 研报</button>
+        <button type="button" class="btn" data-rt="sectors">🔥 申万行业研报</button>
+      </div>
+    </div>
+    <div class="table-wrap" id="research3TabWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
+
+  <!-- QMT / PTrade Read-Only Dry-Run Execution Blueprint & Smart Limit Chasing State Machine -->
+  <section class="card" id="dryRunCard">
+    <div class="card-h">
+      <h2>⚙️ QMT / PTrade 整手（100股 + T+1 + 涨跌停保护）Dry-Run 执行蓝图 &amp; 限价追单状态机</h2>
+      <span class="muted small" id="dryRunMeta">严格只读预检不下单 · 100股整数倍 · T+1卖锁检查 · ±10%/20%涨跌停护栏</span>
+    </div>
+    <div class="card-body" id="dryRunMachineWrap" style="padding-bottom:6px"></div>
+    <div class="table-wrap" id="dryRunTableWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
+
   <!-- Euler Risk Decomposition & Almgren-Chriss ADV20 Liquidity -->
   <section class="card" id="eulerRiskCard">
     <div class="card-h">
@@ -170,7 +211,9 @@ td.num,th.num{text-align:right}
   Promise.all([
     fetch('./dashboard/data/ai_context_packet_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/ai_arena_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([pkt, arena]) => {
+    fetch('./dashboard/data/ai_committee_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/dryrun_blueprint_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([pkt, arena, comm, dry]) => {
     PKT = pkt;
     if (pkt) {
       const pf = pkt.portfolio || {}, ra = pkt.risk_analytics || {}, mv = pkt.macro_and_valuation || {}, qd = mv.quadrant || {};
@@ -217,6 +260,87 @@ td.num,th.num{text-align:right}
           const top = (r.top_weights||[]).slice(0,4).map(x => `${x.name||x.ticker} ${x.weight_pct}%`).join(', ');
           return `<tr><td><strong>${i+1}</strong></td><td><strong>${esc(r.model_label||r.contestant_id)}</strong></td><td class="num"><strong>${cny(r.nav_cny)}</strong></td><td class="num ${chgCls(r.return_pct)}" style="font-weight:800">${pct(r.return_pct)}</td><td class="num">${r.entries||0}</td><td class="num">${r.last_confidence!==null&&r.last_confidence!==undefined?Number(r.last_confidence).toFixed(2):'—'}</td><td><span class="badge ${r.last_passed?'ok':'warn'}">${esc(r.last_mode||'—')}</span></td><td class="muted" style="white-space:normal;min-width:190px">${esc(top||'—')}</td><td class="muted" style="white-space:normal;min-width:200px">${esc(r.last_thesis||'—')}</td></tr>`;
         }).join('') + '</tbody></table>';
+    }
+
+    // Deep 4-Role Committee + News->ETF + 3-Tab Research Workbench
+    if (comm) {
+      const c = comm.committee || {};
+      const bull = c.bull_researcher || {}, bear = c.bear_devils_advocate || {}, mac = c.macro_liquidity_analyst || {}, cio = c.cio_verdict || {};
+      const cov = ((comm.research_workbench_3tab || {}).euler_coverage_audit) || {};
+      document.getElementById('committeeMeta').textContent = `引擎: ${comm.model_used||'—'} · 热插拔支持: ${(comm.hot_swap_providers_supported||[]).join('/')} · 实仓欧拉覆盖 ${cov.euler_covered??'—'}/${cov.open_positions??'—'}`;
+      const liList = arr => '<ul>' + (arr||[]).map(x => `<li>${esc(x)}</li>`).join('') + '</ul>';
+      document.getElementById('deepCommitteeBody').innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px">
+          <div style="padding:12px 14px;border-radius:12px;border:1px solid #fecaca;background:rgba(254,242,242,.55)">
+            <div style="font-weight:800;margin-bottom:4px">🐂 多头研究员 (Bull) · <span class="badge danger">${esc(bull.stance||'—')}</span></div>
+            ${liList(bull.points)}
+          </div>
+          <div style="padding:12px 14px;border-radius:12px;border:1px solid #bbf7d0;background:rgba(240,253,244,.55)">
+            <div style="font-weight:800;margin-bottom:4px">🐻 空头魔鬼代言人 (Bear) · <span class="badge ok">${esc(bear.stance||'—')}</span></div>
+            ${liList(bear.points)}
+            <div style="font-weight:750;font-size:12px;margin-top:8px;color:#b91c1c">❓ 反方硬核拷问（Counter-Examination）：</div>
+            ${liList(bear.counter_questions)}
+          </div>
+          <div style="padding:12px 14px;border-radius:12px;border:1px solid #bfdbfe;background:rgba(239,246,255,.55)">
+            <div style="font-weight:800;margin-bottom:4px">🌊 宏观与流动性分析师 (Macro) · <span class="badge info">${esc(mac.stance||'—')}</span></div>
+            ${liList(mac.points)}
+          </div>
+        </div>
+        <div style="margin-top:12px;padding:13px 15px;border-radius:12px;border:1px solid #cbd5e1;background:rgba(148,163,184,.08)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong>⚖️ CIO 终审决议：${esc(cio.action||'—')}</strong>
+            <span class="badge info">置信度 ${Number(cio.confidence||0).toFixed(2)}</span>
+          </div>
+          <p class="small" style="margin:6px 0 8px">${esc(cio.summary||'')}</p>
+          <div style="font-weight:700;font-size:12px;margin-bottom:4px">📅 未来 5 个交易日观察清单（5-Day Watchlist）：</div>
+          ${liList(cio.watchlist_5d)}
+        </div>`;
+
+      // News -> Sector ETF Map
+      const ne = comm.news_to_sector_etf || [];
+      if (ne.length) {
+        document.getElementById('newsEtfWrap').innerHTML = '<table><thead><tr><th>政策主线</th><th>映射场内 ETF</th><th>综合方向</th><th class="num">净得分</th><th class="num">利好/利空条数</th><th>代表性新闻摘要</th></tr></thead><tbody>'
+          + ne.map(x => {
+            const hl = (x.sample_headlines||[]).map(h => `[${h.dir}] ${h.title}`).join('；') || '暂无直接命中新闻';
+            return `<tr><td><strong>${esc(x.theme)}</strong></td><td><code>${esc(x.etf_ticker)}</code> ${esc(x.etf_name)}</td><td><strong>${esc(x.stance_zh)}</strong></td><td class="num ${chgCls(x.net_score)}" style="font-weight:700">${x.net_score>=0?'+':''}${x.net_score}</td><td class="num"><span class="up">${x.bull_hits}</span> / <span class="down">${x.bear_hits}</span></td><td class="muted" style="white-space:normal;min-width:240px">${esc(hl)}</td></tr>`;
+          }).join('') + '</tbody></table>';
+      }
+
+      // 3-Tab Research Workbench
+      const rw = comm.research_workbench_3tab || {};
+      function renderResTab(key){
+        const w = document.getElementById('research3TabWrap');
+        if (key === 'stocks') {
+          const rows = rw.stocks || [];
+          w.innerHTML = '<table><thead><tr><th>代码/名称</th><th>行业主线</th><th class="num">权重</th><th class="num">盈亏</th><th class="num">止损安全垫</th><th class="num">欧拉风险%</th><th class="num">PIT ROE</th><th class="num">净利同比</th><th>研报结论</th></tr></thead><tbody>'
+            + rows.map(r => `<tr><td><strong>${esc(r.ticker)}</strong> ${esc(r.name)}</td><td>${esc(r.industry||'—')}</td><td class="num">${Number(r.weight_pct||0).toFixed(1)}%</td><td class="num ${chgCls(r.pnl_pct)}">${pct(r.pnl_pct)}</td><td class="num">${r.stop_cushion_pct!==null&&r.stop_cushion_pct!==undefined?'+'+r.stop_cushion_pct+'%':'—'}</td><td class="num">${r.euler_risk_pct??'—'}%</td><td class="num">${r.roe_pct!==null&&r.roe_pct!==undefined?r.roe_pct+'%':'—'}</td><td class="num ${chgCls(r.np_yoy_pct)}">${r.np_yoy_pct!==null&&r.np_yoy_pct!==undefined?pct(r.np_yoy_pct):'—'}</td><td><span class="badge ok">${esc(r.verdict_zh)}</span></td></tr>`).join('') + '</tbody></table>';
+        } else if (key === 'core_etfs') {
+          const rows = rw.core_etfs || [];
+          w.innerHTML = '<table><thead><tr><th>代码/名称</th><th>定位</th><th class="num">实盘权重</th><th class="num">实时溢价率</th><th class="num">欧拉风险%</th><th class="num">60D波动</th><th>护栏研判</th></tr></thead><tbody>'
+            + rows.map(r => `<tr><td><strong>${esc(r.ticker)}</strong> ${esc(r.name)}</td><td>${esc(r.role||'—')}</td><td class="num">${Number(r.weight_pct||0).toFixed(1)}%</td><td class="num ${chgCls(r.premium_pct)}">${r.premium_pct!==null&&r.premium_pct!==undefined?pct(r.premium_pct):'—'}</td><td class="num">${r.euler_risk_pct??'—'}%</td><td class="num">${r.asset_vol_ann_pct!==null&&r.asset_vol_ann_pct!==undefined?r.asset_vol_ann_pct+'%':'—'}</td><td><span class="badge ${/禁买|警惕/.test(r.verdict_zh||'')?'danger':'ok'}">${esc(r.verdict_zh)}</span></td></tr>`).join('') + '</tbody></table>';
+        } else {
+          const rows = rw.sectors || [];
+          w.innerHTML = '<table><thead><tr><th>申万一级行业</th><th>大类</th><th>主线阶段</th><th class="num">常青雷达分</th><th class="num">1D</th><th class="num">5D</th><th class="num">主力净流(亿)</th><th>领涨龙头</th></tr></thead><tbody>'
+            + rows.map(r => `<tr><td><strong>${esc(r.name)}</strong></td><td>${esc(r.group||'—')}</td><td><strong>${esc(r.stage||'—')}</strong></td><td class="num" style="font-weight:800">${r.radar_score}</td><td class="num ${chgCls(r.chg_1d)}">${pct(r.chg_1d)}</td><td class="num ${chgCls(r.chg_5d)}">${pct(r.chg_5d)}</td><td class="num ${chgCls(r.main_flow_yi)}">${r.main_flow_yi!==null&&r.main_flow_yi!==undefined?(r.main_flow_yi>=0?'+':'')+r.main_flow_yi:'—'}</td><td>${esc(r.leader_name||'—')} <span class="${chgCls(r.leader_chg)}">${pct(r.leader_chg)}</span></td></tr>`).join('') + '</tbody></table>';
+        }
+      }
+      document.querySelectorAll('#resTabBar button').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('#resTabBar button').forEach(x => x.classList.remove('primary'));
+        b.classList.add('primary');
+        renderResTab(b.dataset.rt);
+      }));
+      renderResTab('stocks');
+    }
+
+    // QMT/PTrade Dry-Run Blueprint & Chasing State Machine
+    if (dry) {
+      document.getElementById('dryRunMeta').textContent = `${dry.broker_mode} · 模式 ${dry.blueprint_mode} · 就绪 ${dry.ready_count}/${dry.orders_count} 笔 · 预估税费 ¥${dry.total_est_fee_cny}`;
+      const sm = dry.chasing_state_machine || [];
+      document.getElementById('dryRunMachineWrap').innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">`
+        + sm.map((s, idx) => `<span class="code-pill" title="${esc(s.rule)}">${idx+1}. ${esc(s.state)}${s.timeout_s?` (${s.timeout_s}s)`:''}</span>`).join(' → ') + `</div>`;
+      const ords = dry.orders || [];
+      document.getElementById('dryRunTableWrap').innerHTML = '<table><thead><tr><th>方向</th><th>标的</th><th class="num">整手股数</th><th class="num">参考价</th><th class="num">初始限价</th><th class="num">追单封顶(15bps)</th><th class="num">涨跌停保护带</th><th class="num">预估税费</th><th>T+1 &amp; 预检状态</th></tr></thead><tbody>'
+        + ords.map(o => `<tr><td><span class="badge ${o.side==='BUY'?'danger':'ok'}">${esc(o.side)}</span></td><td><strong>${esc(o.ticker)}</strong> ${esc(o.name)}</td><td class="num">${o.shares} 股</td><td class="num">¥${Number(o.ref_price).toFixed(3)}</td><td class="num">¥${Number(o.init_limit_price).toFixed(3)}</td><td class="num">¥${Number(o.max_chase_price).toFixed(3)}</td><td class="num">¥${o.limit_down} ~ ¥${o.limit_up} (±${o.limit_band_pct}%)</td><td class="num">¥${Number(o.est_fee_cny).toFixed(2)}</td><td><span class="badge ${o.status==='READY_DRY_RUN'?'ok':'danger'}">${o.status==='READY_DRY_RUN'?'✅ 就绪(只读)':('🛑 '+esc((o.blocks||[]).join(';')))}</span></td></tr>`).join('') + '</tbody></table>';
     }
   });
 
@@ -312,6 +436,6 @@ td.num,th.num{text-align:right}
   });
 })();
 </script>
-<script src="dashboard/theme_toggle_cn.js?v=cn7"></script>
+<script src="dashboard/theme_toggle_cn.js?v=cn9"></script>
 </body>
 </html>
