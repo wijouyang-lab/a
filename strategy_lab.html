@@ -178,7 +178,8 @@
     document.getElementById('raceMeta').textContent = `截至 ${r.asof_date||'—'} · ${r.history_sessions||0} 个交易日 · 沪深300ETF ${pct(b.ytd_return_pct)} (MDD ${pct(b.ytd_mdd_pct)})`;
     document.getElementById('raceRows').innerHTML = (r.strategies||[]).map(s => {
       const top = (s.top_holdings||[]).slice(0,5).map(h => `${h.name||h.ticker} ${h.weight_pct}%`).join(', ');
-      return `<tr class="${s.id===activeId?'active':''}"><td><strong>${esc(s.id)}</strong></td><td><span class="badge ${/BULL|ON|ALL/i.test(s.regime)?'active':'challenger'}">${esc(s.regime||'')}</span></td><td style="text-align:right" class="${chg(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</td><td style="text-align:right;font-weight:700">${Number(s.ytd_sharpe||0).toFixed(3)}</td><td style="text-align:right">${pct(s.ytd_mdd_pct)}</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="white-space:normal;min-width:220px;color:#475569">${esc(top||'—')}</td></tr>`;
+      const btSh = s.bt_sharpe !== undefined && s.bt_sharpe !== null ? Number(s.bt_sharpe).toFixed(3) : '—';
+      return `<tr class="${s.id===activeId?'active':''}"><td><strong>${esc(s.id)}</strong></td><td><span class="badge ${/BULL|ON|ALL/i.test(s.regime)?'active':'challenger'}">${esc(s.regime||'')}</span></td><td style="text-align:right" class="${chg(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</td><td style="text-align:right"><strong>${btSh}</strong> <span class="muted small">/ ${Number(s.ytd_sharpe||0).toFixed(3)}</span></td><td style="text-align:right">${pct(s.ytd_mdd_pct)}</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="white-space:normal;min-width:220px;color:#475569">${esc(top||'—')}</td></tr>`;
     }).join('');
 
     const BASE = Number(r.initial_capital || 500000);

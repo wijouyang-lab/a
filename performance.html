@@ -161,13 +161,18 @@
     document.getElementById('attrMeta').textContent = `截至 ${d.asof_date||'—'} · 当前状态 ${d.regime||'—'} · 更新于 ${(d.generated_at||'').replace('T',' ').slice(0,16)}`;
 
     const byId = {}; (d.summary||[]).forEach(x => byId[x.id] = x);
+    const tsById = {}; (d.risk_tearsheet||[]).forEach(x => tsById[x.id] = x);
     const a19 = byId.A19_GLB6_M2_APEX || {}, a18 = byId.A18_GLB_SOFT_ERC || {}, a20 = byId.A20_STK_ALLWEATHER_55 || {}, b = byId.CSI300 || {};
+    const shPair = (id, ytdSh) => {
+      const lt = (tsById[id] || {}).sharpe;
+      return `9.5年夏普 ${lt !== undefined && lt !== null ? Number(lt).toFixed(3) : '—'} · YTD ${Number(ytdSh||0).toFixed(3)}`;
+    };
     const col = v => Number(v||0) >= 0 ? '#dc2626' : '#16a34a';
     document.getElementById('attrKpis').innerHTML = [
-      {lbl:'A20_STK_ALLWEATHER_55 年内收益 (活跃主策略)', val:pct(a20.ytd_return_pct), sub:`夏普 ${Number(a20.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a20.ytd_mdd_pct)} · 胜月 ${a20.win_months||'—'}`, col:col(a20.ytd_return_pct)},
-      {lbl:'A19_GLB6_M2_APEX 年内收益 (Round5跑赢M2观察)', val:pct(a19.ytd_return_pct), sub:`夏普 ${Number(a19.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a19.ytd_mdd_pct)} · 胜月 ${a19.win_months||'—'}`, col:col(a19.ytd_return_pct)},
-      {lbl:'A18_GLB_SOFT_ERC 年内收益 (纯ETF最高夏普观察)', val:pct(a18.ytd_return_pct), sub:`夏普 ${Number(a18.ytd_sharpe||0).toFixed(3)} · 回撤 ${pct(a18.ytd_mdd_pct)} · 胜月 ${a18.win_months||'—'}`, col:col(a18.ytd_return_pct)},
-      {lbl:'沪深300ETF 基准年内收益', val:pct(b.ytd_return_pct), sub:`最大回撤 ${pct(b.ytd_mdd_pct)} · 胜月 ${b.win_months||'—'}`, col:'#475569'},
+      {lbl:'A20_STK_ALLWEATHER_55 年内收益 (活跃主策略)', val:pct(a20.ytd_return_pct), sub:`${shPair('A20_STK_ALLWEATHER_55', a20.ytd_sharpe)} · 回撤 ${pct(a20.ytd_mdd_pct)}`, col:col(a20.ytd_return_pct)},
+      {lbl:'A19_GLB6_M2_APEX 年内收益 (Round5跑赢M2观察)', val:pct(a19.ytd_return_pct), sub:`${shPair('A19_GLB6_M2_APEX', a19.ytd_sharpe)} · 回撤 ${pct(a19.ytd_mdd_pct)}`, col:col(a19.ytd_return_pct)},
+      {lbl:'A18_GLB_SOFT_ERC 年内收益 (纯ETF最高夏普观察)', val:pct(a18.ytd_return_pct), sub:`${shPair('A18_GLB_SOFT_ERC', a18.ytd_sharpe)} · 回撤 ${pct(a18.ytd_mdd_pct)}`, col:col(a18.ytd_return_pct)},
+      {lbl:'沪深300ETF 基准年内收益', val:pct(b.ytd_return_pct), sub:`${shPair('CSI300', b.ytd_sharpe)} · 回撤 ${pct(b.ytd_mdd_pct)}`, col:'#475569'},
     ].map(k => `<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
 
     const months = d.months || [], mr = d.monthly_returns_pct || {};

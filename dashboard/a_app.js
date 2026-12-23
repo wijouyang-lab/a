@@ -490,7 +490,7 @@
       const picks = ['A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A17_DOM_HRP_PIT'];
       const byId = Object.fromEntries(r.strategies.map(s => [s.id, s]));
       const chips = picks.map(id => byId[id]).filter(Boolean).map((s, i) =>
-        `<div class="lab-chip ${i === 0 ? 'win' : ''}">${esc(s.id)}<strong class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</strong> <span style="color:#64748b">(夏普 ${Number(s.ytd_sharpe || 0).toFixed(2)})</span></div>`
+        `<div class="lab-chip ${i === 0 ? 'win' : ''}">${esc(s.id)}<strong class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</strong> <span style="color:#64748b">(9.5年夏普 ${s.bt_sharpe !== undefined ? Number(s.bt_sharpe).toFixed(2) : '—'} · YTD ${Number(s.ytd_sharpe || 0).toFixed(2)})</span></div>`
       );
       chips.push(`<div class="lab-chip">沪深300ETF<strong class="${chgCls(bench.ytd_return_pct)}">${pct(bench.ytd_return_pct)}</strong></div>`);
       prevEl.innerHTML = chips.join('');
@@ -505,7 +505,11 @@
         const tag = s.id === actRaceId ? ' <span class="pill bull">活跃主策略</span>'
           : (s.id === 'A19_GLB6_M2_APEX' ? ' <span class="pill policy-b">Round5观察池</span>'
           : (s.id === 'A_CSI300_ANCHOR' ? ' <span class="pill neutral">基准</span>' : ''));
-        return `<tr class="${s.id === actRaceId ? 'row-hl' : ''}"><td><strong>${idx === 0 ? '🏆 ' : ''}${esc(s.id)}</strong>${tag}</td><td style="color:#64748b;white-space:normal;min-width:190px">${esc(s.role || '')}</td><td><span class="pill ${/BULL|ON|ALL/i.test(s.regime) ? 'bull' : 'bear'}">${esc(s.regime || '')}</span></td><td style="text-align:right;font-weight:700" class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</td><td style="text-align:right;font-weight:700">${Number(s.ytd_sharpe || 0).toFixed(3)}</td><td style="text-align:right">${Number(s.ytd_mdd_pct || 0).toFixed(2)}%</td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569;white-space:normal;min-width:200px">${esc(top || '—')}</td></tr>`;
+        const btSh = s.bt_sharpe !== undefined && s.bt_sharpe !== null ? Number(s.bt_sharpe).toFixed(3) : '—';
+        const ytdSh = Number(s.ytd_sharpe || 0).toFixed(3);
+        const btMd = s.bt_mdd_pct !== undefined && s.bt_mdd_pct !== null ? Number(s.bt_mdd_pct).toFixed(1) + '%' : '—';
+        const ytdMd = Number(s.ytd_mdd_pct || 0).toFixed(1) + '%';
+        return `<tr class="${s.id === actRaceId ? 'row-hl' : ''}"><td><strong>${idx === 0 ? '🏆 ' : ''}${esc(s.id)}</strong>${tag}</td><td style="color:#64748b;white-space:normal;min-width:190px">${esc(s.role || '')}</td><td><span class="pill ${/BULL|ON|ALL/i.test(s.regime) ? 'bull' : 'bear'}">${esc(s.regime || '')}</span></td><td style="text-align:right;font-weight:700" class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</td><td style="text-align:right"><strong style="color:${Number(s.bt_sharpe || 0) >= 1 ? '#dc2626' : '#0f172a'}">${btSh}</strong> <span style="color:#64748b;font-size:11px">/ ${ytdSh}</span></td><td style="text-align:right">${btMd} <span style="color:#64748b;font-size:11px">/ ${ytdMd}</span></td><td style="text-align:right">${s.stock_weight_pct}% / ${s.etf_weight_pct}% / ${s.cash_weight_pct}%</td><td style="color:#475569;white-space:normal;min-width:200px">${esc(top || '—')}</td></tr>`;
       }).join('');
     }
 
