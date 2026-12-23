@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-23T08:33:03+08:00",
+  "generated_at": "2026-12-23T08:38:55+08:00",
   "asof_date": "2026-12-23",
   "sources": [
     "中国政府网(20)",
@@ -9,13 +9,13 @@
     "东方财富焦点(35)"
   ],
   "policy_signal": {
-    "policy_pulse_score": 49.8,
-    "stance": "POLICY_NEUTRAL",
-    "stance_zh": "政策中性 / 存量博弈",
+    "policy_pulse_score": 59.9,
+    "stance": "POLICY_FRIENDLY",
+    "stance_zh": "政策偏暖 / 结构支持",
     "top_bull_themes": [
       {
         "theme": "资本市场金融",
-        "score": 0.886,
+        "score": 0.899,
         "etf": "512880.SH"
       },
       {
@@ -25,12 +25,12 @@
       },
       {
         "theme": "AI算力通信",
-        "score": 0.521,
+        "score": 0.508,
         "etf": "515880.SH"
       },
       {
         "theme": "扩内需消费",
-        "score": 0.408,
+        "score": 0.396,
         "etf": "159928.SZ"
       }
     ],
@@ -131,23 +131,6 @@
         "能源安全红利"
       ],
       "rationale": "关联主线：能源安全红利",
-      "is_policy": true
-    },
-    {
-      "headline": "日本央行一委员表示条件允许时应再次加息利率目前处于估测的中性利率区间内",
-      "summary": "日本央行发布10月政策会议纪要显示，一位委员表示条件允许时应再次加息。利率目前处于估测的中性利率区间内。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961838293.html",
-      "published_at": "2026-12-23T07:58:01+08:00",
-      "raw_importance": "normal",
-      "policy_level": "S",
-      "authorities": [
-        "央行"
-      ],
-      "sentiment": "bearish",
-      "policy_delta": -9.0,
-      "themes": [],
-      "rationale": "风险/压制关键词：加息",
       "is_policy": true
     },
     {
@@ -678,9 +661,120 @@
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": true
+    },
+    {
+      "headline": "国务院办公厅关于2027年部分节假日安排的通知",
+      "summary": "国务院办公厅关于2027年部分节假日安排的通知",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202611/content_7085101.htm",
+      "published_at": "2026-11-05T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
     }
   ],
   "market_news": [
+    {
+      "headline": "特朗普：以色列今后不再需要美国援助",
+      "summary": "【特朗普：以色列今后不再需要美国援助】当地时间12月22日，美国总统特朗普在佛罗里达州海湖庄园与以色列总理埃森科特举行联合记者会时表示，以色列今后不再需要美国提供资金，也不再期待获得这笔援助。特朗普说，美国多年来一直向以色列提供大量资金，他曾与以色列前总理内塔尼亚胡和现任总理埃森科特讨论此事。特朗普称，以色列是“一个非常成功的国家”，因此今后不再需要美国提供资金。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233961899358.html",
+      "published_at": "2026-12-23T08:37:05+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "毛孩子成了“提款机”？宠物险高歌猛进背后暗流涌动",
+      "summary": "【毛孩子成了“提款机”？宠物险高歌猛进背后暗流涌动】近日，上海警方深挖线索，侦破一起利用猫狗骗取保险理赔、涉案金额100余万元的案件。一家宠物医院以免费洗护、免费体检为噱头收集大量猫狗信息，向多家保险公司集中投保，再通过伪造就诊病历与付费记录套取理赔金，涉及保单400余单，目前3人因涉嫌保险诈骗罪被批准逮捕。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612223961518350.html",
+      "published_at": "2026-12-23T08:36:11+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "资本市场金融"
+      ],
+      "rationale": "关联主线：资本市场金融",
+      "is_policy": false
+    },
+    {
+      "headline": "京东为何救追觅？",
+      "summary": "【京东为何救追觅？】若是拆解这场救追觅科技于水火的动作，既有京东帮助品牌短期纾困的现实因素，也埋藏着京东锁定追觅科技优质资产，将其协同自身供应链和海外市场的长远考量。京东想做的，远不止“解围”那么简单。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612223961578453.html",
+      "published_at": "2026-12-23T08:34:14+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "蔚来公司与宁德时代全面深化战略合作",
+      "summary": "【蔚来公司与宁德时代全面深化战略合作】据蔚来微博，12月22日，蔚来公司与宁德时代举行全面深化战略合作签约仪式。双方将大圆柱电池作为下一阶段的重点合作方向，围绕产品联合开发、验证、导入及量产供货等环节深度合作，在电芯设计、热管理与安全设计、电池管理系统及系统集成等方面开展协同创新，进一步提升电池系统与整车产品力，共同推动动力电池产品升级与产业化应用。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233961899250.html",
+      "published_at": "2026-12-23T08:34:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "英伟达评级被下调",
+      "summary": "【英伟达评级被下调】当地时间12月22日（周二），信用评级机构标普全球宣布，已将英伟达的长期发行人信用评级从“AA”下调至“AA-”，展望为负面；短期发行人信用评级和商业票据评级维持“A-1+”。标普表示，近期披露的内部控制重大缺陷、高管监督不足以及正在进行的调查，证实了其对英伟达管理层与治理（M&G）框架的负面评估。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233961898675.html",
+      "published_at": "2026-12-23T08:31:39+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "玻利维亚洪灾已致6人死亡 35名矿工被困",
+      "summary": "【玻利维亚洪灾已致6人死亡 35名矿工被困】玻利维亚国防部民防副部长罗伯托·里韦罗表示，该国西部拉巴斯省多地因强降雨引发洪灾，已造成6人死亡、35名矿工被困，450多户家庭受灾。里韦罗透露，拉巴斯省北部索拉塔市境内一条河流因暴雨漫溢，洪水及其裹挟的杂物堵塞一处矿井出口，导致35名矿工被困井下。目前，玻利维亚政府已调配一架空军直升机，并派出专业救援队伍，赴拉巴斯省北部受灾地区开展抢险救援工作。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612233961898757.html",
+      "published_at": "2026-12-23T08:30:46+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "军工国防"
+      ],
+      "rationale": "关联主线：军工国防",
+      "is_policy": false
+    },
     {
       "headline": "方向盘加热也要付费 车企不能把基础体验拆着卖",
       "summary": "【方向盘加热也要付费 车企不能把基础体验拆着卖】有博主在社交平台晒出一段疑似远航Y6的车机中控屏视频。视频显示文字是：“方向盘加热功能剩余2次试用机会，每次可试用30分钟，锁车后试用时间清零”，页面下方有“立即试用”和“立即购买”两个选项。相关视频引发网友热议。12月22日记者联系远航汽车公司，相关工作人员证实，网传视频确实是远航汽车的车机提示画面。部分车型的方向盘加热功能采用订阅制收费模式。",
@@ -701,10 +795,10 @@
     {
       "headline": "黄仁勋：英伟达启动紧急接班机制 对于值得信赖的合作伙伴仍将出售芯片",
       "summary": "【黄仁勋：英伟达启动紧急接班机制 对于值得信赖的合作伙伴仍将出售芯片】12月23日路透社报道，英伟达（NVDA.US）首席执行官黄仁勋表示，他与董事会组建了一个临时运营管理团队，以便在他突然无法继续领导公司时接手工作。在上月领导层动荡后，此举旨在加强接班规划。",
-      "source": "东方财富快讯",
+      "source": "东方财富宏观",
       "url": "https://finance.eastmoney.com/a/202612233961896626.html",
       "published_at": "2026-12-23T08:27:39+08:00",
-      "raw_importance": "normal",
+      "raw_importance": "high",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "neutral",
@@ -1111,53 +1205,6 @@
       "is_policy": false
     },
     {
-      "headline": "网宿科技：网宿安全从边缘安全平台升级到边缘AI原生安全平台，来应对新挑战",
-      "summary": "【网宿科技：网宿安全从边缘安全平台升级到边缘AI原生安全平台，来应对新挑战】网宿科技12月22日在机构调研时表示，AI普及带来新挑战、出现新场景，网宿安全从边缘安全平台升级到边缘AI原生安全平台，来应对新挑战。一方面，使用AI提高公司自身安全对抗能力和运营效率；另外，发布LLM WAF、UAG（Unified AI Governance）等新产品，后续根据市场需求进行产品升级。公司安全演武实验室也持续做AI前沿研究。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961843967.html",
-      "published_at": "2026-12-23T07:59:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "比特币大涨 Anthropic发布研究数字钱包如何抵御量子威胁的报告",
-      "summary": "【比特币大涨 Anthropic发布研究数字钱包如何抵御量子威胁的报告】比特币价格飙升，此前Anthropic在软件开发者协作平台GitHub上发布研究报告，探讨数字钱包如何抵御量子计算带来的威胁。这一全球最大加密货币周二在纽约市场大涨逾7%，周三在亚洲早盘继续攀升，自12月10日以来首次突破49000美元。注重隐私保护的加密代币Zcash飙升逾30%。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961834562.html",
-      "published_at": "2026-12-23T07:56:45+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "泽连斯基称与特朗普通话讨论乌俄换俘等事宜，预计美方防空拦截弹供应很快运抵",
-      "summary": "【泽连斯基称与特朗普通话讨论乌俄换俘等事宜，预计美方防空拦截弹供应很快运抵】乌克兰总统泽连斯基12月22日说，他与美国总统特朗普通话讨论了乌克兰与俄罗斯继续交换被俘人员、乌俄假期停火，以及美对乌防空支持等事宜。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961814052.html",
-      "published_at": "2026-12-23T07:55:42+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
       "headline": "刘强东决定注资后 追觅安全了吗？",
       "summary": "【刘强东决定注资后 追觅安全了吗？】22日下午，京东集团发布声明称，决定向追觅科技注资，帮助其尽可能走出眼下的困境，恢复经营的连续性。对于注资原因，京东在声明中写道，“追觅的困境已牵涉上万名员工的就业和数千家供应商的应收账款，其中绝大多数供应商是中小企业。”",
       "source": "东方财富宏观",
@@ -1170,23 +1217,6 @@
       "policy_delta": 0.0,
       "themes": [],
       "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "实地探访铂金市场：原料价跌至“2字头” 变现难题考验投资热情",
-      "summary": "【实地探访铂金市场：原料价跌至“2字头” 变现难题考验投资热情】近期，铂金价格回落至“2字头”区间，看似迎来低价布局窗口，但变现难题正给投资者热情降温。记者走访发现，不少商户对铂金回收态度谨慎，报价折价明显、渠道有限，囤货变现面临不小折价风险。展望后市，多位受访人士提到，工业需求正由“汽车单支柱”转向多场景支撑，有望对冲车端减量，构成铂价中长期的基本面支撑。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233961673441.html",
-      "published_at": "2026-12-23T07:52:10+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "扩内需消费"
-      ],
-      "rationale": "关联主线：扩内需消费",
       "is_policy": false
     },
     {
@@ -1306,41 +1336,6 @@
         "顺周期资源"
       ],
       "rationale": "关联主线：顺周期资源",
-      "is_policy": false
-    },
-    {
-      "headline": "全球市场：纳指跌超1% 费城半导体指数跌逾4% 英伟达跌4.6%、Anthropic跌7.17%",
-      "summary": "1、纳指跌1.08%，道指跌0.04%，标普500指数跌0.42%。2、半导体、光通信板块同步回落，费城半导体指数跌超4%。3、英伟达跌4.60%，Anthropic跌7.17%，Meta涨1.32%。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612233961638823.html",
-      "published_at": "2026-12-23T06:15:16+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "半导体科技"
-      ],
-      "rationale": "关联主线：半导体科技",
-      "is_policy": false
-    },
-    {
-      "headline": "12月23日国内四大证券报纸、重要财经媒体头版头条内容精华摘要",
-      "summary": "【国内四大证券报纸、重要财经媒体头版头条内容精华摘要】1、八部门发文支持民企参与国家重大项目建设，进一步明确鼓励民企参与的重点领域和范围。2、涨价潮催生投资热，覆铜板行业打响高端化“卡位战”。3、京东集团将向追觅科技注资。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612233961613668.html",
-      "published_at": "2026-12-23T06:03:06+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融",
-        "顺周期资源"
-      ],
-      "rationale": "关联主线：资本市场金融, 顺周期资源",
       "is_policy": false
     }
   ],
@@ -1626,10 +1621,10 @@
         "is_policy": false
       },
       {
-        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
-        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
+        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
+        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],
@@ -1642,10 +1637,10 @@
         "is_policy": false
       },
       {
-        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
-        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
+        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
+        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],

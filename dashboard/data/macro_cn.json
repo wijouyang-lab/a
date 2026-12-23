@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-23T08:33:14+08:00",
+  "generated_at": "2026-12-23T08:39:35+08:00",
   "asof_date": "2026-12-22",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2026-12-23T08:33:14+08:00",
+    "updated_at": "2026-12-23T08:39:35+08:00",
     "total": 31,
     "up_sectors": 2,
     "down_sectors": 29,
@@ -910,12 +910,12 @@
     ]
   },
   "sentiment": {
-    "composite_score": 65.6,
+    "composite_score": 68.9,
     "rating_zh": "温和偏暖",
     "breadth50_pct": 51.9,
     "turnover_ratio": 2.07,
-    "policy_pulse_score": 49.8,
-    "policy_stance_zh": "政策中性 / 存量博弈",
+    "policy_pulse_score": 59.9,
+    "policy_stance_zh": "政策偏暖 / 结构支持",
     "ai_summary": null
   },
   "china_macro": [
@@ -1544,8 +1544,8 @@
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3615.7,
-      "change_pct": -0.56,
+      "value": 3617.2,
+      "change_pct": -0.51,
       "date": "2026-12-23"
     },
     {
