@@ -215,7 +215,7 @@
       const rows = DATA.industry.rows || [];
       if (rows.length) {
         const rightCols = new Set(['#', '家数', '平均涨幅', '上涨占比', '成交额(万)']);
-        const thead = '<tr>' + cols.map(c => `<th style="${rightCols.has(c) ? 'text-align:right' : ''}">${esc(c)}</th>`).join('') + '</tr>';
+        const thead = '<tr>' + cols.map(c => `<th style="${rightCols.has(c) ? 'text-align:right' : ''}">${esc(c === '成交额(万)' ? '成交额(亿)' : c)}</th>`).join('') + '</tr>';
         const tbody = rows.map(r => '<tr>' + r.map((v, i) => {
           let cell = badgeCell(cols[i], v);
           if (cols[i] === '成交额(万)') {

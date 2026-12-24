@@ -17,9 +17,61 @@
     html.cn-dark .mom-risk-box, html.cn-dark .m-card, html.cn-dark .sec-tile,
     html.cn-dark .news-row, html.cn-dark .runtime-strip, html.cn-dark #tabbar,
     html.cn-dark .pulse-card, html.cn-dark .lab-chip, html.cn-dark .sw-kpi,
-    html.cn-dark .hero, html.cn-dark .memo-box, html.cn-dark .halt-banner.ok {
+    html.cn-dark .hero, html.cn-dark .memo-box, html.cn-dark .halt-banner.ok,
+    html.cn-dark .tbl-shell, html.cn-dark .tbl-h {
       background:#111827 !important; color:#e2e8f0 !important; border-color:#1f2937 !important;
     }
+    /* Override inline light backgrounds inside dynamic JS-rendered cards in dark mode */
+    html.cn-dark #momThermometerBox div,
+    html.cn-dark #cnPaperCardWrap > div,
+    html.cn-dark #cnPaperCardWrap div[style*="background:#fff"],
+    html.cn-dark #cnPaperCardWrap div[style*="linear-gradient"],
+    html.cn-dark #divShieldBanner > div,
+    html.cn-dark #evergreenRadarCard .sec-tile,
+    html.cn-dark #deepCommitteeBody > div > div,
+    html.cn-dark #extVerdictOutput > div {
+      background:#111827 !important; color:#e2e8f0 !important; border-color:#263245 !important;
+    }
+    html.cn-dark #momThermometerBox div[style*="background:#f8fafc"],
+    html.cn-dark #momThermometerBox div[style*="background:#fef2f2"],
+    html.cn-dark #cnPaperCardWrap span[style*="background:#fff"],
+    html.cn-dark #cnPaperCardWrap span[style*="background:#f8fafc"] {
+      background:#1e293b !important; color:#e2e8f0 !important; border-color:#334155 !important;
+    }
+    html.cn-dark #cnPaperCardWrap strong,
+    html.cn-dark #momThermometerBox strong,
+    html.cn-dark .tbl-h strong { color:#f8fafc !important; }
+    html.cn-dark .bar-track, html.cn-dark .wbar-t, html.cn-dark .sw-bar-t {
+      background:#1e293b !important;
+    }
+    /* Dark-mode readable badges, pills & curve legend chips */
+    html.cn-dark .badge.ok, html.cn-dark .pill.ok, html.cn-dark .pill.bear {
+      background:#064e3b !important; color:#a7f3d0 !important; border-color:#065f46 !important;
+    }
+    html.cn-dark .badge.danger, html.cn-dark .pill.bull, html.cn-dark .pill.policy-s {
+      background:#7f1d1d !important; color:#fecaca !important; border-color:#991b1b !important;
+    }
+    html.cn-dark .badge.info, html.cn-dark .pill.etf, html.cn-dark .pill.policy-b {
+      background:#1e3a8a !important; color:#bfdbfe !important; border-color:#1d4ed8 !important;
+    }
+    html.cn-dark .badge.warn, html.cn-dark .pill.warn {
+      background:#78350f !important; color:#fde68a !important; border-color:#92400e !important;
+    }
+    html.cn-dark .badge.neutral, html.cn-dark .pill.neutral,
+    html.cn-dark .emb-ctrl, html.cn-dark #curvePills button, html.cn-dark #embPills button,
+    html.cn-dark #erpMarginBody span[style*="background:#f1f5f9"] {
+      background:#1e293b !important; color:#cbd5e1 !important; border-color:#334155 !important;
+    }
+    html.cn-dark .emb-ctrl.on {
+      background:#2563eb !important; color:#fff !important; border-color:#3b82f6 !important;
+    }
+    html.cn-dark .sw-cell[style*="background:#fef2f2"] {
+      background:#451a1a !important; color:#fca5a5 !important; border-color:#7f1d1d !important;
+    }
+    html.cn-dark .sw-cell[style*="background:#f0fdf4"] {
+      background:#0f2e1f !important; color:#86efac !important; border-color:#14532d !important;
+    }
+    html.cn-dark .k-val[style*="color:#0f172a"] { color:#f8fafc !important; }
     html.cn-dark table, html.cn-dark td { background:#111827 !important; color:#e2e8f0 !important; border-color:#1f2937 !important; }
     html.cn-dark th { background:#0f172a !important; color:#94a3b8 !important; border-color:#1f2937 !important; }
     html.cn-dark tr.row-hl td, html.cn-dark tr.active td { background:#1e293b !important; }

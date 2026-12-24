@@ -347,7 +347,7 @@
       {lbl:'满仓沪深300 预计亏损', val:cny(csiLossCny), sub:`跌幅 ${c}% · 剩余净值 ${cny(LIVE_EQ + csiLossCny)}`, col:'#16a34a'},
       {lbl:`A20 实盘结构预计回撤 (β=${LIVE_BETA.toFixed(2)})`, val:`${guardedPct.toFixed(2)}%`, sub:`预计盈亏 ${cny(guardLossCny)} · 个股${STK_PCT.toFixed(0)}% + 债金盾${SHIELD_PCT.toFixed(0)}%`, col:'#ea580c'},
       {lbl:'债金盾 + 移动止损预计少亏', val:'+' + cny(savedCny), sub:`相对沪深300超额抗跌 +${(guardedPct - c).toFixed(2)}%`, col:'#dc2626'},
-      {lbl:'极端压力后账户留存净值', val:cny(LIVE_EQ + guardLossCny), sub:'仍远高于 -20% 风控红线，可从容低位再平衡', col:'#0f172a'},
+      {lbl:'极端压力后账户留存净值', val:cny(LIVE_EQ + guardLossCny), sub:'仍远高于 -20% 风控红线，可从容低位再平衡', col:'inherit'},
     ].map(k => `<div class="kpi"><div class="k-lbl">${k.lbl}</div><div class="k-val" style="color:${k.col}">${k.val}</div><div class="k-sub">${k.sub}</div></div>`).join('');
   }
   const cSlider = document.getElementById('crashSlider');
@@ -359,6 +359,6 @@
   renderWhatIf(-20);
 })();
 </script>
-<script src="dashboard/theme_toggle_cn.js?v=cn9"></script>
+<script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
 </body>
 </html>

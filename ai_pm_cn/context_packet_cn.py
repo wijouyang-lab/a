@@ -179,12 +179,23 @@ def build_cn_ai_context_packet(
             break
 
     top_pol = [
-        {"title": x.get("title"), "level": x.get("level"), "source": x.get("source"), "sentiment": x.get("sentiment")}
+        {
+            "title": x.get("headline") or x.get("title") or "",
+            "level": x.get("policy_level") or x.get("level") or "B",
+            "source": x.get("source"),
+            "sentiment": x.get("sentiment"),
+        }
         for x in (pol_news.get("policy_items") or [])[:6]
+        if (x.get("headline") or x.get("title"))
     ]
     top_news = [
-        {"title": x.get("title"), "source": x.get("source"), "sentiment": x.get("sentiment")}
+        {
+            "title": x.get("headline") or x.get("title") or "",
+            "source": x.get("source"),
+            "sentiment": x.get("sentiment"),
+        }
         for x in (pol_news.get("market_news") or [])[:5]
+        if (x.get("headline") or x.get("title"))
     ]
 
     raw_packet: Dict[str, Any] = {
@@ -217,7 +228,7 @@ def build_cn_ai_context_packet(
             "quadrant": quad,
             "csi300_1d_pct": csi300_1d,
             "csi300_erp_pct": erp_obj.get("erp_pct"),
-            "csi300_pe": erp_obj.get("pe"),
+            "csi300_pe": erp_obj.get("csi300_pe") or erp_obj.get("pe"),
             "cn10y_pct": erp_obj.get("cn10y_pct"),
             "margin_trillion_cny": margin_obj.get("rzrq_trillion"),
             "sentiment_score": (macro.get("sentiment") or {}).get("composite_score"),
@@ -259,7 +270,7 @@ def build_cn_ai_context_packet(
 
 【宏观四象限 · 估值 · 情绪】
 - 宏观象限: {quad['quadrant']} ({quad['allocation_hint']}) | PMI={quad['pmi']} | CPI={quad['cpi_yoy']}% | M2={quad['m2_yoy']}%
-- 沪深300 ERP: {erp_obj.get('erp_pct')}% (PE={erp_obj.get('pe')}, 中债10Y={erp_obj.get('cn10y_pct')}%) | 两融余额: ¥{margin_obj.get('rzrq_trillion')}万亿
+- 沪深300 ERP: {erp_obj.get('erp_pct')}% (PE={erp_obj.get('csi300_pe') or erp_obj.get('pe')}, 中债10Y={erp_obj.get('cn10y_pct')}%) | 两融余额: ¥{margin_obj.get('rzrq_trillion')}万亿
 - 全A情绪: {(macro.get('sentiment') or {}).get('composite_score')}/100 ({(macro.get('sentiment') or {}).get('rating_zh')}) | 政策脉冲: {pol_sig.get('policy_pulse_score')}/100 ({pol_sig.get('stance_zh')})
 
 【申万31行业强弱 & QDII溢价警报】
