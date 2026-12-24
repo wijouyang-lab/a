@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-24T15:48:14+08:00",
+  "generated_at": "2026-12-24T18:33:07+08:00",
   "asof_date": "2026-12-24",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2026-12-24T15:48:14+08:00",
+    "updated_at": "2026-12-24T18:33:07+08:00",
     "total": 31,
     "up_sectors": 13,
     "down_sectors": 17,
@@ -910,13 +910,13 @@
     ]
   },
   "sentiment": {
-    "composite_score": 35.1,
+    "composite_score": 42.6,
     "rating_zh": "偏冷谨慎",
     "breadth50_pct": 35.7,
     "turnover_ratio": 0.35,
-    "policy_pulse_score": 58.6,
-    "policy_stance_zh": "政策偏暖 / 结构支持",
-    "ai_summary": "当前政策以结构性支持为主：医保目录扩容至3331种、CAR-T明确2027年起报销，药监局推进监管改革，创新药与细胞治疗获政策托底；商务部明年优化以旧换新机制，内需消费延续托举；发改委涉企收费长效监管改善营商环境。资金面偏稳、风险偏好温和修复，但中美芯片法案与地缘关联指责带来外部扰动，需跟踪贸易摩擦升级。核心主线：医药创新支付端扩容、扩内需消费。"
+    "policy_pulse_score": 81.1,
+    "policy_stance_zh": "强政策催化 / 宽松护盘",
+    "ai_summary": null
   },
   "china_macro": [
     {
@@ -989,31 +989,20 @@
       "id": "cn_10y_yield",
       "name": "中国 10年期国债收益率",
       "category": "利率与资产荒",
-      "value": 1.5211,
-      "prev": 1.5207,
+      "value": 1.5367,
+      "prev": 1.5211,
       "unit": "%",
-      "period": "2026-12-23",
+      "period": "2026-12-24",
       "note": "无风险利率锚；低位强化红利与权益ERP性价比",
       "signal": "positive"
-    },
-    {
-      "id": "cn_us_spread",
-      "name": "中美 10Y 国债利差",
-      "category": "汇率与外资约束",
-      "value": -3.51,
-      "prev": null,
-      "unit": "%",
-      "period": "2026-12-23",
-      "note": "中 1.52% - 美 5.03%；影响人民币汇率与北向资金",
-      "signal": "warn"
     }
   ],
   "valuation_erp": {
     "erp": {
       "csi300_pe": 13.13,
       "earnings_yield_pct": 7.62,
-      "cn10y_pct": 1.52,
-      "erp_pct": 6.1,
+      "cn10y_pct": 1.54,
+      "erp_pct": 6.08,
       "zone_zh": "极度划算（股票显著跑赢国债）"
     },
     "indices": [
@@ -1537,22 +1526,22 @@
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.255,
-      "change_pct": -0.11,
+      "value": 106.287,
+      "change_pct": -0.08,
       "date": "2026-12-24"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3667.0,
-      "change_pct": 1.34,
+      "value": 3665.7,
+      "change_pct": 1.3,
       "date": "2026-12-24"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 80.88,
-      "change_pct": -0.5,
+      "value": 80.96,
+      "change_pct": -0.41,
       "date": "2026-12-24"
     }
   ]

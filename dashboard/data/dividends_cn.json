@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_dividend_shield.v1",
-  "generated_at": "2026-12-24T15:45:31+08:00",
+  "generated_at": "2026-12-24T18:33:08+08:00",
   "asof_date": "2026-12-24",
   "source": "东财A股分红送转公告(RPT_SHAREBONUS_DET)",
   "tracked_stock_count": 9,
