@@ -5,29 +5,29 @@
     "name": "A20_STK_ALLWEATHER_55 (主策略 · Round6 50%+真实A股个股+全天候盾 · 年化13.5% · 9.2年+223%)",
     "architecture": "50%-68% Dual-Core A-Share Stocks + 32%-48% Orthogonal Duration-Bond/Gold/QDII Shield (Bimonthly, 3% Deadband)",
     "effective_date": "2026-12-17",
-    "last_signal_at": "2026-12-23",
-    "backtest_return": 2.3708,
-    "backtest_sharpe": 1.011,
+    "last_signal_at": "2026-12-24",
+    "backtest_return": 2.391,
+    "backtest_sharpe": 1.016,
     "backtest_max_drawdown": -0.1309,
-    "calmar": 1.042,
+    "calmar": 1.047,
     "max_drawdown_target": -0.2
   },
   "regime": "A20_STOCK_FORTRESS_TILT",
-  "stock_weight_pct": 48.98,
+  "stock_weight_pct": 49.08,
   "etf_weight_pct": 48.0,
-  "cash_weight_pct": 3.02,
+  "cash_weight_pct": 2.92,
   "signals": {
-    "asof_date": "2026-12-23",
+    "asof_date": "2026-12-24",
     "mode": "A20_STK_ALLWEATHER_55",
     "regime": "A20_STOCK_FORTRESS_TILT",
     "is_bull": false,
     "bond_stress": false,
     "corr_gate_active": false,
-    "bench_close": 4.003,
-    "bench_sma200": 4.566,
-    "bench_vs_sma200_pct": -12.33,
-    "policy_pulse_score": 74.5,
-    "policy_stance_zh": "强政策催化 / 宽松护盘",
+    "bench_close": 4.006,
+    "bench_sma200": 4.563,
+    "bench_vs_sma200_pct": -12.21,
+    "policy_pulse_score": 58.6,
+    "policy_stance_zh": "政策偏暖 / 结构支持",
     "top_bull_themes": [
       {
         "theme": "AI算力通信",
@@ -40,25 +40,25 @@
         "etf": "512880.SH"
       },
       {
-        "theme": "高股息中特估",
-        "score": 1.0,
-        "etf": "512800.SH"
+        "theme": "扩内需消费",
+        "score": 0.982,
+        "etf": "159928.SZ"
       },
       {
-        "theme": "扩内需消费",
-        "score": 0.592,
-        "etf": "159928.SZ"
+        "theme": "医药创新",
+        "score": 0.786,
+        "etf": "512010.SH"
       }
     ],
     "thermometer": {
-      "score_100": 58.6,
+      "score_100": 61.5,
       "quant_score_100": 65.9,
-      "policy_pulse_score": 74.5,
+      "policy_pulse_score": 58.6,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
-      "bench_close": 4.003,
-      "bench_sma200": 4.566,
-      "bench_vs_sma200_pct": -12.33,
+      "bench_close": 4.006,
+      "bench_sma200": 4.563,
+      "bench_vs_sma200_pct": -12.21,
       "breadth50": 0.3571,
       "nh_nl_ema10": 0.1071,
       "turnover_ratio": 0.35,
@@ -76,38 +76,38 @@
       "macro_equity_score": 0.4844680811166084,
       "bond_bull": true
     },
-    "stock_weight_pct": 48.98,
+    "stock_weight_pct": 49.08,
     "etf_weight_pct": 48.0,
-    "cash_weight_pct": 3.02,
-    "max_single_stock_pct": 8.58,
-    "max_sector_pct": 17.6,
+    "cash_weight_pct": 2.92,
+    "max_single_stock_pct": 9.01,
+    "max_sector_pct": 19.2,
     "sector_weights_pct": {
-      "高股息中特估": 18.2,
-      "扩内需消费": 13.2,
-      "资本市场金融": 11.9,
-      "顺周期资源": 3.7,
-      "能源安全红利": 2.0
+      "高股息中特估": 17.3,
+      "扩内需消费": 13.9,
+      "资本市场金融": 10.5,
+      "顺周期资源": 5.3,
+      "能源安全红利": 2.1
     },
     "qdii_guardrail_notes": [
-      "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513110.SH +12.85%），原 513100.SH(13.3%) 暂泊 30年国债+黄金"
+      "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513110.SH +17.61%），原 513100.SH(13.3%) 暂泊 30年国债+黄金"
     ],
     "lot_filter_notes": [
-      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥32,869，原权重 6.6% 自动再分配至其余可买A股龙头",
-      "单手门槛过滤：603259.SH(药明康德) 1手(100股)约¥15,050 超出目标预算¥7,769，原权重 1.6% 自动再分配至其余可买A股龙头"
+      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥40,738，原权重 8.2% 自动再分配至其余可买A股龙头",
+      "单手门槛过滤：603259.SH(药明康德) 1手(100股)约¥15,050 超出目标预算¥9,761，原权重 2.0% 自动再分配至其余可买A股龙头"
     ],
-    "max_single_sector_pct": 18.23
+    "max_single_sector_pct": 17.34
   },
   "portfolio": {
     "portfolio_id": "CN-500000-001",
     "currency": "CNY",
     "initial_capital": 500000.0,
-    "equity": 499560.96,
+    "equity": 498022.26,
     "cash": 30797.26,
     "realized_pnl": 0.0,
-    "return_pct": -0.09,
+    "return_pct": -0.4,
     "positions_count": 14,
     "last_trade_date": "2026-12-17",
-    "last_update": "2026-12-24T14:45:37+08:00",
+    "last_update": "2026-12-24T15:45:32+08:00",
     "positions": [
       {
         "ticker": "511090.SH",
@@ -117,13 +117,13 @@
         "shares": 900,
         "entry_price": 124.4865,
         "entry_date": "2026-12-17",
-        "peak_close": 124.4865,
+        "peak_close": 124.767,
         "stop_price": 0.0,
-        "last_price": 124.678,
-        "market_value": 112210.2,
-        "unrealized_pnl": 172.35,
-        "unrealized_pnl_pct": 0.15,
-        "weight_pct": 22.46,
+        "last_price": 124.767,
+        "market_value": 112290.3,
+        "unrealized_pnl": 252.45,
+        "unrealized_pnl_pct": 0.23,
+        "weight_pct": 22.55,
         "status": "OPEN"
       },
       {
@@ -136,11 +136,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 137.2285,
         "stop_price": 0.0,
-        "last_price": 134.759,
-        "market_value": 53903.6,
-        "unrealized_pnl": -987.8,
+        "last_price": 134.764,
+        "market_value": 53905.6,
+        "unrealized_pnl": -985.8,
         "unrealized_pnl_pct": -1.8,
-        "weight_pct": 10.79,
+        "weight_pct": 10.82,
         "status": "OPEN"
       },
       {
@@ -153,11 +153,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 7.546,
         "stop_price": 0.0,
-        "last_price": 7.477,
-        "market_value": 50095.9,
-        "unrealized_pnl": -404.01,
-        "unrealized_pnl_pct": -0.8,
-        "weight_pct": 10.03,
+        "last_price": 7.375,
+        "market_value": 49412.5,
+        "unrealized_pnl": -1087.41,
+        "unrealized_pnl_pct": -2.15,
+        "weight_pct": 9.92,
         "status": "OPEN"
       },
       {
@@ -169,12 +169,12 @@
         "entry_price": 39.5593,
         "entry_date": "2026-12-17",
         "peak_close": 39.62,
-        "stop_price": 35.2182,
-        "last_price": 39.18,
-        "market_value": 39180.0,
-        "unrealized_pnl": -379.3,
-        "unrealized_pnl_pct": -0.96,
-        "weight_pct": 7.84,
+        "stop_price": 35.2776,
+        "last_price": 39.5,
+        "market_value": 39500.0,
+        "unrealized_pnl": -59.3,
+        "unrealized_pnl_pct": -0.15,
+        "weight_pct": 7.93,
         "status": "OPEN"
       },
       {
@@ -187,11 +187,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 8.77,
         "stop_price": 7.7571,
-        "last_price": 8.83,
-        "market_value": 37969.0,
-        "unrealized_pnl": 373.67,
-        "unrealized_pnl_pct": 0.99,
-        "weight_pct": 7.6,
+        "last_price": 8.77,
+        "market_value": 37711.0,
+        "unrealized_pnl": 115.67,
+        "unrealized_pnl_pct": 0.31,
+        "weight_pct": 7.57,
         "status": "OPEN"
       },
       {
@@ -204,11 +204,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 7.34,
         "stop_price": 6.4959,
-        "last_price": 7.56,
-        "market_value": 30240.0,
-        "unrealized_pnl": 916.0,
-        "unrealized_pnl_pct": 3.12,
-        "weight_pct": 6.05,
+        "last_price": 7.34,
+        "market_value": 29360.0,
+        "unrealized_pnl": 36.0,
+        "unrealized_pnl_pct": 0.12,
+        "weight_pct": 5.9,
         "status": "OPEN"
       },
       {
@@ -221,11 +221,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 16.7952,
         "stop_price": 14.815,
-        "last_price": 16.7,
-        "market_value": 28390.0,
-        "unrealized_pnl": -161.84,
-        "unrealized_pnl_pct": -0.57,
-        "weight_pct": 5.68,
+        "last_price": 16.76,
+        "market_value": 28492.0,
+        "unrealized_pnl": -59.84,
+        "unrealized_pnl_pct": -0.21,
+        "weight_pct": 5.72,
         "status": "OPEN"
       },
       {
@@ -238,11 +238,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 7.7817,
         "stop_price": 6.6596,
-        "last_price": 7.57,
-        "market_value": 24224.0,
-        "unrealized_pnl": -677.44,
-        "unrealized_pnl_pct": -2.72,
-        "weight_pct": 4.85,
+        "last_price": 7.77,
+        "market_value": 24864.0,
+        "unrealized_pnl": -37.44,
+        "unrealized_pnl_pct": -0.15,
+        "weight_pct": 4.99,
         "status": "OPEN"
       },
       {
@@ -255,11 +255,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 34.06,
         "stop_price": 30.0852,
-        "last_price": 33.68,
-        "market_value": 20208.0,
-        "unrealized_pnl": -102.42,
-        "unrealized_pnl_pct": -0.5,
-        "weight_pct": 4.05,
+        "last_price": 34.06,
+        "market_value": 20436.0,
+        "unrealized_pnl": 125.58,
+        "unrealized_pnl_pct": 0.62,
+        "weight_pct": 4.1,
         "status": "OPEN"
       },
       {
@@ -272,11 +272,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 34.52,
         "stop_price": 29.4663,
-        "last_price": 34.3,
-        "market_value": 17150.0,
-        "unrealized_pnl": -60.8,
-        "unrealized_pnl_pct": -0.35,
-        "weight_pct": 3.43,
+        "last_price": 34.52,
+        "market_value": 17260.0,
+        "unrealized_pnl": 49.2,
+        "unrealized_pnl_pct": 0.29,
+        "weight_pct": 3.47,
         "status": "OPEN"
       },
       {
@@ -288,12 +288,12 @@
         "entry_price": 17.3159,
         "entry_date": "2026-12-17",
         "peak_close": 17.3159,
-        "stop_price": 14.8951,
-        "last_price": 18.36,
-        "market_value": 18360.0,
-        "unrealized_pnl": 1044.1,
-        "unrealized_pnl_pct": 6.03,
-        "weight_pct": 3.68,
+        "stop_price": 14.9748,
+        "last_price": 17.26,
+        "market_value": 17260.0,
+        "unrealized_pnl": -55.9,
+        "unrealized_pnl_pct": -0.32,
+        "weight_pct": 3.47,
         "status": "OPEN"
       },
       {
@@ -306,11 +306,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 142.2941,
         "stop_price": 0.0,
-        "last_price": 140.728,
-        "market_value": 14072.8,
-        "unrealized_pnl": -156.61,
+        "last_price": 140.726,
+        "market_value": 14072.6,
+        "unrealized_pnl": -156.81,
         "unrealized_pnl_pct": -1.1,
-        "weight_pct": 2.82,
+        "weight_pct": 2.83,
         "status": "OPEN"
       },
       {
@@ -323,11 +323,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 11.51,
         "stop_price": 10.0759,
-        "last_price": 11.6,
-        "market_value": 12760.0,
-        "unrealized_pnl": 124.08,
-        "unrealized_pnl_pct": 0.98,
-        "weight_pct": 2.55,
+        "last_price": 11.51,
+        "market_value": 12661.0,
+        "unrealized_pnl": 25.08,
+        "unrealized_pnl_pct": 0.2,
+        "weight_pct": 2.54,
         "status": "OPEN"
       },
       {
@@ -340,11 +340,11 @@
         "entry_date": "2026-12-17",
         "peak_close": 100.148,
         "stop_price": 0.0,
-        "last_price": 100.002,
-        "market_value": 10000.2,
-        "unrealized_pnl": -14.6,
+        "last_price": 100.0,
+        "market_value": 10000.0,
+        "unrealized_pnl": -14.8,
         "unrealized_pnl_pct": -0.15,
-        "weight_pct": 2.0,
+        "weight_pct": 2.01,
         "status": "OPEN"
       }
     ],
@@ -826,6 +826,16 @@
         "return_pct": -0.07,
         "regime": "A20_STOCK_FORTRESS_TILT",
         "policy_pulse": 59.9
+      },
+      {
+        "date": "2026-12-24",
+        "equity": 498022.26,
+        "cash": 30797.26,
+        "market_value": 467225.0,
+        "positions_count": 14,
+        "return_pct": -0.4,
+        "regime": "A20_STOCK_FORTRESS_TILT",
+        "policy_pulse": 74.5
       }
     ]
   },
@@ -994,10 +1004,7 @@
     }
   ],
   "runtime": {
-    "generated_at": "2026-12-24T08:39:55+08:00",
-    "model_lock": "deepseek-flash (官方 DeepSeek V4.1 · 仅政策与宏观解读)",
-    "intraday_quote_at": "2026-12-24T14:45:37+08:00",
-    "intraday_refreshed_at": "2026-12-24T14:45:37+08:00",
-    "intraday_quotes_count": 51
+    "generated_at": "2026-12-24T15:48:06+08:00",
+    "model_lock": "deepseek-flash (官方 DeepSeek V4.1 · 仅政策与宏观解读)"
   }
 }

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T13:15:25+08:00",
+  "updated_at": "2026-12-24T15:48:14+08:00",
   "tickers": {
     "000651.SZ": {
       "dates": [
@@ -79,10 +79,10 @@
       "euler": {
         "ticker": "000651.SZ",
         "name": "格力电器",
-        "weight_pct": 7.84,
-        "risk_contrib_pct": 13.2,
-        "asset_vol_ann_pct": 19.53,
-        "adv20_yi": 16.93,
+        "weight_pct": 7.93,
+        "risk_contrib_pct": 13.49,
+        "asset_vol_ann_pct": 19.51,
+        "adv20_yi": 16.33,
         "impact_bps": 1.0
       }
     },
@@ -164,10 +164,10 @@
       "euler": {
         "ticker": "511010.SH",
         "name": "国债ETF",
-        "weight_pct": 2.82,
+        "weight_pct": 2.83,
         "risk_contrib_pct": 0.14,
         "asset_vol_ann_pct": 1.93,
-        "adv20_yi": 25.86,
+        "adv20_yi": 25.62,
         "impact_bps": 1.0
       }
     },
@@ -249,10 +249,10 @@
       "euler": {
         "ticker": "511090.SH",
         "name": "30年国债ETF",
-        "weight_pct": 22.5,
-        "risk_contrib_pct": 10.05,
+        "weight_pct": 22.55,
+        "risk_contrib_pct": 10.13,
         "asset_vol_ann_pct": 6.06,
-        "adv20_yi": 53.67,
+        "adv20_yi": 50.87,
         "impact_bps": 1.0
       }
     },
@@ -334,10 +334,10 @@
       "euler": {
         "ticker": "511260.SH",
         "name": "十年国债ETF",
-        "weight_pct": 10.81,
-        "risk_contrib_pct": 2.29,
+        "weight_pct": 10.82,
+        "risk_contrib_pct": 2.3,
         "asset_vol_ann_pct": 3.45,
-        "adv20_yi": 33.15,
+        "adv20_yi": 32.3,
         "impact_bps": 1.0
       }
     },
@@ -419,10 +419,10 @@
       "euler": {
         "ticker": "511990.SH",
         "name": "华宝添益ETF",
-        "weight_pct": 2.0,
+        "weight_pct": 2.01,
         "risk_contrib_pct": 0.0,
         "asset_vol_ann_pct": 0.09,
-        "adv20_yi": 138.49,
+        "adv20_yi": 133.79,
         "impact_bps": 1.0
       }
     },
@@ -504,10 +504,10 @@
       "euler": {
         "ticker": "518880.SH",
         "name": "黄金ETF",
-        "weight_pct": 9.99,
-        "risk_contrib_pct": 16.74,
-        "asset_vol_ann_pct": 23.65,
-        "adv20_yi": 39.2,
+        "weight_pct": 9.92,
+        "risk_contrib_pct": 16.99,
+        "asset_vol_ann_pct": 23.61,
+        "adv20_yi": 36.75,
         "impact_bps": 1.0
       }
     },
@@ -589,10 +589,10 @@
       "euler": {
         "ticker": "600887.SH",
         "name": "伊利股份",
-        "weight_pct": 4.04,
-        "risk_contrib_pct": 6.29,
-        "asset_vol_ann_pct": 20.57,
-        "adv20_yi": 18.26,
+        "weight_pct": 4.1,
+        "risk_contrib_pct": 6.46,
+        "asset_vol_ann_pct": 20.59,
+        "adv20_yi": 17.18,
         "impact_bps": 1.0
       }
     },
@@ -674,10 +674,10 @@
       "euler": {
         "ticker": "601288.SH",
         "name": "农业银行",
-        "weight_pct": 6.01,
-        "risk_contrib_pct": 9.6,
-        "asset_vol_ann_pct": 20.11,
-        "adv20_yi": 20.81,
+        "weight_pct": 5.9,
+        "risk_contrib_pct": 9.22,
+        "asset_vol_ann_pct": 20.03,
+        "adv20_yi": 19.63,
         "impact_bps": 1.0
       }
     },
@@ -759,10 +759,10 @@
       "euler": {
         "ticker": "601398.SH",
         "name": "工商银行",
-        "weight_pct": 7.6,
-        "risk_contrib_pct": 12.15,
-        "asset_vol_ann_pct": 20.46,
-        "adv20_yi": 27.91,
+        "weight_pct": 7.57,
+        "risk_contrib_pct": 11.9,
+        "asset_vol_ann_pct": 20.43,
+        "adv20_yi": 26.11,
         "impact_bps": 1.0
       }
     },
@@ -844,10 +844,10 @@
       "euler": {
         "ticker": "601600.SH",
         "name": "中国铝业",
-        "weight_pct": 4.83,
-        "risk_contrib_pct": 5.25,
-        "asset_vol_ann_pct": 24.63,
-        "adv20_yi": 8.39,
+        "weight_pct": 4.99,
+        "risk_contrib_pct": 5.4,
+        "asset_vol_ann_pct": 24.47,
+        "adv20_yi": 7.92,
         "impact_bps": 1.0
       }
     },
@@ -929,10 +929,10 @@
       "euler": {
         "ticker": "601628.SH",
         "name": "中国人寿",
-        "weight_pct": 3.43,
-        "risk_contrib_pct": 6.13,
+        "weight_pct": 3.47,
+        "risk_contrib_pct": 6.29,
         "asset_vol_ann_pct": 25.43,
-        "adv20_yi": 5.1,
+        "adv20_yi": 4.87,
         "impact_bps": 1.0
       }
     },
@@ -1014,10 +1014,10 @@
       "euler": {
         "ticker": "601688.SH",
         "name": "华泰证券",
-        "weight_pct": 5.73,
-        "risk_contrib_pct": 10.4,
-        "asset_vol_ann_pct": 20.46,
-        "adv20_yi": 5.66,
+        "weight_pct": 5.72,
+        "risk_contrib_pct": 10.46,
+        "asset_vol_ann_pct": 20.44,
+        "adv20_yi": 5.34,
         "impact_bps": 1.0
       }
     },
@@ -1099,10 +1099,10 @@
       "euler": {
         "ticker": "601919.SH",
         "name": "中远海控",
-        "weight_pct": 3.66,
-        "risk_contrib_pct": 4.38,
-        "asset_vol_ann_pct": 23.05,
-        "adv20_yi": 10.52,
+        "weight_pct": 3.47,
+        "risk_contrib_pct": 3.98,
+        "asset_vol_ann_pct": 22.89,
+        "adv20_yi": 9.9,
         "impact_bps": 1.0
       }
     },
@@ -1184,10 +1184,10 @@
       "euler": {
         "ticker": "601939.SH",
         "name": "建设银行",
-        "weight_pct": 2.56,
-        "risk_contrib_pct": 3.37,
-        "asset_vol_ann_pct": 21.92,
-        "adv20_yi": 15.7,
+        "weight_pct": 2.54,
+        "risk_contrib_pct": 3.24,
+        "asset_vol_ann_pct": 21.84,
+        "adv20_yi": 14.7,
         "impact_bps": 1.0
       }
     }
