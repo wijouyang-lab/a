@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-23T18:33:10+08:00",
+  "generated_at": "2026-12-24T08:33:01+08:00",
   "asof_date": "2026-12-23",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2026-12-23T18:33:10+08:00",
+    "updated_at": "2026-12-24T08:33:01+08:00",
     "total": 31,
     "up_sectors": 1,
     "down_sectors": 30,
@@ -910,11 +910,11 @@
     ]
   },
   "sentiment": {
-    "composite_score": 76.2,
+    "composite_score": 73.8,
     "rating_zh": "偏热乐观",
     "breadth50_pct": 51.9,
     "turnover_ratio": 2.07,
-    "policy_pulse_score": 81.8,
+    "policy_pulse_score": 74.5,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
     "ai_summary": null
   },
@@ -995,6 +995,17 @@
       "period": "2026-12-23",
       "note": "无风险利率锚；低位强化红利与权益ERP性价比",
       "signal": "positive"
+    },
+    {
+      "id": "cn_us_spread",
+      "name": "中美 10Y 国债利差",
+      "category": "汇率与外资约束",
+      "value": -3.51,
+      "prev": null,
+      "unit": "%",
+      "period": "2026-12-23",
+      "note": "中 1.52% - 美 5.03%；影响人民币汇率与北向资金",
+      "signal": "warn"
     }
   ],
   "valuation_erp": {
@@ -1512,37 +1523,37 @@
     {
       "symbol": "^GSPC",
       "label": "标普 500",
-      "value": 7349.16,
-      "change_pct": 0.66,
-      "date": "2026-12-22"
+      "value": 7378.44,
+      "change_pct": 0.82,
+      "date": "2026-12-23"
     },
     {
       "symbol": "^IXIC",
       "label": "纳斯达克",
-      "value": 25017.279,
-      "change_pct": 0.52,
-      "date": "2026-12-22"
+      "value": 25028.963,
+      "change_pct": 1.14,
+      "date": "2026-12-23"
     },
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.251,
-      "change_pct": 0.09,
+      "value": 106.352,
+      "change_pct": 0.23,
       "date": "2026-12-23"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3621.3,
-      "change_pct": 0.39,
-      "date": "2026-12-23"
+      "value": 3633.3,
+      "change_pct": 0.72,
+      "date": "2026-12-24"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 81.47,
-      "change_pct": -3.4,
-      "date": "2026-12-23"
+      "value": 81.24,
+      "change_pct": -3.68,
+      "date": "2026-12-24"
     }
   ]
 }
