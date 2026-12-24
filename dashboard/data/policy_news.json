@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-24T08:32:50+08:00",
+  "generated_at": "2026-12-24T08:38:55+08:00",
   "asof_date": "2026-12-24",
   "sources": [
     "中国政府网(20)",
@@ -702,6 +702,51 @@
   ],
   "market_news": [
     {
+      "headline": "贾国龙的跌宕之年",
+      "summary": "【贾国龙的跌宕之年】“西贝出事是什么时候来着？”过去一年，多位连锁餐饮行业从业者在与21世纪经济报道记者交流时，仍频频提起西贝与它的创始人贾国龙。在餐饮行业，2025年9月发生的“西贝事件”，似乎成为了一个转折点。自那之后，各家公司的创始人都更加谨言慎行。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612243962712138.html",
+      "published_at": "2026-12-24T08:36:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "刘强东，渴求1000个俞浩",
+      "summary": "【刘强东，渴求1000个俞浩】刘强东救助俞浩，震动行业。12月22日，京东集团宣布，向追觅科技注资，规模据传达20亿元。一位熟悉欧洲市场的业内人士向记者分析称，整个欧洲零售业态较为分散，京东通过投资追觅，有提升市场开拓效率的考量。雪中送炭，刘强东拉了俞浩一把，也是一次成功的战略宣示，他能成为很多供应商出海的可靠盟友。按照东哥“1000品牌成功论”，他还需要999个俞浩。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612243962938097.html",
+      "published_at": "2026-12-24T08:32:08+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "湖南省重点建设项目提前完成全年投资任务",
+      "summary": "【湖南省重点建设项目提前完成全年投资任务】据湖南日报，12月23日，全省发展和改革工作会议在长沙召开。记者从会上获悉，今年1至11月，省重点建设项目投资完成率100.3%，提前完成全年投资任务，重大项目建设持续提速。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612243962948517.html",
+      "published_at": "2026-12-24T08:32:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
       "headline": "越捷航空计划明年上半年在澳大利亚开展航空业务",
       "summary": "【越捷航空计划明年上半年在澳大利亚开展航空业务】12月24日，据报道，越捷航空表示，计划于2027年上半年在澳大利亚成立一家航空公司，服务于该国各大主要城市。",
       "source": "东方财富快讯",
@@ -1205,53 +1250,6 @@
       "is_policy": false
     },
     {
-      "headline": "今年育儿补贴已发放超过2900万人 明年1月4日开启新一年度申请",
-      "summary": "【今年育儿补贴已发放超过2900万人 明年1月4日开启新一年度申请】记者今天从国家卫生健康委了解到，截至目前，全国31个省（自治区、直辖市）和新疆生产建设兵团发放2026年育儿补贴已超过2900万人。根据安排，育儿补贴信息管理系统将于2027年1月1日至3日进行升级测试，1月4日6时起开放申领。请2024—2027年出生、符合申请条件的婴幼儿家长及时提交申请。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612243962893861.html",
-      "published_at": "2026-12-24T08:00:26+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "机器人公司也想成为泡泡玛特",
-      "summary": "【机器人公司也想成为泡泡玛特】在迪士尼旗下皮克斯工作室的电影《机器人总动员》中，瓦力这个独自在地球上工作了700多年的机器人，很少使用人类的语言表达自己的情绪。一个歪头的动作、微微抬起的眉毛，配上几声电子音，构成了不少观众对瓦力的记忆。现在，给一个能够听懂人类语言的机器人装上语音系统，让它开口说话，对机器人企业而言，已经算不上什么技术难题。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233962451156.html",
-      "published_at": "2026-12-24T07:59:03+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "数据安全风险抬头 防控从“存储传输”向“计算环节”延伸",
-      "summary": "【数据安全风险抬头 防控从“存储传输”向“计算环节”延伸】AI应用正由简单对话向真实业务任务延伸，数据持续参与模型推理、知识检索和工具调用，数据安全的重心也由存储、传输进一步延伸至计算环节。公安部网安局通报2026年AI（人工智能）大模型监督检查情况。此次监督检查发现，超六成企业在训练数据来源、标注、使用等环节存在问题。此外；IBM《2025年数据泄露成本报告》亦显示，13%的受访企业报告AI模型或应用曾遭入侵，其中97%缺乏适当的AI访问控制。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612233962507361.html",
-      "published_at": "2026-12-24T07:58:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
       "headline": "AI制药带火“卖铲人”！基因测序迎景气周期 多股获融资加仓(名单)",
       "summary": "【AI制药带火“卖铲人”！基因测序迎景气周期 多股获融资加仓(名单)】AI制药热潮带动基因测序仪需求，生命科学设备商成\"卖铲人\"。机构认为，医疗器械行业拐点已至，创新与出海双击值得关注。近一个月，共有11只基因测序概念股获得融资净买入，利欧股份获杠杆资金加仓1.56亿元居首。",
       "source": "东方财富宏观",
@@ -1288,8 +1286,8 @@
       "is_policy": false
     },
     {
-      "headline": "特朗普暗示倾向否决芯片管制法案：担心引发“严重贸易战” “芯片市场在崩盘！”",
-      "summary": "【特朗普暗示倾向否决芯片管制法案：担心引发“严重贸易战” “芯片市场在崩盘！”】对于芯片出口管制的范围，特朗普明确表示：“我们应该只保护Blackwell和未来的顶级芯片。其他的全部卖出去。”",
+      "headline": "特朗普暗示倾向否决芯片管制法案：担心引发“严重贸易战”",
+      "summary": "【特朗普暗示倾向否决芯片管制法案：担心引发“严重贸易战”】对于芯片出口管制的范围，特朗普明确表示：“我们应该只保护Blackwell和未来的顶级芯片。其他的全部卖出去。”",
       "source": "东方财富宏观",
       "url": "https://finance.eastmoney.com/a/202612243962683294.html",
       "published_at": "2026-12-24T06:24:37+08:00",
@@ -1637,10 +1635,10 @@
         "is_policy": false
       },
       {
-        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
-        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
+        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
+        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],
@@ -1653,10 +1651,10 @@
         "is_policy": false
       },
       {
-        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
-        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
+        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
+        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],
