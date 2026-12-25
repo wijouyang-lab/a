@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-25T08:33:02+08:00",
+  "generated_at": "2026-12-25T08:39:20+08:00",
   "asof_date": "2026-12-24",
   "pulse": [
     {
@@ -14,10 +14,10 @@
     {
       "ticker": "510500.SH",
       "label": "中证500ETF",
-      "value": 6.412,
-      "change_pct": -1.72,
-      "ret_20d_pct": 8.27,
-      "date": "2026-12-23"
+      "value": 6.447,
+      "change_pct": 0.55,
+      "ret_20d_pct": 9.49,
+      "date": "2026-12-24"
     },
     {
       "ticker": "159915.SZ",
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2026-12-25T08:33:02+08:00",
+    "updated_at": "2026-12-25T08:39:20+08:00",
     "total": 31,
     "up_sectors": 13,
     "down_sectors": 17,
@@ -916,7 +916,7 @@
     "turnover_ratio": 0.35,
     "policy_pulse_score": 95.0,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
-    "ai_summary": "当前政策基调以稳市与结构支持并重：央行与证监会共同研究资本市场稳市工作，并开展2000亿元MLF操作，流动性维持呵护；商务部明确明年优化消费品以旧换新机制，扩内需延续。资金面偏暖、风险偏好改善，主线为资本市场稳市与内需消费提振，绿氢下游经济性亦获方法学支撑。外部需关注日本央行可能继续加息及中东地缘扰动。"
+    "ai_summary": null
   },
   "china_macro": [
     {

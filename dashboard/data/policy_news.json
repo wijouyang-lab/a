@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-25T08:32:50+08:00",
+  "generated_at": "2026-12-25T08:38:50+08:00",
   "asof_date": "2026-12-25",
   "sources": [
     "中国政府网(20)",
@@ -13,6 +13,11 @@
     "stance": "POLICY_STIMULUS",
     "stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
+      {
+        "theme": "半导体科技",
+        "score": 1.0,
+        "etf": "512480.SH"
+      },
       {
         "theme": "资本市场金融",
         "score": 1.0,
@@ -27,18 +32,59 @@
         "theme": "扩内需消费",
         "score": 1.0,
         "etf": "159928.SZ"
-      },
-      {
-        "theme": "半导体科技",
-        "score": 0.729,
-        "etf": "512480.SH"
       }
     ],
-    "top_bear_themes": [],
-    "ai_summary": "当前政策基调以稳市与结构支持并重：央行与证监会共同研究资本市场稳市工作，并开展2000亿元MLF操作，流动性维持呵护；商务部明确明年优化消费品以旧换新机制，扩内需延续。资金面偏暖、风险偏好改善，主线为资本市场稳市与内需消费提振，绿氢下游经济性亦获方法学支撑。外部需关注日本央行可能继续加息及中东地缘扰动。",
-    "ai_model": "deepseek-flash"
+    "top_bear_themes": [
+      {
+        "theme": "军工国防",
+        "score": -0.15,
+        "etf": "512660.SH"
+      }
+    ],
+    "ai_summary": null,
+    "ai_model": null
   },
   "policy_items": [
+    {
+      "headline": "002306拉响退市警报 股价年内已“腰斩”",
+      "summary": "【002306拉响退市警报 股价年内已“腰斩”】12月24日，ST云网（002306.SZ）股票收盘价跌至0.91元/股，单日跌幅达9.90%，首次跌破1元股票面值。根据深交所交易类强制退市规定，上市公司若连续二十个交易日收盘价均低于1元，股票将被终止上市交易，且不进入退市整理期。ST云网于当晚披露了可能触发面值退市的第一次风险提示公告。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612253963964468.html",
+      "published_at": "2026-12-25T08:32:58+08:00",
+      "raw_importance": "normal",
+      "policy_level": "A",
+      "authorities": [
+        "深交所"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "A股盘前速览：美股存储芯片，半导体遭挫；日股低开；央行、证监会研究稳市工作；兆易创新实控人耗资10.11亿元增持；追觅概念股紧急发声",
+      "summary": "央行、证监会共同研究资本市场稳市工作 央行行长潘功胜与证监会主席吴清举行会谈，研究了共同推动用好支持资本市场两项工具，进一步优化中央汇金公司的类“平准基金”功能，提供充足流动性保障，完善资本市场稳市机制，深化资本市场改革，推动债券市场互联互通和协同监管等议题。",
+      "source": "中新经纬",
+      "url": "https://finance.eastmoney.com/a/202612253963964760.html",
+      "published_at": "2026-12-25T08:29:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "央行",
+        "证监会",
+        "汇金",
+        "平准基金"
+      ],
+      "sentiment": "bullish",
+      "policy_delta": 11.0,
+      "themes": [
+        "半导体科技",
+        "资本市场金融"
+      ],
+      "rationale": "政策/催化关键词：平准基金",
+      "is_policy": true
+    },
     {
       "headline": "北交所IPO扩容",
       "summary": "【北交所IPO扩容】北交所IPO市场的扩容，正在为券商投行业务带来新的增量。2026年，北交所IPO市场明显升温。截至12月23日，年内北交所新上市公司达到74家，较2025年全年的26家大幅增加，占同期A股新上市公司总数的一半以上。",
@@ -298,25 +344,6 @@
         "高股息中特估"
       ],
       "rationale": "政策/催化关键词：流动性充裕",
-      "is_policy": true
-    },
-    {
-      "headline": "并购纵深推进、出海持续加码 券商分化中探寻新生长曲线",
-      "summary": "10月19日，证监会就《证券市场先行赔付指导意见》公开征求意见。证监会表示，支持相关市场机构、人员按照《证券法》的相关规定，主动实施先行赔付，及时化解矛盾纠纷，高效维护投资者合法权益。",
-      "source": "证券时报",
-      "url": "https://finance.eastmoney.com/a/202612253963706327.html",
-      "published_at": "2026-12-25T07:14:49+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "证监会"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "关联主线：资本市场金融",
       "is_policy": true
     },
     {
@@ -694,26 +721,126 @@
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": true
+    }
+  ],
+  "market_news": [
+    {
+      "headline": "美国纽约州出台更严格的数据中心监管条例 新项目审批暂停将延长至明年",
+      "summary": "【美国纽约州出台更严格的数据中心监管条例 新项目审批暂停将延长至明年】当地时间12月23日，纽约州州长凯西·霍楚尔（Kathy Hochul）签署《负责任数据中心开发法》，对大型数据中心建设实施更严格的监管。根据新法，开发商不仅需要承担更多能源成本，还必须满足可再生能源使用要求，并向项目所在地社区提供经济补偿和发展支持。新法同时取消部分税收优惠，并将纽约州新建超大规模数据中心的暂停审批期限延长至2027年。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612253963965390.html",
+      "published_at": "2026-12-25T08:36:41+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
     },
     {
-      "headline": "国家统计局职能配置、内设机构和人员编制规定",
-      "summary": "国家统计局职能配置、内设机构和人员编制规定",
-      "source": "中国政府网·国务院",
-      "url": "https://www.gov.cn/zhengce/202611/content_7085350.htm",
-      "published_at": "2026-11-06T09:00:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "国务院"
+      "headline": "东方证券：MiniMax牵手EDA厂商 AI赋能芯片设计按下加速键",
+      "summary": "【东方证券：MiniMax牵手EDA厂商 AI赋能芯片设计按下加速键】东方证券最新研报称，MiniMax牵手EDA厂商进军芯片设计，体现国产模型专业工程能力跃迁，AI赋能芯片设计按下加速键。该机构称，EDA作为工业软件皇冠上的明珠，国产基础模型切入该场景，意味着能力边界已经跳出通用文本、通用代码生成范畴，进入高壁垒垂直工业场景，其适配落地将成为衡量国产基础模型能力的重要标尺，同时将对模型公司的商业模式拓展、工业软件企业的AI升级带来积极影响。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612253963965263.html",
+      "published_at": "2026-12-25T08:36:41+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "半导体科技",
+        "AI算力通信",
+        "资本市场金融"
       ],
+      "rationale": "关联主线：半导体科技, AI算力通信, 资本市场金融",
+      "is_policy": false
+    },
+    {
+      "headline": "25.31亿元重整投资款全额到账，*ST易录重整或迎来关键进展",
+      "summary": "【25.31亿元重整投资款全额到账，*ST易录重整或迎来关键进展】12月24日盘后，*ST易录发布公告，截至2026年12月24日，公司管理人已足额收到全体重整投资人支付的全部重整投资款，合计金额达25.31亿元。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612253963963515.html",
+      "published_at": "2026-12-25T08:35:05+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [],
       "rationale": "常规市场跟踪",
-      "is_policy": true
-    }
-  ],
-  "market_news": [
+      "is_policy": false
+    },
+    {
+      "headline": "恒宝股份“4天3板”后提示风险：抗量子密码尚无收入 前三季度亏损逾7100万元",
+      "summary": "【恒宝股份“4天3板”后提示风险：抗量子密码尚无收入 前三季度亏损逾7100万元】面对二级市场的短期躁动，恒宝股份发布风险提示称，公司关注到近期市场对“数字人民币”和“抗量子密码”概念关注度较高。目前公司数字人民币业务营收占比不足5%，抗量子密码业务尚无相关收入，且公司前三季度归属于上市公司股东的净利润亏损超7100万元。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612253963917195.html",
+      "published_at": "2026-12-25T08:34:26+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "曝AI部门负责人吴永辉将离开字节跳动 知情人士：将回到美国硅谷继续工作生活 去年2月刚加入字节",
+      "summary": "【曝AI部门负责人吴永辉将离开字节跳动 知情人士：将回到美国硅谷继续工作生活 去年2月刚加入字节】记者12月24日从知情人士处获悉，两周前卸任字节跳动AI部门负责人的吴永辉，即将离职。据了解，吴永辉出于个人和家庭方面的考虑，将回到美国硅谷工作生活。截至发稿，字节跳动未就此发布公开说明。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612253963963070.html",
+      "published_at": "2026-12-25T08:31:48+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
+    },
+    {
+      "headline": "土耳其启动放弃俄制S400进程",
+      "summary": "【土耳其启动放弃俄制S400进程】土耳其国防部发言人12月24日表示，已启动放弃俄制S-400防空系统的进程。该发言人称，S-400防空系统移交程序完成将为美国解除对土耳其相关制裁、消除土耳其采购F-35战斗机的法律障碍创造有利条件。另据土耳其媒体报道，土耳其已经开始向印度尼西亚移交俄制S-400系统。而据俄方消息，土耳其如向第三国转让S-400系统，还需获得俄方批准。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612253963964372.html",
+      "published_at": "2026-12-25T08:31:13+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "bearish",
+      "policy_delta": -6.5,
+      "themes": [
+        "军工国防"
+      ],
+      "rationale": "风险/压制关键词：制裁",
+      "is_policy": false
+    },
+    {
+      "headline": "美拟长期向欧出口天然气 填补俄气缺口",
+      "summary": "【美拟长期向欧出口天然气 填补俄气缺口】英国方面24日消息援引美国驻比利时大使比尔·怀特的话称，美国计划在未来13年间向欧洲出口价值450亿美元的液化天然气。欧盟将从2027年1月1日起全面停止从俄罗斯进口液化天然气。怀特称，欧洲届时将出现巨大的天然气供应缺口，美国则有99.9%的可能填补这一缺口。保守估计，价值450亿美元的液化天然气将从美国运往比利时，其中一部分留在比利时，其余输往欧洲其他地区。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612253963964146.html",
+      "published_at": "2026-12-25T08:30:47+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "能源安全红利"
+      ],
+      "rationale": "关联主线：能源安全红利",
+      "is_policy": false
+    },
     {
       "headline": "什么信号？OpenAI要办“AI转型学院” 年薪超40万美元招募院长！",
       "summary": "【什么信号？OpenAI要办“AI转型学院” 年薪超40万美元招募院长！】虽然正值寒假，但OpenAI要“办学”啦！根据本周发布的招聘信息，这家人工智能（AI）实验室正在筹建一所 “人工智能转型学院”。招聘信息称，该学院将成为 “一个全球性的研究、教学和公共辩论中心，探讨组织如何利用人工智能实现变革”。",
@@ -1110,120 +1237,6 @@
         "扩内需消费"
       ],
       "rationale": "关联主线：资本市场金融, 扩内需消费",
-      "is_policy": false
-    },
-    {
-      "headline": "一种天然肽让衰老造血干细胞再次“年轻”",
-      "summary": "【一种天然肽让衰老造血干细胞再次“年轻”】造血干细胞既能产生免疫细胞，也能产生成熟的血细胞，但其功能往往会随着时间推移而衰退，使免疫保护能力随年龄增长而减弱。如今，研究人员发现，一种名为降钙素基因相关肽（CGRP）的肽，可使老年小鼠恢复造血干细胞功能。相关研究成果在近日于新奥尔良举行的美国血液学会年会上公布，可能有助于改进针对造血干细胞实施的基因疗法。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612253963920091.html",
-      "published_at": "2026-12-25T07:59:30+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "中信建投：制冷剂外需有望转好 供给协同持续强化",
-      "summary": "【中信建投：制冷剂外需有望转好，供给协同持续强化】中信建投研报指出，三代制冷剂在全球配额制度的生产约束以及下游人均空调渗透率提升的趋势下，供需格局持续向好，价格长期上涨趋势确定。虽然短期价格斜率跟随需求节奏等影响，但长期上涨空间广阔。短期来看，2027年外需有望转好，供给协同持续强化，供需共同作用下，价格有望继续向上。长期视角来看，全球供给格局已经确定，三代制冷剂供给端在全球性的配额政策强制约束下将持续偏紧，具备较高涨价天花板。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612253963912454.html",
-      "published_at": "2026-12-25T07:59:28+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "中信建投：多家基金上报股债恒定比例指数，固收+产品谱系有望再添新成员",
-      "summary": "【中信建投：多家基金上报股债恒定比例指数，固收+产品谱系有望再添新成员】中信建投研报指出，2026年12月4日，15家基金公司集中上报首批场外股债恒定比例指数基金，股债配比覆盖10/90至30/70四档，权益端涵盖红利低波、现金流、宽基与科创，债券端覆盖0-10年利率债、AAA科创债与基准做市公司债，指数化投资从单一资产跟踪走向多资产配置。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612253963910712.html",
-      "published_at": "2026-12-25T07:59:28+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "40万亿险资“换打法”：举牌降温 私募股权布局升温",
-      "summary": "【40万亿险资“换打法”：举牌降温 私募股权布局升温】今年以来，40万亿险资的一举一动备受关注。记者注意到，与过去两年险资密集举牌的节奏不同，2026年险资举牌明显降温，但通过私募股权基金、REITs（不动产投资信托基金）、ETF等方式布局市场的情况却越来越常见。业内人士认为，险资投资方式多样化，是保险公司权益投资从直接持股向专业化、组合化投资发展的体现。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612243963671481.html",
-      "published_at": "2026-12-25T07:56:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "关联主线：资本市场金融",
-      "is_policy": false
-    },
-    {
-      "headline": "今日有1只新股上市，为科创板的羲禾科技",
-      "summary": "【今日有1只新股上市，为科创板的羲禾科技】12月25日，今日无新股申购；有1只新股上市，为科创板的羲禾科技。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612253963907072.html",
-      "published_at": "2026-12-25T07:55:52+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "华泰证券：关注油气开采和具备产业链完整性的高分红龙头企业",
-      "summary": "【华泰证券：关注油气开采和具备产业链完整性的高分红龙头企业】华泰证券研报表示，短期地缘风险与成品油紧张支撑油价，中期补库、供给恢复及运输缓解带动油价中枢下移，维持26/27年Brent原油均价90/70美元/桶的预测。考虑补库需求有望对1-2年内油价形成阶段性支撑，但中枢或逐步下移，油价长期仍存底部支撑，具备增产降本能力及天然气业务增量的高分红油气龙头企业，或将助力国内油气资源自主可控。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612253963876871.html",
-      "published_at": "2026-12-25T07:53:38+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "bullish",
-      "policy_delta": 5.5,
-      "themes": [
-        "半导体科技",
-        "资本市场金融",
-        "高股息中特估",
-        "能源安全红利"
-      ],
-      "rationale": "政策/催化关键词：自主可控",
-      "is_policy": false
-    },
-    {
-      "headline": "外资净买入日股规模势将创13年新高 明年买盘势头有望延续",
-      "summary": "【外资净买入日股规模势将创13年新高 明年买盘势头有望延续】外国投资者今年净买入日本股票的规模有望创下2013年以来最高水平。一些策略师预计，随着全球人工智能(AI)行情动能减弱，这股买盘势头明年可能延续。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612253963875697.html",
-      "published_at": "2026-12-25T07:51:27+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
       "is_policy": false
     },
     {
@@ -1659,10 +1672,10 @@
         "is_policy": false
       },
       {
-        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
-        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
+        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
+        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],
@@ -1675,10 +1688,10 @@
         "is_policy": false
       },
       {
-        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
-        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
+        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
+        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],
