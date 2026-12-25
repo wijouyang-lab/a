@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_qmt_dryrun.v1",
-  "generated_at": "2026-12-25T12:33:18+08:00",
+  "generated_at": "2026-12-25T15:50:53+08:00",
   "broker_mode": "READ_ONLY_DRY_RUN (未连接真实 QMT/PTrade 柜台)",
   "blueprint_mode": "IDLE_REHEARSAL_SIM",
   "orders_count": 5,

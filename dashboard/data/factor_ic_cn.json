@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_factor_ic.v1",
-  "generated_at": "2026-12-24T15:48:07+08:00",
+  "generated_at": "2026-12-25T15:50:42+08:00",
   "asof_date": "2026-12-23",
   "horizon_days": 20,
   "universe_stocks": 81,

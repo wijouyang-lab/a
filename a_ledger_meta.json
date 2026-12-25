@@ -8,30 +8,25 @@
   "realized_pnl": 0.0,
   "return_pct": -0.4,
   "effective_date": "2026-12-17",
-  "last_signal_date": "2026-12-24",
+  "last_signal_date": "2026-12-25",
   "last_trade_date": "2026-12-17",
-  "last_mark_date": "2026-12-24",
-  "last_update": "2026-12-25T08:39:12+08:00",
+  "last_mark_date": "2026-12-25",
+  "last_update": "2026-12-25T15:45:37+08:00",
   "regime": "A20_STOCK_FORTRESS_TILT",
   "cooldowns": {},
   "last_signals": {
-    "asof_date": "2026-12-24",
+    "asof_date": "2026-12-25",
     "mode": "A20_STK_ALLWEATHER_55",
     "regime": "A20_STOCK_FORTRESS_TILT",
     "is_bull": false,
     "bond_stress": false,
     "corr_gate_active": false,
-    "bench_close": 4.006,
-    "bench_sma200": 4.563,
-    "bench_vs_sma200_pct": -12.21,
+    "bench_close": 3.978,
+    "bench_sma200": 4.56,
+    "bench_vs_sma200_pct": -12.76,
     "policy_pulse_score": 95.0,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
-      {
-        "theme": "半导体科技",
-        "score": 1.0,
-        "etf": "512480.SH"
-      },
       {
         "theme": "资本市场金融",
         "score": 1.0,
@@ -46,6 +41,11 @@
         "theme": "扩内需消费",
         "score": 1.0,
         "etf": "159928.SZ"
+      },
+      {
+        "theme": "顺周期资源",
+        "score": 1.0,
+        "etf": "512400.SH"
       }
     ],
     "thermometer": {
@@ -54,9 +54,9 @@
       "policy_pulse_score": 95.0,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
-      "bench_close": 4.006,
-      "bench_sma200": 4.563,
-      "bench_vs_sma200_pct": -12.21,
+      "bench_close": 3.978,
+      "bench_sma200": 4.56,
+      "bench_vs_sma200_pct": -12.76,
       "breadth50": 0.3571,
       "nh_nl_ema10": 0.1071,
       "turnover_ratio": 0.35,
@@ -74,48 +74,46 @@
       "macro_equity_score": 0.47641534993722184,
       "bond_bull": true
     },
-    "stock_weight_pct": 49.1,
+    "stock_weight_pct": 48.68,
     "etf_weight_pct": 48.0,
-    "cash_weight_pct": 2.9,
-    "max_single_stock_pct": 8.83,
-    "max_sector_pct": 18.4,
+    "cash_weight_pct": 3.32,
+    "max_single_stock_pct": 8.72,
+    "max_sector_pct": 18.2,
     "sector_weights_pct": {
-      "高股息中特估": 18.5,
-      "扩内需消费": 13.6,
-      "资本市场金融": 9.7,
-      "顺周期资源": 5.2,
-      "能源安全红利": 2.1
+      "高股息中特估": 18.1,
+      "扩内需消费": 13.4,
+      "资本市场金融": 9.6,
+      "顺周期资源": 7.6
     },
     "qdii_guardrail_notes": [
-      "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513110.SH +17.61%），原 513100.SH(13.3%) 暂泊 30年国债+黄金"
+      "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513110.SH +16.36%），原 513100.SH(13.3%) 暂泊 30年国债+黄金"
     ],
     "lot_filter_notes": [
-      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥37,003，原权重 7.4% 自动再分配至其余可买A股龙头",
-      "单手门槛过滤：603259.SH(药明康德) 1手(100股)约¥15,050 超出目标预算¥9,562，原权重 1.9% 自动再分配至其余可买A股龙头"
+      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥36,007，原权重 7.2% 自动再分配至其余可买A股龙头",
+      "单手门槛过滤：603259.SH(药明康德) 1手(100股)约¥15,050 超出目标预算¥7,620，原权重 1.5% 自动再分配至其余可买A股龙头"
     ],
-    "max_single_sector_pct": 18.53
+    "max_single_sector_pct": 18.07
   },
   "last_target_weights": {
-    "000651.SZ": 0.08831823899371069,
-    "601600.SH": 0.05187924528301887,
-    "601288.SH": 0.06497257861635221,
-    "601318.SH": 0.04706188679245284,
-    "601688.SH": 0.050396981132075476,
-    "601398.SH": 0.04632075471698113,
-    "600887.SH": 0.047555974842767294,
-    "601919.SH": 0.043232704402515726,
-    "601939.SH": 0.03075698113207547,
-    "601225.SH": 0.020504654088050314,
+    "000651.SZ": 0.08718987975951903,
+    "601600.SH": 0.07572715430861723,
+    "601288.SH": 0.06414248496993988,
+    "601318.SH": 0.04646062124248497,
+    "601688.SH": 0.049753106212424854,
+    "601398.SH": 0.04572895791583166,
+    "600887.SH": 0.04694839679358717,
+    "601919.SH": 0.04085120240480962,
+    "601939.SH": 0.029998196392785573,
     "511090.SH": 0.2394,
     "511260.SH": 0.1101,
     "511010.SH": 0.0315,
     "518880.SH": 0.099
   },
   "nav_drift_guard": {
-    "asof": "2026-12-24",
-    "raw_day_pct": -0.32,
+    "asof": "2026-12-25",
+    "raw_day_pct": 0.0,
     "ex_div_cash_exempt_cny": 0.0,
-    "effective_day_pct": -0.32,
+    "effective_day_pct": 0.0,
     "kill_switch_triggered": false,
     "status_zh": "净值正常"
   }
