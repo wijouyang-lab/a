@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-28T08:32:55+08:00",
+  "generated_at": "2026-12-28T08:38:58+08:00",
   "asof_date": "2026-12-28",
   "sources": [
     "中国政府网(20)",
@@ -9,7 +9,7 @@
     "东方财富焦点(35)"
   ],
   "policy_signal": {
-    "policy_pulse_score": 90.4,
+    "policy_pulse_score": 89.3,
     "stance": "POLICY_STIMULUS",
     "stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
@@ -24,32 +24,103 @@
         "etf": "512800.SH"
       },
       {
+        "theme": "新能源双碳",
+        "score": 0.89,
+        "etf": "516160.SH"
+      },
+      {
         "theme": "AI算力通信",
-        "score": 0.469,
+        "score": 0.482,
         "etf": "515880.SH"
-      },
-      {
-        "theme": "医药创新",
-        "score": 0.179,
-        "etf": "512010.SH"
       }
     ],
-    "top_bear_themes": [
-      {
-        "theme": "半导体科技",
-        "score": -0.514,
-        "etf": "512480.SH"
-      },
-      {
-        "theme": "顺周期资源",
-        "score": -0.315,
-        "etf": "512400.SH"
-      }
-    ],
+    "top_bear_themes": [],
     "ai_summary": null,
     "ai_model": null
   },
   "policy_items": [
+    {
+      "headline": "3600点拉锯 稳市信号持续释放 说好的跨年行情还来么？",
+      "summary": "证监会也对外披露，吴清近日带队分别赴央行、国务院国资委、金融监管总局交流，明确 “实施好存量政策，同时谋划出台更多增量政策”，落点包括完善保险资金、年金基金入市政策、全面落实长周期考核，以及引导国有上市公司在市值管理、分红回购上带头示范。",
+      "source": "华夏时报网",
+      "url": "https://forex.eastmoney.com/a/202612283965379351.html",
+      "published_at": "2026-12-28T08:34:24+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院",
+        "央行",
+        "证监会",
+        "金融监管总局"
+      ],
+      "sentiment": "bullish",
+      "policy_delta": 6.0,
+      "themes": [
+        "资本市场金融",
+        "高股息中特估"
+      ],
+      "rationale": "政策/催化关键词：市值管理",
+      "is_policy": true
+    },
+    {
+      "headline": "12月28日投资避雷针：两公司因涉嫌信披违法违规 遭证监会立案",
+      "summary": "【12月28日投资避雷针：两公司因涉嫌信披违法违规 遭证监会立案】公司方面重点关注包括：1）丰原药业因涉嫌信披违法违规，公司及控股股东遭证监会立案；2）精艺股份涉嫌信息披露违法违规，被证监会立案；海外市场重点关注包括：1）美军军舰被拍摄到出现在古巴近海；2）津巴布韦或推迟锂精矿出口禁令。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612283965378685.html",
+      "published_at": "2026-12-28T08:32:26+08:00",
+      "raw_importance": "normal",
+      "policy_level": "S",
+      "authorities": [
+        "证监会"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "财闻早知道丨特朗普拒绝签署芯片出口管制法案 工信部明确对光伏与锂电池实施产能调控",
+      "summary": "文章建议，设置预期管理、平准基金入市、央行工具支持三层响应机制。此外，完善央行工具配套，支持平准基金稳市能力。 全国工业和信息化工作会议12月25日至26日在京举行，定调2027年工业经济“全力保持平稳增长”。",
+      "source": "财闻",
+      "url": "https://finance.eastmoney.com/a/202612283965380143.html",
+      "published_at": "2026-12-28T08:31:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "央行",
+        "平准基金"
+      ],
+      "sentiment": "bullish",
+      "policy_delta": 9.0,
+      "themes": [
+        "半导体科技",
+        "新能源双碳",
+        "顺周期资源"
+      ],
+      "rationale": "多空交织：利好(平准基金, 稳增长) vs 承压(出口管制)",
+      "is_policy": true
+    },
+    {
+      "headline": "12月28日早间新闻精选",
+      "summary": "持续完善资本市场稳市机制，加力发挥“国家队”稳市作用，进一步优化中央汇金公司的类“平准基金”功能，提供充足流动性保障，推动用好用足支持资本市场的结构性货币政策工具。",
+      "source": "财联社",
+      "url": "https://finance.eastmoney.com/a/202612283965380057.html",
+      "published_at": "2026-12-28T08:25:34+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "汇金",
+        "平准基金"
+      ],
+      "sentiment": "bullish",
+      "policy_delta": 11.0,
+      "themes": [
+        "资本市场金融"
+      ],
+      "rationale": "政策/催化关键词：平准基金",
+      "is_policy": true
+    },
     {
       "headline": "牛市早报｜证监会等多部门：加力发挥“国家队”稳市作用",
       "summary": "【财经要闻】 1、据澎湃新闻，2026年最后一次央行货币政策委员会例会释放出下阶段货币政策的主要思路。12月25日，中国人民银行发布消息称，中国人民银行货币政策委员会2026年第四季度（总第115次）例会于12月19日召开。",
@@ -216,26 +287,6 @@
       "is_policy": true
     },
     {
-      "headline": "中信证券：稀土出海持续向好 龙头增持彰显信心",
-      "summary": "【中信证券：稀土出海持续向好，龙头增持彰显信心】中信证券研报称，供给端，工信部细化稀土行政处罚裁量标准，总量调控约束有望强化，海外新增产能短期无法释放。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612283965369763.html",
-      "published_at": "2026-12-28T07:56:20+08:00",
-      "raw_importance": "normal",
-      "policy_level": "A",
-      "authorities": [
-        "工信部"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融",
-        "顺周期资源"
-      ],
-      "rationale": "关联主线：资本市场金融, 顺周期资源",
-      "is_policy": true
-    },
-    {
       "headline": "早新闻 | 供需缺口扩大，这类订单火爆",
       "summary": "央行：继续实施适度宽松的货币政策 中国人民银行货币政策委员会2026年第四季度（总第115次）例会于12月19日召开。会议分析了国内外经济金融形势，认为当前外部环境更加复杂多变，地缘冲突和经贸摩擦多发频发，主要经济体经济表现分化，通胀走势和货币政策调整存在不确定性。",
       "source": "数据宝",
@@ -337,25 +388,6 @@
       "is_policy": true
     },
     {
-      "headline": "上证早知道｜002439，获机构净买入7266.09万元；002139，重点布局灵巧手等产品",
-      "summary": "本次发行对象为包括椒江红鑫在内的不超过35名符合中国证监会规定条件的特定投资者，拟募集资金总额不超过5.04亿元，扣除发行费用后的募集资金净额将用于年产15万吨聚乳酸项目（二期）、补充流动资金或偿还银行贷款。",
-      "source": "上海证券报",
-      "url": "https://finance.eastmoney.com/a/202612283965353441.html",
-      "published_at": "2026-12-28T06:50:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "证监会"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "高股息中特估"
-      ],
-      "rationale": "关联主线：高股息中特估",
-      "is_policy": true
-    },
-    {
       "headline": "东方财富财经早餐 12月28日周一",
       "summary": "【东方财富财经早餐 12月28日周一】1、银企直联遭AI黑客攻击，多家机构紧急提示。2、外交部：中方已敦促美方不得推动芯片法案落地生效，否则中方必将坚决反制。3、SK海力士宣布完成HBM4E的研发并启动量产。",
       "source": "东方财富宏观",
@@ -373,46 +405,6 @@
         "AI算力通信"
       ],
       "rationale": "关联主线：半导体科技, AI算力通信",
-      "is_policy": true
-    },
-    {
-      "headline": "多部门协同联动促资本市场稳健发展",
-      "summary": "近两年，央行支持资本市场主要通过两项结构性货币政策工具，包括2024年10月份创设的证券、基金、保险公司互换便利和股票回购增持再贷款。截至目前，互换便利已开展3次操作，累计操作规模超过2000亿元。",
-      "source": "证券日报",
-      "url": "https://forex.eastmoney.com/a/202612283965323319.html",
-      "published_at": "2026-12-28T02:20:30+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "央行"
-      ],
-      "sentiment": "bullish",
-      "policy_delta": 16.0,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "政策/催化关键词：互换便利, 回购增持再贷款",
-      "is_policy": true
-    },
-    {
-      "headline": "天风证券策略首席分析师吴开达前瞻2027年：流动性为王，紧扣“红利防御、成长搏弹性”两大主线",
-      "summary": "多层级部署与跨部门协同，或为2027年持续维护资本市场稳定提供政策基础，稳市工作有望兼顾市场波动应对与长期投资生态建设。” 除了政策底座，央行提供后盾支持、中央汇金作为类“平准基金”发挥稳市功能，是2027年流动性逻辑中的另一大关键。",
-      "source": "每日经济新闻",
-      "url": "https://finance.eastmoney.com/a/202612283965315091.html",
-      "published_at": "2026-12-28T00:19:21+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "央行",
-        "汇金",
-        "平准基金"
-      ],
-      "sentiment": "bullish",
-      "policy_delta": 11.0,
-      "themes": [
-        "资本市场金融"
-      ],
-      "rationale": "政策/催化关键词：平准基金",
       "is_policy": true
     },
     {
@@ -712,6 +704,40 @@
   ],
   "market_news": [
     {
+      "headline": "曾计划裁掉部分团队60%！Meta内部重组曝光 欲从大规模裁员转向高薪抢AI工程师",
+      "summary": "【曾计划裁掉部分团队60%！Meta内部重组曝光 欲从大规模裁员转向高薪抢AI工程师】今年一月，Meta（META.US）首席执行官马克·扎克伯格及高管制定代号“OT项目”的“组织转型”计划，设想打造“人工智能原生”未来，由规模较小、人才密集的团队管理虚拟员工。知情人士透露，高管曾探讨将多个团队规模削减高达60%。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612283965380526.html",
+      "published_at": "2026-12-28T08:37:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
+    },
+    {
+      "headline": "金价大幅回落 水贝柜台前人挤人！商户：忙到没空吃饭",
+      "summary": "【金价大幅回落 水贝柜台前人挤人！商户：忙到没空吃饭】广东深圳水贝市场是我国最大的黄金珠宝集散地。元旦、春节双节临近，婚庆、礼赠等需求集中释放，叠加金价从高位回落，金饰柜台前人气旺盛。有商户表示，忙起来时早餐和午餐都没时间吃。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612283965349763.html",
+      "published_at": "2026-12-28T08:36:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "顺周期资源"
+      ],
+      "rationale": "关联主线：顺周期资源",
+      "is_policy": false
+    },
+    {
       "headline": "地平线再获头部车企投资近7.8亿港元 涉芯片、智驾、出海等多领域",
       "summary": "【地平线再获头部车企投资近7.8亿港元 涉芯片、智驾、出海等多领域】12月27日记者从地平线方面了解到，公司于12月25日与比亚迪签署为期五年的全方位战略合作协议。同日，比亚迪宣布在既有持股基础上进一步增持地平线股份，若认股权证悉数行使，潜在投资总额约7.8亿港元。",
       "source": "东方财富快讯",
@@ -875,8 +901,8 @@
       "is_policy": false
     },
     {
-      "headline": "俄称继续打击乌能源设施，乌称用国产弹道导弹打击俄目标",
-      "summary": "【俄称继续打击乌能源设施，乌称用国产弹道导弹打击俄目标】俄罗斯国防部12月27日发布通报说，俄军继续打击乌克兰军工、能源设施和乌军使用的海上船只。过去一夜，俄军打击了位于扎波罗热市的大型变压器厂，以及捷尔诺波尔州、罗夫诺州、文尼察州和赫梅利尼茨基州的4处变电站。俄国防部说，上述设施为乌克兰军工企业提供设备和电力支持。乌克兰总统泽连斯基27日称，乌克兰当天首次使用国产弹道导弹成功打击俄罗斯境内目标。",
+      "headline": "俄称继续打击乌能源设施 乌称用国产弹道导弹打击俄目标",
+      "summary": "【俄称继续打击乌能源设施 乌称用国产弹道导弹打击俄目标】俄罗斯国防部12月27日发布通报说，俄军继续打击乌克兰军工、能源设施和乌军使用的海上船只。过去一夜，俄军打击了位于扎波罗热市的大型变压器厂，以及捷尔诺波尔州、罗夫诺州、文尼察州和赫梅利尼茨基州的4处变电站。俄国防部说，上述设施为乌克兰军工企业提供设备和电力支持。乌克兰总统泽连斯基27日称，乌克兰当天首次使用国产弹道导弹成功打击俄罗斯境内目标。此次打击的目标为布良斯克州的一家工厂，该工厂为俄方生产“伊斯坎德尔”导弹和“匕首”导弹的关键部件。（央视新闻）",
       "source": "东方财富快讯",
       "url": "https://finance.eastmoney.com/a/202612283965375281.html",
       "published_at": "2026-12-28T08:16:39+08:00",
@@ -1189,54 +1215,6 @@
       "is_policy": false
     },
     {
-      "headline": "北京商报：红利资产价值重估是长期趋势",
-      "summary": "【北京商报：红利资产价值重估是长期趋势】虽然大盘指数震荡，但A股市场的红利资产近期却持续走强，银行、券商、保险等高股息个股均有所表现。当现金回报愈发受到重视，投资者开始重新审视企业的经营质量和股东回报能力，红利资产的价值正被持续重估，其背后是市场定价逻辑的转变，是一种长期趋势。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612273965288843.html",
-      "published_at": "2026-12-28T07:58:21+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "资本市场金融",
-        "高股息中特估"
-      ],
-      "rationale": "关联主线：资本市场金融, 高股息中特估",
-      "is_policy": false
-    },
-    {
-      "headline": "以军空袭贝鲁特南郊",
-      "summary": "【以军空袭贝鲁特南郊】据路透社援引黎巴嫩安全人士消息报道，当地时间今天（12月28日）凌晨，以军对黎巴嫩首都贝鲁特南郊进行多次空袭，当地传出巨大爆炸声。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612283965368864.html",
-      "published_at": "2026-12-28T07:56:42+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "香港文体旅局局长：预计今年全年访港人次超5500万",
-      "summary": "【香港文体旅局局长：预计今年全年访港人次超5500万】据香港特区政府新闻公报，香港文化体育及旅游局局长罗淑佩12月27日表示，近年，香港的特色盛事与品牌活动越来越多，不少旅客专程访港。在各项盛事的带动下，很有信心今年全年访港人次会超过5500万。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612283965369649.html",
-      "published_at": "2026-12-28T07:56:20+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
       "headline": "A股2026年行情收官在即 机构建议关注这些方向",
       "summary": "，进一步完善资本市场稳市机制，持续深化资本市场投融资综合改革等进行了深入交流。",
       "source": "中国证券报",
@@ -1369,6 +1347,21 @@
         "扩内需消费"
       ],
       "rationale": "关联主线：军工国防, 扩内需消费",
+      "is_policy": false
+    },
+    {
+      "headline": "天神之眼C“少赚150亿”、L3级自动驾驶2028年全面就绪 比亚迪智驾分步推进中",
+      "summary": "【天神之眼C“少赚150亿”、L3级自动驾驶2028年全面就绪 比亚迪智驾分步推进中】12月27日，比亚迪举行智能化发布会，宣布面向天神之眼C用户开放城市领航功能，并同步披露OTA升级安排以及L3准入进展。当晚，比亚迪推出天神之眼C全域城市领航（视觉版），全国范围可用，不依赖高精地图。系统采用纯视觉方案，可自主完成路口、环岛通行、变道避障、礼让行人、多车道掉头，也能应对窄路会车、城中村、施工路段等复杂场景。据悉，搭载这一辅助驾驶系统的车辆已超过300万辆，后续分别于12月27日、2027年1月底和2027年2月底开",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612273965285961.html",
+      "published_at": "2026-12-28T00:20:24+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
       "is_policy": false
     }
   ],
@@ -1655,10 +1648,10 @@
         "is_policy": false
       },
       {
-        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
-        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
+        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
+        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],
@@ -1671,10 +1664,10 @@
         "is_policy": false
       },
       {
-        "headline": "摩根大通在中国铝业的H股好仓比例下降0.21%至5.84%",
-        "summary": "（摩根大通）在中国铝业的H股好仓（L）比例于12月15日从6.05%下降至5.84%。同时淡仓（S）比例从2.31%升至2.35%。",
+        "headline": "贝莱德在中国铝业的H股好仓比例下降0.21%至9.93%",
+        "summary": "（贝莱德）在中国铝业的H股好仓（L）比例于12月15日从10.14%下降至9.93%。",
         "source": "南方财经网",
-        "url": "https://finance.eastmoney.com/a/202612183959117746.html",
+        "url": "https://finance.eastmoney.com/a/202612183959117048.html",
         "published_at": "2026-12-18T17:18:00+08:00",
         "policy_level": "NEWS",
         "authorities": [],
