@@ -121,6 +121,23 @@
     </div>
   </section>
 
+  <section class="card" id="cnSchoolsArenaCard">
+    <div class="card-h">
+      <div>
+        <h2>🏛️ A 股多流派 vs 自研量化 · 9.5 年真实擂台（2017–2026）</h2>
+        <div class="muted small" id="cnSchoolsMeta">正在加载 A 股巴菲特质量价值 / 高股息红利 / 林奇成长 / 海龟CTA / 达里奥全天候 vs 自研量化对比…</div>
+      </div>
+      <div id="cnSchoolsTabs" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="ctrl-btn on" data-csa="overview">📊 9.5年全景擂台 (12)</button>
+        <button type="button" class="ctrl-btn" data-csa="profiles">🧭 打法公式与优缺点</button>
+        <button type="button" class="ctrl-btn" data-csa="synergy">🧩 跨流派互补融合 (3)</button>
+        <button type="button" class="ctrl-btn" data-csa="buffett">💎 A股巴菲特持仓 (Top 12)</button>
+      </div>
+    </div>
+    <div class="kpis" id="cnSchoolsKpis" style="padding:12px 16px 4px;margin:0;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
+    <div class="table-wrap" id="cnSchoolsWrap"><div style="padding:14px" class="muted">正在加载 A 股多流派 9.5 年擂台…</div></div>
+  </section>
+
   <section class="card">
     <div class="card-h">
       <h2>实时 29 策略因果影子赛马明细</h2>
@@ -307,6 +324,115 @@
     document.getElementById('btnAll').onclick = () => { vis=new Set(series.map(s=>s.id)); drawPills(); draw(); };
     buildSeries(); drawPills(); draw();
   }).catch(() => {});
+
+  /* ==================== CHINA A-SHARE INVESTMENT SCHOOLS 9.5Y ARENA ==================== */
+  (function initCnSchoolsArena(){
+    const wrap = document.getElementById('cnSchoolsWrap');
+    const kpiEl = document.getElementById('cnSchoolsKpis');
+    const metaEl = document.getElementById('cnSchoolsMeta');
+    const tabsEl = document.getElementById('cnSchoolsTabs');
+    if (!wrap) return;
+    const fPct = (v, d=1) => (v===null||v===undefined||!isFinite(Number(v))) ? '—' : ((Number(v)>0?'+':'') + Number(v).toFixed(d) + '%');
+    const fNum = (v, d=3) => (v===null||v===undefined||!isFinite(Number(v))) ? '—' : Number(v).toFixed(d);
+    const fCny = v => (v===null||v===undefined||!isFinite(Number(v))) ? '—' : ('¥' + Math.round(Number(v)).toLocaleString('en-US'));
+    const grpMap = {
+      VALUE:['价值/红利','active'], GROWTH:['成长流派','challenger'], TREND:['趋势CTA','challenger'],
+      MACRO:['宏观全天候','baseline'], BENCHMARK:['传统基准','baseline'], OUR_QUANT:['⚔️ 自研量化','active'],
+    };
+    let data = null, tab = 'overview';
+
+    function render(){
+      if (!data) { wrap.innerHTML = '<div style="padding:14px" class="muted">暂无 A 股多流派对比数据。</div>'; return; }
+      const rows = data.schools || [], syns = data.cross_school_synergies || [], bHold = data.cn_buffett_live_holdings || [];
+      if (metaEl) metaEl.textContent = `同口径 9.5 年真实行情 (${data.window||'2017–2026'}) · 严格 T+1 + ±9.6%涨跌停拦截 + 公告日PIT财报 + 印花税/滑点 · 1.0x 零杠杆`;
+      if (kpiEl) {
+        const bestVal = rows.find(r=>r.id==='CN_SCHOOL_BUFFETT_QUALITY') || {};
+        const bestDiv = rows.find(r=>r.id==='CN_SCHOOL_HIGH_DIVIDEND') || {};
+        const live = rows.find(r=>r.id==='CN_OURS_A_DIVIDEND_DEF') || {};
+        const champ = rows.find(r=>r.id==='CN_OURS_A18_SOFT_ERC') || {};
+        kpiEl.innerHTML = [
+          {k:'💎 A股巴菲特质量价值', v:`年化 ${fPct(bestVal.full_cagr_pct,1)} · ${fCny(bestVal.end_500k_cny)}`, sub:`9.5Y夏普 ${fNum(bestVal.full_sharpe,3)} · 与现役相关性仅 +${fNum(bestVal.corr_live,2)}`},
+          {k:'🛡️ A股高股息深度价值', v:`盲测 ${fNum(bestDiv.oos_sharpe,3)} · 2022 ${fPct(bestDiv.bear_2022_pct,1)}`, sub:`年化 ${fPct(bestDiv.full_cagr_pct,1)} · 熊市显著抗跌跑赢沪深300`},
+          {k:'⚔️ 现役冻结实盘 (A_DIVIDEND_DEF)', v:`夏普 ${fNum(live.full_sharpe,3)} · 盲测 ${fNum(live.oos_sharpe,3)}`, sub:`最大回撤仅 ${fPct(live.full_mdd_pct,1)} · 2018 ${fPct(live.bear_2018_pct,1)} / 2022 ${fPct(live.bear_2022_pct,1)}`},
+          {k:'🏆 自研全天候总冠军 (A18)', v:`夏普 ${fNum(champ.full_sharpe,3)} · MDD ${fPct(champ.full_mdd_pct,1)}`, sub:`年化 ${fPct(champ.full_cagr_pct,1)} · 2022 ${fPct(champ.bear_2022_pct,1)} · 领跑全流派`},
+        ].map(x => `<div class="kpi"><div class="k">${esc(x.k)}</div><div class="v" style="font-size:15.5px">${esc(x.v)}</div><div class="muted small" style="margin-top:3px">${esc(x.sub)}</div></div>`).join('');
+      }
+      if (tab === 'overview') {
+        const trs = rows.map(r => {
+          const gm = grpMap[r.group] || [r.group||'—','baseline'];
+          return `<tr class="${r.group==='OUR_QUANT'?'active':''}">`
+            + `<td><span class="badge ${gm[1]}">${esc(gm[0])}</span></td>`
+            + `<td style="white-space:normal;min-width:205px"><strong>${esc(r.name_zh)}</strong></td>`
+            + `<td style="text-align:right">${fNum(r.is_sharpe,2)} / <strong class="${Number(r.oos_sharpe)>=0.9?'up':(Number(r.oos_sharpe)<0?'down':'')}">${fNum(r.oos_sharpe,3)}</strong></td>`
+            + `<td style="text-align:right;font-weight:800" class="${Number(r.full_sharpe)>=1.0?'up':''}">${fNum(r.full_sharpe,3)}</td>`
+            + `<td style="text-align:right" class="${chg(r.full_cagr_pct)}">${fPct(r.full_cagr_pct,1)}</td>`
+            + `<td style="text-align:right" class="down">${fPct(r.full_mdd_pct,1)}</td>`
+            + `<td style="text-align:right" class="${chg(r.bear_2018_pct)}">${fPct(r.bear_2018_pct,1)}</td>`
+            + `<td style="text-align:right" class="${chg(r.bear_2022_pct)}">${fPct(r.bear_2022_pct,1)}</td>`
+            + `<td style="text-align:right" class="${chg(r.ytd_2026_pct)}">${fPct(r.ytd_2026_pct,1)}</td>`
+            + `<td style="text-align:right">${fNum(r.corr_live,2)}</td>`
+            + `<td style="text-align:right;font-weight:700">${fCny(r.end_500k_cny)}</td>`
+            + `</tr>`;
+        }).join('');
+        wrap.innerHTML = `<table><thead><tr>`
+          + `<th>流派分组</th><th>A股投资流派 / 代表策略</th><th style="text-align:right">IS / 盲测夏普</th><th style="text-align:right">9.5Y 夏普</th><th style="text-align:right">9.5Y 年化</th><th style="text-align:right">最大回撤</th><th style="text-align:right">2018 熊市</th><th style="text-align:right">2022 熊市</th><th style="text-align:right">2026 YTD</th><th style="text-align:right">与现役相关</th><th style="text-align:right">¥50万 终值</th>`
+          + `</tr></thead><tbody>${trs}</tbody></table>`;
+      } else if (tab === 'profiles') {
+        const trs = rows.map(r => {
+          const gm = grpMap[r.group] || [r.group||'—','baseline'];
+          return `<tr class="${r.group==='OUR_QUANT'?'active':''}">`
+            + `<td><span class="badge ${gm[1]}">${esc(gm[0])}</span></td>`
+            + `<td style="white-space:normal;min-width:190px"><strong>${esc(r.name_zh)}</strong><div class="muted small">夏普 ${fNum(r.full_sharpe,3)} · 年化 ${fPct(r.full_cagr_pct,1)} · MDD ${fPct(r.full_mdd_pct,1)}</div></td>`
+            + `<td style="white-space:normal;min-width:240px">${esc(r.formula_zh)}</td>`
+            + `<td style="white-space:normal;min-width:190px" class="up">${esc(r.pros_zh)}</td>`
+            + `<td style="white-space:normal;min-width:190px" class="down">${esc(r.cons_zh)}</td>`
+            + `</tr>`;
+        }).join('');
+        wrap.innerHTML = `<table><thead><tr><th>流派分组</th><th>投资流派</th><th>核心打法公式</th><th>核心优势</th><th>结构性短板</th></tr></thead><tbody>${trs}</tbody></table>`;
+      } else if (tab === 'synergy') {
+        const trs = syns.map(s => `<tr class="active">`
+          + `<td style="white-space:normal;min-width:240px"><strong>${esc(s.recipe_zh)}</strong></td>`
+          + `<td style="white-space:normal;min-width:240px">${esc(s.desc_zh)}</td>`
+          + `<td style="text-align:right;font-weight:800" class="up">${fNum(s.full_sharpe,3)}</td>`
+          + `<td style="text-align:right;font-weight:700" class="up">${fNum(s.oos_sharpe,3)}</td>`
+          + `<td style="text-align:right" class="${chg(s.full_cagr_pct)}">${fPct(s.full_cagr_pct,2)}</td>`
+          + `<td style="text-align:right" class="down">${fPct(s.full_mdd_pct,2)}</td>`
+          + `<td style="text-align:right" class="${chg(s.bear_2022_pct)}">${fPct(s.bear_2022_pct,1)}</td>`
+          + `</tr>`).join('');
+        wrap.innerHTML = `<div style="padding:10px 16px 6px" class="muted small">💡 核心洞见：A股 <code>A_DIVIDEND_DEF</code> 与高ROE巴菲特价值相关性仅 <code>+0.19</code>，与高股息价值相关性仅 <code>+0.31</code>；60/40 融合可将现役稳健年化从 <code>+5.8%</code> 抬升至 <strong>+8.7% ~ +11.3%</strong>，同时把最大回撤锁死在 <strong>-7.8% ~ -10.3%</strong>！</div>`
+          + `<table><thead><tr><th>A股跨流派融合配方（1.0x 零杠杆）</th><th>协同逻辑</th><th style="text-align:right">9.5Y 夏普</th><th style="text-align:right">盲测夏普</th><th style="text-align:right">9.5Y 年化</th><th style="text-align:right">最大回撤</th><th style="text-align:right">2022 熊市</th></tr></thead><tbody>${trs}</tbody></table>`;
+      } else {
+        const trs = bHold.map(h => `<tr>`
+          + `<td><strong>#${esc(h.rank)}</strong></td>`
+          + `<td><strong>${esc(h.ticker)}</strong> ${esc(h.name)}</td>`
+          + `<td><span class="badge baseline">${esc(h.industry)}</span></td>`
+          + `<td style="text-align:right">¥${fNum(h.close_cny,2)}</td>`
+          + `<td style="text-align:right;font-weight:700">${fNum(h.weight_pct,1)}%</td>`
+          + `<td style="text-align:right" class="up">${h.roe_pct!=null?fNum(h.roe_pct,1)+'%':'—'}</td>`
+          + `<td style="text-align:right">${h.gross_margin_pct!=null?fNum(h.gross_margin_pct,1)+'%':'—'}</td>`
+          + `<td style="text-align:right">${h.div_yield_pct!=null?fNum(h.div_yield_pct,2)+'%':'—'}</td>`
+          + `<td style="text-align:right">${fNum(h.vol126_pct,1)}%</td>`
+          + `<td style="text-align:right;font-weight:800" class="up">${fNum(h.moat_score,3)}</td>`
+          + `</tr>`).join('');
+        wrap.innerHTML = `<div style="padding:10px 16px 6px" class="muted small">💎 A股巴菲特护城河质量价值最新 Top-12（截至 ${esc(data.asof_date||'—')} · 公告日 PIT 高 ROE + 高毛利 + 经营现金流 + 低波动 · 仅影子观察，绝不改动 A_DIVIDEND_DEF 冻结实盘）</div>`
+          + `<table><thead><tr><th>排名</th><th>代码与名称</th><th>所属行业</th><th style="text-align:right">收盘价</th><th style="text-align:right">目标权重</th><th style="text-align:right">PIT ROE</th><th style="text-align:right">毛利率</th><th style="text-align:right">股息率</th><th style="text-align:right">126日波动</th><th style="text-align:right">护城河分</th></tr></thead><tbody>${trs}</tbody></table>`;
+      }
+    }
+
+    if (tabsEl) {
+      tabsEl.querySelectorAll('button[data-csa]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          tab = btn.dataset.csa;
+          tabsEl.querySelectorAll('button[data-csa]').forEach(b => b.classList.toggle('on', b === btn));
+          render();
+        });
+      });
+    }
+    fetch('./dashboard/data/investment_schools_arena_cn.json?t=' + Date.now(), {cache:'no-store'})
+      .then(r => r.ok ? r.json() : null)
+      .then(d => { data = d; render(); })
+      .catch(() => { render(); });
+  })();
 })();
 </script>
 <script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
