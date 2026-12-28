@@ -165,16 +165,16 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> dic
     except Exception:
         asof_d = date.today()
 
-    tracked = ["A20_STK_ALLWEATHER_55", "A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC", "A16_POLICY_THERM"]
+    tracked = ["A_DIVIDEND_DEF", "A20_STK_ALLWEATHER_55", "A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC"]
     monthly_series = {sid: _monthly_returns((by_id.get(sid) or {}).get("nav_points") or []) for sid in tracked}
     monthly_series["CSI300"] = _monthly_returns(bench.get("nav_points") or [])
     all_months = sorted({ym for mp in monthly_series.values() for ym in mp.keys()})
 
     underwater = {
+        "A_DIVIDEND_DEF": _underwater((by_id.get("A_DIVIDEND_DEF") or {}).get("nav_points") or []),
         "A20_STK_ALLWEATHER_55": _underwater((by_id.get("A20_STK_ALLWEATHER_55") or {}).get("nav_points") or []),
         "A19_GLB6_M2_APEX": _underwater((by_id.get("A19_GLB6_M2_APEX") or {}).get("nav_points") or []),
         "A18_GLB_SOFT_ERC": _underwater((by_id.get("A18_GLB_SOFT_ERC") or {}).get("nav_points") or []),
-        "A16_POLICY_THERM": _underwater((by_id.get("A16_POLICY_THERM") or {}).get("nav_points") or []),
         "CSI300": _underwater(bench.get("nav_points") or []),
     }
 
@@ -240,7 +240,7 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> dic
     reg_by_id = {x["id"]: x for x in (reg.get("strategy_archive") or []) if isinstance(x, dict) and x.get("id")}
     bt_bench_pts = (race.get("bt_benchmark") or {}).get("nav_points") or []
     bt_m2_pts = (race.get("bt_m2_benchmark") or {}).get("nav_points") or []
-    stress_ids = ["A20_STK_ALLWEATHER_55", "A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC", "A16_POLICY_THERM"]
+    stress_ids = ["A_DIVIDEND_DEF", "A20_STK_ALLWEATHER_55", "A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC"]
     bt_map: Dict[str, List[dict]] = {
         sid: (by_id.get(sid) or {}).get("bt_nav_points") or [] for sid in stress_ids
     }
@@ -255,9 +255,8 @@ def build_attribution(root: Path = ROOT, out_path: Optional[Path] = None) -> dic
 
     # Full 10Y Calendar-Year Matrix (Return %, Sharpe, MaxDD %) across strategies to verify multi-regime consistency
     matrix_ids = [
-        "A20_STK_ALLWEATHER_55", "A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC", "A17_DOM_HRP_PIT",
+        "A_DIVIDEND_DEF", "A20_STK_ALLWEATHER_55", "A19_GLB6_M2_APEX", "A18_GLB_SOFT_ERC", "A17_DOM_HRP_PIT",
         "A21_MATH_ENTROPY_COPULA", "A21_MATH_KALMAN_MAHAL", "A21_MATH_HMM3_SHIELD", "A21_PIT_PEAD_CN",
-        "A_DIVIDEND_DEF",
     ]
     mat_pts_map: Dict[str, List[dict]] = {
         sid: (by_id.get(sid) or {}).get("bt_nav_points") or [] for sid in matrix_ids if sid in by_id

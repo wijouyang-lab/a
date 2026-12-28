@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""DeepSeek V4.1 Commentary on China Macro + Policy + Live A20_STK_ALLWEATHER_55 Portfolio Posture.
+"""DeepSeek V4.1 Commentary on China Macro + Policy + Live A_DIVIDEND_DEF Portfolio Posture.
 
 - Locked strictly to official DeepSeek API (uses DEEPSEEK_API_KEY, model deepseek-flash -> fallback deepseek-chat).
 - Read-only on dashboard/data/macro_cn.json, policy_signal.json, and a_strategy.json.
@@ -31,8 +31,8 @@ BJ_TZ = timezone(timedelta(hours=8))
 
 def _build_rule_brief(macro: dict, policy: dict, strat: dict) -> dict:
     sent = macro.get("sentiment") or {}
-    sid = ((strat.get("strategy") or {}).get("id")) or "A20_STK_ALLWEATHER_55"
-    reg = strat.get("regime") or "A20_STOCK_FORTRESS_TILT"
+    sid = ((strat.get("strategy") or {}).get("id")) or "A_DIVIDEND_DEF"
+    reg = strat.get("regime") or "ALL_WEATHER_DEF"
     pf = strat.get("portfolio") or {}
     pos = pf.get("positions") or []
     stance = sent.get("policy_stance_zh") or policy.get("stance_zh") or "政策中性"
@@ -78,7 +78,7 @@ def main() -> int:
     strat = json.loads(STRAT_FILE.read_text(encoding="utf-8")) if STRAT_FILE.exists() else {}
 
     if not ds.resolve_deepseek_config():
-        cur_sid = ((strat.get("strategy") or {}).get("id")) or "A20_STK_ALLWEATHER_55"
+        cur_sid = ((strat.get("strategy") or {}).get("id")) or "A_DIVIDEND_DEF"
         need_refresh = not OUT_FILE.exists()
         if not need_refresh:
             try:
@@ -110,7 +110,7 @@ def main() -> int:
     if bull_th:
         lines.append("【政策催化靠前主线】" + "、".join(bull_th))
 
-    sid = ((strat.get("strategy") or {}).get("id")) or "A20_STK_ALLWEATHER_55"
+    sid = ((strat.get("strategy") or {}).get("id")) or "A_DIVIDEND_DEF"
     pf = strat.get("portfolio") or {}
     pos = pf.get("positions") or []
     if pos:

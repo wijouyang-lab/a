@@ -303,9 +303,9 @@ def _deterministic_deep_committee(pkt: dict, radar: dict, news_etf: List[dict], 
             ],
         },
         "cio_verdict": {
-            "action": "维持冻结主策略 A20_STK_ALLWEATHER_55（零干预 · 保持债金盾与红利个股平衡）",
+            "action": f"维持冻结主策略 {pf.get('active_strategy_id') or 'A_DIVIDEND_DEF'}（零干预 · 严格执行全天候风控纪律）",
             "confidence": 0.78,
-            "summary": f"经多/空/宏观三方辩论及反方三问审视，维持 1.0x 零杠杆 50%蓝筹个股 + 50%本土债金盾结构，继续拦截 ≥+8% 高溢价 QDII 新买。",
+            "summary": f"经多/空/宏观三方辩论及反方三问审视，维持 {pf.get('active_strategy_id') or 'A_DIVIDEND_DEF'} 1.0x 零杠杆本土低波全天候配置，继续拦截 ≥+8% 高溢价 QDII 新买。",
             "watchlist_5d": [
                 "Day 1–2：跟踪沪深300放量与全A两融余额能否守住 ¥2.2万亿上方",
                 "Day 2–3：盯紧中债10Y/30Y收益率波动，检验 511090.SH 久期防御盾稳定性",

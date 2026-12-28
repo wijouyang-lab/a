@@ -122,7 +122,7 @@
     const s = d.strategy || {}, p = d.portfolio || {}, sig = d.signals || {}, rt = d.runtime || {};
     const eq = Number(p.equity || 500000);
 
-    txt('momStrategyName', s.id || 'A20_STK_ALLWEATHER_55');
+    txt('momStrategyName', s.id || 'A_DIVIDEND_DEF');
     if (s.architecture) txt('momStrategyDesc', `${s.architecture} · ${p.portfolio_id || 'CN-500000-001'}（1.0x 零杠杆）`);
     txt('updatedTag', '数据更新：' + (sig.asof_date || (rt.generated_at || '').slice(0, 10) || '—'));
 
@@ -305,7 +305,7 @@
       const pArr = [...pMap.values()].sort((a, b) => b.pct - a.pct);
       const pillarHtml = pArr.length ? (
         `<div style="margin:8px 0 9px;padding:9px 11px;border-radius:10px;background:#fff;border:1px solid #e2e8f0">`
-        + `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11.5px"><strong style="color:#0f172a">🏛️ 组合正交支柱实时配比（${esc(s.id || 'A20_STK_ALLWEATHER_55')}）</strong><span style="color:#64748b">实盘盯市占比</span></div>`
+        + `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11.5px"><strong style="color:#0f172a">🏛️ 组合正交支柱实时配比（${esc(s.id || 'A_DIVIDEND_DEF')}）</strong><span style="color:#64748b">实盘盯市占比</span></div>`
         + `<div style="display:flex;height:10px;border-radius:999px;overflow:hidden;background:#f1f5f9;margin-bottom:7px">${pArr.map(it => `<div style="width:${it.pct.toFixed(1)}%;background:${it.color}" title="${esc(it.name)} ${it.pct.toFixed(1)}%"></div>`).join('')}</div>`
         + `<div style="display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;color:#334155">${pArr.map(it => `<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${it.color};margin-right:4px"></i>${esc(it.name)} <strong>${it.pct.toFixed(1)}%</strong></span>`).join('')}</div></div>`
       ) : '';
@@ -344,7 +344,7 @@
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
           <div>
             <strong style="font-size:14px;color:#0f172a">🏦 A股高保真模拟盘实况 · ${esc(p.portfolio_id || 'CN-500000-001')}</strong>
-            <span style="font-size:11.5px;color:#475569;margin-left:6px">策略 ${esc(s.id || 'A20_STK_ALLWEATHER_55')} · 1.0x 零杠杆 · 100股整数手</span>
+            <span style="font-size:11.5px;color:#475569;margin-left:6px">策略 ${esc(s.id || 'A_DIVIDEND_DEF')} · 1.0x 零杠杆 · 100股整数手</span>
           </div>
           ${livePill}
         </div>
@@ -487,7 +487,7 @@
     // Populate Tab 1 preview chips
     const prevEl = document.getElementById('labLivePreview');
     if (prevEl) {
-      const picks = ['A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A17_DOM_HRP_PIT'];
+      const picks = ['A_DIVIDEND_DEF', 'A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC'];
       const byId = Object.fromEntries(r.strategies.map(s => [s.id, s]));
       const chips = picks.map(id => byId[id]).filter(Boolean).map((s, i) =>
         `<div class="lab-chip ${i === 0 ? 'win' : ''}">${esc(s.id)}<strong class="${chgCls(s.ytd_return_pct)}">${pct(s.ytd_return_pct)}</strong> <span style="color:#64748b">(9.5年夏普 ${s.bt_sharpe !== undefined ? Number(s.bt_sharpe).toFixed(2) : '—'} · YTD ${Number(s.ytd_sharpe || 0).toFixed(2)})</span></div>`
@@ -499,7 +499,7 @@
     // Table
     const rowsEl = document.getElementById('embRaceRows');
     if (rowsEl) {
-      const actRaceId = r.active_strategy_id || 'A20_STK_ALLWEATHER_55';
+      const actRaceId = r.active_strategy_id || 'A_DIVIDEND_DEF';
       rowsEl.innerHTML = r.strategies.map((s, idx) => {
         const top = (s.top_holdings || []).slice(0, 4).map(h => `${h.name || h.ticker} ${h.weight_pct}%`).join(', ');
         const tag = s.id === actRaceId ? ' <span class="pill bull">活跃主策略</span>'
@@ -514,8 +514,8 @@
     }
 
     // Interactive SVG Chart (supports 9.2Y Full Cycle with China M2 Benchmark + YTD Live toggle!)
-    // Core visible set includes A21 Math Trinity + PIT-PEAD
-    const coreSet = new Set(['A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A21_MATH_ENTROPY_COPULA', 'A21_MATH_HMM3_SHIELD', 'A21_PIT_PEAD_CN', 'CSI300', 'CN_M2']);
+    // Core visible set includes active A_DIVIDEND_DEF + A20/A19/A18 + A21 Math Trinity
+    const coreSet = new Set(['A_DIVIDEND_DEF', 'A20_STK_ALLWEATHER_55', 'A19_GLB6_M2_APEX', 'A18_GLB_SOFT_ERC', 'A21_MATH_ENTROPY_COPULA', 'A21_PIT_PEAD_CN', 'CSI300', 'CN_M2']);
     const BASE = Number(r.initial_capital || 500000);
     const has9y = r.strategies.some(s => s.bt_nav_points && s.bt_nav_points.length > 5);
     let span = has9y ? '9y' : 'ytd', mode = 'pct', geom = null, series = [], allDates = [];
@@ -534,7 +534,7 @@
             label: s.id,
             color: RACE_COLORS[s.id] || '#475569',
             dashed: s.id === 'A_CSI300_ANCHOR',
-            width: s.id === 'A20_STK_ALLWEATHER_55' ? 3.0 : (s.id === 'A19_GLB6_M2_APEX' || s.id === 'A18_GLB_SOFT_ERC' ? 2.2 : 1.7),
+            width: s.id === 'A_DIVIDEND_DEF' ? 3.0 : (s.id === 'A20_STK_ALLWEATHER_55' || s.id === 'A19_GLB6_M2_APEX' ? 2.2 : 1.7),
             ret: ret,
             pts: pts,
           });

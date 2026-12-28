@@ -1,8 +1,8 @@
 {
   "schema_version": "cn_attribution.v3",
-  "generated_at": "2026-12-25T15:50:41+08:00",
+  "generated_at": "2026-12-28T12:42:31+08:00",
   "asof_date": "2026-12-25",
-  "regime": "A20_STOCK_FORTRESS_TILT",
+  "regime": "ALL_WEATHER_DEF",
   "months": [
     "2026-01",
     "2026-02",
@@ -18,6 +18,20 @@
     "2026-12"
   ],
   "monthly_returns_pct": {
+    "A_DIVIDEND_DEF": {
+      "2026-01": 0.0,
+      "2026-02": 1.77,
+      "2026-03": -0.44,
+      "2026-04": 0.49,
+      "2026-05": 0.23,
+      "2026-06": -1.45,
+      "2026-07": 2.06,
+      "2026-08": 0.56,
+      "2026-09": 0.4,
+      "2026-10": 0.22,
+      "2026-11": -0.03,
+      "2026-12": 0.35
+    },
     "A20_STK_ALLWEATHER_55": {
       "2026-01": 0.0,
       "2026-02": -0.19,
@@ -30,7 +44,7 @@
       "2026-09": -0.99,
       "2026-10": -0.76,
       "2026-11": 0.54,
-      "2026-12": -0.31
+      "2026-12": -0.12
     },
     "A19_GLB6_M2_APEX": {
       "2026-01": 0.0,
@@ -44,7 +58,7 @@
       "2026-09": -0.09,
       "2026-10": -0.75,
       "2026-11": -0.83,
-      "2026-12": 0.89
+      "2026-12": 1.15
     },
     "A18_GLB_SOFT_ERC": {
       "2026-01": 0.0,
@@ -58,21 +72,7 @@
       "2026-09": -0.32,
       "2026-10": -0.64,
       "2026-11": -1.22,
-      "2026-12": 0.62
-    },
-    "A16_POLICY_THERM": {
-      "2026-01": 0.0,
-      "2026-02": 0.85,
-      "2026-03": -3.37,
-      "2026-04": 1.54,
-      "2026-05": -2.33,
-      "2026-06": -3.5,
-      "2026-07": 3.26,
-      "2026-08": 0.14,
-      "2026-09": -3.1,
-      "2026-10": 2.15,
-      "2026-11": -0.67,
-      "2026-12": 2.04
+      "2026-12": 0.75
     },
     "CSI300": {
       "2026-01": 0.0,
@@ -91,32 +91,32 @@
   },
   "summary": [
     {
+      "id": "A_DIVIDEND_DEF",
+      "ytd_return_pct": 4.19,
+      "ytd_sharpe": 0.711,
+      "ytd_mdd_pct": -2.36,
+      "win_months": "8/12"
+    },
+    {
       "id": "A20_STK_ALLWEATHER_55",
-      "ytd_return_pct": 1.79,
-      "ytd_sharpe": 0.053,
+      "ytd_return_pct": 1.99,
+      "ytd_sharpe": 0.078,
       "ytd_mdd_pct": -8.16,
       "win_months": "4/12"
     },
     {
       "id": "A19_GLB6_M2_APEX",
-      "ytd_return_pct": -0.91,
-      "ytd_sharpe": -0.226,
+      "ytd_return_pct": -0.65,
+      "ytd_sharpe": -0.198,
       "ytd_mdd_pct": -7.64,
       "win_months": "5/12"
     },
     {
       "id": "A18_GLB_SOFT_ERC",
-      "ytd_return_pct": 1.02,
-      "ytd_sharpe": -0.081,
+      "ytd_return_pct": 1.16,
+      "ytd_sharpe": -0.058,
       "ytd_mdd_pct": -4.13,
       "win_months": "5/12"
-    },
-    {
-      "id": "A16_POLICY_THERM",
-      "ytd_return_pct": -3.25,
-      "ytd_sharpe": -0.553,
-      "ytd_mdd_pct": -9.88,
-      "win_months": "6/12"
     },
     {
       "id": "CSI300",
@@ -127,6 +127,68 @@
     }
   ],
   "underwater_curves": {
+    "A_DIVIDEND_DEF": [
+      {
+        "date": "2026-01-05",
+        "dd_pct": 0.0,
+        "nav": 500000.0
+      },
+      {
+        "date": "2026-02-27",
+        "dd_pct": 0.0,
+        "nav": 508868.66
+      },
+      {
+        "date": "2026-03-31",
+        "dd_pct": -0.44,
+        "nav": 506643.84
+      },
+      {
+        "date": "2026-04-30",
+        "dd_pct": 0.0,
+        "nav": 509123.33
+      },
+      {
+        "date": "2026-05-29",
+        "dd_pct": 0.0,
+        "nav": 510283.66
+      },
+      {
+        "date": "2026-06-30",
+        "dd_pct": -1.45,
+        "nav": 502862.33
+      },
+      {
+        "date": "2026-07-31",
+        "dd_pct": 0.0,
+        "nav": 513229.93
+      },
+      {
+        "date": "2026-08-31",
+        "dd_pct": 0.0,
+        "nav": 516108.53
+      },
+      {
+        "date": "2026-09-30",
+        "dd_pct": 0.0,
+        "nav": 518148.45
+      },
+      {
+        "date": "2026-10-30",
+        "dd_pct": 0.0,
+        "nav": 519300.75
+      },
+      {
+        "date": "2026-11-30",
+        "dd_pct": -0.03,
+        "nav": 519139.93
+      },
+      {
+        "date": "2026-12-25",
+        "dd_pct": 0.0,
+        "nav": 520932.07
+      }
+    ],
     "A20_STK_ALLWEATHER_55": [
       {
         "date": "2026-01-05",
@@ -185,8 +247,8 @@
       },
       {
         "date": "2026-12-25",
-        "dd_pct": -1.52,
-        "nav": 508970.8
+        "dd_pct": -1.33,
+        "nav": 509963.06
       }
     ],
     "A19_GLB6_M2_APEX": [
@@ -247,8 +309,8 @@
       },
       {
         "date": "2026-12-25",
-        "dd_pct": -0.91,
-        "nav": 495455.85
+        "dd_pct": -0.65,
+        "nav": 496746.0
       }
     ],
     "A18_GLB_SOFT_ERC": [
@@ -309,70 +371,8 @@
       },
       {
         "date": "2026-12-25",
-        "dd_pct": -1.57,
-        "nav": 505114.59
-      }
-    ],
-    "A16_POLICY_THERM": [
-      {
-        "date": "2026-01-05",
-        "dd_pct": 0.0,
-        "nav": 500000.0
-      },
-      {
-        "date": "2026-02-27",
-        "dd_pct": 0.0,
-        "nav": 504236.68
-      },
-      {
-        "date": "2026-03-31",
-        "dd_pct": -3.37,
-        "nav": 487263.71
-      },
-      {
-        "date": "2026-04-30",
-        "dd_pct": -1.88,
-        "nav": 494769.75
-      },
-      {
-        "date": "2026-05-29",
-        "dd_pct": -4.16,
-        "nav": 483256.86
-      },
-      {
-        "date": "2026-06-30",
-        "dd_pct": -7.52,
-        "nav": 466331.36
-      },
-      {
-        "date": "2026-07-31",
-        "dd_pct": -4.5,
-        "nav": 481524.97
-      },
-      {
-        "date": "2026-08-31",
-        "dd_pct": -4.37,
-        "nav": 482180.18
-      },
-      {
-        "date": "2026-09-30",
-        "dd_pct": -7.34,
-        "nav": 467226.63
-      },
-      {
-        "date": "2026-10-30",
-        "dd_pct": -5.35,
-        "nav": 477281.18
-      },
-      {
-        "date": "2026-11-30",
-        "dd_pct": -5.98,
-        "nav": 474074.55
-      },
-      {
-        "date": "2026-12-25",
-        "dd_pct": -4.07,
-        "nav": 483726.26
+        "dd_pct": -1.43,
+        "nav": 505801.89
       }
     ],
     "CSI300": [
@@ -440,228 +440,68 @@
   },
   "positions_risk": [
     {
-      "ticker": "000651.SZ",
-      "name": "格力电器",
-      "industry": "扩内需消费",
-      "is_etf": false,
-      "shares": 1000,
-      "weight_pct": 7.93,
-      "entry_price": 39.559,
-      "last_price": 39.5,
-      "stop_price": 35.278,
-      "stop_cushion_pct": 11.97,
-      "limit_pct": 10,
-      "market_value": 39500.0,
-      "unrealized_pnl": -59.3,
-      "hold_days": 8
-    },
-    {
-      "ticker": "511010.SH",
-      "name": "国债ETF",
-      "industry": "rates_5y",
-      "is_etf": true,
-      "shares": 100,
-      "weight_pct": 2.83,
-      "entry_price": 142.294,
-      "last_price": 140.726,
-      "stop_price": null,
-      "stop_cushion_pct": null,
-      "limit_pct": 10,
-      "market_value": 14072.6,
-      "unrealized_pnl": -156.81,
-      "hold_days": 8
-    },
-    {
       "ticker": "511090.SH",
       "name": "30年国债ETF",
       "industry": "rates_30y",
       "is_etf": true,
-      "shares": 900,
-      "weight_pct": 22.55,
-      "entry_price": 124.487,
-      "last_price": 124.767,
+      "shares": 1100,
+      "weight_pct": 27.43,
+      "entry_price": 124.575,
+      "last_price": 124.45,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 112290.3,
-      "unrealized_pnl": 252.45,
-      "hold_days": 8
+      "market_value": 136895.0,
+      "unrealized_pnl": -137.06,
+      "hold_days": 0
     },
     {
       "ticker": "511260.SH",
       "name": "十年国债ETF",
       "industry": "rates_10y",
       "is_etf": true,
-      "shares": 400,
-      "weight_pct": 10.82,
-      "entry_price": 137.228,
-      "last_price": 134.764,
+      "shares": 1700,
+      "weight_pct": 45.86,
+      "entry_price": 134.776,
+      "last_price": 134.634,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 53905.6,
-      "unrealized_pnl": -985.8,
-      "hold_days": 8
+      "market_value": 228877.8,
+      "unrealized_pnl": -241.23,
+      "hold_days": 0
     },
     {
-      "ticker": "511990.SH",
-      "name": "华宝添益ETF",
-      "industry": "cash",
+      "ticker": "512890.SH",
+      "name": "红利低波ETF",
+      "industry": "dividend_lowvol",
       "is_etf": true,
-      "shares": 100,
-      "weight_pct": 2.01,
-      "entry_price": 100.148,
-      "last_price": 100.0,
+      "shares": 56200,
+      "weight_pct": 14.08,
+      "entry_price": 1.252,
+      "last_price": 1.25,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 10000.0,
-      "unrealized_pnl": -14.8,
-      "hold_days": 8
+      "market_value": 70250.0,
+      "unrealized_pnl": -106.78,
+      "hold_days": 0
     },
     {
       "ticker": "518880.SH",
       "name": "黄金ETF",
       "industry": "gold",
       "is_etf": true,
-      "shares": 6700,
-      "weight_pct": 9.92,
-      "entry_price": 7.537,
-      "last_price": 7.375,
+      "shares": 4700,
+      "weight_pct": 6.92,
+      "entry_price": 7.427,
+      "last_price": 7.352,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 49412.5,
-      "unrealized_pnl": -1087.41,
-      "hold_days": 8
-    },
-    {
-      "ticker": "600887.SH",
-      "name": "伊利股份",
-      "industry": "扩内需消费",
-      "is_etf": false,
-      "shares": 600,
-      "weight_pct": 4.1,
-      "entry_price": 33.851,
-      "last_price": 34.06,
-      "stop_price": 30.085,
-      "stop_cushion_pct": 13.21,
-      "limit_pct": 10,
-      "market_value": 20436.0,
-      "unrealized_pnl": 125.58,
-      "hold_days": 8
-    },
-    {
-      "ticker": "601288.SH",
-      "name": "农业银行",
-      "industry": "高股息中特估",
-      "is_etf": false,
-      "shares": 4000,
-      "weight_pct": 5.9,
-      "entry_price": 7.331,
-      "last_price": 7.34,
-      "stop_price": 6.496,
-      "stop_cushion_pct": 12.99,
-      "limit_pct": 10,
-      "market_value": 29360.0,
-      "unrealized_pnl": 36.0,
-      "hold_days": 8
-    },
-    {
-      "ticker": "601398.SH",
-      "name": "工商银行",
-      "industry": "高股息中特估",
-      "is_etf": false,
-      "shares": 4300,
-      "weight_pct": 7.57,
-      "entry_price": 8.743,
-      "last_price": 8.77,
-      "stop_price": 7.757,
-      "stop_cushion_pct": 13.06,
-      "limit_pct": 10,
-      "market_value": 37711.0,
-      "unrealized_pnl": 115.67,
-      "hold_days": 8
-    },
-    {
-      "ticker": "601600.SH",
-      "name": "中国铝业",
-      "industry": "顺周期资源",
-      "is_etf": false,
-      "shares": 3200,
-      "weight_pct": 4.99,
-      "entry_price": 7.782,
-      "last_price": 7.77,
-      "stop_price": 6.66,
-      "stop_cushion_pct": 16.67,
-      "limit_pct": 10,
-      "market_value": 24864.0,
-      "unrealized_pnl": -37.44,
-      "hold_days": 8
-    },
-    {
-      "ticker": "601628.SH",
-      "name": "中国人寿",
-      "industry": "资本市场金融",
-      "is_etf": false,
-      "shares": 500,
-      "weight_pct": 3.47,
-      "entry_price": 34.422,
-      "last_price": 34.52,
-      "stop_price": 29.466,
-      "stop_cushion_pct": 17.15,
-      "limit_pct": 10,
-      "market_value": 17260.0,
-      "unrealized_pnl": 49.2,
-      "hold_days": 8
-    },
-    {
-      "ticker": "601688.SH",
-      "name": "华泰证券",
-      "industry": "资本市场金融",
-      "is_etf": false,
-      "shares": 1700,
-      "weight_pct": 5.72,
-      "entry_price": 16.795,
-      "last_price": 16.76,
-      "stop_price": 14.815,
-      "stop_cushion_pct": 13.13,
-      "limit_pct": 10,
-      "market_value": 28492.0,
-      "unrealized_pnl": -59.84,
-      "hold_days": 8
-    },
-    {
-      "ticker": "601919.SH",
-      "name": "中远海控",
-      "industry": "高股息中特估",
-      "is_etf": false,
-      "shares": 1000,
-      "weight_pct": 3.47,
-      "entry_price": 17.316,
-      "last_price": 17.26,
-      "stop_price": 14.975,
-      "stop_cushion_pct": 15.26,
-      "limit_pct": 10,
-      "market_value": 17260.0,
-      "unrealized_pnl": -55.9,
-      "hold_days": 8
-    },
-    {
-      "ticker": "601939.SH",
-      "name": "建设银行",
-      "industry": "高股息中特估",
-      "is_etf": false,
-      "shares": 1100,
-      "weight_pct": 2.54,
-      "entry_price": 11.487,
-      "last_price": 11.51,
-      "stop_price": 10.076,
-      "stop_cushion_pct": 14.23,
-      "limit_pct": 10,
-      "market_value": 12661.0,
-      "unrealized_pnl": 25.08,
-      "hold_days": 8
+      "market_value": 34554.4,
+      "unrealized_pnl": -352.97,
+      "hold_days": 0
     }
   ],
   "crisis_stress_tests": [
@@ -669,10 +509,10 @@
       "crisis": "2018 贸易战熊市",
       "window": "2017-12 → 2018-12",
       "returns_pct": {
+        "A_DIVIDEND_DEF": 5.19,
         "A20_STK_ALLWEATHER_55": -3.39,
         "A19_GLB6_M2_APEX": 0.43,
         "A18_GLB_SOFT_ERC": 4.35,
-        "A16_POLICY_THERM": 11.96,
         "CSI300": -28.41
       }
     },
@@ -680,10 +520,10 @@
       "crisis": "2020 新冠疫情冲击",
       "window": "2019-12 → 2020-03",
       "returns_pct": {
+        "A_DIVIDEND_DEF": 1.42,
         "A20_STK_ALLWEATHER_55": -4.25,
         "A19_GLB6_M2_APEX": -4.44,
         "A18_GLB_SOFT_ERC": 1.0,
-        "A16_POLICY_THERM": -5.08,
         "CSI300": -11.84
       }
     },
@@ -691,10 +531,10 @@
       "crisis": "2022 全球加息熊市",
       "window": "2021-12 → 2022-10",
       "returns_pct": {
+        "A_DIVIDEND_DEF": 2.18,
         "A20_STK_ALLWEATHER_55": -6.8,
         "A19_GLB6_M2_APEX": -3.21,
         "A18_GLB_SOFT_ERC": 2.58,
-        "A16_POLICY_THERM": 6.53,
         "CSI300": -29.81
       }
     },
@@ -702,10 +542,10 @@
       "crisis": "2023-24 A股微盘与阴跌",
       "window": "2023-04 → 2024-01",
       "returns_pct": {
+        "A_DIVIDEND_DEF": 6.06,
         "A20_STK_ALLWEATHER_55": 5.65,
         "A19_GLB6_M2_APEX": 10.62,
         "A18_GLB_SOFT_ERC": 7.78,
-        "A16_POLICY_THERM": -0.15,
         "CSI300": -19.6
       }
     },
@@ -713,20 +553,35 @@
       "crisis": "2026 黄金闪崩与A股调整",
       "window": "2025-12 → 2026-12",
       "returns_pct": {
-        "A20_STK_ALLWEATHER_55": -1.24,
-        "A19_GLB6_M2_APEX": 8.49,
-        "A18_GLB_SOFT_ERC": 4.08,
-        "A16_POLICY_THERM": -1.78,
+        "A_DIVIDEND_DEF": 4.32,
+        "A20_STK_ALLWEATHER_55": -1.05,
+        "A19_GLB6_M2_APEX": 8.71,
+        "A18_GLB_SOFT_ERC": 4.18,
         "CSI300": -14.08
       }
     }
   ],
   "risk_tearsheet": [
     {
-      "cagr_pct": 13.7,
-      "sharpe": 1.016,
+      "cagr_pct": 5.75,
+      "sharpe": 1.11,
+      "mdd_pct": -7.11,
+      "calmar": 0.81,
+      "win_month_pct": 71.7,
+      "profit_factor": 4.14,
+      "monthly_var95_pct": -0.8,
+      "monthly_cvar95_pct": -1.61,
+      "tail_ratio": 2.63,
+      "best_month_pct": 3.42,
+      "worst_month_pct": -4.36,
+      "max_underwater_months": 15,
+      "id": "A_DIVIDEND_DEF"
+    },
+    {
+      "cagr_pct": 13.72,
+      "sharpe": 1.018,
       "mdd_pct": -13.09,
-      "calmar": 1.046,
+      "calmar": 1.048,
       "win_month_pct": 61.9,
       "profit_factor": 2.6,
       "monthly_var95_pct": -3.69,
@@ -738,12 +593,12 @@
       "id": "A20_STK_ALLWEATHER_55"
     },
     {
-      "cagr_pct": 12.67,
-      "sharpe": 1.335,
+      "cagr_pct": 12.71,
+      "sharpe": 1.339,
       "mdd_pct": -12.28,
-      "calmar": 1.032,
+      "calmar": 1.035,
       "win_month_pct": 71.7,
-      "profit_factor": 3.71,
+      "profit_factor": 3.72,
       "monthly_var95_pct": -2.6,
       "monthly_cvar95_pct": -3.54,
       "tail_ratio": 1.66,
@@ -753,12 +608,12 @@
       "id": "A19_GLB6_M2_APEX"
     },
     {
-      "cagr_pct": 8.33,
-      "sharpe": 1.438,
+      "cagr_pct": 8.34,
+      "sharpe": 1.44,
       "mdd_pct": -5.17,
-      "calmar": 1.612,
+      "calmar": 1.614,
       "win_month_pct": 74.3,
-      "profit_factor": 4.45,
+      "profit_factor": 4.46,
       "monthly_var95_pct": -1.18,
       "monthly_cvar95_pct": -1.81,
       "tail_ratio": 2.09,
@@ -766,21 +621,6 @@
       "worst_month_pct": -2.49,
       "max_underwater_months": 7,
       "id": "A18_GLB_SOFT_ERC"
-    },
-    {
-      "cagr_pct": 11.74,
-      "sharpe": 0.933,
-      "mdd_pct": -14.88,
-      "calmar": 0.789,
-      "win_month_pct": 67.3,
-      "profit_factor": 2.73,
-      "monthly_var95_pct": -3.5,
-      "monthly_cvar95_pct": -4.65,
-      "tail_ratio": 1.47,
-      "best_month_pct": 13.29,
-      "worst_month_pct": -6.86,
-      "max_underwater_months": 19,
-      "id": "A16_POLICY_THERM"
     },
     {
       "cagr_pct": null,
@@ -811,6 +651,62 @@
     "2026"
   ],
   "annual_matrix": [
+    {
+      "id": "A_DIVIDEND_DEF",
+      "positive_years": "9/10",
+      "years": {
+        "2017": {
+          "ret_pct": -0.79,
+          "sharpe": -1.96,
+          "mdd_pct": -1.46
+        },
+        "2018": {
+          "ret_pct": 5.19,
+          "sharpe": 1.55,
+          "mdd_pct": -0.34
+        },
+        "2019": {
+          "ret_pct": 8.05,
+          "sharpe": 1.79,
+          "mdd_pct": -1.18
+        },
+        "2020": {
+          "ret_pct": 1.54,
+          "sharpe": -0.02,
+          "mdd_pct": -4.75
+        },
+        "2021": {
+          "ret_pct": 4.66,
+          "sharpe": 0.97,
+          "mdd_pct": -0.96
+        },
+        "2022": {
+          "ret_pct": 3.38,
+          "sharpe": 0.82,
+          "mdd_pct": -0.61
+        },
+        "2023": {
+          "ret_pct": 7.91,
+          "sharpe": 2.3,
+          "mdd_pct": -0.84
+        },
+        "2024": {
+          "ret_pct": 16.31,
+          "sharpe": 4.64,
+          "mdd_pct": -0.03
+        },
+        "2025": {
+          "ret_pct": 4.96,
+          "sharpe": 0.85,
+          "mdd_pct": -0.99
+        },
+        "2026": {
+          "ret_pct": 4.32,
+          "sharpe": 0.8,
+          "mdd_pct": -1.51
+        }
+      }
+    },
     {
       "id": "A20_STK_ALLWEATHER_55",
       "positive_years": "7/10",
@@ -861,8 +757,8 @@
           "mdd_pct": -3.32
         },
         "2026": {
-          "ret_pct": -1.24,
-          "sharpe": -0.14,
+          "ret_pct": -1.05,
+          "sharpe": -0.12,
           "mdd_pct": -10.85
         }
       }
@@ -912,13 +808,13 @@
           "mdd_pct": -0.8
         },
         "2025": {
-          "ret_pct": 22.69,
-          "sharpe": 4.8,
+          "ret_pct": 22.85,
+          "sharpe": 4.84,
           "mdd_pct": -0.17
         },
         "2026": {
-          "ret_pct": 8.49,
-          "sharpe": 0.78,
+          "ret_pct": 8.71,
+          "sharpe": 0.8,
           "mdd_pct": -3.56
         }
       }
@@ -973,8 +869,8 @@
           "mdd_pct": -0.56
         },
         "2026": {
-          "ret_pct": 4.08,
-          "sharpe": 0.4,
+          "ret_pct": 4.18,
+          "sharpe": 0.42,
           "mdd_pct": -2.49
         }
       }
@@ -1029,8 +925,8 @@
           "mdd_pct": -0.47
         },
         "2026": {
-          "ret_pct": 3.62,
-          "sharpe": 0.68,
+          "ret_pct": 3.51,
+          "sharpe": 0.64,
           "mdd_pct": -0.96
         }
       }
@@ -1085,7 +981,7 @@
           "mdd_pct": -1.76
         },
         "2026": {
-          "ret_pct": 2.35,
+          "ret_pct": 2.38,
           "sharpe": 0.1,
           "mdd_pct": -7.16
         }
@@ -1141,7 +1037,7 @@
           "mdd_pct": -2.82
         },
         "2026": {
-          "ret_pct": 1.2,
+          "ret_pct": 1.26,
           "sharpe": -0.02,
           "mdd_pct": -6.55
         }
@@ -1197,8 +1093,8 @@
           "mdd_pct": -1.67
         },
         "2026": {
-          "ret_pct": 1.53,
-          "sharpe": 0.01,
+          "ret_pct": 1.54,
+          "sharpe": 0.02,
           "mdd_pct": -6.7
         }
       }
@@ -1253,65 +1149,9 @@
           "mdd_pct": -1.88
         },
         "2026": {
-          "ret_pct": -17.15,
-          "sharpe": -1.0,
-          "mdd_pct": -23.32
-        }
-      }
-    },
-    {
-      "id": "A_DIVIDEND_DEF",
-      "positive_years": "9/10",
-      "years": {
-        "2017": {
-          "ret_pct": -0.79,
-          "sharpe": -1.96,
-          "mdd_pct": -1.46
-        },
-        "2018": {
-          "ret_pct": 5.19,
-          "sharpe": 1.55,
-          "mdd_pct": -0.34
-        },
-        "2019": {
-          "ret_pct": 8.05,
-          "sharpe": 1.79,
-          "mdd_pct": -1.18
-        },
-        "2020": {
-          "ret_pct": 1.54,
-          "sharpe": -0.02,
-          "mdd_pct": -4.75
-        },
-        "2021": {
-          "ret_pct": 4.66,
-          "sharpe": 0.97,
-          "mdd_pct": -0.96
-        },
-        "2022": {
-          "ret_pct": 3.38,
-          "sharpe": 0.82,
-          "mdd_pct": -0.61
-        },
-        "2023": {
-          "ret_pct": 7.91,
-          "sharpe": 2.3,
-          "mdd_pct": -0.84
-        },
-        "2024": {
-          "ret_pct": 16.31,
-          "sharpe": 4.64,
-          "mdd_pct": -0.03
-        },
-        "2025": {
-          "ret_pct": 4.96,
-          "sharpe": 0.85,
-          "mdd_pct": -0.99
-        },
-        "2026": {
-          "ret_pct": 4.37,
-          "sharpe": 0.82,
-          "mdd_pct": -1.51
+          "ret_pct": -17.72,
+          "sharpe": -1.02,
+          "mdd_pct": -23.85
         }
       }
     },
@@ -1429,159 +1269,59 @@
     }
   ],
   "carino_attribution": {
-    "total_return_pct": -0.396,
-    "carino_k": 1.001983,
-    "sum_check_pct": -0.395,
+    "total_return_pct": -0.191,
+    "carino_k": 1.000957,
+    "sum_check_pct": -0.191,
     "rows": [
       {
-        "ticker": "511090.SH",
-        "name": "30年国债ETF",
+        "ticker": "512890.SH",
+        "name": "红利低波ETF",
         "is_etf": true,
-        "industry": "rates_30y",
-        "weight_pct": 22.55,
-        "asset_return_pct": 0.22,
-        "pnl_cny": 252.45,
-        "carino_contrib_pct": 0.05
-      },
-      {
-        "ticker": "600887.SH",
-        "name": "伊利股份",
-        "is_etf": false,
-        "industry": "扩内需消费",
-        "weight_pct": 4.1,
-        "asset_return_pct": 0.62,
-        "pnl_cny": 125.58,
-        "carino_contrib_pct": 0.025
-      },
-      {
-        "ticker": "601398.SH",
-        "name": "工商银行",
-        "is_etf": false,
-        "industry": "高股息中特估",
-        "weight_pct": 7.57,
-        "asset_return_pct": 0.31,
-        "pnl_cny": 115.67,
-        "carino_contrib_pct": 0.023
-      },
-      {
-        "ticker": "601628.SH",
-        "name": "中国人寿",
-        "is_etf": false,
-        "industry": "资本市场金融",
-        "weight_pct": 3.47,
-        "asset_return_pct": 0.28,
-        "pnl_cny": 49.2,
-        "carino_contrib_pct": 0.01
-      },
-      {
-        "ticker": "601288.SH",
-        "name": "农业银行",
-        "is_etf": false,
-        "industry": "高股息中特估",
-        "weight_pct": 5.9,
-        "asset_return_pct": 0.12,
-        "pnl_cny": 36.0,
-        "carino_contrib_pct": 0.007
-      },
-      {
-        "ticker": "601939.SH",
-        "name": "建设银行",
-        "is_etf": false,
-        "industry": "高股息中特估",
-        "weight_pct": 2.54,
-        "asset_return_pct": 0.2,
-        "pnl_cny": 25.08,
-        "carino_contrib_pct": 0.005
-      },
-      {
-        "ticker": "511990.SH",
-        "name": "华宝添益ETF",
-        "is_etf": true,
-        "industry": "cash",
-        "weight_pct": 2.01,
-        "asset_return_pct": -0.15,
-        "pnl_cny": -14.8,
-        "carino_contrib_pct": -0.003
-      },
-      {
-        "ticker": "601600.SH",
-        "name": "中国铝业",
-        "is_etf": false,
-        "industry": "顺周期资源",
-        "weight_pct": 4.99,
-        "asset_return_pct": -0.15,
-        "pnl_cny": -37.44,
-        "carino_contrib_pct": -0.007
-      },
-      {
-        "ticker": "601919.SH",
-        "name": "中远海控",
-        "is_etf": false,
-        "industry": "高股息中特估",
-        "weight_pct": 3.47,
-        "asset_return_pct": -0.32,
-        "pnl_cny": -55.9,
-        "carino_contrib_pct": -0.011
-      },
-      {
-        "ticker": "000651.SZ",
-        "name": "格力电器",
-        "is_etf": false,
-        "industry": "扩内需消费",
-        "weight_pct": 7.93,
-        "asset_return_pct": -0.15,
-        "pnl_cny": -59.3,
-        "carino_contrib_pct": -0.012
-      },
-      {
-        "ticker": "601688.SH",
-        "name": "华泰证券",
-        "is_etf": false,
-        "industry": "资本市场金融",
-        "weight_pct": 5.72,
-        "asset_return_pct": -0.21,
-        "pnl_cny": -59.84,
-        "carino_contrib_pct": -0.012
+        "industry": "dividend_lowvol",
+        "weight_pct": 14.08,
+        "asset_return_pct": -0.16,
+        "pnl_cny": -106.78,
+        "carino_contrib_pct": -0.021
       },
       {
         "ticker": "CASH_FEES",
         "name": "现金利息 / 佣金印花税 / 已实现损益",
         "is_etf": true,
         "industry": "交易成本与现金",
-        "weight_pct": 6.18,
+        "weight_pct": 5.71,
         "asset_return_pct": 0.0,
-        "pnl_cny": -124.42,
-        "carino_contrib_pct": -0.025
+        "pnl_cny": -117.86,
+        "carino_contrib_pct": -0.024
       },
       {
-        "ticker": "511010.SH",
-        "name": "国债ETF",
+        "ticker": "511090.SH",
+        "name": "30年国债ETF",
         "is_etf": true,
-        "industry": "rates_5y",
-        "weight_pct": 2.83,
-        "asset_return_pct": -1.1,
-        "pnl_cny": -156.81,
-        "carino_contrib_pct": -0.031
+        "industry": "rates_30y",
+        "weight_pct": 27.43,
+        "asset_return_pct": -0.1,
+        "pnl_cny": -137.06,
+        "carino_contrib_pct": -0.027
       },
       {
         "ticker": "511260.SH",
         "name": "十年国债ETF",
         "is_etf": true,
         "industry": "rates_10y",
-        "weight_pct": 10.82,
-        "asset_return_pct": -1.8,
-        "pnl_cny": -985.8,
-        "carino_contrib_pct": -0.197
+        "weight_pct": 45.86,
+        "asset_return_pct": -0.11,
+        "pnl_cny": -241.23,
+        "carino_contrib_pct": -0.048
       },
       {
         "ticker": "518880.SH",
         "name": "黄金ETF",
         "is_etf": true,
         "industry": "gold",
-        "weight_pct": 9.92,
-        "asset_return_pct": -2.15,
-        "pnl_cny": -1087.41,
-        "carino_contrib_pct": -0.217
+        "weight_pct": 6.92,
+        "asset_return_pct": -1.01,
+        "pnl_cny": -352.97,
+        "carino_contrib_pct": -0.071
       }
     ]
   },

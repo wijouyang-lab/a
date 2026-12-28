@@ -107,7 +107,7 @@ def build_cn_ai_context_packet(
     port = strat.get("portfolio") or {}
     positions = port.get("positions") or []
     equity = float(port.get("equity") or 500000.0)
-    sid = str((strat.get("strategy") or {}).get("id") or "A20_STK_ALLWEATHER_55")
+    sid = str((strat.get("strategy") or {}).get("id") or "A_DIVIDEND_DEF")
     asof = str((strat.get("signals") or {}).get("asof_date") or macro.get("asof_date") or datetime.now(BJ_TZ).strftime("%Y-%m-%d"))
 
     base_w: Dict[str, float] = {}

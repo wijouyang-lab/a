@@ -180,7 +180,7 @@ def test_end_to_end_causal_t1_ledger_and_race(tmp_path):
     assert len(at_out["positions_risk"]) > 0
 
     wd_out = wd.build_weekly_digest(tmp_path)
-    assert "A20_STK_ALLWEATHER_55" in wd_out["headline_zh"]
+    assert "A_DIVIDEND_DEF" in wd_out["headline_zh"]
 
 
 def test_deepseek_client_lock():

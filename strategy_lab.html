@@ -64,8 +64,8 @@
   </header>
 
   <section class="hero">
-    <h2 id="heroTitle">A20_STK_ALLWEATHER_55 (主策略 · Round6 50%+真实A股个股+全天候盾 · 年化13.6% · 9.5年+237%)</h2>
-    <p class="muted" id="heroSub" style="margin:0">50%-68% Dual-Core A-Share Stocks + 32%-48% Orthogonal Duration-Bond/Gold/QDII Shield · CN-500000-001 Paper-Only</p>
+    <h2 id="heroTitle">A_DIVIDEND_DEF (主策略 · 红利国债黄金全天候 · 超稳低回撤)</h2>
+    <p class="muted" id="heroSub" style="margin:0">Inverse-Vol Risk Parity: 红利低波(512890) + 国债(511260/511090) + 黄金(518880) · CN-500000-001 Paper-Only</p>
     <div class="kpis">
       <div class="kpi"><div class="k">区间严苛净收益</div><div class="v" id="kRet">—</div></div>
       <div class="kpi"><div class="k">区间夏普 Sharpe</div><div class="v" id="kSharpe">—</div></div>
@@ -154,10 +154,10 @@
   const pct = (v, m=1, d=2) => (v===null||v===undefined||!isFinite(Number(v))) ? '—' : ((Number(v)*m>=0?'+':'') + (Number(v)*m).toFixed(d) + '%');
   const cls = s => /ACTIVE/i.test(s)?'active':(/BASELINE/i.test(s)?'baseline':'challenger');
   const chg = v => !isFinite(Number(v))?'':(Number(v)>0?'up':(Number(v)<0?'down':''));
-  let activeId = 'A20_STK_ALLWEATHER_55';
+  let activeId = 'A_DIVIDEND_DEF';
 
   fetch('./strategy_registry.json?t=' + Date.now(), {cache:'no-store'}).then(r => r.json()).then(d => {
-    activeId = d.active_strategy_id || 'A20_STK_ALLWEATHER_55';
+    activeId = d.active_strategy_id || 'A_DIVIDEND_DEF';
     const arr = d.strategy_archive || [];
     const cur = arr.find(x => x.id === activeId) || arr[0] || {};
     document.getElementById('heroTitle').textContent = cur.name || cur.id;
@@ -183,7 +183,7 @@
     }).join('');
 
     const BASE = Number(r.initial_capital || 500000);
-    const core = new Set(['A20_STK_BARBELL_75','A20_STK_ALLWEATHER_55','A19_GLB6_M2_APEX','A18_GLB_SOFT_ERC','A16_POLICY_THERM','A_CSI300_ANCHOR','CSI300','CN_M2']);
+    const core = new Set(['A_DIVIDEND_DEF','A20_STK_ALLWEATHER_55','A19_GLB6_M2_APEX','A18_GLB_SOFT_ERC','A21_MATH_ENTROPY_COPULA','A21_PIT_PEAD_CN','CSI300','CN_M2']);
     const has9y = (r.strategies||[]).some(s => s.bt_nav_points && s.bt_nav_points.length > 5);
     let span = has9y ? '9y' : 'ytd', mode = 'pct', geom = null, series = [], dates = [];
     let vis = new Set(core);

@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_ai_context_packet.v1",
-  "generated_at": "2026-12-28T12:33:08+08:00",
+  "generated_at": "2026-12-28T12:42:32+08:00",
   "asof_date": "2026-12-25",
   "emergency_halt": {
     "halted": false,
@@ -8,299 +8,100 @@
   },
   "portfolio": {
     "portfolio_id": "CN-500000-001",
-    "active_strategy_id": "A20_STK_ALLWEATHER_55",
-    "regime": "A20_STOCK_FORTRESS_TILT",
-    "equity_cny": 499149.26,
-    "cash_cny": 30797.26,
-    "return_pct": -0.17,
+    "active_strategy_id": "A_DIVIDEND_DEF",
+    "regime": "ALL_WEATHER_DEF",
+    "equity_cny": 499044.1,
+    "cash_cny": 28466.9,
+    "return_pct": -0.19,
     "baseline_weights": {
-      "511090.SH": 0.2244,
-      "511260.SH": 0.1079,
-      "518880.SH": 0.0987,
-      "000651.SZ": 0.0787,
-      "601398.SH": 0.0765,
-      "601288.SH": 0.0611,
-      "601688.SH": 0.0566,
-      "601600.SH": 0.0479,
-      "600887.SH": 0.0406,
-      "601628.SH": 0.0343,
-      "601919.SH": 0.0375,
-      "511010.SH": 0.0282,
-      "601939.SH": 0.0258,
-      "511990.SH": 0.02
+      "511260.SH": 0.4586,
+      "511090.SH": 0.2743,
+      "512890.SH": 0.1408,
+      "518880.SH": 0.0692
     },
     "positions": [
-      {
-        "ticker": "511090.SH",
-        "name": "30年国债ETF",
-        "is_etf": true,
-        "weight_pct": 22.44,
-        "pnl_pct": -0.03,
-        "industry": "rates_30y"
-      },
       {
         "ticker": "511260.SH",
         "name": "十年国债ETF",
         "is_etf": true,
-        "weight_pct": 10.79,
-        "pnl_pct": -1.89,
+        "weight_pct": 45.86,
+        "pnl_pct": -0.11,
         "industry": "rates_10y"
+      },
+      {
+        "ticker": "511090.SH",
+        "name": "30年国债ETF",
+        "is_etf": true,
+        "weight_pct": 27.43,
+        "pnl_pct": -0.1,
+        "industry": "rates_30y"
+      },
+      {
+        "ticker": "512890.SH",
+        "name": "红利低波ETF",
+        "is_etf": true,
+        "weight_pct": 14.08,
+        "pnl_pct": -0.15,
+        "industry": "dividend_lowvol"
       },
       {
         "ticker": "518880.SH",
         "name": "黄金ETF",
         "is_etf": true,
-        "weight_pct": 9.87,
-        "pnl_pct": -2.46,
+        "weight_pct": 6.92,
+        "pnl_pct": -1.01,
         "industry": "gold"
-      },
-      {
-        "ticker": "000651.SZ",
-        "name": "格力电器",
-        "is_etf": false,
-        "weight_pct": 7.87,
-        "pnl_pct": -0.71,
-        "industry": "扩内需消费"
-      },
-      {
-        "ticker": "601398.SH",
-        "name": "工商银行",
-        "is_etf": false,
-        "weight_pct": 7.65,
-        "pnl_pct": 1.57,
-        "industry": "高股息中特估"
-      },
-      {
-        "ticker": "601288.SH",
-        "name": "农业银行",
-        "is_etf": false,
-        "weight_pct": 6.11,
-        "pnl_pct": 4.08,
-        "industry": "高股息中特估"
-      },
-      {
-        "ticker": "601688.SH",
-        "name": "华泰证券",
-        "is_etf": false,
-        "weight_pct": 5.66,
-        "pnl_pct": -1.1,
-        "industry": "资本市场金融"
-      },
-      {
-        "ticker": "601600.SH",
-        "name": "中国铝业",
-        "is_etf": false,
-        "weight_pct": 4.79,
-        "pnl_pct": -4.01,
-        "industry": "顺周期资源"
-      },
-      {
-        "ticker": "600887.SH",
-        "name": "伊利股份",
-        "is_etf": false,
-        "weight_pct": 4.06,
-        "pnl_pct": -0.15,
-        "industry": "扩内需消费"
-      },
-      {
-        "ticker": "601628.SH",
-        "name": "中国人寿",
-        "is_etf": false,
-        "weight_pct": 3.43,
-        "pnl_pct": -0.38,
-        "industry": "资本市场金融"
-      },
-      {
-        "ticker": "601919.SH",
-        "name": "中远海控",
-        "is_etf": false,
-        "weight_pct": 3.75,
-        "pnl_pct": 8.11,
-        "industry": "高股息中特估"
-      },
-      {
-        "ticker": "511010.SH",
-        "name": "国债ETF",
-        "is_etf": true,
-        "weight_pct": 2.82,
-        "pnl_pct": -1.1,
-        "industry": "rates_5y"
-      },
-      {
-        "ticker": "601939.SH",
-        "name": "建设银行",
-        "is_etf": false,
-        "weight_pct": 2.58,
-        "pnl_pct": 2.03,
-        "industry": "高股息中特估"
-      },
-      {
-        "ticker": "511990.SH",
-        "name": "华宝添益ETF",
-        "is_etf": true,
-        "weight_pct": 2.0,
-        "pnl_pct": -0.15,
-        "industry": "cash"
       }
     ]
   },
   "risk_analytics": {
     "schema": "cn_portfolio_risk_analysis.v1",
     "lookback_days": 60,
-    "equity_cny": 499149.26,
-    "gross_exposure_pct": 93.82,
-    "ann_vol_pct": 5.4,
-    "var_95_1d_pct": -0.56,
-    "var_95_1d_cny": -2793.9,
-    "cvar_95_1d_pct": -0.647,
-    "cvar_95_1d_cny": -3228.93,
-    "beta_csi300": 0.018,
-    "est_capacity_wan": 16604,
-    "high_corr_pairs": [
-      {
-        "pair": "工商银行-建设银行",
-        "tickers": "601398.SH/601939.SH",
-        "corr_60d": 0.872,
-        "combined_weight_pct": 10.23
-      },
-      {
-        "pair": "工商银行-农业银行",
-        "tickers": "601398.SH/601288.SH",
-        "corr_60d": 0.794,
-        "combined_weight_pct": 13.76
-      },
-      {
-        "pair": "农业银行-建设银行",
-        "tickers": "601288.SH/601939.SH",
-        "corr_60d": 0.753,
-        "combined_weight_pct": 8.69
-      }
-    ],
+    "equity_cny": 499044.1,
+    "gross_exposure_pct": 94.29,
+    "ann_vol_pct": 3.82,
+    "var_95_1d_pct": -0.368,
+    "var_95_1d_cny": -1835.94,
+    "cvar_95_1d_pct": -0.559,
+    "cvar_95_1d_cny": -2787.44,
+    "beta_csi300": 0.012,
+    "est_capacity_wan": 9956,
+    "high_corr_pairs": [],
     "euler_breakdown": [
-      {
-        "ticker": "518880.SH",
-        "name": "黄金ETF",
-        "weight_pct": 9.87,
-        "risk_contrib_pct": 16.32,
-        "asset_vol_ann_pct": 23.78,
-        "adv20_yi": 36.18,
-        "impact_bps": 1.0
-      },
-      {
-        "ticker": "000651.SZ",
-        "name": "格力电器",
-        "weight_pct": 7.87,
-        "risk_contrib_pct": 13.55,
-        "asset_vol_ann_pct": 19.74,
-        "adv20_yi": 16.63,
-        "impact_bps": 1.0
-      },
-      {
-        "ticker": "601398.SH",
-        "name": "工商银行",
-        "weight_pct": 7.65,
-        "risk_contrib_pct": 12.59,
-        "asset_vol_ann_pct": 20.43,
-        "adv20_yi": 23.82,
-        "impact_bps": 1.0
-      },
       {
         "ticker": "511090.SH",
         "name": "30年国债ETF",
-        "weight_pct": 22.44,
-        "risk_contrib_pct": 10.25,
+        "weight_pct": 27.43,
+        "risk_contrib_pct": 30.58,
         "asset_vol_ann_pct": 6.05,
         "adv20_yi": 52.77,
         "impact_bps": 1.0
       },
       {
-        "ticker": "601688.SH",
-        "name": "华泰证券",
-        "weight_pct": 5.66,
-        "risk_contrib_pct": 10.02,
-        "asset_vol_ann_pct": 20.35,
-        "adv20_yi": 4.7,
-        "impact_bps": 1.0
-      },
-      {
-        "ticker": "601288.SH",
-        "name": "农业银行",
-        "weight_pct": 6.11,
-        "risk_contrib_pct": 9.99,
-        "asset_vol_ann_pct": 20.01,
-        "adv20_yi": 18.06,
-        "impact_bps": 1.0
-      },
-      {
-        "ticker": "600887.SH",
-        "name": "伊利股份",
-        "weight_pct": 4.06,
-        "risk_contrib_pct": 6.42,
-        "asset_vol_ann_pct": 20.58,
-        "adv20_yi": 15.21,
-        "impact_bps": 1.0
-      },
-      {
-        "ticker": "601628.SH",
-        "name": "中国人寿",
-        "weight_pct": 3.43,
-        "risk_contrib_pct": 5.83,
-        "asset_vol_ann_pct": 24.74,
-        "adv20_yi": 4.42,
-        "impact_bps": 1.0
-      },
-      {
-        "ticker": "601600.SH",
-        "name": "中国铝业",
-        "weight_pct": 4.79,
-        "risk_contrib_pct": 4.58,
-        "asset_vol_ann_pct": 23.97,
-        "adv20_yi": 7.05,
-        "impact_bps": 1.0
-      },
-      {
-        "ticker": "601919.SH",
-        "name": "中远海控",
-        "weight_pct": 3.75,
-        "risk_contrib_pct": 4.42,
-        "asset_vol_ann_pct": 22.86,
-        "adv20_yi": 9.06,
-        "impact_bps": 1.0
-      },
-      {
-        "ticker": "601939.SH",
-        "name": "建设银行",
-        "weight_pct": 2.58,
-        "risk_contrib_pct": 3.57,
-        "asset_vol_ann_pct": 21.69,
-        "adv20_yi": 13.58,
-        "impact_bps": 1.0
-      },
-      {
         "ticker": "511260.SH",
         "name": "十年国债ETF",
-        "weight_pct": 10.79,
-        "risk_contrib_pct": 2.3,
+        "weight_pct": 45.86,
+        "risk_contrib_pct": 30.48,
         "asset_vol_ann_pct": 3.45,
         "adv20_yi": 34.58,
         "impact_bps": 1.0
       },
       {
-        "ticker": "511010.SH",
-        "name": "国债ETF",
-        "weight_pct": 2.82,
-        "risk_contrib_pct": 0.14,
-        "asset_vol_ann_pct": 1.93,
-        "adv20_yi": 27.27,
+        "ticker": "518880.SH",
+        "name": "黄金ETF",
+        "weight_pct": 6.92,
+        "risk_contrib_pct": 23.15,
+        "asset_vol_ann_pct": 23.78,
+        "adv20_yi": 36.18,
         "impact_bps": 1.0
       },
       {
-        "ticker": "511990.SH",
-        "name": "华宝添益ETF",
-        "weight_pct": 2.0,
-        "risk_contrib_pct": 0.0,
-        "asset_vol_ann_pct": 0.09,
-        "adv20_yi": 127.01,
+        "ticker": "512890.SH",
+        "name": "红利低波ETF",
+        "weight_pct": 14.08,
+        "risk_contrib_pct": 15.79,
+        "asset_vol_ann_pct": 12.02,
+        "adv20_yi": 7.01,
         "impact_bps": 1.0
       }
     ]
@@ -316,7 +117,7 @@
       "m1_yoy": 4.2,
       "m1_m2_scissors": -2.9
     },
-    "csi300_1d_pct": -0.7,
+    "csi300_1d_pct": -0.13,
     "csi300_erp_pct": 6.08,
     "csi300_pe": 13.1,
     "cn10y_pct": 1.55,
@@ -504,5 +305,5 @@
     "injection_attempts_blocked": 0,
     "events": []
   },
-  "zero_cost_ic_prompt": "你是独立 A 股量化多策略投委会 CIO（仅做影子账户决策评估，不触碰实盘）。请基于以下【截至 2026-12-25 已清洗脱敏数据】，按多头/空头/宏观三视角审视后，输出严格 JSON 决议。\n\n【当前冻结主策略与持仓】\n- 策略: A20_STK_ALLWEATHER_55 | 状态: A20_STOCK_FORTRESS_TILT | 净值: ¥499,149 (1.0x 零杠杆)\n- 当前持仓: 511090.SH(30年国债ETF 22.44%), 511260.SH(十年国债ETF 10.79%), 518880.SH(黄金ETF 9.87%), 000651.SZ(格力电器 7.87%), 601398.SH(工商银行 7.65%), 601288.SH(农业银行 6.11%), 601688.SH(华泰证券 5.66%), 601600.SH(中国铝业 4.79%), 600887.SH(伊利股份 4.06%), 601628.SH(中国人寿 3.43%), 601919.SH(中远海控 3.75%), 511010.SH(国债ETF 2.82%), 601939.SH(建设银行 2.58%), 511990.SH(华宝添益ETF 2.0%)\n- 60D年化波动: 5.4% | 95% 1日VaR: -0.56% (¥-2793.9) | 相对沪深300 Beta: 0.018\n\n【宏观四象限 · 估值 · 情绪】\n- 宏观象限: Q3 类滞胀防御 (弱增长+高通胀) (利好黄金、能源红利与现金短债) | PMI=49.7 | CPI=0.6% | M2=7.1%\n- 沪深300 ERP: 6.08% (PE=13.1, 中债10Y=1.55%) | 两融余额: ¥2.1938万亿\n- 全A情绪: 49.2/100 (中性震荡) | 政策脉冲: 92.2/100 (强政策催化 / 宽松护盘)\n\n【申万31行业强弱 & QDII溢价警报】\n- 今日领涨: 通信(+1.07%) / 电力设备(+0.68%) / 钢铁(+0.64%) | 今日领跌: 房地产(-1.17%) / 计算机(-1.03%) / 传媒(-0.99%)\n- 高溢价禁买QDII(≥+8%): 513100.SH(纳指ETF+19.58%), 159941.SZ(纳指ETF广发+19.07%), 513300.SH(纳斯达克ETF+18.15%), 513110.SH(纳指100ETF+15.11%)\n\n【近期核心政策标题】\n- [S] 招标投标法修订草案二审稿完善监督管理措施\n- [S] 我国拟为产业工人队伍建设专门立法\n- [S] 精艺股份：涉嫌信披违法违规，被证监会立案\n- [S] PCB板块近期大幅回调，产业链基本面维持稳健向好丨券商晨会精选\n\n【10条不可绕过A股硬风控红线】\n1. 严格 1.0x 零杠杆，总仓位 <= 0.98，禁止做空；\n2. 单只个股 <= 0.10，单只ETF <= 0.35，单一行业 <= 0.25；\n3. 禁止 ST/*ST、北交所代码、溢价 >= +8% 的新开仓 QDII、以及 1 手(100股)超出预算的超高价股(如茅台)；\n4. 若信心 < 0.60，必须维持主策略原权重。\n\n请严格只输出一个 JSON 对象（不要额外废话），格式：\n{\"mode\":\"baseline_hold|tactical_tilt|defensive_shield\",\"target_weights\":{\"511090.SH\":0.22,\"000651.SZ\":0.08},\"confidence\":0.78,\"vetoed_tickers\":[],\"thesis\":\"50字内核心逻辑\",\"invalidation\":\"明确证伪条件\"}"
+  "zero_cost_ic_prompt": "你是独立 A 股量化多策略投委会 CIO（仅做影子账户决策评估，不触碰实盘）。请基于以下【截至 2026-12-25 已清洗脱敏数据】，按多头/空头/宏观三视角审视后，输出严格 JSON 决议。\n\n【当前冻结主策略与持仓】\n- 策略: A_DIVIDEND_DEF | 状态: ALL_WEATHER_DEF | 净值: ¥499,044 (1.0x 零杠杆)\n- 当前持仓: 511260.SH(十年国债ETF 45.86%), 511090.SH(30年国债ETF 27.43%), 512890.SH(红利低波ETF 14.08%), 518880.SH(黄金ETF 6.92%)\n- 60D年化波动: 3.82% | 95% 1日VaR: -0.368% (¥-1835.94) | 相对沪深300 Beta: 0.012\n\n【宏观四象限 · 估值 · 情绪】\n- 宏观象限: Q3 类滞胀防御 (弱增长+高通胀) (利好黄金、能源红利与现金短债) | PMI=49.7 | CPI=0.6% | M2=7.1%\n- 沪深300 ERP: 6.08% (PE=13.1, 中债10Y=1.55%) | 两融余额: ¥2.1938万亿\n- 全A情绪: 49.2/100 (中性震荡) | 政策脉冲: 92.2/100 (强政策催化 / 宽松护盘)\n\n【申万31行业强弱 & QDII溢价警报】\n- 今日领涨: 通信(+1.07%) / 电力设备(+0.68%) / 钢铁(+0.64%) | 今日领跌: 房地产(-1.17%) / 计算机(-1.03%) / 传媒(-0.99%)\n- 高溢价禁买QDII(≥+8%): 513100.SH(纳指ETF+19.58%), 159941.SZ(纳指ETF广发+19.07%), 513300.SH(纳斯达克ETF+18.15%), 513110.SH(纳指100ETF+15.11%)\n\n【近期核心政策标题】\n- [S] 招标投标法修订草案二审稿完善监督管理措施\n- [S] 我国拟为产业工人队伍建设专门立法\n- [S] 精艺股份：涉嫌信披违法违规，被证监会立案\n- [S] PCB板块近期大幅回调，产业链基本面维持稳健向好丨券商晨会精选\n\n【10条不可绕过A股硬风控红线】\n1. 严格 1.0x 零杠杆，总仓位 <= 0.98，禁止做空；\n2. 单只个股 <= 0.10，单只ETF <= 0.35，单一行业 <= 0.25；\n3. 禁止 ST/*ST、北交所代码、溢价 >= +8% 的新开仓 QDII、以及 1 手(100股)超出预算的超高价股(如茅台)；\n4. 若信心 < 0.60，必须维持主策略原权重。\n\n请严格只输出一个 JSON 对象（不要额外废话），格式：\n{\"mode\":\"baseline_hold|tactical_tilt|defensive_shield\",\"target_weights\":{\"511090.SH\":0.22,\"000651.SZ\":0.08},\"confidence\":0.78,\"vetoed_tickers\":[],\"thesis\":\"50字内核心逻辑\",\"invalidation\":\"明确证伪条件\"}"
 }

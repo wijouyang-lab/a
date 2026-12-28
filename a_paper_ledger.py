@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """Strictly Causal T+1 A-Share Paper Trading Engine (CN-500000-001).
 
-Active Live Paper Strategy: A20_STK_ALLWEATHER_55
+Active Live Paper Strategy: A_DIVIDEND_DEF
 Rules (100% A-Share Native):
   - Initial Capital: RMB ¥500,000.00 (1.0x zero leverage, 2% cash buffer)
   - Integer 100-share lots (1手 = 100股) for all A-share stocks & ETFs
@@ -50,7 +50,7 @@ POLICY_SIGNAL_FILE = ROOT / "dashboard" / "data" / "policy_signal.json"
 
 PORTFOLIO_ID = "CN-500000-001"
 INITIAL_CAPITAL = 500000.0
-DEFAULT_STRATEGY_ID = "A20_STK_ALLWEATHER_55"
+DEFAULT_STRATEGY_ID = "A_DIVIDEND_DEF"
 
 META_FILE = ROOT / "a_ledger_meta.json"
 POS_FILE = ROOT / "a_ledger_positions.csv"

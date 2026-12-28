@@ -89,11 +89,14 @@ def sync_baseline_contestant(
     data_dir: Path = DATA_DIR,
     arena_json: Path = ARENA_JSON,
 ) -> dict:
-    """Ensure frozen active strategy baseline (`A20_STK_ALLWEATHER_55`) is always synced on the Arena board."""
+    """Ensure frozen active strategy baseline (`A_DIVIDEND_DEF`) is always synced on the Arena board."""
     arena = _load_arena(arena_json)
     strat = ledger.load_json(data_dir / "a_strategy.json", default={}) or {}
     port = strat.get("portfolio") or {}
-    sid = str((strat.get("strategy") or {}).get("id") or "A20_STK_ALLWEATHER_55")
+    sid = str((strat.get("strategy") or {}).get("id") or "A_DIVIDEND_DEF")
+    # Remove any prior baseline strategy entry when switching primary strategy
+    for old_k in [k for k in list((arena.get("contestants") or {}).keys()) if k.startswith("BASELINE_") and k != f"BASELINE_{sid}"]:
+        del arena["contestants"][old_k]
     pos = port.get("positions") or []
     nav = float(port.get("equity") or START_CAP_CNY)
     asof = str((strat.get("signals") or {}).get("asof_date") or datetime.now(BJ_TZ).strftime("%Y-%m-%d"))

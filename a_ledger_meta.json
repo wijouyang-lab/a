@@ -1,30 +1,30 @@
 {
   "portfolio_id": "CN-500000-001",
-  "strategy_id": "A20_STK_ALLWEATHER_55",
+  "strategy_id": "A_DIVIDEND_DEF",
   "currency": "CNY",
   "initial_capital": 500000.0,
-  "cash": 30797.26,
-  "equity": 498022.26,
+  "cash": 28466.9,
+  "equity": 499044.1,
   "realized_pnl": 0.0,
-  "return_pct": -0.4,
-  "effective_date": "2026-12-17",
+  "return_pct": -0.19,
+  "effective_date": "2026-12-28",
   "last_signal_date": "2026-12-25",
-  "last_trade_date": "2026-12-17",
-  "last_mark_date": "2026-12-25",
-  "last_update": "2026-12-28T08:39:52+08:00",
-  "regime": "A20_STOCK_FORTRESS_TILT",
+  "last_trade_date": "2026-12-28",
+  "last_mark_date": "2026-12-28",
+  "last_update": "2026-12-28T12:39:15+08:00",
+  "regime": "ALL_WEATHER_DEF",
   "cooldowns": {},
   "last_signals": {
     "asof_date": "2026-12-25",
-    "mode": "A20_STK_ALLWEATHER_55",
-    "regime": "A20_STOCK_FORTRESS_TILT",
+    "mode": "A_DIVIDEND_DEF",
+    "regime": "ALL_WEATHER_DEF",
     "is_bull": false,
     "bond_stress": false,
     "corr_gate_active": false,
     "bench_close": 3.978,
     "bench_sma200": 4.56,
     "bench_vs_sma200_pct": -12.76,
-    "policy_pulse_score": 89.3,
+    "policy_pulse_score": 92.2,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
       {
@@ -38,20 +38,20 @@
         "etf": "512800.SH"
       },
       {
-        "theme": "新能源双碳",
-        "score": 0.89,
-        "etf": "516160.SH"
+        "theme": "半导体科技",
+        "score": 0.882,
+        "etf": "512480.SH"
       },
       {
-        "theme": "AI算力通信",
-        "score": 0.482,
-        "etf": "515880.SH"
+        "theme": "新能源双碳",
+        "score": 0.787,
+        "etf": "516160.SH"
       }
     ],
     "thermometer": {
-      "score_100": 50.9,
+      "score_100": 50.4,
       "quant_score_100": 59.8,
-      "policy_pulse_score": 89.3,
+      "policy_pulse_score": 92.2,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
       "bench_close": 3.978,
@@ -66,57 +66,20 @@
       "implied_corr_10d": 0.204,
       "corr_gate_active": false
     },
-    "macro_nonprice": {
-      "cn10y_chg63": -0.13249999999999984,
-      "m1_m2_chg3": 0.5000000000000009,
-      "pmi_mfg": 49.4,
-      "cpi_ppi_chg3": -1.7000000000000002,
-      "macro_equity_score": 0.47709089456247517,
-      "bond_bull": true
-    },
-    "stock_weight_pct": 49.12,
-    "etf_weight_pct": 48.0,
-    "cash_weight_pct": 2.88,
-    "max_single_stock_pct": 8.49,
-    "max_sector_pct": 16.9,
-    "sector_weights_pct": {
-      "高股息中特估": 18.8,
-      "扩内需消费": 13.0,
-      "资本市场金融": 10.4,
-      "顺周期资源": 4.9,
-      "能源安全红利": 1.9
-    },
-    "qdii_guardrail_notes": [
-      "拦截高溢价新买：纳斯达克100全系溢价≥+8%（最低 513110.SH +16.36%），原 513100.SH(13.4%) 暂泊 30年国债+黄金"
-    ],
-    "lot_filter_notes": [
-      "单手门槛过滤：600519.SH(贵州茅台) 1手(100股)约¥151,402 超出目标预算¥29,481，原权重 5.9% 自动再分配至其余可买A股龙头",
-      "单手门槛过滤：603259.SH(药明康德) 1手(100股)约¥15,050 超出目标预算¥9,113，原权重 1.8% 自动再分配至其余可买A股龙头"
-    ],
-    "max_single_sector_pct": 18.84
+    "stock_weight_pct": 0.0,
+    "etf_weight_pct": 97.05,
+    "cash_weight_pct": 2.95,
+    "max_single_stock_pct": 0.0,
+    "max_sector_pct": 0.0,
+    "sector_weights_pct": {},
+    "qdii_guardrail_notes": [],
+    "lot_filter_notes": [],
+    "max_single_sector_pct": 0.0
   },
   "last_target_weights": {
-    "000651.SZ": 0.08489436789944403,
-    "601600.SH": 0.04868068648779309,
-    "601288.SH": 0.06186009185400049,
-    "601318.SH": 0.05093662073966643,
-    "601688.SH": 0.053548755136572396,
-    "601398.SH": 0.048205752961082905,
-    "601919.SH": 0.04571235194585448,
-    "600887.SH": 0.04523741841914431,
-    "601939.SH": 0.032651679961324634,
-    "601225.SH": 0.019472274595117238,
-    "511090.SH": 0.2359,
-    "511260.SH": 0.1074,
-    "511010.SH": 0.0307,
-    "518880.SH": 0.106
-  },
-  "nav_drift_guard": {
-    "asof": "2026-12-25",
-    "raw_day_pct": 0.0,
-    "ex_div_cash_exempt_cny": 0.0,
-    "effective_day_pct": 0.0,
-    "kill_switch_triggered": false,
-    "status_zh": "净值正常"
+    "512890.SH": 0.1405,
+    "511260.SH": 0.48,
+    "511090.SH": 0.279,
+    "518880.SH": 0.071
   }
 }

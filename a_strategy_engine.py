@@ -94,9 +94,9 @@ STRATEGY_CATALOG: List[Dict[str, str]] = [
     },
     {
         "id": "A20_STK_ALLWEATHER_55",
-        "name": "A20_STK_ALLWEATHER_55 (主策略 · Round6 50%+真实A股个股+全天候盾 · 年化13.5% · 9.2年+223%)",
-        "status": "ACTIVE_PAPER_STRATEGY",
-        "role": "Primary Live Champion (9.2年+223% 年化13.5% 跑赢M2+4.5%/年 · 常年50%左右真实A股双核蓝筹/红利个股 + 50%久期国债/黄金/QDII正交盾 · 净夏普1.00)",
+        "name": "A20_STK_ALLWEATHER_55 (Round6 50%+真实A股个股+全天候盾 · 年化13.6% · 9.5年+237%)",
+        "status": "SHADOW_CHALLENGER",
+        "role": "Round 6 Majority-Stock All-Weather (9.5年+237% 年化13.6% 跑赢M2+4.6%/年 · 常年50%左右真实A股双核蓝筹/红利个股 + 50%久期国债/黄金/QDII正交盾 · 净夏普1.01)",
         "architecture": "50%-68% Dual-Core A-Share Stocks + 32%-48% Orthogonal Duration-Bond/Gold/QDII Shield (Bimonthly, 3% Deadband)",
     },
     {
@@ -220,9 +220,9 @@ STRATEGY_CATALOG: List[Dict[str, str]] = [
     },
     {
         "id": "A_DIVIDEND_DEF",
-        "name": "A_DIVIDEND_DEF (红利国债黄金全天候)",
-        "status": "CHALLENGER",
-        "role": "Ultra-Low-DD Defensive (红利低波 + 10Y/30Y国债 + 黄金ETF 风险平价)",
+        "name": "A_DIVIDEND_DEF (主策略 · 红利国债黄金全天候 · 超稳低回撤)",
+        "status": "ACTIVE_PAPER_STRATEGY",
+        "role": "Primary Live Champion (超稳防守全天候 · 100%场内本土ETF零印花税零QDII · 红利低波 + 10Y/30Y国债 + 黄金ETF 逆波动率风险平价 · 2026逆势领跑)",
         "architecture": "Inverse-Vol Risk Parity: 红利低波(512890) + 国债(511260/511090) + 黄金(518880)",
     },
     {
@@ -823,7 +823,7 @@ def compute_a_targets(
     amount_stk: pd.DataFrame,
     etf_close: pd.DataFrame,
     theme_map: Dict[str, str],
-    mode: str = "A20_STK_ALLWEATHER_55",
+    mode: str = "A_DIVIDEND_DEF",
     policy_signal: Optional[dict] = None,
 ) -> Tuple[Dict[str, float], Dict[str, object]]:
     """Compute strictly causal target portfolio weights + rich diagnostics for any of the 12 A-share strategies."""

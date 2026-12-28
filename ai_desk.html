@@ -70,7 +70,7 @@ td.num,th.num{text-align:right}
     <span class="badge info">🧰 12 个只读 MCP 工具就绪 · 零实盘下单</span>
     <span class="badge info" id="bSanitize">🛡️ Prompt 注入防火墙已开启</span>
     <span class="badge ok">🔒 10 道 A 股硬风控笼（含 ST/QDII/100股）</span>
-    <span class="badge neutral" id="bFreeze">🧊 A20_STK_ALLWEATHER_55 账本物理隔离</span>
+    <span class="badge neutral" id="bFreeze">🧊 A_DIVIDEND_DEF 账本物理隔离</span>
   </div>
 
   <div class="halt-banner ok" id="haltBanner">
@@ -220,8 +220,8 @@ td.num,th.num{text-align:right}
       const pf = pkt.portfolio || {}, ra = pkt.risk_analytics || {}, mv = pkt.macro_and_valuation || {}, qd = mv.quadrant || {};
       const halt = pkt.emergency_halt || {};
       const aud = pkt.prompt_security_audit || {};
-      document.getElementById('aiDeskMeta').textContent = `截至 ${pkt.asof_date||'—'} · 冻结主策略 ${pf.active_strategy_id||'A20_STK_ALLWEATHER_55'} · 宏观象限 ${qd.quadrant||'—'} · 更新于 ${(pkt.generated_at||'').replace('T',' ').slice(0,16)}`;
-      document.getElementById('bFreeze').textContent = `🧊 ${pf.active_strategy_id||'A20_STK_ALLWEATHER_55'} 账本物理隔离`;
+      document.getElementById('aiDeskMeta').textContent = `截至 ${pkt.asof_date||'—'} · 冻结主策略 ${pf.active_strategy_id||'A_DIVIDEND_DEF'} · 宏观象限 ${qd.quadrant||'—'} · 更新于 ${(pkt.generated_at||'').replace('T',' ').slice(0,16)}`;
+      document.getElementById('bFreeze').textContent = `🧊 ${pf.active_strategy_id||'A_DIVIDEND_DEF'} 账本物理隔离`;
       document.getElementById('bSanitize').textContent = `🛡️ Prompt 防火墙已清洗（拦截 ${aud.injection_attempts_blocked||0} 次注入）`;
       if (halt.halted) {
         document.getElementById('bHalt').className = 'badge danger';
