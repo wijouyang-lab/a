@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_attribution.v3",
-  "generated_at": "2026-12-28T12:42:31+08:00",
+  "generated_at": "2026-12-28T15:48:42+08:00",
   "asof_date": "2026-12-25",
   "regime": "ALL_WEATHER_DEF",
   "months": [
@@ -445,7 +445,7 @@
       "industry": "rates_30y",
       "is_etf": true,
       "shares": 1100,
-      "weight_pct": 27.43,
+      "weight_pct": 27.42,
       "entry_price": 124.575,
       "last_price": 124.45,
       "stop_price": null,
@@ -461,14 +461,14 @@
       "industry": "rates_10y",
       "is_etf": true,
       "shares": 1700,
-      "weight_pct": 45.86,
+      "weight_pct": 45.84,
       "entry_price": 134.776,
-      "last_price": 134.634,
+      "last_price": 134.652,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 228877.8,
-      "unrealized_pnl": -241.23,
+      "market_value": 228908.4,
+      "unrealized_pnl": -210.63,
       "hold_days": 0
     },
     {
@@ -477,7 +477,7 @@
       "industry": "dividend_lowvol",
       "is_etf": true,
       "shares": 56200,
-      "weight_pct": 14.08,
+      "weight_pct": 14.07,
       "entry_price": 1.252,
       "last_price": 1.25,
       "stop_price": null,
@@ -493,14 +493,14 @@
       "industry": "gold",
       "is_etf": true,
       "shares": 4700,
-      "weight_pct": 6.92,
+      "weight_pct": 6.97,
       "entry_price": 7.427,
-      "last_price": 7.352,
+      "last_price": 7.407,
       "stop_price": null,
       "stop_cushion_pct": null,
       "limit_pct": 10,
-      "market_value": 34554.4,
-      "unrealized_pnl": -352.97,
+      "market_value": 34812.9,
+      "unrealized_pnl": -94.47,
       "hold_days": 0
     }
   ],
@@ -593,10 +593,10 @@
       "id": "A20_STK_ALLWEATHER_55"
     },
     {
-      "cagr_pct": 12.71,
-      "sharpe": 1.339,
+      "cagr_pct": 12.69,
+      "sharpe": 1.338,
       "mdd_pct": -12.28,
-      "calmar": 1.035,
+      "calmar": 1.034,
       "win_month_pct": 71.7,
       "profit_factor": 3.72,
       "monthly_var95_pct": -2.6,
@@ -808,8 +808,8 @@
           "mdd_pct": -0.8
         },
         "2025": {
-          "ret_pct": 22.85,
-          "sharpe": 4.84,
+          "ret_pct": 22.69,
+          "sharpe": 4.8,
           "mdd_pct": -0.17
         },
         "2026": {
@@ -1269,16 +1269,26 @@
     }
   ],
   "carino_attribution": {
-    "total_return_pct": -0.191,
-    "carino_k": 1.000957,
-    "sum_check_pct": -0.191,
+    "total_return_pct": -0.133,
+    "carino_k": 1.000667,
+    "sum_check_pct": -0.133,
     "rows": [
+      {
+        "ticker": "518880.SH",
+        "name": "黄金ETF",
+        "is_etf": true,
+        "industry": "gold",
+        "weight_pct": 6.97,
+        "asset_return_pct": -0.27,
+        "pnl_cny": -94.47,
+        "carino_contrib_pct": -0.019
+      },
       {
         "ticker": "512890.SH",
         "name": "红利低波ETF",
         "is_etf": true,
         "industry": "dividend_lowvol",
-        "weight_pct": 14.08,
+        "weight_pct": 14.07,
         "asset_return_pct": -0.16,
         "pnl_cny": -106.78,
         "carino_contrib_pct": -0.021
@@ -1288,7 +1298,7 @@
         "name": "现金利息 / 佣金印花税 / 已实现损益",
         "is_etf": true,
         "industry": "交易成本与现金",
-        "weight_pct": 5.71,
+        "weight_pct": 5.7,
         "asset_return_pct": 0.0,
         "pnl_cny": -117.86,
         "carino_contrib_pct": -0.024
@@ -1298,7 +1308,7 @@
         "name": "30年国债ETF",
         "is_etf": true,
         "industry": "rates_30y",
-        "weight_pct": 27.43,
+        "weight_pct": 27.42,
         "asset_return_pct": -0.1,
         "pnl_cny": -137.06,
         "carino_contrib_pct": -0.027
@@ -1308,20 +1318,10 @@
         "name": "十年国债ETF",
         "is_etf": true,
         "industry": "rates_10y",
-        "weight_pct": 45.86,
-        "asset_return_pct": -0.11,
-        "pnl_cny": -241.23,
-        "carino_contrib_pct": -0.048
-      },
-      {
-        "ticker": "518880.SH",
-        "name": "黄金ETF",
-        "is_etf": true,
-        "industry": "gold",
-        "weight_pct": 6.92,
-        "asset_return_pct": -1.01,
-        "pnl_cny": -352.97,
-        "carino_contrib_pct": -0.071
+        "weight_pct": 45.84,
+        "asset_return_pct": -0.09,
+        "pnl_cny": -210.63,
+        "carino_contrib_pct": -0.042
       }
     ]
   },

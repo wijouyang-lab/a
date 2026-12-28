@@ -4,14 +4,14 @@
   "currency": "CNY",
   "initial_capital": 500000.0,
   "cash": 28466.9,
-  "equity": 499044.1,
+  "equity": 499333.2,
   "realized_pnl": 0.0,
-  "return_pct": -0.19,
+  "return_pct": -0.13,
   "effective_date": "2026-12-28",
   "last_signal_date": "2026-12-25",
   "last_trade_date": "2026-12-28",
-  "last_mark_date": "2026-12-28",
-  "last_update": "2026-12-28T12:39:15+08:00",
+  "last_mark_date": "2026-12-25",
+  "last_update": "2026-12-28T15:45:38+08:00",
   "regime": "ALL_WEATHER_DEF",
   "cooldowns": {},
   "last_signals": {
@@ -24,9 +24,14 @@
     "bench_close": 3.978,
     "bench_sma200": 4.56,
     "bench_vs_sma200_pct": -12.76,
-    "policy_pulse_score": 92.2,
+    "policy_pulse_score": 87.7,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
+      {
+        "theme": "AI算力通信",
+        "score": 1.0,
+        "etf": "515880.SH"
+      },
       {
         "theme": "资本市场金融",
         "score": 1.0,
@@ -38,20 +43,15 @@
         "etf": "512800.SH"
       },
       {
-        "theme": "半导体科技",
-        "score": 0.882,
-        "etf": "512480.SH"
-      },
-      {
-        "theme": "新能源双碳",
-        "score": 0.787,
-        "etf": "516160.SH"
+        "theme": "顺周期资源",
+        "score": 1.0,
+        "etf": "512400.SH"
       }
     ],
     "thermometer": {
-      "score_100": 50.4,
+      "score_100": 51.2,
       "quant_score_100": 59.8,
-      "policy_pulse_score": 92.2,
+      "policy_pulse_score": 87.7,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
       "bench_close": 3.978,
@@ -81,5 +81,13 @@
     "511260.SH": 0.48,
     "511090.SH": 0.279,
     "518880.SH": 0.071
+  },
+  "nav_drift_guard": {
+    "asof": "2026-12-25",
+    "raw_day_pct": 0.0,
+    "ex_div_cash_exempt_cny": 0.0,
+    "effective_day_pct": 0.0,
+    "kill_switch_triggered": false,
+    "status_zh": "净值正常"
   }
 }

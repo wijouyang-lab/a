@@ -1,11 +1,11 @@
 {
   "schema_version": "cn_ai_arena.v1",
   "initial_capital_cny": 500000.0,
-  "updated_at": "2026-12-28T12:42:32+08:00",
+  "updated_at": "2026-12-28T15:49:03+08:00",
   "contestants": {
     "BASELINE_A_DIVIDEND_DEF": {
       "model_label": "🏆 冻结主策略 (A_DIVIDEND_DEF)",
-      "nav_cny": 499044.1,
+      "nav_cny": 499333.2,
       "entries": 1,
       "last_asof": "2026-12-25",
       "last_mode": "ALL_WEATHER_DEF",
@@ -16,22 +16,22 @@
         {
           "ticker": "511260.SH",
           "name": "十年国债ETF",
-          "weight_pct": 45.86
+          "weight_pct": 45.84
         },
         {
           "ticker": "511090.SH",
           "name": "30年国债ETF",
-          "weight_pct": 27.43
+          "weight_pct": 27.42
         },
         {
           "ticker": "512890.SH",
           "name": "红利低波ETF",
-          "weight_pct": 14.08
+          "weight_pct": 14.07
         },
         {
           "ticker": "518880.SH",
           "name": "黄金ETF",
-          "weight_pct": 6.92
+          "weight_pct": 6.97
         }
       ]
     }
@@ -40,8 +40,8 @@
     {
       "contestant_id": "BASELINE_A_DIVIDEND_DEF",
       "model_label": "🏆 冻结主策略 (A_DIVIDEND_DEF)",
-      "nav_cny": 499044.1,
-      "return_pct": -0.19,
+      "nav_cny": 499333.2,
+      "return_pct": -0.13,
       "entries": 1,
       "last_asof": "2026-12-25",
       "last_mode": "ALL_WEATHER_DEF",
@@ -52,22 +52,22 @@
         {
           "ticker": "511260.SH",
           "name": "十年国债ETF",
-          "weight_pct": 45.86
+          "weight_pct": 45.84
         },
         {
           "ticker": "511090.SH",
           "name": "30年国债ETF",
-          "weight_pct": 27.43
+          "weight_pct": 27.42
         },
         {
           "ticker": "512890.SH",
           "name": "红利低波ETF",
-          "weight_pct": 14.08
+          "weight_pct": 14.07
         },
         {
           "ticker": "518880.SH",
           "name": "黄金ETF",
-          "weight_pct": 6.92
+          "weight_pct": 6.97
         }
       ]
     }
