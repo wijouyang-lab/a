@@ -1,0 +1,219 @@
+{
+  "schema": "meta_allocator_cn.v1",
+  "generated_at": "2026-12-28T15:21:21+08:00",
+  "n_strategies": 29,
+  "span": "2017-08-31..2026-12-25",
+  "lookback_months": 36,
+  "cost_bps_oneway_meta": 20.0,
+  "is_end": "2021-12-31",
+  "research_only": true,
+  "caveats_zh": [
+    "29 条底层策略本身在全历史上设计挑选，OOS 存在策略层选择偏差，不是真正盲测。",
+    "月频约 113 个观测，夏普估计标准误约 ±0.3，差距小于 0.3 不具统计意义。",
+    "仅研究展示，不改动 A_DIVIDEND_DEF 主策略与 CN-500000-001 账本。"
+  ],
+  "leaderboard": [
+    {
+      "id": "META_INV_VOL",
+      "is": {
+        "n_months": 17,
+        "cagr_pct": 8.3,
+        "ann_vol_pct": 5.92,
+        "sharpe": 1.074,
+        "sortino": 2.22,
+        "max_dd_pct": -2.49,
+        "cvar95_month_pct": -2.49
+      },
+      "oos": {
+        "n_months": 60,
+        "cagr_pct": 7.82,
+        "ann_vol_pct": 4.02,
+        "sharpe": 1.451,
+        "sortino": 2.283,
+        "max_dd_pct": -2.87,
+        "cvar95_month_pct": -2.1
+      },
+      "full": {
+        "n_months": 77,
+        "cagr_pct": 7.92,
+        "ann_vol_pct": 4.46,
+        "sharpe": 1.332,
+        "sortino": 2.263,
+        "max_dd_pct": -2.87,
+        "cvar95_month_pct": -2.22
+      }
+    },
+    {
+      "id": "META_HRP",
+      "is": {
+        "n_months": 17,
+        "cagr_pct": 6.74,
+        "ann_vol_pct": 5.01,
+        "sharpe": 0.97,
+        "sortino": 1.553,
+        "max_dd_pct": -2.59,
+        "cvar95_month_pct": -2.59
+      },
+      "oos": {
+        "n_months": 60,
+        "cagr_pct": 6.58,
+        "ann_vol_pct": 3.26,
+        "sharpe": 1.425,
+        "sortino": 2.252,
+        "max_dd_pct": -2.41,
+        "cvar95_month_pct": -1.62
+      },
+      "full": {
+        "n_months": 77,
+        "cagr_pct": 6.62,
+        "ann_vol_pct": 3.68,
+        "sharpe": 1.275,
+        "sortino": 1.989,
+        "max_dd_pct": -2.59,
+        "cvar95_month_pct": -1.88
+      }
+    },
+    {
+      "id": "META_ERC",
+      "is": {
+        "n_months": 17,
+        "cagr_pct": 7.99,
+        "ann_vol_pct": 5.83,
+        "sharpe": 1.041,
+        "sortino": 2.077,
+        "max_dd_pct": -2.55,
+        "cvar95_month_pct": -2.55
+      },
+      "oos": {
+        "n_months": 60,
+        "cagr_pct": 7.45,
+        "ann_vol_pct": 3.93,
+        "sharpe": 1.395,
+        "sortino": 2.285,
+        "max_dd_pct": -2.61,
+        "cvar95_month_pct": -2.03
+      },
+      "full": {
+        "n_months": 77,
+        "cagr_pct": 7.57,
+        "ann_vol_pct": 4.38,
+        "sharpe": 1.282,
+        "sortino": 2.208,
+        "max_dd_pct": -2.61,
+        "cvar95_month_pct": -2.17
+      }
+    },
+    {
+      "id": "META_EQUAL",
+      "is": {
+        "n_months": 17,
+        "cagr_pct": 9.31,
+        "ann_vol_pct": 7.07,
+        "sharpe": 1.042,
+        "sortino": 3.705,
+        "max_dd_pct": -3.37,
+        "cvar95_month_pct": -2.44
+      },
+      "oos": {
+        "n_months": 60,
+        "cagr_pct": 8.52,
+        "ann_vol_pct": 4.95,
+        "sharpe": 1.318,
+        "sortino": 2.194,
+        "max_dd_pct": -3.37,
+        "cvar95_month_pct": -2.52
+      },
+      "full": {
+        "n_months": 77,
+        "cagr_pct": 8.69,
+        "ann_vol_pct": 5.43,
+        "sharpe": 1.235,
+        "sortino": 2.248,
+        "max_dd_pct": -3.7,
+        "cvar95_month_pct": -2.55
+      }
+    },
+    {
+      "id": "BEST_IS_SINGLE[A20_STK_BARBELL_75]",
+      "is": {
+        "n_months": 17,
+        "cagr_pct": 20.24,
+        "ann_vol_pct": 10.66,
+        "sharpe": 1.623,
+        "sortino": 3.884,
+        "max_dd_pct": -4.79,
+        "cvar95_month_pct": -3.32
+      },
+      "oos": {
+        "n_months": 60,
+        "cagr_pct": 8.44,
+        "ann_vol_pct": 12.55,
+        "sharpe": 0.565,
+        "sortino": 1.158,
+        "max_dd_pct": -12.85,
+        "cvar95_month_pct": -5.47
+      },
+      "full": {
+        "n_months": 77,
+        "cagr_pct": 10.94,
+        "ann_vol_pct": 12.15,
+        "sharpe": 0.769,
+        "sortino": 1.597,
+        "max_dd_pct": -12.85,
+        "cvar95_month_pct": -5.12
+      }
+    }
+  ],
+  "latest_weights_top10": [
+    {
+      "strategy": "A17_GLB_HRP_ETF",
+      "hrp_weight_pct": 14.33,
+      "erc_weight_pct": 10.49
+    },
+    {
+      "strategy": "A17_DOM_HRP_PIT",
+      "hrp_weight_pct": 13.95,
+      "erc_weight_pct": 8.88
+    },
+    {
+      "strategy": "A17_GLB_HRP_PIT",
+      "hrp_weight_pct": 13.47,
+      "erc_weight_pct": 9.33
+    },
+    {
+      "strategy": "A_DIVIDEND_DEF",
+      "hrp_weight_pct": 6.35,
+      "erc_weight_pct": 7.06
+    },
+    {
+      "strategy": "A18_GLB_SOFT_ERC",
+      "hrp_weight_pct": 4.82,
+      "erc_weight_pct": 4.16
+    },
+    {
+      "strategy": "A18_DOM_SOFT_ETF",
+      "hrp_weight_pct": 4.39,
+      "erc_weight_pct": 3.8
+    },
+    {
+      "strategy": "A_CSI300_ANCHOR",
+      "hrp_weight_pct": 3.97,
+      "erc_weight_pct": 5.33
+    },
+    {
+      "strategy": "A16_GLOBAL_QDII",
+      "hrp_weight_pct": 3.92,
+      "erc_weight_pct": 2.62
+    },
+    {
+      "strategy": "A16_THERM_CN",
+      "hrp_weight_pct": 3.35,
+      "erc_weight_pct": 2.5
+    },
+    {
+      "strategy": "A_QUALITY_LOWVOL",
+      "hrp_weight_pct": 3.34,
+      "erc_weight_pct": 3.23
+    }
+  ]
+}

@@ -75,6 +75,8 @@ jobs:
           python ai_pm_cn/context_packet_cn.py || true
           python ai_pm_cn/import_external_verdict.py --sync-baseline || true
           python ai_pm_cn/deep_committee_cn.py --provider auto || true
+          python ai_pm_cn/evolving_cio_cn.py || true
+          python scripts/research_meta_allocator_cn.py || true
           python scripts/qmt_ptrade_dryrun_cn.py || true
           python dashboard/market_ai_commentary_cn.py || true
           python dashboard/fetch_runtimes.py --out dashboard/data/runtimes.json || true
@@ -103,7 +105,9 @@ jobs:
                    dashboard/data/ai_committee_cn.json dashboard/data/xray_history_cn.json \
                    dashboard/data/dividends_cn.json dashboard/data/factor_ic_cn.json \
                    dashboard/data/evergreen_themes_cn.json dashboard/data/dryrun_blueprint_cn.json \
-                   dashboard/data/runtimes.json; do
+                   dashboard/data/runtimes.json \
+                   dashboard/data/ai_cio_dynamic_cn.json dashboard/data/ai_playbook_memory_cn.json \
+                   dashboard/data/meta_allocator_cn.json docs/PHASE38_CN_META_ALLOCATOR_REPORT.md; do
             [ -f "$f" ] && git add "$f" || true
           done
 

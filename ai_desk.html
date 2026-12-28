@@ -181,6 +181,15 @@ td.num,th.num{text-align:right}
     <div class="table-wrap" id="arenaTableWrap"><div style="padding:14px" class="muted">加载中…</div></div>
   </section>
 
+  <!-- Self-Evolving AI_CIO_DYNAMIC_CN + Phase 38 Meta-Allocator + Phase 42 Intraday Audit -->
+  <section class="card" id="evolvingCnCard">
+    <div class="card-h">
+      <h2>🧠 自我进化 AI_CIO_DYNAMIC_CN · 动态止损（T+1 / 跌停顺延）+ 元配置器 + 盘中执行审计</h2>
+      <span class="muted small" id="evoCnMeta">—</span>
+    </div>
+    <div class="card-body" id="evoCnBody"><div class="muted">加载中…</div></div>
+  </section>
+
   <footer class="foot">Invest Terminal CN · AI Portfolio Manager Control Tower · Strictly Isolated Shadow Sandbox · 1.0x Zero Leverage</footer>
 </main>
 
@@ -434,6 +443,48 @@ td.num,th.num{text-align:right}
       <div class="small muted" style="margin-bottom:4px">一键记入 ¥500,000 影子赛马榜命令：</div>
       <div class="code-pill" style="display:block;white-space:pre-wrap;word-break:break-all">${esc(cliCmd)}</div>
     </div>`;
+  });
+})();
+</script>
+<script>
+(function(){
+  const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const num = v => (v===null||v===undefined||!isFinite(Number(v))) ? '—' : Number(v).toFixed(2);
+  const cls = v => !isFinite(Number(v))?'':(Number(v)>0?'up':(Number(v)<0?'down':''));
+  const get = f => fetch('./dashboard/data/'+f+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+  Promise.all([get('ai_cio_dynamic_cn.json'), get('meta_allocator_cn.json'), get('intraday_microstructure_cn.json')]).then(([evo, meta, intra])=>{
+    const body = document.getElementById('evoCnBody');
+    if (!evo && !meta && !intra) { body.innerHTML = '<div class="muted">暂无数据（等待下一次盘后复盘生成）</div>'; return; }
+    let h = '';
+    if (evo) {
+      document.getElementById('evoCnMeta').textContent = `截面 ${evo.asof_date} · Playbook v${evo.playbook_version} · 仅影子决策，不改主账本`;
+      const g = evo.scout_gate||{}, v = evo.risk_verdict||{}, p = evo.active_params||{};
+      h += `<div class="status-strip">
+        <span class="badge ${evo.scout_open?'warn':'neutral'}">${evo.scout_open?'🔭 右侧主题 ETF 侦察仓已启用':'🛡️ 侦察门槛未过 · 维持防守'}</span>
+        <span class="badge ${g.breadth_pass?'ok':'neutral'}">宽度 ${num((g.breadth50||0)*100)}% / 门槛 ${num((g.breadth_gate||0)*100)}%</span>
+        <span class="badge ${g.policy_pass?'ok':'neutral'}">政策脉冲 ${num(g.policy_pulse)} / 门槛 ${num(g.policy_gate)}</span>
+        <span class="badge ${g.no_corr_crisis?'ok':'danger'}">${g.no_corr_crisis?'无相关性危机':'危机门触发'}</span>
+        <span class="badge ${v.passed?'ok':'danger'}">10 道风控 ${v.passed?'通过':'拦截'} · 总仓 ${num(v.gross_exposure_pct)}%</span>
+        <span class="badge info">侦察上限 ${num((p.right_side_scout_max_pct||0)*100)}%（可学习区间 5%–20%）</span>
+      </div>`;
+      const rows = (evo.dynamic_stop_rules||[]).map(r=>`<tr><td><strong>${esc(r.ticker)}</strong> ${esc(r.name)}</td><td>${esc(r.action)}</td><td class="num ${cls(r.pnl_pct)}">${num(r.pnl_pct)}%</td><td class="num">${r.dynamic_stop_pct==null?'—':num(r.dynamic_stop_pct)+'%'}</td><td class="num">${r.dynamic_stop_price==null?'—':'¥'+num(r.dynamic_stop_price)}</td><td class="num">±${num(r.limit_pct)}%</td><td style="white-space:normal;min-width:220px">${esc(r.execution_note_zh)}</td></tr>`).join('');
+      h += `<div class="table-wrap"><table><thead><tr><th>持仓</th><th>AI 动作</th><th class="num">浮盈</th><th class="num">动态止损</th><th class="num">止损价</th><th class="num">涨跌停</th><th>执行约束</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      const rf = evo.reflection||{};
+      h += `<div class="small muted" style="margin-top:8px">🪞 今日复盘：候选主题 ETF 近20日 <span class="${cls(rf.theme_etf_ret20_pct)}">${num(rf.theme_etf_ret20_pct)}%</span> vs 主策略 <span class="${cls(rf.baseline_ret20_pct)}">${num(rf.baseline_ret20_pct)}%</span>；参数变化：${esc(JSON.stringify(rf.param_diff||{}))}</div>`;
+    }
+    if (meta && meta.leaderboard) {
+      const mr = meta.leaderboard.map(r=>`<tr><td><strong>${esc(r.id)}</strong></td><td class="num">${num(r.is.sharpe)}</td><td class="num ${cls(r.oos.sharpe)}" style="font-weight:700">${num(r.oos.sharpe)}</td><td class="num ${cls(r.oos.cagr_pct)}">${num(r.oos.cagr_pct)}%</td><td class="num down">${num(r.oos.max_dd_pct)}%</td></tr>`).join('');
+      h += `<h3 style="font-size:14px;margin:16px 0 6px">🧮 Phase 38 移植：${meta.n_strategies} 策略严格在线 HRP/ERC 元配置（IS ≤ ${esc(meta.is_end)}，OOS 之后）</h3>
+        <div class="table-wrap"><table><thead><tr><th>组合</th><th class="num">IS 夏普</th><th class="num">OOS 夏普</th><th class="num">OOS 年化</th><th class="num">OOS 最大回撤(月频)</th></tr></thead><tbody>${mr}</tbody></table></div>
+        <div class="small muted" style="margin-top:6px">${(meta.caveats_zh||[]).map(esc).join(' · ')}</div>`;
+    }
+    if (intra && intra.aggregate && Object.keys(intra.aggregate).length) {
+      const ir = Object.values(intra.aggregate).map(a=>`<tr><td>${esc(a.label_zh)}</td><td class="num">${a.n_tickers}</td><td class="num">${num(a.median_range_bps)}</td><td class="num">${num(a.mean_dev_vs_twap_bps)}</td></tr>`).join('');
+      h += `<h3 style="font-size:14px;margin:16px 0 6px">⏱️ Phase 42 移植：60 分钟盘中执行微结构（真实 K 线）</h3>
+        <div class="table-wrap"><table><thead><tr><th>时段 (北京时间)</th><th class="num">标的数</th><th class="num">小时振幅中位数 (bps)</th><th class="num">偏离日内 TWAP (bps)</th></tr></thead><tbody>${ir}</tbody></table></div>
+        <div class="small" style="margin-top:6px"><strong>结论：</strong>${esc(intra.recommendation_zh)}</div>`;
+    }
+    body.innerHTML = h;
   });
 })();
 </script>

@@ -1,0 +1,403 @@
+{
+  "schema": "intraday_microstructure_cn.v1",
+  "generated_at": "2026-12-28T15:23:20+08:00",
+  "source": "yfinance 60m bars (Asia/Shanghai)",
+  "slots": [
+    "09:30",
+    "10:30",
+    "12:30",
+    "13:30",
+    "14:30"
+  ],
+  "aggregate": {
+    "09:30": {
+      "label_zh": "09:30 开盘",
+      "n_tickers": 11,
+      "median_range_bps": 112.41,
+      "mean_dev_vs_twap_bps": 64.67
+    },
+    "10:30": {
+      "label_zh": "10:30 上午后段",
+      "n_tickers": 11,
+      "median_range_bps": 59.31,
+      "mean_dev_vs_twap_bps": 31.77
+    },
+    "12:30": {
+      "label_zh": "13:00 午盘开盘",
+      "n_tickers": 11,
+      "median_range_bps": 44.33,
+      "mean_dev_vs_twap_bps": 20.97
+    },
+    "13:30": {
+      "label_zh": "13:30 午盘中段",
+      "n_tickers": 11,
+      "median_range_bps": 48.55,
+      "mean_dev_vs_twap_bps": 18.64
+    },
+    "14:30": {
+      "label_zh": "14:30 尾盘",
+      "n_tickers": 11,
+      "median_range_bps": 30.07,
+      "mean_dev_vs_twap_bps": 25.9
+    }
+  },
+  "best_slot": "13:30",
+  "bps_saved_vs_0930_open": 46.03,
+  "per_ticker": {
+    "510300.SS": {
+      "name": "沪深300ETF",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 724,
+          "median_range_bps": 69.79,
+          "mean_dev_vs_twap_bps": 47.44
+        },
+        "10:30": {
+          "days": 724,
+          "median_range_bps": 50.05,
+          "mean_dev_vs_twap_bps": 29.49
+        },
+        "12:30": {
+          "days": 724,
+          "median_range_bps": 36.13,
+          "mean_dev_vs_twap_bps": 19.37
+        },
+        "13:30": {
+          "days": 724,
+          "median_range_bps": 48.55,
+          "mean_dev_vs_twap_bps": 16.83
+        },
+        "14:30": {
+          "days": 724,
+          "median_range_bps": 30.07,
+          "mean_dev_vs_twap_bps": 24.05
+        }
+      }
+    },
+    "510500.SS": {
+      "name": "中证500ETF",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 723,
+          "median_range_bps": 106.4,
+          "mean_dev_vs_twap_bps": 75.53
+        },
+        "10:30": {
+          "days": 723,
+          "median_range_bps": 71.68,
+          "mean_dev_vs_twap_bps": 42.29
+        },
+        "12:30": {
+          "days": 723,
+          "median_range_bps": 48.54,
+          "mean_dev_vs_twap_bps": 28.28
+        },
+        "13:30": {
+          "days": 723,
+          "median_range_bps": 67.54,
+          "mean_dev_vs_twap_bps": 23.42
+        },
+        "14:30": {
+          "days": 723,
+          "median_range_bps": 39.65,
+          "mean_dev_vs_twap_bps": 35.56
+        }
+      }
+    },
+    "159915.SZ": {
+      "name": "创业板ETF",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 722,
+          "median_range_bps": 132.86,
+          "mean_dev_vs_twap_bps": 94.09
+        },
+        "10:30": {
+          "days": 722,
+          "median_range_bps": 89.4,
+          "mean_dev_vs_twap_bps": 54.1
+        },
+        "12:30": {
+          "days": 722,
+          "median_range_bps": 63.49,
+          "mean_dev_vs_twap_bps": 34.88
+        },
+        "13:30": {
+          "days": 722,
+          "median_range_bps": 81.36,
+          "mean_dev_vs_twap_bps": 28.97
+        },
+        "14:30": {
+          "days": 722,
+          "median_range_bps": 45.77,
+          "mean_dev_vs_twap_bps": 44.63
+        }
+      }
+    },
+    "512890.SS": {
+      "name": "红利低波ETF",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 724,
+          "median_range_bps": 84.14,
+          "mean_dev_vs_twap_bps": 51.47
+        },
+        "10:30": {
+          "days": 724,
+          "median_range_bps": 45.29,
+          "mean_dev_vs_twap_bps": 22.56
+        },
+        "12:30": {
+          "days": 724,
+          "median_range_bps": 33.42,
+          "mean_dev_vs_twap_bps": 15.54
+        },
+        "13:30": {
+          "days": 724,
+          "median_range_bps": 40.14,
+          "mean_dev_vs_twap_bps": 13.8
+        },
+        "14:30": {
+          "days": 724,
+          "median_range_bps": 27.65,
+          "mean_dev_vs_twap_bps": 18.8
+        }
+      }
+    },
+    "518880.SS": {
+      "name": "黄金ETF",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 724,
+          "median_range_bps": 32.24,
+          "mean_dev_vs_twap_bps": 26.95
+        },
+        "10:30": {
+          "days": 724,
+          "median_range_bps": 24.46,
+          "mean_dev_vs_twap_bps": 18.01
+        },
+        "12:30": {
+          "days": 724,
+          "median_range_bps": 14.64,
+          "mean_dev_vs_twap_bps": 10.34
+        },
+        "13:30": {
+          "days": 724,
+          "median_range_bps": 30.62,
+          "mean_dev_vs_twap_bps": 10.53
+        },
+        "14:30": {
+          "days": 724,
+          "median_range_bps": 18.0,
+          "mean_dev_vs_twap_bps": 16.46
+        }
+      }
+    },
+    "511260.SS": {
+      "name": "十年国债ETF",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 725,
+          "median_range_bps": 7.73,
+          "mean_dev_vs_twap_bps": 5.6
+        },
+        "10:30": {
+          "days": 725,
+          "median_range_bps": 3.72,
+          "mean_dev_vs_twap_bps": 2.65
+        },
+        "12:30": {
+          "days": 725,
+          "median_range_bps": 2.94,
+          "mean_dev_vs_twap_bps": 1.8
+        },
+        "13:30": {
+          "days": 725,
+          "median_range_bps": 3.88,
+          "mean_dev_vs_twap_bps": 1.63
+        },
+        "14:30": {
+          "days": 725,
+          "median_range_bps": 3.16,
+          "mean_dev_vs_twap_bps": 2.43
+        }
+      }
+    },
+    "600519.SS": {
+      "name": "贵州茅台",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 724,
+          "median_range_bps": 112.41,
+          "mean_dev_vs_twap_bps": 72.25
+        },
+        "10:30": {
+          "days": 724,
+          "median_range_bps": 57.84,
+          "mean_dev_vs_twap_bps": 30.51
+        },
+        "12:30": {
+          "days": 724,
+          "median_range_bps": 42.93,
+          "mean_dev_vs_twap_bps": 20.31
+        },
+        "13:30": {
+          "days": 724,
+          "median_range_bps": 45.66,
+          "mean_dev_vs_twap_bps": 18.49
+        },
+        "14:30": {
+          "days": 724,
+          "median_range_bps": 28.78,
+          "mean_dev_vs_twap_bps": 25.35
+        }
+      }
+    },
+    "601398.SS": {
+      "name": "工商银行",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 724,
+          "median_range_bps": 124.51,
+          "mean_dev_vs_twap_bps": 73.39
+        },
+        "10:30": {
+          "days": 724,
+          "median_range_bps": 68.16,
+          "mean_dev_vs_twap_bps": 31.91
+        },
+        "12:30": {
+          "days": 724,
+          "median_range_bps": 53.51,
+          "mean_dev_vs_twap_bps": 21.5
+        },
+        "13:30": {
+          "days": 724,
+          "median_range_bps": 54.65,
+          "mean_dev_vs_twap_bps": 20.27
+        },
+        "14:30": {
+          "days": 724,
+          "median_range_bps": 38.7,
+          "mean_dev_vs_twap_bps": 25.59
+        }
+      }
+    },
+    "000651.SZ": {
+      "name": "格力电器",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 722,
+          "median_range_bps": 117.66,
+          "mean_dev_vs_twap_bps": 70.34
+        },
+        "10:30": {
+          "days": 722,
+          "median_range_bps": 59.31,
+          "mean_dev_vs_twap_bps": 29.33
+        },
+        "12:30": {
+          "days": 722,
+          "median_range_bps": 44.33,
+          "mean_dev_vs_twap_bps": 19.81
+        },
+        "13:30": {
+          "days": 722,
+          "median_range_bps": 47.46,
+          "mean_dev_vs_twap_bps": 18.68
+        },
+        "14:30": {
+          "days": 722,
+          "median_range_bps": 28.58,
+          "mean_dev_vs_twap_bps": 22.96
+        }
+      }
+    },
+    "300750.SZ": {
+      "name": "宁德时代",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 722,
+          "median_range_bps": 201.16,
+          "mean_dev_vs_twap_bps": 126.96
+        },
+        "10:30": {
+          "days": 722,
+          "median_range_bps": 104.77,
+          "mean_dev_vs_twap_bps": 57.71
+        },
+        "12:30": {
+          "days": 722,
+          "median_range_bps": 77.64,
+          "mean_dev_vs_twap_bps": 38.01
+        },
+        "13:30": {
+          "days": 722,
+          "median_range_bps": 80.95,
+          "mean_dev_vs_twap_bps": 33.05
+        },
+        "14:30": {
+          "days": 722,
+          "median_range_bps": 47.19,
+          "mean_dev_vs_twap_bps": 43.21
+        }
+      }
+    },
+    "600036.SS": {
+      "name": "招商银行",
+      "first": "2023-12-22",
+      "last": "2026-12-28",
+      "slots": {
+        "09:30": {
+          "days": 724,
+          "median_range_bps": 116.7,
+          "mean_dev_vs_twap_bps": 67.32
+        },
+        "10:30": {
+          "days": 724,
+          "median_range_bps": 62.96,
+          "mean_dev_vs_twap_bps": 30.96
+        },
+        "12:30": {
+          "days": 724,
+          "median_range_bps": 46.44,
+          "mean_dev_vs_twap_bps": 20.86
+        },
+        "13:30": {
+          "days": 724,
+          "median_range_bps": 50.5,
+          "mean_dev_vs_twap_bps": 19.4
+        },
+        "14:30": {
+          "days": 724,
+          "median_range_bps": 32.06,
+          "mean_dev_vs_twap_bps": 25.84
+        }
+      }
+    }
+  },
+  "errors": [],
+  "recommendation_zh": "T 日收盘定信号，T+1 避开 09:30 开盘后第一小时，改在「13:30 午盘中段」时段分批限价执行，相对日内 TWAP 平均少偏离约 46.03 bps/笔（不改变信号，只改执行时点）。",
+  "research_only": true
+}

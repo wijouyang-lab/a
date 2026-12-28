@@ -1,0 +1,115 @@
+{
+  "schema": "ai_playbook_memory_cn.v1",
+  "version": 2,
+  "updated_at": "2026-12-28T15:21:20+08:00",
+  "last_reflection_date": "2026-12-25",
+  "hard_safety_cage": {
+    "max_gross_exposure": 0.98,
+    "max_single_stock_weight": 0.1,
+    "max_single_etf_weight": 0.35,
+    "max_sector_weight": 0.25,
+    "stock_hard_stop_floor_pct": -12.0,
+    "etf_hard_stop_floor_pct": -8.0,
+    "t_plus_1_settlement": true,
+    "no_buy_at_limit_up": true,
+    "defer_sell_at_limit_down": true,
+    "st_delisting_bj_forbidden": true,
+    "qdii_premium_new_buy_block_pct": 8.0,
+    "shorting_and_margin_forbidden": true,
+    "never_mutates_cn_500000_001": true
+  },
+  "safe_param_bounds": {
+    "stock_stop_tighten_trigger_pct": [
+      12.0,
+      40.0
+    ],
+    "tightened_stop_pct": [
+      -8.0,
+      -4.0
+    ],
+    "partial_profit_trim_pct": [
+      15.0,
+      45.0
+    ],
+    "breadth_scout_gate": [
+      0.5,
+      0.7
+    ],
+    "policy_pulse_scout_gate": [
+      55.0,
+      85.0
+    ],
+    "right_side_scout_max_pct": [
+      0.05,
+      0.2
+    ],
+    "defensive_shift_max_pct": [
+      0.1,
+      0.35
+    ]
+  },
+  "active_params": {
+    "stock_stop_tighten_trigger_pct": 20.0,
+    "tightened_stop_pct": -6.0,
+    "partial_profit_trim_pct": 30.0,
+    "breadth_scout_gate": 0.58,
+    "policy_pulse_scout_gate": 65.0,
+    "right_side_scout_max_pct": 0.101,
+    "defensive_shift_max_pct": 0.2,
+    "announcement_veto_sensitivity": "BALANCED"
+  },
+  "lessons": [
+    {
+      "id": "CN-L001",
+      "category": "T_PLUS_1",
+      "rule_zh": "当日买入的股票/ETF 当日不可卖出（T+1）；任何止损信号只能在下一交易日开盘执行，因此新开仓日的止损价按次日可执行价设计。",
+      "confidence": 0.95,
+      "status": "ACTIVE",
+      "created_date": "2026-12-28"
+    },
+    {
+      "id": "CN-L002",
+      "category": "PRICE_LIMIT",
+      "rule_zh": "一字涨停不追买；一字跌停无法卖出时止损顺延至下一个可成交交易日，绝不在回测里假装能以跌停价成交。主板 ±10%、创业板/科创板 ±20%、ST ±5%。",
+      "confidence": 0.93,
+      "status": "ACTIVE",
+      "created_date": "2026-12-28"
+    },
+    {
+      "id": "CN-L003",
+      "category": "RIGHT_SIDE_RECOVERY",
+      "rule_zh": "沪深300 仍在年线下方时只允许用主题 ETF（非个股、非高溢价 QDII）做右侧侦察，且需全市场宽度与政策脉冲同时过门槛；侦察仓不超过 12%。",
+      "confidence": 0.8,
+      "status": "ACTIVE",
+      "created_date": "2026-12-28"
+    },
+    {
+      "id": "CN-L004",
+      "category": "ANNOUNCEMENT_VETO",
+      "rule_zh": "持仓个股出现减持、立案调查、ST 风险提示、业绩大幅预亏等巨潮公告关键词时，AI 只能减仓或否决新买入，不能借公告加仓。",
+      "confidence": 0.85,
+      "status": "ACTIVE",
+      "created_date": "2026-12-28"
+    }
+  ],
+  "evolution_history": [
+    {
+      "version": 1,
+      "date": "2026-12-28",
+      "diff": {},
+      "reason_zh": "初始化 A 股自我进化手册 v1"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-25",
+      "diff": {
+        "right_side_scout_max_pct": [
+          0.12,
+          0.101
+        ]
+      },
+      "clamp_notes": [],
+      "reason_zh": "复盘：主题 ETF 近20日 -3.17% vs 主策略 +0.63%（差 -3.80pp），侦察上限小步调整。"
+    }
+  ]
+}
