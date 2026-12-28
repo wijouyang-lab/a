@@ -1,0 +1,249 @@
+{
+  "schema": "phase54_cn_clenow_r2.v1",
+  "generated_at": "2026-12-28T19:24:04.000975+08:00",
+  "elapsed_sec": 0.85,
+  "n_stocks": 81,
+  "n_etfs": 42,
+  "tracks": [
+    {
+      "id": "BENCH_CSI300_ETF",
+      "is_2017_2021": {
+        "cagr_pct": 8.26,
+        "sharpe": 0.375,
+        "mdd_pct": -36.36,
+        "calmar": 0.23,
+        "sortino": 0.52,
+        "vol_pct": 24.14,
+        "bear_2022_2024_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "cagr_pct": -2.94,
+        "sharpe": -0.155,
+        "mdd_pct": -34.87,
+        "calmar": -0.08,
+        "sortino": -0.23,
+        "vol_pct": 19.12,
+        "bear_2022_2024_pct": -34.26
+      },
+      "full_2017_2026": {
+        "cagr_pct": 2.05,
+        "sharpe": 0.118,
+        "mdd_pct": -44.75,
+        "calmar": 0.05,
+        "sortino": 0.17,
+        "vol_pct": 21.57,
+        "bear_2022_2024_pct": -34.26
+      }
+    },
+    {
+      "id": "CN1_CLENOW_R2_STOCK_1X",
+      "is_2017_2021": {
+        "cagr_pct": 15.29,
+        "sharpe": 0.665,
+        "mdd_pct": -28.41,
+        "calmar": 0.54,
+        "sortino": 0.65,
+        "vol_pct": 22.55,
+        "bear_2022_2024_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "cagr_pct": 0.35,
+        "sharpe": 0.014,
+        "mdd_pct": -27.52,
+        "calmar": 0.01,
+        "sortino": 0.02,
+        "vol_pct": 18.53,
+        "bear_2022_2024_pct": -15.42
+      },
+      "full_2017_2026": {
+        "cagr_pct": 6.95,
+        "sharpe": 0.343,
+        "mdd_pct": -43.96,
+        "calmar": 0.16,
+        "sortino": 0.34,
+        "vol_pct": 20.47,
+        "bear_2022_2024_pct": -15.42
+      }
+    },
+    {
+      "id": "CN2_RESIDUAL_IDIO_CLENOW",
+      "is_2017_2021": {
+        "cagr_pct": 15.27,
+        "sharpe": 0.665,
+        "mdd_pct": -28.72,
+        "calmar": 0.53,
+        "sortino": 0.64,
+        "vol_pct": 22.53,
+        "bear_2022_2024_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "cagr_pct": 1.66,
+        "sharpe": 0.078,
+        "mdd_pct": -23.2,
+        "calmar": 0.07,
+        "sortino": 0.08,
+        "vol_pct": 17.45,
+        "bear_2022_2024_pct": -11.63
+      },
+      "full_2017_2026": {
+        "cagr_pct": 7.69,
+        "sharpe": 0.382,
+        "mdd_pct": -37.22,
+        "calmar": 0.21,
+        "sortino": 0.38,
+        "vol_pct": 19.94,
+        "bear_2022_2024_pct": -11.63
+      }
+    },
+    {
+      "id": "CN3_CLENOW_DOMESTIC_ETF",
+      "is_2017_2021": {
+        "cagr_pct": 5.23,
+        "sharpe": 0.266,
+        "mdd_pct": -20.99,
+        "calmar": 0.25,
+        "sortino": 0.29,
+        "vol_pct": 19.93,
+        "bear_2022_2024_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "cagr_pct": -8.33,
+        "sharpe": -0.384,
+        "mdd_pct": -42.99,
+        "calmar": -0.19,
+        "sortino": -0.43,
+        "vol_pct": 21.36,
+        "bear_2022_2024_pct": -36.53
+      },
+      "full_2017_2026": {
+        "cagr_pct": -2.34,
+        "sharpe": -0.097,
+        "mdd_pct": -50.62,
+        "calmar": -0.05,
+        "sortino": -0.11,
+        "vol_pct": 20.71,
+        "bear_2022_2024_pct": -36.53
+      }
+    },
+    {
+      "id": "CN4_CLENOW_ALL_ETF_QDII",
+      "is_2017_2021": {
+        "cagr_pct": -0.12,
+        "sharpe": -0.019,
+        "mdd_pct": -21.68,
+        "calmar": -0.01,
+        "sortino": -0.02,
+        "vol_pct": 17.73,
+        "bear_2022_2024_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "cagr_pct": -9.48,
+        "sharpe": -0.463,
+        "mdd_pct": -44.62,
+        "calmar": -0.21,
+        "sortino": -0.54,
+        "vol_pct": 20.74,
+        "bear_2022_2024_pct": -29.93
+      },
+      "full_2017_2026": {
+        "cagr_pct": -5.3,
+        "sharpe": -0.276,
+        "mdd_pct": -52.21,
+        "calmar": -0.1,
+        "sortino": -0.31,
+        "vol_pct": 19.42,
+        "bear_2022_2024_pct": -29.93
+      }
+    },
+    {
+      "id": "CN5_CLENOW_TOP8_STOP",
+      "is_2017_2021": {
+        "cagr_pct": 15.89,
+        "sharpe": 0.691,
+        "mdd_pct": -29.92,
+        "calmar": 0.53,
+        "sortino": 0.7,
+        "vol_pct": 22.38,
+        "bear_2022_2024_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "cagr_pct": 2.55,
+        "sharpe": 0.137,
+        "mdd_pct": -26.16,
+        "calmar": 0.1,
+        "sortino": 0.14,
+        "vol_pct": 20.25,
+        "bear_2022_2024_pct": -10.86
+      },
+      "full_2017_2026": {
+        "cagr_pct": 8.46,
+        "sharpe": 0.404,
+        "mdd_pct": -44.64,
+        "calmar": 0.19,
+        "sortino": 0.42,
+        "vol_pct": 21.25,
+        "bear_2022_2024_pct": -10.86
+      }
+    },
+    {
+      "id": "CN6_APEX_CN_FUSION_1X",
+      "is_2017_2021": {
+        "cagr_pct": 7.07,
+        "sharpe": 0.368,
+        "mdd_pct": -22.17,
+        "calmar": 0.32,
+        "sortino": 0.39,
+        "vol_pct": 18.26,
+        "bear_2022_2024_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "cagr_pct": -5.08,
+        "sharpe": -0.292,
+        "mdd_pct": -35.18,
+        "calmar": -0.14,
+        "sortino": -0.33,
+        "vol_pct": 18.27,
+        "bear_2022_2024_pct": -25.73
+      },
+      "full_2017_2026": {
+        "cagr_pct": 0.31,
+        "sharpe": 0.01,
+        "mdd_pct": -43.64,
+        "calmar": 0.01,
+        "sortino": 0.01,
+        "vol_pct": 18.27,
+        "bear_2022_2024_pct": -25.73
+      }
+    },
+    {
+      "id": "CN7_PURE_DOMESTIC_APEX",
+      "is_2017_2021": {
+        "cagr_pct": 10.05,
+        "sharpe": 0.5,
+        "mdd_pct": -22.87,
+        "calmar": 0.44,
+        "sortino": 0.53,
+        "vol_pct": 19.3,
+        "bear_2022_2024_pct": 0.0
+      },
+      "oos_2022_2026": {
+        "cagr_pct": -3.68,
+        "sharpe": -0.215,
+        "mdd_pct": -32.21,
+        "calmar": -0.11,
+        "sortino": -0.25,
+        "vol_pct": 18.14,
+        "bear_2022_2024_pct": -25.89
+      },
+      "full_2017_2026": {
+        "cagr_pct": 2.39,
+        "sharpe": 0.124,
+        "mdd_pct": -40.53,
+        "calmar": 0.06,
+        "sortino": 0.14,
+        "vol_pct": 18.68,
+        "bear_2022_2024_pct": -25.89
+      }
+    }
+  ]
+}
