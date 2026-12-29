@@ -22,6 +22,7 @@
   const sfmt = (v, d = 2, suf = '') => (v === null || v === undefined || !isFinite(v)) ? '—' : ((Number(v) >= 0 ? '+' : '') + Number(v).toFixed(d) + suf);
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 
+  const DEFAULT_WORKER_URL = 'https://cn-ai-brain.wijouyang.workers.dev';
   const LS_WORKER = 'cn_terminal_deepseek_worker_url';
   const LS_PASS = 'cn_terminal_deepseek_worker_pass';
   const LS_MODEL = 'cn_terminal_deepseek_model_local';
@@ -1055,11 +1056,11 @@
 
   // ---------------- Wire Controls (Zero DeepSeek API Key in Browser!) ----------------
   try {
-    const savedW = localStorage.getItem(LS_WORKER) || '';
+    const savedW = localStorage.getItem(LS_WORKER) || DEFAULT_WORKER_URL;
     const savedP = localStorage.getItem(LS_PASS) || '';
     const savedM = localStorage.getItem(LS_MODEL) || 'deepseek-chat';
     const savedA = localStorage.getItem(LS_AUTO) === '1';
-    if (savedW && document.getElementById('dsWorkerInput')) document.getElementById('dsWorkerInput').value = savedW;
+    if (document.getElementById('dsWorkerInput')) document.getElementById('dsWorkerInput').value = savedW;
     if (savedP && document.getElementById('dsPassInput')) document.getElementById('dsPassInput').value = savedP;
     if (document.getElementById('dsModelSel')) document.getElementById('dsModelSel').value = savedM;
     if (document.getElementById('dsAutoChk')) document.getElementById('dsAutoChk').checked = savedA;

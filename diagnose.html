@@ -175,9 +175,9 @@ html.cn-dark .prob-h-time{background:#1e3a5f;color:#93c5fd}
 
       <!-- Password-Protected Cloudflare Worker + Repo Cloud DeepSeek AI Brain Bar -->
       <div class="ai-bar">
-        <strong style="font-size:13px">🧠 DeepSeek AI 大脑（Cloudflare 密码锁直连）：</strong>
-        <input id="dsWorkerInput" class="ai-key-input" type="url" style="max-width:260px" placeholder="Worker 地址 https://xxx.workers.dev"/>
-        <input id="dsPassInput" class="ai-key-input" type="password" style="max-width:165px" placeholder="输入你的访问密码"/>
+        <strong style="font-size:13px">🧠 DeepSeek AI 大脑（已直连 <code>cn-ai-brain</code> 密码锁）：</strong>
+        <input id="dsWorkerInput" class="ai-key-input" type="url" style="max-width:255px" value="https://cn-ai-brain.wijouyang.workers.dev" placeholder="Worker 地址 https://cn-ai-brain.wijouyang.workers.dev"/>
+        <input id="dsPassInput" class="ai-key-input" type="password" style="max-width:170px" placeholder="输入你的专属访问密码"/>
         <select id="dsModelSel" class="ai-sel" title="选择 DeepSeek 官方模型">
           <option value="deepseek-chat">DeepSeek Chat (V4.1/V3)</option>
           <option value="deepseek-reasoner">DeepSeek Reasoner (R1 思考链)</option>
@@ -310,7 +310,7 @@ html.cn-dark .prob-h-time{background:#1e3a5f;color:#93c5fd}
   <footer class="foot">Invest Terminal CN · A-Share Native Diagnostic Workbench v2 · 8Y Full Bull/Bear Stats + Live Cninfo Mine Radar + Official DeepSeek AI Brain · 仅供投研参考，不构成投资建议</footer>
 </main>
 
-<script src="dashboard/diagnose_engine_cn.js?v=cn4"></script>
+<script src="dashboard/diagnose_engine_cn.js?v=cn5"></script>
 <script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
 </body>
 </html>
