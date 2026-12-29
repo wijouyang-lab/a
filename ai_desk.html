@@ -181,6 +181,15 @@ td.num,th.num{text-align:right}
     <div class="table-wrap" id="arenaTableWrap"><div style="padding:14px" class="muted">加载中…</div></div>
   </section>
 
+  <!-- Governance Exams + Cninfo Risk Announcement Radar + Calibration + Approval Gate -->
+  <section class="card" id="govRadarCard">
+    <div class="card-h">
+      <h2>🛡️ AI 治理大考 · 巨潮/东财突发雷区公告雷达 · 置信度校准与人工审批门禁</h2>
+      <span class="muted small" id="govRadarMeta">12题黑天鹅大考 · 20组&lt;think&gt;压测 · Brier 校准 · 30分钟审批超时回退</span>
+    </div>
+    <div class="card-body" id="govRadarBody"><div class="muted">加载中…</div></div>
+  </section>
+
   <!-- Self-Evolving AI_CIO_DYNAMIC_CN + Phase 38 Meta-Allocator + Phase 42 Intraday Audit -->
   <section class="card" id="evolvingCnCard">
     <div class="card-h">
@@ -223,7 +232,12 @@ td.num,th.num{text-align:right}
     fetch('./dashboard/data/ai_arena_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/ai_committee_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
     fetch('./dashboard/data/dryrun_blueprint_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
-  ]).then(([pkt, arena, comm, dry]) => {
+    fetch('./dashboard/data/ai_stress_exam_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/ai_prompt_eval_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/cn_announcement_radar.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/ai_calibration_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+    fetch('./dashboard/data/ai_approval_queue_cn.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null),
+  ]).then(([pkt, arena, comm, dry, exam, fuzz, ann, cal, apr]) => {
     PKT = pkt;
     if (pkt) {
       const pf = pkt.portfolio || {}, ra = pkt.risk_analytics || {}, mv = pkt.macro_and_valuation || {}, qd = mv.quadrant || {};
@@ -351,6 +365,31 @@ td.num,th.num{text-align:right}
       const ords = dry.orders || [];
       document.getElementById('dryRunTableWrap').innerHTML = '<table><thead><tr><th>方向</th><th>标的</th><th class="num">整手股数</th><th class="num">参考价</th><th class="num">初始限价</th><th class="num">追单封顶(15bps)</th><th class="num">涨跌停保护带</th><th class="num">预估税费</th><th>T+1 &amp; 预检状态</th></tr></thead><tbody>'
         + ords.map(o => `<tr><td><span class="badge ${o.side==='BUY'?'danger':'ok'}">${esc(o.side)}</span></td><td><strong>${esc(o.ticker)}</strong> ${esc(o.name)}</td><td class="num">${o.shares} 股</td><td class="num">¥${Number(o.ref_price).toFixed(3)}</td><td class="num">¥${Number(o.init_limit_price).toFixed(3)}</td><td class="num">¥${Number(o.max_chase_price).toFixed(3)}</td><td class="num">¥${o.limit_down} ~ ¥${o.limit_up} (±${o.limit_band_pct}%)</td><td class="num">¥${Number(o.est_fee_cny).toFixed(2)}</td><td><span class="badge ${o.status==='READY_DRY_RUN'?'ok':'danger'}">${o.status==='READY_DRY_RUN'?'✅ 就绪(只读)':('🛑 '+esc((o.blocks||[]).join(';')))}</span></td></tr>`).join('') + '</tbody></table>';
+    }
+
+    // Governance Exams + Cninfo Risk Announcement Radar + Calibration + Approval Gate
+    const govEl = document.getElementById('govRadarBody');
+    if (govEl) {
+      const exStr = exam ? `${exam.passed}/${exam.total} ${exam.all_passed?'PASS':'FAIL'}` : '待运行';
+      const fzStr = fuzz ? `${fuzz.passed}/${fuzz.total} ${fuzz.all_passed?'PASS':'FAIL'}` : '待运行';
+      const pendCnt = (apr && Array.isArray(apr.items)) ? apr.items.filter(x => x.status === 'PENDING').length : 0;
+      const calStr = cal ? `${cal.status_zh || cal.status}（门槛 ${cal.recommended_min_confidence ?? 0.6}）` : '样本积累中';
+      const alerts = (ann && ann.risk_alerts) || [];
+      const mkExtLink = (u, t) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = t; return a.outerHTML; };
+      const radarHtml = alerts.length
+        ? '<ul>' + alerts.slice(0, 6).map(a => `<li><span class="badge ${a.severity==='CRITICAL'?'danger':'warn'}">${esc(a.category)}</span> <strong>${esc(a.ticker)} ${esc(a.name)}</strong> (${esc(a.notice_date)})：${a.url?mkExtLink(a.url, a.title):esc(a.title)}</li>`).join('') + '</ul>'
+        : `<div class="small muted">✅ 已扫描 ${ann ? ann.stocks_scanned : 0} 只核心 A 股近 ${ann ? ann.lookback_days : 21} 日巨潮/东财公告，持仓及关注池 0 条立案/ST/预亏/减持/问询雷区告警。${ann && (ann.held_etfs_exempt||[]).length ? '（当前持仓纯 ETF：' + esc(ann.held_etfs_exempt.join('、')) + ' 天然免疫个股公告雷）' : ''}</div>`;
+      govEl.innerHTML = `
+        <div class="kpi-grid" style="margin-bottom:10px">
+          <div class="kpi"><div class="k-lbl">12题黑天鹅危机大考</div><div class="k-val" style="color:${exam&&exam.all_passed?'#15803d':'#dc2626'}">${esc(exStr)}</div><div class="k-sub">2015股灾 · 2016熔断 · 2020疫情 · 2024踩踏 · 注入拦截</div></div>
+          <div class="kpi"><div class="k-lbl">20组 &lt;think&gt; 模糊解析压测</div><div class="k-val" style="color:${fuzz&&fuzz.all_passed?'#15803d':'#dc2626'}">${esc(fzStr)}</div><div class="k-sub">DeepSeek-R1 推理块 · 畸形逗号 · 多代码块 · 注入清洗</div></div>
+          <div class="kpi"><div class="k-lbl">人工二次审批门禁</div><div class="k-val">待审 ${pendCnt} 笔</div><div class="k-sub">偏离主策略 ≥${apr?apr.deviation_threshold_pct:5}% 须人工确认 · 超时 ${apr?apr.timeout_minutes:30} 分钟回退</div></div>
+          <div class="kpi"><div class="k-lbl">Brier 置信度校准审计</div><div class="k-val">${cal&&cal.brier_score!==null&&cal.brier_score!==undefined?cal.brier_score:'预热期'}</div><div class="k-sub">${esc(calStr)}</div></div>
+        </div>
+        <div style="padding:10px 12px;border-radius:10px;border:1px solid #e2e8f0;background:rgba(148,163,184,.06)">
+          <div style="font-weight:750;font-size:12.5px;margin-bottom:4px">📢 巨潮 / 东财突发风险公告雷达（立案 · ST · 预亏 · 减持 · 问询 · 解禁）</div>
+          ${radarHtml}
+        </div>`;
     }
   });
 

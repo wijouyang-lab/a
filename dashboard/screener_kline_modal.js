@@ -124,7 +124,7 @@
     return new Promise((resolve, reject) => {
       const s = String(tsCode || '').trim().toUpperCase();
       const [code, exch] = s.split('.');
-      const sym = (exch === 'SH' ? 'sh' : 'sz') + code;
+      const sym = (exch === 'SH' ? 'sh' : (exch === 'BJ' ? 'bj' : 'sz')) + code;
       const varName = '__sklTx_' + (++CB_SEQ);
       const sc = document.createElement('script');
       sc.async = true;
@@ -427,8 +427,9 @@
       }
       placedMainTags.push({ x: cx, y: ty });
       const alignEnd = cx > W - 130;
-      const tx = alignEnd ? cx - 10 : cx;
-      const anchor = alignEnd ? 'end' : 'middle';
+      const alignStart = cx < pl + 80;
+      const tx = alignEnd ? cx - 10 : (alignStart ? cx + 10 : cx);
+      const anchor = alignEnd ? 'end' : (alignStart ? 'start' : 'middle');
       g += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="800" fill="${sig.color}">⭕ ${esc(sig.label)}</text>`;
 
       // 2. Matching circle on the exact indicator sub-pane (Volume / MACD / KDJ)!

@@ -23,8 +23,12 @@ from typing import Dict, List
 
 import numpy as np
 import pandas as pd
-from scipy.cluster.hierarchy import linkage, leaves_list
-from scipy.spatial.distance import squareform
+try:
+    from scipy.cluster.hierarchy import linkage, leaves_list
+    from scipy.spatial.distance import squareform
+    _HAS_SCIPY = True
+except ImportError:
+    _HAS_SCIPY = False
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "dashboard" / "data" / "shadow_race_cn.json"
@@ -66,12 +70,56 @@ def _erc(cov: np.ndarray, iters: int = 500) -> np.ndarray:
     return w
 
 
+def _pure_numpy_single_linkage_order(dist: np.ndarray) -> List[int]:
+    """Pure-NumPy single-linkage hierarchical seriation (exact fallback when scipy is absent)."""
+    n = dist.shape[0]
+    if n <= 2:
+        return list(range(n))
+    clusters: Dict[int, List[int]] = {i: [i] for i in range(n)}
+    dmat = dist.astype(float).copy()
+    np.fill_diagonal(dmat, np.inf)
+    active = list(range(n))
+    next_id = n
+    # Maintain pairwise minimum cluster distances
+    cdist: Dict[tuple, float] = {}
+    for i in range(n):
+        for j in range(i + 1, n):
+            cdist[(i, j)] = float(dmat[i, j])
+    while len(active) > 1:
+        best_pair = None
+        best_val = np.inf
+        for idx_a in range(len(active)):
+            a = active[idx_a]
+            for idx_b in range(idx_a + 1, len(active)):
+                b = active[idx_b]
+                k = (a, b) if a < b else (b, a)
+                v = cdist.get(k, np.inf)
+                if v < best_val:
+                    best_val = v
+                    best_pair = (a, b)
+        a, b = best_pair  # type: ignore[misc]
+        merged = clusters.pop(a) + clusters.pop(b)
+        active.remove(a)
+        active.remove(b)
+        for other in active:
+            ka = (a, other) if a < other else (other, a)
+            kb = (b, other) if b < other else (other, b)
+            cdist[(other, next_id)] = min(cdist.get(ka, np.inf), cdist.get(kb, np.inf))
+        clusters[next_id] = merged
+        active.append(next_id)
+        next_id += 1
+    return clusters[active[0]]
+
+
 def _hrp(cov: np.ndarray) -> np.ndarray:
     sd = np.sqrt(np.clip(np.diag(cov), 1e-12, None))
     corr = np.clip(cov / np.outer(sd, sd), -1.0, 1.0)
     dist = np.sqrt(np.clip(0.5 * (1.0 - corr), 0.0, None))
     np.fill_diagonal(dist, 0.0)
-    order = list(leaves_list(linkage(squareform(dist, checks=False), method="single")))
+    if _HAS_SCIPY:
+        order = list(leaves_list(linkage(squareform(dist, checks=False), method="single")))
+    else:
+        order = _pure_numpy_single_linkage_order(dist)
     w = np.ones(len(order))
 
     def _cvar(idx: List[int]) -> float:

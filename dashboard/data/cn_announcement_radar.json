@@ -1,0 +1,119 @@
+{
+  "schema_version": "cn_announcement_radar.v1",
+  "updated_at": "2026-12-29T11:48:58+08:00",
+  "source": "东财公告中心(巨潮cninfo源)",
+  "lookback_days": 21,
+  "stocks_scanned": 10,
+  "fetch_errors": 0,
+  "held_etfs_exempt": [
+    "511260.SH(十年国债ETF)",
+    "511090.SH(30年国债ETF)",
+    "512890.SH(红利低波ETF)",
+    "518880.SH(黄金ETF)"
+  ],
+  "holding_risk_alerts_count": 0,
+  "total_risk_alerts_count": 0,
+  "risk_alerts": [],
+  "recent_normal_notices": [
+    {
+      "ticker": "600519.SH",
+      "name": "贵州茅台",
+      "is_holding": false,
+      "notice_date": "2026-12-12",
+      "title": "贵州茅台:贵州茅台2026年中期权益分派实施公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/600519/AN202612111832628858.html"
+    },
+    {
+      "ticker": "300750.SZ",
+      "name": "宁德时代",
+      "is_holding": false,
+      "notice_date": "2026-12-24",
+      "title": "宁德时代:关于控股股东无偿捐赠部分公司股份的进展公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/300750/AN202612241833094885.html"
+    },
+    {
+      "ticker": "300750.SZ",
+      "name": "宁德时代",
+      "is_holding": false,
+      "notice_date": "2026-12-23",
+      "title": "宁德时代:关于2021年股票期权与限制性股票激励计划部分股票期权注销完成的公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/300750/AN202612231833047475.html"
+    },
+    {
+      "ticker": "300750.SZ",
+      "name": "宁德时代",
+      "is_holding": false,
+      "notice_date": "2026-12-21",
+      "title": "宁德时代:关于选举2026年A股第二期员工持股计划管理委员会委员的公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/300750/AN202612211832954392.html"
+    },
+    {
+      "ticker": "300750.SZ",
+      "name": "宁德时代",
+      "is_holding": false,
+      "notice_date": "2026-12-21",
+      "title": "宁德时代:关于2026年A股第二期员工持股计划完成非交易过户的公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/300750/AN202612211832954379.html"
+    },
+    {
+      "ticker": "300750.SZ",
+      "name": "宁德时代",
+      "is_holding": false,
+      "notice_date": "2026-12-17",
+      "title": "宁德时代:上海市通力律师事务所关于宁德时代新能源科技股份有限公司2021年股票期权与限制性股票激励计划注销部分已获授但尚未行权的股票期权的法律意见书",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/300750/AN202612171832836235.html"
+    },
+    {
+      "ticker": "300750.SZ",
+      "name": "宁德时代",
+      "is_holding": false,
+      "notice_date": "2026-12-17",
+      "title": "宁德时代:第四届董事会第二十二次会议决议公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/300750/AN202612171832836232.html"
+    },
+    {
+      "ticker": "300750.SZ",
+      "name": "宁德时代",
+      "is_holding": false,
+      "notice_date": "2026-12-17",
+      "title": "宁德时代:关于注销部分已授予尚未行权的股票期权的公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/300750/AN202612171832836216.html"
+    },
+    {
+      "ticker": "300750.SZ",
+      "name": "宁德时代",
+      "is_holding": false,
+      "notice_date": "2026-12-17",
+      "title": "宁德时代:关于参股公司股权重组暨关联交易的公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/300750/AN202612171832836228.html"
+    },
+    {
+      "ticker": "601318.SH",
+      "name": "中国平安",
+      "is_holding": false,
+      "notice_date": "2026-12-25",
+      "title": "中国平安:中国平安H股公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/601318/AN202612241833096998.html"
+    }
+  ]
+}

@@ -71,51 +71,91 @@ class RiskVerdictCN:
         return asdict(self)
 
 
-def extract_json_object(raw_text: str) -> Optional[Dict[str, Any]]:
-    """Robustly extract a JSON object from messy LLM replies (strips <think> blocks & markdown fences)."""
-    if not raw_text or not isinstance(raw_text, str):
-        return None
-    # Strip DeepSeek-R1 / reasoning <think>...</think> blocks first
-    cleaned = re.sub(r"(?is)<think>.*?</think>", "", raw_text).strip()
-    # Try fenced JSON blocks first
-    for m in re.finditer(r"```(?:json)?\s*(\{.*?\})\s*```", cleaned, flags=re.S | re.I):
+def _try_parse_json_dict(candidate: str) -> Optional[Dict[str, Any]]:
+    for txt in (
+        candidate,
+        re.sub(r",\s*([}\]])", r"\1", candidate),
+    ):
         try:
-            obj = json.loads(m.group(1))
+            obj = json.loads(txt)
             if isinstance(obj, dict):
                 return obj
         except Exception:
             pass
-    # Fallback: scan balanced braces
-    start = cleaned.find("{")
-    if start < 0:
+    return None
+
+
+def extract_json_object(raw_text: str) -> Optional[Dict[str, Any]]:
+    """Robustly extract a JSON object from messy LLM replies (strips <think> blocks, fences & trailing commas)."""
+    if not raw_text or not isinstance(raw_text, str):
         return None
-    depth = 0
-    in_str = False
-    esc = False
-    for idx in range(start, len(cleaned)):
-        ch = cleaned[idx]
-        if in_str:
-            if esc:
-                esc = False
-            elif ch == "\\":
-                esc = True
-            elif ch == '"':
-                in_str = False
+    # Strip DeepSeek-R1 / reasoning <think>...</think> blocks (including multiple or unclosed leading blocks)
+    cleaned = re.sub(r"(?is)<think>.*?</think>", "", raw_text)
+    if re.search(r"(?i)<think>", cleaned) and "</think>" not in cleaned.lower():
+        # Unclosed <think>: keep content after the last code fence or top-level JSON brace if present
+        m_fence = list(re.finditer(r"```(?:json)?\s*\{", cleaned, flags=re.I))
+        if m_fence:
+            cleaned = cleaned[m_fence[-1].start():]
         else:
-            if ch == '"':
-                in_str = True
-            elif ch == "{":
-                depth += 1
-            elif ch == "}":
-                depth -= 1
-                if depth == 0:
-                    candidate = cleaned[start : idx + 1]
-                    try:
-                        obj = json.loads(candidate)
-                        if isinstance(obj, dict):
-                            return obj
-                    except Exception:
+            cleaned = re.sub(r"(?i)<think>", "", cleaned)
+    cleaned = cleaned.strip()
+
+    # Try fenced JSON blocks first (preferring the last valid dict block if multiple exist)
+    fenced_hits: List[Dict[str, Any]] = []
+    for m in re.finditer(r"```(?:json)?\s*(\{.*?\})\s*```", cleaned, flags=re.S | re.I):
+        obj = _try_parse_json_dict(m.group(1))
+        if obj is not None:
+            fenced_hits.append(obj)
+    if fenced_hits:
+        for obj in reversed(fenced_hits):
+            if "target_weights" in obj or "mode" in obj:
+                return obj
+        return fenced_hits[-1]
+
+    # Fallback: scan ALL balanced brace blocks so noisy "{note}" prefixes don't break parsing
+    candidates: List[Dict[str, Any]] = []
+    n = len(cleaned)
+    pos = 0
+    while pos < n:
+        start = cleaned.find("{", pos)
+        if start < 0:
+            break
+        depth = 0
+        in_str = False
+        esc = False
+        matched_end = -1
+        for idx in range(start, n):
+            ch = cleaned[idx]
+            if in_str:
+                if esc:
+                    esc = False
+                elif ch == "\\":
+                    esc = True
+                elif ch == '"':
+                    in_str = False
+            else:
+                if ch == '"':
+                    in_str = True
+                elif ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        matched_end = idx
                         break
+        if matched_end > start:
+            obj = _try_parse_json_dict(cleaned[start : matched_end + 1])
+            if obj is not None:
+                candidates.append(obj)
+            pos = matched_end + 1
+        else:
+            pos = start + 1
+
+    if candidates:
+        for obj in reversed(candidates):
+            if "target_weights" in obj or "mode" in obj:
+                return obj
+        return candidates[-1]
     return None
 
 

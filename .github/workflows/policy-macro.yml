@@ -51,8 +51,11 @@ jobs:
           python scripts/update_nonprice_cn.py --macro-only || true
           python dashboard/fetch_macro_cn.py
           python scripts/dividend_shield_cn.py || true
+          python scripts/cninfo_announcement_radar_cn.py || true
           python ai_pm_cn/context_packet_cn.py || true
           python ai_pm_cn/import_external_verdict.py --sync-baseline || true
+          python ai_pm_cn/calibration_auditor_cn.py || true
+          python ai_pm_cn/approval_gate_cn.py --status || true
           python ai_pm_cn/deep_committee_cn.py --provider auto || true
           python scripts/qmt_ptrade_dryrun_cn.py || true
           python dashboard/market_ai_commentary_cn.py || true
@@ -66,7 +69,8 @@ jobs:
                    dashboard/data/ai_committee_cn.json dashboard/data/xray_history_cn.json \
                    dashboard/data/dividends_cn.json dashboard/data/factor_ic_cn.json \
                    dashboard/data/evergreen_themes_cn.json dashboard/data/dryrun_blueprint_cn.json \
-                   dashboard/data/runtimes.json; do
+                   dashboard/data/cn_announcement_radar.json dashboard/data/ai_calibration_cn.json \
+                   dashboard/data/ai_approval_queue_cn.json dashboard/data/runtimes.json; do
             [ -f "$f" ] && git add "$f" || true
           done
 

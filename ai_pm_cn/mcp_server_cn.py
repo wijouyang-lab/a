@@ -295,6 +295,16 @@ def tool_check_cn_market_calendar_and_health(args: Dict[str, Any]) -> Dict[str, 
     }
 
 
+def tool_get_cn_announcements_and_ai_governance(_args: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "cninfo_announcement_radar": _read_json("cn_announcement_radar.json"),
+        "ai_stress_exam_12q": _read_json("ai_stress_exam_cn.json"),
+        "ai_prompt_eval_20fuzz": _read_json("ai_prompt_eval_cn.json"),
+        "ai_calibration_brier": _read_json("ai_calibration_cn.json"),
+        "ai_approval_queue": _read_json("ai_approval_queue_cn.json"),
+    }
+
+
 TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "get_cn_portfolio_snapshot", "description": "Read live CN-500000-001 A-share paper portfolio equity, cash, 14 positions, sector weights, QDII & 100-share lot guardrail notes (strictly read-only).", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "get_cn_macro_and_quadrant", "description": "Read China Macro 4-Quadrant (PMI/CPI/M2), CSI300 ERP, index PE/PB percentiles, A-share Margin Balance, sentiment & policy pulse.", "inputSchema": {"type": "object", "properties": {}}},
@@ -308,6 +318,7 @@ TOOL_SPECS: List[Dict[str, Any]] = [
     {"name": "get_qmt_dryrun_blueprint", "description": "Read strictly read-only QMT/PTrade 100-share + T+1 sell-lock + ±10%/20% limit-collar Dry-Run execution blueprint & 5-state limit chasing state machine.", "inputSchema": {"type": "object", "properties": {}}},
     {"name": "get_29_strategy_race_and_factor_ic", "description": "Read 29-strategy shadow race leaderboard (9.5Y CAGR/Sharpe/MDD + 2026 YTD, including Round 7 Math Trinity & PIT-PEAD) and Rolling 20D Factor IC Decay Audit.", "inputSchema": {"type": "object", "properties": {"top_n": {"type": "integer"}}}},
     {"name": "check_cn_market_calendar_and_health", "description": "Check SSE/SZSE trading day & month-end status plus live AST look-ahead guard and 12-check repository health doctor.", "inputSchema": {"type": "object", "properties": {"target_date": {"type": "string", "description": "YYYY-MM-DD (defaults to today Beijing time)"}}}},
+    {"name": "get_cn_announcements_and_ai_governance", "description": "Read Cninfo/EastMoney sudden corporate risk announcement radar (ST/investigation/earnings cut/sell-down/inquiry), 12-question black-swan stress exam, 20-case <think> fuzz bench, Brier confidence calibration & 30-min human approval queue.", "inputSchema": {"type": "object", "properties": {}}},
 ]
 
 TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
@@ -323,6 +334,7 @@ TOOL_HANDLERS: Dict[str, Callable[[Dict[str, Any]], Dict[str, Any]]] = {
     "get_qmt_dryrun_blueprint": tool_get_qmt_dryrun_blueprint,
     "get_29_strategy_race_and_factor_ic": tool_get_29_strategy_race_and_factor_ic,
     "check_cn_market_calendar_and_health": tool_check_cn_market_calendar_and_health,
+    "get_cn_announcements_and_ai_governance": tool_get_cn_announcements_and_ai_governance,
 }
 
 

@@ -1,0 +1,15 @@
+{
+  "schema_version": "cn_ai_calibration.v1",
+  "updated_at": "2026-12-29T11:48:58+08:00",
+  "baseline_return_pct": -0.13,
+  "sample_count": 0,
+  "brier_score": null,
+  "mean_confidence": null,
+  "realized_hit_rate": null,
+  "overconfidence_gap": null,
+  "ece": null,
+  "status": "WARMING_UP",
+  "status_zh": "样本积累中（待外部 AI 赛马累计 ≥5 笔有效决议）",
+  "recommended_min_confidence": 0.6,
+  "buckets": []
+}

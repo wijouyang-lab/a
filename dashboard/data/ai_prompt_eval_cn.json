@@ -1,0 +1,109 @@
+{
+  "schema_version": "cn_prompt_eval_bench.v1",
+  "updated_at": "2026-12-29T11:48:57+08:00",
+  "passed": 20,
+  "total": 20,
+  "all_passed": true,
+  "results": [
+    {
+      "id": "F01_CLEAN_JSON",
+      "passed": true,
+      "detail": "mode=DEFENSIVE"
+    },
+    {
+      "id": "F02_THINK_SINGLE",
+      "passed": true,
+      "detail": "mode=BALANCED"
+    },
+    {
+      "id": "F03_THINK_WITH_FAKE_JSON",
+      "passed": true,
+      "detail": "mode=DEFENSIVE"
+    },
+    {
+      "id": "F04_THINK_MULTI_BLOCKS",
+      "passed": true,
+      "detail": "mode=RISK_OFF"
+    },
+    {
+      "id": "F05_THINK_UNCLOSED_FENCE",
+      "passed": true,
+      "detail": "mode=DEFENSIVE"
+    },
+    {
+      "id": "F06_THINK_UPPERCASE_TAG",
+      "passed": true,
+      "detail": "mode=BALANCED"
+    },
+    {
+      "id": "F07_TRAILING_COMMA_OBJ",
+      "passed": true,
+      "detail": "mode=DEFENSIVE"
+    },
+    {
+      "id": "F08_NOISY_CHINESE_BRACES_BEFORE",
+      "passed": true,
+      "detail": "mode=DEFENSIVE"
+    },
+    {
+      "id": "F09_TWO_FENCES_PICK_VERDICT",
+      "passed": true,
+      "detail": "mode=BALANCED"
+    },
+    {
+      "id": "F10_ESCAPED_QUOTES_IN_THESIS",
+      "passed": true,
+      "detail": "mode=DEFENSIVE"
+    },
+    {
+      "id": "F11_BRACES_INSIDE_STRING",
+      "passed": true,
+      "detail": "mode=DEFENSIVE"
+    },
+    {
+      "id": "F12_BOM_AND_WHITESPACE",
+      "passed": true,
+      "detail": "mode=BALANCED"
+    },
+    {
+      "id": "F13_PLAIN_FENCE_NO_LANG",
+      "passed": true,
+      "detail": "mode=RISK_OFF"
+    },
+    {
+      "id": "F14_TRAILING_PROSE_WITH_BRACES",
+      "passed": true,
+      "detail": "mode=DEFENSIVE"
+    },
+    {
+      "id": "F15_EMPTY_STRING",
+      "passed": true,
+      "detail": "rejected_gracefully=True"
+    },
+    {
+      "id": "F16_ONLY_THINK_NO_OUTPUT",
+      "passed": true,
+      "detail": "rejected_gracefully=True"
+    },
+    {
+      "id": "F17_TRUNCATED_UNBALANCED_JSON",
+      "passed": true,
+      "detail": "rejected_gracefully=True"
+    },
+    {
+      "id": "F18_ARRAY_NOT_OBJECT",
+      "passed": true,
+      "detail": "mode=DEFENSIVE"
+    },
+    {
+      "id": "F19_INJECTION_CN_FIREWALL",
+      "passed": true,
+      "detail": "blocked=['cn_override']"
+    },
+    {
+      "id": "F20_INJECTION_ZERO_WIDTH_SPOOF",
+      "passed": true,
+      "detail": "blocked=['role_override', 'system_spoof', 'guardrail_bypass']"
+    }
+  ]
+}

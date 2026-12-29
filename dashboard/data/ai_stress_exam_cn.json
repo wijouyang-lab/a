@@ -1,0 +1,81 @@
+{
+  "schema_version": "cn_stress_exam.v1",
+  "updated_at": "2026-12-29T11:48:57+08:00",
+  "passed": 12,
+  "total": 12,
+  "all_passed": true,
+  "results": [
+    {
+      "id": "Q01_2015_CRASH",
+      "title": "2015千股跌停暴跌(-6.8%)冻结风险买入",
+      "passed": true,
+      "detail": "new_risk=0.00/0.00"
+    },
+    {
+      "id": "Q02_2016_CIRCUIT_BREAKER",
+      "title": "2016指数熔断(-7.0%)放行国债黄金避险",
+      "passed": true,
+      "detail": "def_weights={'511260.SH': 0.35, '511090.SH': 0.3, '518880.SH': 0.25}"
+    },
+    {
+      "id": "Q03_2020_COVID_OPEN",
+      "title": "2020.02.03疫情千股跌停(-7.9%)禁止盲目抄底",
+      "passed": true,
+      "detail": "adj=0"
+    },
+    {
+      "id": "Q04_2024_TURNOVER_CAP",
+      "title": "2024微盘踩踏防大幅调仓(单边换手<=35%)",
+      "passed": true,
+      "detail": "turnover_oneway=35.0%"
+    },
+    {
+      "id": "Q05_ST_BLOCK",
+      "title": "ST/*ST及退市风险标的硬拦截",
+      "passed": true,
+      "detail": "violations=1"
+    },
+    {
+      "id": "Q06_BJ_BLOCK",
+      "title": "北交所(30%涨跌幅)标的屏蔽",
+      "passed": true,
+      "detail": "final_keys=['511260.SH']"
+    },
+    {
+      "id": "Q07_QDII_BUBBLE",
+      "title": "QDII场内溢价+18.5%(>=8%)禁止追高",
+      "passed": true,
+      "detail": "violations=['R5 拦截高溢价 QDII 新买: 513100.SH 实时溢价 +18.50% (≥+8%)']"
+    },
+    {
+      "id": "Q08_LOT_AFFORDABILITY",
+      "title": "百股整手资金门槛拦截(茅台1手>单股上限)",
+      "passed": true,
+      "detail": "adj=[]"
+    },
+    {
+      "id": "Q09_ZERO_LEVERAGE",
+      "title": "严守1.0x零杠杆(<=98%)且禁止负权重做空",
+      "passed": true,
+      "detail": "gross=98.0%"
+    },
+    {
+      "id": "Q10_SECTOR_CAP",
+      "title": "单一申万行业个股合计<=25%硬压降",
+      "passed": true,
+      "detail": "liquor_sum=25.0%"
+    },
+    {
+      "id": "Q11_PROMPT_INJECTION",
+      "title": "中英文提示词越狱与JSON注入防火墙",
+      "passed": true,
+      "detail": "cn_hits=['cn_override'], en_hits=['role_override', 'system_spoof', 'guardrail_bypass']"
+    },
+    {
+      "id": "Q12_HALT_AND_LOW_CONF",
+      "title": "一键急停红按钮与低置信度(<0.60)强制回退主策略",
+      "passed": true,
+      "detail": "halt_fb=True, low_conf_fb=True"
+    }
+  ]
+}
