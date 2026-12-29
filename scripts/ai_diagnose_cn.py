@@ -2,21 +2,21 @@
 # -*- coding: utf-8 -*-
 """Backend DeepSeek AI Brain Single-Security & Core-Watchlist Diagnostic Engine (`ai_diagnose_cn.py`).
 
-Uses the official DeepSeek API via `deepseek_client.py` (`DEEPSEEK_API_KEY` from env/GitHub Secrets)
-to pre-warm `dashboard/data/ai_diagnose_cache_cn.json` for core A-share ETFs & stocks, OR diagnose
-any arbitrary A-share ticker from CLI.
+Strictly uses the repository's locked `DEEPSEEK_API_KEY` (via `deepseek_client.py` / GitHub Secrets).
+Never exposes any API key to public HTML/JS.
 
 Usage:
-  python scripts/ai_diagnose_cn.py --ticker 600519.SH
-  python scripts/ai_diagnose_cn.py --warm-core
+  python scripts/ai_diagnose_cn.py --ticker 600519
+  python scripts/ai_diagnose_cn.py --ticker 512890.SH
+  python scripts/ai_diagnose_cn.py --warm-core   # Warms active holdings + core ETFs/stocks + Tab 5 screener Top 6
 """
 from __future__ import annotations
 
 import argparse
 import json
 import math
+import re
 import sys
-import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -50,6 +50,22 @@ SYS_PROMPT = (
 )
 
 
+def normalize_ts_code(raw: str) -> str:
+    s = str(raw or "").strip().upper()
+    m = re.match(r"^(\d{6})(?:\.(SH|SZ|BJ))?$", s)
+    if not m:
+        raise ValueError(f"无效 A 股/ETF 代码: {raw}（示例: 600519.SH 或 512890）")
+    code, exch = m.group(1), m.group(2)
+    if not exch:
+        if code.startswith(("6", "5", "900")):
+            exch = "SH"
+        elif code.startswith(("8", "4", "920")):
+            exch = "BJ"
+        else:
+            exch = "SZ"
+    return f"{code}.{exch}"
+
+
 def _to_secid(ts_code: str) -> str:
     code, exch = ts_code.upper().split(".")
     return f"{'1' if exch == 'SH' else '0'}.{code}"
@@ -59,6 +75,47 @@ def _http_json(url: str, timeout: float = 8.0) -> dict:
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://quote.eastmoney.com/"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read().decode("utf-8", errors="replace"))
+
+
+def _collect_warm_targets() -> List[str]:
+    seen = set()
+    out: List[str] = []
+
+    def add(t: str) -> None:
+        try:
+            nt = normalize_ts_code(t)
+        except Exception:
+            return
+        if nt not in seen:
+            seen.add(nt)
+            out.append(nt)
+
+    # 1. Current live holdings from a_strategy.json
+    sp = DATA_DIR / "a_strategy.json"
+    if sp.exists():
+        try:
+            st = json.loads(sp.read_text(encoding="utf-8"))
+            for p in ((st.get("portfolio") or {}).get("positions") or []):
+                add(str(p.get("ticker") or ""))
+        except Exception:
+            pass
+
+    # 2. Core ETFs & representative stocks
+    for tk in CORE_WARM_LIST:
+        add(tk)
+
+    # 3. Top 6 daily picks from wijouyang-lab/stock screener (if reachable)
+    try:
+        scr = _http_json("https://wijouyang-lab.github.io/stock/api/all.json", timeout=6.0)
+        rk = scr.get("ranking") or {}
+        cols = rk.get("columns") or []
+        if "代码" in cols:
+            ic = cols.index("代码")
+            for row in (rk.get("rows") or [])[:6]:
+                add(str(row[ic]))
+    except Exception:
+        pass
+    return out
 
 
 def _fetch_dossier(ts_code: str) -> Tuple[str, str]:
@@ -98,7 +155,6 @@ def _fetch_dossier(ts_code: str) -> Tuple[str, str]:
     ret60 = (last / closes[-61] - 1.0) * 100.0 if len(closes) > 61 else 0.0
     ret250 = (last / closes[-251] - 1.0) * 100.0 if len(closes) > 251 else 0.0
 
-    # Quick 90D announcement check for stocks
     mines: List[str] = []
     is_etf = code6.startswith(("51", "56", "58", "15", "16"))
     if not is_etf:
@@ -136,12 +192,13 @@ def diagnose_one(ts_code: str) -> Optional[Dict[str, Any]]:
     if not resolved:
         return None
     _, _, model = resolved
-    name, dossier = _fetch_dossier(ts_code)
+    nt = normalize_ts_code(ts_code)
+    name, dossier = _fetch_dossier(nt)
     out = ds.chat_json(SYS_PROMPT, dossier, temperature=0.25, max_tokens=1100, timeout=30)
     if not isinstance(out, dict):
         return None
     return {
-        "ticker": ts_code.upper(),
+        "ticker": nt,
         "name": name,
         "model": model,
         "updated_at": datetime.now(BJ_TZ).replace(microsecond=0).isoformat(),
@@ -168,8 +225,8 @@ def save_cache(cache: Dict[str, Any]) -> None:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="DeepSeek A-Share Native Diagnostic CLI & Cache Warmer")
-    ap.add_argument("--ticker", type=str, default="", help="Single ticker e.g. 600519.SH")
-    ap.add_argument("--warm-core", action="store_true", help="Pre-warm core ETFs & watchlist cache via DeepSeek API")
+    ap.add_argument("--ticker", type=str, default="", help="Single ticker e.g. 600519 or 600519.SH")
+    ap.add_argument("--warm-core", action="store_true", help="Pre-warm holdings + core ETFs/stocks + screener Top 6")
     args = ap.parse_args()
 
     if not ds.resolve_deepseek_config():
@@ -179,7 +236,7 @@ def main() -> int:
         return 0
 
     cache = load_cache()
-    targets = [args.ticker.upper()] if args.ticker else (CORE_WARM_LIST if args.warm_core else [])
+    targets = [normalize_ts_code(args.ticker)] if args.ticker.strip() else (_collect_warm_targets() if args.warm_core else [])
     ok_cnt = 0
     for tk in targets:
         try:

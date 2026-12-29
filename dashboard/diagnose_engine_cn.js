@@ -22,9 +22,9 @@
   const sfmt = (v, d = 2, suf = '') => (v === null || v === undefined || !isFinite(v)) ? '—' : ((Number(v) >= 0 ? '+' : '') + Number(v).toFixed(d) + suf);
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 
-  const LS_KEY = 'cn_terminal_deepseek_key_local';
+  const LS_WORKER = 'cn_terminal_deepseek_worker_url';
   const LS_MODEL = 'cn_terminal_deepseek_model_local';
-  const LS_AUTO = 'cn_terminal_deepseek_auto_local';
+  const ACTIONS_WORKFLOW_URL = 'https://github.com/wijouyang-lab/a/actions/workflows/ai-diagnose.yml';
 
   let SEQ = 0;
   let CUR = null; // full diagnostic context for current security
@@ -62,8 +62,49 @@
         if (x && x.ticker && isFinite(Number(x.premium_pct))) SYS_CTX.qdiiPrem[String(x.ticker).toUpperCase()] = Number(x.premium_pct);
       }
     }
-    if (aic && aic.items) SYS_CTX.aiCache = aic.items;
+    if (aic && aic.items) {
+      SYS_CTX.aiCache = aic.items;
+      updateCacheBadge();
+    } else {
+      updateCacheBadge();
+    }
   });
+
+  function updateCacheBadge() {
+    const el = document.getElementById('dsCacheBadge');
+    if (!el) return;
+    const cnt = Object.keys(SYS_CTX.aiCache || {}).length;
+    el.textContent = cnt > 0 ? `✅ 云端已预热 ${cnt} 只标的 AI 研报` : '🔒 仓库云端密钥就绪（点右侧触发首次预热）';
+  }
+
+  async function refreshCloudCache(showToast = true) {
+    try {
+      const r = await fetch('./dashboard/data/ai_diagnose_cache_cn.json?t=' + Date.now(), { cache: 'no-store' });
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.items) SYS_CTX.aiCache = j.items;
+      }
+      updateCacheBadge();
+      if (CUR) {
+        const hit = SYS_CTX.aiCache && SYS_CTX.aiCache[CUR.tsCode];
+        if (hit && hit.verdict_json) {
+          renderAiBrainResult(hit.verdict_json, hit.model || 'deepseek-chat', '', `🔒 A股仓库云端 DEEPSEEK_API_KEY 实时推演 (${(hit.updated_at || '').replace('T', ' ').slice(0, 16)})`);
+          if (showToast) setToast('✅ 已加载最新云端 AI 大脑报告！');
+          return;
+        }
+      }
+      if (showToast) setToast('ℹ️ 云端暂未收录当前标的（若刚触发工作流，约等 25 秒后再点刷新）');
+    } catch (_) {
+      if (showToast) setToast('⚠️ 云端缓存刷新失败，请稍后重试');
+    }
+  }
+
+  function setToast(msg) {
+    const t = document.getElementById('dsActionToast');
+    if (!t) return;
+    t.textContent = msg;
+    setTimeout(() => { if (t.textContent === msg) t.textContent = ''; }, 5000);
+  }
 
   // ---------------- JSONP Helpers ----------------
   function jsonp(url, cbParam = 'cb', timeoutMs = 8000) {
@@ -584,78 +625,52 @@
       ${thinkHtml}`;
   }
 
-  async function runDeepSeekAiBrain() {
+  function triggerRepoCloudWorkflow() {
+    const code = CUR ? CUR.tsCode : '';
+    if (code && navigator.clipboard) {
+      navigator.clipboard.writeText(code).catch(() => {});
+    }
+    setToast(code ? `📋 已复制代码 ${code}，请在新打开的 GitHub Actions 页面点「Run workflow」粘贴即可（全程使用仓库锁定密钥）` : '已打开 A 股仓库 AI 诊股工作流');
+    window.open(ACTIONS_WORKFLOW_URL, '_blank', 'noopener');
+  }
+
+  async function runWorkerAiBrain() {
     if (!CUR) return;
-    const key = document.getElementById('dsKeyInput').value.trim();
-    const model = document.getElementById('dsModelSel').value || 'deepseek-chat';
-    if (!key) {
-      document.getElementById('aiBrainBody').innerHTML = '<div style="color:#dc2626;font-weight:700">⚠️ 请先在上方紫色框粘贴你的 DeepSeek 官方 API Key (sk-...)，然后再点「启动 AI 大脑实战推演」。</div>';
-      document.getElementById('dsKeyInput').focus();
+    const workerUrl = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
+    const model = (document.getElementById('dsModelSel') && document.getElementById('dsModelSel').value) || 'deepseek-chat';
+    if (!workerUrl) {
+      triggerRepoCloudWorkflow();
       return;
     }
-    try { localStorage.setItem(LS_KEY, key); localStorage.setItem(LS_MODEL, model); } catch (_) {}
-    updateKeyBadge();
+    try { localStorage.setItem(LS_WORKER, workerUrl); localStorage.setItem(LS_MODEL, model); } catch (_) {}
 
-    const btn = document.getElementById('dsRunBtn');
-    btn.disabled = true; btn.textContent = '⏳ DeepSeek 正在推演…';
-    document.getElementById('aiBrainBody').innerHTML = `<div style="padding:20px;text-align:center;color:#2563eb;font-weight:700">🧠 正在直连 DeepSeek 官方 API (${esc(model)}) 召开 A 股本土三方投委会辩论（约 4–12 秒）…</div>`;
+    const btn = document.getElementById('dsWorkerRunBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ Worker 推演中…'; }
+    document.getElementById('aiBrainBody').innerHTML = `<div style="padding:20px;text-align:center;color:#2563eb;font-weight:700">⚡ 正在通过私有 Worker (${esc(model)}) 召开 A 股本土三方投委会辩论（约 4–10 秒）…</div>`;
 
     const sysPrompt = `你是拥有20年A股实战经验的顶级本土投资总监（严禁照搬美股“买宽基死拿躺赢”或“追52周新高”那套）。
 你深谙A股核心规律：政策市、周期股高景气顶低PE陷阱、T+1量化收割追高、高位天量换手派发、大股东减持/商誉/问询雷区，以及“凡是长期夏普跑输红利低波(512890)与十年国债(511260)的资产，都不配盲目死拿，只能按估值低位或波段严守止损交易”。
 请严格输出唯一一个合法 JSON 对象（不要任何多余解释），字段如下：
-{
-  "verdict": "强烈推荐 | 偏多推荐 | 轻仓波段 | 观望等待 | 坚决回避",
-  "confidence": 0.0到1.0数字,
-  "max_position_pct": 0到35整数(基于50万A股账户零杠杆),
-  "vs_dividend_bond_verdict": "一句话明说它相比红利低波(512890)/国债(511260)值不值得配",
-  "executive_summary": "100字以内犀利实战总评，不打官腔",
-  "entry_zone": "具体参考低吸价格区间或暂不买入",
-  "hard_stop_loss": "具体硬止损价与触发条件",
-  "take_profit_zone": "波段止盈参考区间",
-  "holding_style": "如：只做波段不死拿 / 可作红利底仓 / 空仓回避",
-  "calibrated_probabilities": {
-    "short_5d_up_pct": 12到88整数,
-    "medium_20d_up_pct": 12到88整数,
-    "medlong_60d_up_pct": 12到88整数,
-    "long_120d_up_pct": 12到88整数
-  },
-  "bull_policy_view": "政策与红利派视角（80字内，结合真实数据和ERP/行业）",
-  "chip_trading_view": "A股筹码与反收割游资视角（80字内，结合换手/乖离/量价）",
-  "bear_devil_advocate": "空头魔鬼代言人狠批（80字内，专门戳穿周期顶低PE/追高/跑输红利等硬伤）",
-  "top_3_pitfalls": ["死穴1", "死穴2", "死穴3"]
-}`;
+{"verdict":"强烈推荐|偏多推荐|轻仓波段|观望等待|坚决回避","confidence":0.8,"max_position_pct":15,"vs_dividend_bond_verdict":"对比红利/国债一句话结论","executive_summary":"100字内总评","entry_zone":"低吸区","hard_stop_loss":"硬止损价","take_profit_zone":"止盈区","holding_style":"持有纪律","calibrated_probabilities":{"short_5d_up_pct":55,"medium_20d_up_pct":58,"medlong_60d_up_pct":60,"long_120d_up_pct":62},"bull_policy_view":"80字内","chip_trading_view":"80字内","bear_devil_advocate":"80字内","top_3_pitfalls":["死穴1","死穴2","死穴3"]}`;
 
     const userPrompt = document.getElementById('diagPromptArea').value;
-    const modelsToTry = model === 'deepseek-flash' ? ['deepseek-flash', 'deepseek-chat'] : [model];
-    let lastErr = null;
-    for (const m of modelsToTry) {
-      try {
-        const body = { model: m, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }], max_tokens: 1300 };
-        if (m !== 'deepseek-reasoner') body.temperature = 0.25;
-        const resp = await fetch('https://api.deepseek.com/v1/chat/completions', {
-          method: 'POST',
-          headers: { 'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json' },
-          body: JSON.stringify(body),
-        });
-        if (!resp.ok) {
-          const errTxt = await resp.text().catch(() => '');
-          throw new Error(`HTTP ${resp.status} ${errTxt.slice(0, 160)}`);
-        }
-        const j = await resp.json();
-        const msg = j && j.choices && j.choices[0] && j.choices[0].message;
-        const content = (msg && msg.content) || '';
-        const think = (msg && msg.reasoning_content) || '';
-        const parsed = extractJsonRobust(content);
-        if (!parsed) throw new Error('模型返回非标准 JSON，请重试或切换 deepseek-chat');
-        renderAiBrainResult(parsed, m, think, '实时 DeepSeek 官方 API 直连');
-        btn.disabled = false; btn.textContent = '🧠 重新推演 AI 大脑';
-        return;
-      } catch (e) {
-        lastErr = e;
-      }
+    try {
+      const resp = await fetch(workerUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }], max_tokens: 1300 }),
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const j = await resp.json();
+      const msg = j && j.choices && j.choices[0] && j.choices[0].message;
+      const parsed = extractJsonRobust((msg && msg.content) || '');
+      if (!parsed) throw new Error('模型返回非标准 JSON');
+      renderAiBrainResult(parsed, model, (msg && msg.reasoning_content) || '', '⚡ 私有 Worker 服务端密钥实时推演');
+    } catch (e) {
+      document.getElementById('aiBrainBody').innerHTML = `<div style="color:#dc2626;font-weight:700">❌ Worker 推演失败：${esc(e && e.message || e)}（请检查 Worker 地址与 CORS 配置，或直接点上方「🚀 呼叫仓库云端 AI 大脑推演此标的」）</div>`;
+    } finally {
+      if (btn) { btn.disabled = false; btn.textContent = '⚡ 走 Worker 立即推演'; }
     }
-    document.getElementById('aiBrainBody').innerHTML = `<div style="color:#dc2626;font-weight:700">❌ DeepSeek API 调用失败：${esc(lastErr && lastErr.message || lastErr)}（请检查 Key 额度/网络，或切换模型为 DeepSeek Chat 重试）</div>`;
-    btn.disabled = false; btn.textContent = '🧠 启动 AI 大脑实战推演';
   }
 
   // ---------------- Embedded 4-Pane K-Line ----------------
@@ -974,23 +989,29 @@
       ];
       document.getElementById('diagPromptArea').value = promptLines.join('\n');
 
-      // Show pre-cached DeepSeek AI report if available, or auto-invoke live DeepSeek AI Brain if enabled
+      // Show pre-cached repo-secret DeepSeek AI report if available, or auto-invoke Worker if configured
       const cachedAi = SYS_CTX.aiCache && SYS_CTX.aiCache[target.tsCode];
-      const hasLocalKey = Boolean(document.getElementById('dsKeyInput').value.trim());
-      const autoRun = document.getElementById('dsAutoChk').checked;
-      if (hasLocalKey && autoRun) {
+      const workerUrl = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
+      if (cachedAi && cachedAi.verdict_json) {
+        renderAiBrainResult(cachedAi.verdict_json, cachedAi.model || 'deepseek-chat', '', `🔒 A股仓库云端 DEEPSEEK_API_KEY 研报 (${(cachedAi.updated_at || '').replace('T', ' ').slice(0, 16)})`);
         status.style.display = 'none'; results.style.display = 'block';
-        runDeepSeekAiBrain();
-      } else if (cachedAi && cachedAi.verdict_json) {
-        renderAiBrainResult(cachedAi.verdict_json, cachedAi.model || 'deepseek-flash', '', `云端预研缓存 (${(cachedAi.updated_at || '').slice(0, 16)}) · 填入 Key 可随时实时重算`);
+      } else if (workerUrl) {
         status.style.display = 'none'; results.style.display = 'block';
+        runWorkerAiBrain();
       } else {
-        document.getElementById('aiBrainMeta').textContent = hasLocalKey ? 'DeepSeek Key 已就绪 · 点击上方「🧠 启动 AI 大脑实战推演」立即召开三方投委会' : '直连 api.deepseek.com · 填入你的官方 Key 即可对全 A 股任意标的实时模拟 AI 大脑';
-        document.getElementById('aiBrainBody').innerHTML = hasLocalKey
-          ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span class="small">✅ 已检测到你本机保存的 DeepSeek Key，点击右侧按钮立即对 <strong>${esc(target.tsCode)} ${esc(quote.name)}</strong> 启动真实 AI 大脑实战辩论（也可勾选「换股自动呼叫AI」）。</span><button type="button" class="btn ai-cta" id="inlineRunAiBtn">🧠 立即推演 ${esc(quote.name)}</button></div>`
-          : `<div class="small muted">💡 在上方紫色栏粘贴你的 DeepSeek 官方 API Key (<code>sk-...</code>) 并点击 <strong>「🧠 启动 AI 大脑实战推演」</strong>，即可实时召唤 DeepSeek 对 <strong>${esc(target.tsCode)} ${esc(quote.name)}</strong> 召开 A 股本土三方投委会辩论（Key 仅保存在你本机浏览器 <code>localStorage</code>，绝不上传 GitHub）。</div>`;
-        const inlineBtn = document.getElementById('inlineRunAiBtn');
-        if (inlineBtn) inlineBtn.addEventListener('click', runDeepSeekAiBrain);
+        document.getElementById('aiBrainMeta').textContent = '🔒 锁死 A 股仓库 DEEPSEEK_API_KEY · 无需在网页输入任何 API Key';
+        document.getElementById('aiBrainBody').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <div class="small">
+            <strong>${esc(target.tsCode)} ${esc(quote.name)}</strong> 暂未进入云端预热池（每次政策/宏观定时任务会自动预热持仓 + 核心 ETF + 技术选股 Top 榜）。<br/>
+            点击右侧按钮可直接调用本仓库已锁定的 <code>DEEPSEEK_API_KEY</code> 在云端推演此标的（约 25 秒后点「🔄 刷新云端结果」即可加载，全程零密钥暴露）。
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn ai-cta" id="inlineCloudBtn">🚀 用仓库云端 Key 推演 ${esc(quote.name)}</button>
+            <button type="button" class="btn" id="inlineRefBtn">🔄 刷新云端结果</button>
+          </div>
+        </div>`;
+        const ib = document.getElementById('inlineCloudBtn'); if (ib) ib.addEventListener('click', triggerRepoCloudWorkflow);
+        const ir = document.getElementById('inlineRefBtn'); if (ir) ir.addEventListener('click', () => refreshCloudCache(true));
         status.style.display = 'none'; results.style.display = 'block';
       }
     } catch (err) {
@@ -998,37 +1019,26 @@
     }
   }
 
-  // ---------------- Wire Controls & Local Key Persistence ----------------
-  function updateKeyBadge() {
-    const k = document.getElementById('dsKeyInput').value.trim();
-    document.getElementById('dsKeyBadge').textContent = k ? '🔒 Key 已仅存本机' : '未配置 Key';
-  }
+  // ---------------- Wire Controls (Zero API Key Input!) ----------------
   try {
-    const savedK = localStorage.getItem(LS_KEY) || '';
+    const savedW = localStorage.getItem(LS_WORKER) || '';
     const savedM = localStorage.getItem(LS_MODEL) || 'deepseek-chat';
-    const savedA = localStorage.getItem(LS_AUTO) === '1';
-    if (savedK) document.getElementById('dsKeyInput').value = savedK;
-    document.getElementById('dsModelSel').value = savedM;
-    document.getElementById('dsAutoChk').checked = savedA;
+    if (savedW && document.getElementById('dsWorkerInput')) document.getElementById('dsWorkerInput').value = savedW;
+    if (document.getElementById('dsModelSel')) document.getElementById('dsModelSel').value = savedM;
   } catch (_) {}
-  updateKeyBadge();
 
-  document.getElementById('dsKeyInput').addEventListener('change', () => {
-    try { localStorage.setItem(LS_KEY, document.getElementById('dsKeyInput').value.trim()); } catch (_) {}
-    updateKeyBadge();
-  });
-  document.getElementById('dsModelSel').addEventListener('change', () => {
-    try { localStorage.setItem(LS_MODEL, document.getElementById('dsModelSel').value); } catch (_) {}
-  });
-  document.getElementById('dsAutoChk').addEventListener('change', () => {
-    try { localStorage.setItem(LS_AUTO, document.getElementById('dsAutoChk').checked ? '1' : '0'); } catch (_) {}
-  });
-  document.getElementById('dsClearKeyBtn').addEventListener('click', () => {
-    document.getElementById('dsKeyInput').value = '';
-    try { localStorage.removeItem(LS_KEY); } catch (_) {}
-    updateKeyBadge();
-  });
-  document.getElementById('dsRunBtn').addEventListener('click', runDeepSeekAiBrain);
+  const wIn = document.getElementById('dsWorkerInput');
+  if (wIn) wIn.addEventListener('change', () => { try { localStorage.setItem(LS_WORKER, wIn.value.trim()); } catch (_) {} });
+  const mSel = document.getElementById('dsModelSel');
+  if (mSel) mSel.addEventListener('change', () => { try { localStorage.setItem(LS_MODEL, mSel.value); } catch (_) {} });
+  const cBtn = document.getElementById('dsClearWorkerBtn');
+  if (cBtn) cBtn.addEventListener('click', () => { if (wIn) wIn.value = ''; try { localStorage.removeItem(LS_WORKER); } catch (_) {} setToast('已清除 Worker 地址'); });
+  const cloudBtn = document.getElementById('dsCloudTriggerBtn');
+  if (cloudBtn) cloudBtn.addEventListener('click', triggerRepoCloudWorkflow);
+  const refBtn = document.getElementById('dsRefreshCacheBtn');
+  if (refBtn) refBtn.addEventListener('click', () => refreshCloudCache(true));
+  const wRunBtn = document.getElementById('dsWorkerRunBtn');
+  if (wRunBtn) wRunBtn.addEventListener('click', runWorkerAiBrain);
 
   document.querySelectorAll('#diagKlineCtrl [data-klt]').forEach(btn => {
     btn.addEventListener('click', async () => {

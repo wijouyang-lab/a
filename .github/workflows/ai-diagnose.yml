@@ -1,0 +1,70 @@
+name: A股AI大脑单股/ETF即时诊股
+
+on:
+  workflow_dispatch:
+    inputs:
+      ticker:
+        description: '输入任意 A 股或 ETF 代码（如 600519.SH / 512890.SH / 300750，留空则批量刷新核心池+技术选股Top榜）'
+        required: false
+        default: ''
+        type: string
+      model:
+        description: 'DeepSeek 官方模型'
+        required: false
+        default: 'deepseek-chat'
+        type: choice
+        options:
+          - deepseek-chat
+          - deepseek-flash
+          - deepseek-reasoner
+
+concurrency:
+  group: ashare-ledger
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  diagnose_ai_brain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 配置 Git
+        run: |
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+
+      - name: 使用本仓库锁定的 DEEPSEEK_API_KEY 运行 AI 大脑实战推演
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          DEEPSEEK_MODEL: ${{ inputs.model || 'deepseek-chat' }}
+          INPUT_TICKER: ${{ inputs.ticker }}
+        run: |
+          if [ -n "${INPUT_TICKER}" ]; then
+            python scripts/ai_diagnose_cn.py --ticker "${INPUT_TICKER}"
+          else
+            python scripts/ai_diagnose_cn.py --warm-core
+          fi
+
+      - name: 推送 AI 大脑诊断缓存至 main
+        run: |
+          [ -f dashboard/data/ai_diagnose_cache_cn.json ] && git add dashboard/data/ai_diagnose_cache_cn.json || exit 0
+          if git diff --cached --quiet; then
+            echo "ℹ️ AI 诊断缓存无变更"
+            exit 0
+          fi
+          git commit -m "chore(ai-diagnose): 更新 DeepSeek AI 大脑诊股缓存 [skip ci]"
+          bash tools/ci/push_with_retry.sh 3 5
