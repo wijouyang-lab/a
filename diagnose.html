@@ -3,294 +3,231 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>🔬 A股实战本土诊股 &amp; ETF 诊断台 · DeepSeek AI 大脑 · 8年全牛熊概率 · 巨潮排雷</title>
+<title>🔬 A股实战诊股 &amp; ETF 诊断台 · AI 事件推演 · 短中长期概率</title>
 <script>try{if(localStorage.getItem('cn_terminal_theme')==='dark')document.documentElement.classList.add('cn-dark');}catch(e){}</script>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--accent:#2563eb;--up:#dc2626;--down:#16a34a;--warn:#d97706;--purple:#7c3aed;--cyan:#0891b2}
+:root{--bg:#f4f6fb;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--accent:#2563eb;--up:#dc2626;--down:#16a34a;--warn:#d97706}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
-.wrap{max-width:1280px;margin:0 auto;padding:18px 18px 46px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-h1{margin:0;font-size:21px;font-weight:850}
-h2{margin:0;font-size:15px;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:16px 16px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{margin:0;font-size:20px;font-weight:850}
+h2{margin:0;font-size:14.5px;font-weight:800}
 .muted{color:var(--muted)}.small{font-size:12px}
-.nav-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:12.5px;cursor:pointer;transition:all .15s}
+.nav-links{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:9px;border:1px solid #cbd5e1;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:12px;cursor:pointer;transition:all .15s}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
 .btn.primary{background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff;border-color:transparent}
-.btn.primary:hover{filter:brightness(1.06);color:#fff}
-.btn.ai-cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(37,99,235,.28)}
-.btn.ai-cta:hover{filter:brightness(1.07);color:#fff}
+.btn.ai-cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent;box-shadow:0 3px 12px rgba(37,99,235,.25)}
 .btn.ai-cta:disabled{opacity:.6;cursor:wait}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.04)}
-.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#fafcff}
-.card-b{padding:14px 16px}
-/* Search Hero */
-.search-hero{padding:16px 18px;background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%)}
-.search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:relative}
-.search-box{position:relative;flex:1;min-width:250px}
-.search-input{width:100%;padding:11px 14px;border-radius:12px;border:2px solid #cbd5e1;font-size:15px;font-weight:650;outline:none;background:#fff;color:var(--ink)}
-.search-input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
-.suggest-pop{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(15,23,42,.18);z-index:50;display:none;max-height:280px;overflow:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:12px;overflow:hidden;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 15px;border-bottom:1px solid var(--line);background:#fafcff}
+.card-b{padding:13px 15px}
+/* Compact Search + AI Control */
+.search-hero{padding:13px 15px}
+.search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search-box{position:relative;flex:1;min-width:230px}
+.search-input{width:100%;padding:9px 12px;border-radius:10px;border:2px solid #cbd5e1;font-size:14.5px;font-weight:650;outline:none;background:#fff;color:var(--ink)}
+.search-input:focus{border-color:#2563eb}
+.suggest-pop{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid #cbd5e1;border-radius:11px;box-shadow:0 14px 32px rgba(15,23,42,.18);z-index:50;display:none;max-height:260px;overflow:auto}
 .suggest-pop.open{display:block}
-.sug-item{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;cursor:pointer;border-bottom:1px solid #f1f5f9;font-size:13px}
+.sug-item{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;cursor:pointer;border-bottom:1px solid #f1f5f9;font-size:13px}
 .sug-item:last-child{border-bottom:none}.sug-item:hover{background:#eff6ff}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
-.chip{padding:4px 10px;border-radius:999px;border:1px solid #dbe2ee;background:#f8fafc;color:#334155;font-size:12px;font-weight:650;cursor:pointer}
+.chips{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.chip{padding:3px 9px;border-radius:999px;border:1px solid #dbe2ee;background:#f8fafc;color:#334155;font-size:11.5px;font-weight:650;cursor:pointer}
 .chip:hover{border-color:#2563eb;color:#1d4ed8;background:#eff6ff}
-/* DeepSeek AI Brain Bar */
-.ai-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;padding:10px 12px;border-radius:12px;border:1px solid #c7d2fe;background:linear-gradient(135deg,#eef2ff 0%,#f5f3ff 100%)}
-.ai-key-input{flex:1;min-width:200px;max-width:340px;padding:7px 10px;border-radius:9px;border:1px solid #a5b4fc;background:#fff;color:#0f172a;font-size:12.5px;font-family:ui-monospace,Consolas,monospace}
-.ai-sel{padding:7px 9px;border-radius:9px;border:1px solid #a5b4fc;background:#fff;color:#0f172a;font-size:12.5px;font-weight:700}
-.ai-debate-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin-top:11px}
-@media(max-width:900px){.ai-debate-grid{grid-template-columns:1fr}}
-.ai-role-box{padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#fafcff;font-size:12.5px;line-height:1.55}
-.ai-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px;margin:10px 0}
-.ai-plan-k{padding:9px 11px;border-radius:10px;border:1px solid #c7d2fe;background:#eef2ff}
-.evt-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
-@media(max-width:860px){.evt-grid{grid-template-columns:1fr}}
-.evt-item{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#fafcff;margin-bottom:8px;font-size:12.5px;line-height:1.5}
-.evt-item:last-child{margin-bottom:0}
-.scen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
-@media(max-width:860px){.scen-grid{grid-template-columns:1fr}}
-.scen-box{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fafcff;font-size:12.5px;line-height:1.5}
-/* Verdict Banner */
-.verdict-grid{display:grid;grid-template-columns:245px 1fr;gap:16px;align-items:center}
-@media(max-width:780px){.verdict-grid{grid-template-columns:1fr}}
-.score-dial{text-align:center;padding:16px;border-radius:14px;border:2px solid #e2e8f0;background:#f8fafc}
-.score-num{font-size:44px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
-.verdict-tag{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:850}
+.ai-bar{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-top:9px;padding:8px 10px;border-radius:10px;border:1px solid #c7d2fe;background:#eef2ff}
+.ai-key-input{padding:6px 9px;border-radius:8px;border:1px solid #a5b4fc;background:#fff;color:#0f172a;font-size:12px;font-family:ui-monospace,Consolas,monospace}
+.ai-sel{padding:6px 8px;border-radius:8px;border:1px solid #a5b4fc;background:#fff;color:#0f172a;font-size:12px;font-weight:700}
+/* Unified Verdict + Probabilities */
+.verdict-top{display:grid;grid-template-columns:215px 1fr;gap:14px;align-items:center;margin-bottom:12px}
+@media(max-width:740px){.verdict-top{grid-template-columns:1fr}}
+.score-dial{text-align:center;padding:12px;border-radius:12px;border:2px solid #e2e8f0;background:#f8fafc}
+.score-num{font-size:38px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.verdict-tag{display:inline-block;margin-top:5px;padding:3px 10px;border-radius:999px;font-size:12.5px;font-weight:850}
 .v-strong-buy{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}
 .v-buy{background:#fff7ed;color:#c2410c;border:1px solid #fdba74}
 .v-hold{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
 .v-avoid{background:#ecfdf5;color:#047857;border:1px solid #6ee7b7}
 .v-strong-avoid{background:#dcfce7;color:#166534;border:1px solid #4ade80}
-.pillar-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.pillar-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 @media(max-width:720px){.pillar-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pillar{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#fafcff}
-.pillar .pl{font-size:11.5px;color:var(--muted);font-weight:650}
-.pillar .pv{font-size:18px;font-weight:850;margin-top:2px;font-variant-numeric:tabular-nums}
-.pbar{height:5px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:5px}.pbar>i{display:block;height:100%;border-radius:999px}
-.risk-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:750;border:1px solid transparent}
+.pillar{padding:7px 10px;border-radius:9px;border:1px solid var(--line);background:#fafcff}
+.pillar .pl{font-size:11px;color:var(--muted);font-weight:650}
+.pillar .pv{font-size:16px;font-weight:850;font-variant-numeric:tabular-nums}
+.pbar{height:4px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:4px}.pbar>i{display:block;height:100%;border-radius:999px}
+.risk-pills{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:750;border:1px solid transparent}
 .b-ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
 .b-warn{background:#fffbeb;color:#92400e;border-color:#fde68a}
 .b-danger{background:#fef2f2;color:#991b1b;border-color:#fecaca}
 .b-info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
 .b-neu{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
 /* Horizon Probability Cards */
-.prob-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media(max-width:980px){.prob-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.prob-grid{grid-template-columns:1fr}}
-.prob-card{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff;display:flex;flex-direction:column;gap:8px}
-.prob-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
-.prob-h-title{font-weight:850;font-size:14px}
-.prob-h-time{font-size:11px;color:var(--accent);font-weight:750;background:#eff6ff;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.prob-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:960px){.prob-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.prob-grid{grid-template-columns:1fr}}
+.prob-card{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fafcff;display:flex;flex-direction:column;gap:6px}
+.prob-head{display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap}
+.prob-h-title{font-weight:850;font-size:13px}
+.prob-h-time{font-size:10.5px;color:var(--accent);font-weight:750;background:#eff6ff;padding:2px 6px;border-radius:5px}
 .prob-nums{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
-.p-up{color:var(--up);font-size:21px;font-weight:900}
-.p-dn{color:var(--down);font-size:15px;font-weight:800}
-.dual-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#e2e8f0}
+.p-up{color:var(--up);font-size:19px;font-weight:900}
+.p-dn{color:var(--down);font-size:14px;font-weight:800}
+.dual-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:#e2e8f0}
 .dual-up{background:linear-gradient(90deg,#ef4444,#dc2626);height:100%}
 .dual-dn{background:linear-gradient(90deg,#22c55e,#16a34a);height:100%}
-.prob-meta{font-size:11.5px;color:var(--muted);line-height:1.45}
-/* Tables */
+.prob-meta{font-size:11px;color:var(--muted);line-height:1.4}
+.ai-cal-chip{display:inline-block;margin-top:2px;padding:2px 7px;border-radius:6px;background:rgba(124,58,237,.12);color:#6d28d9;font-size:11px;font-weight:800}
+/* AI Brain */
+.ai-debate-grid,.scen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:860px){.ai-debate-grid,.scen-grid{grid-template-columns:1fr}}
+.ai-role-box,.scen-box{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fafcff;font-size:12.5px;line-height:1.5}
+.ai-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px;margin:9px 0}
+.ai-plan-k{padding:8px 10px;border-radius:9px;border:1px solid #c7d2fe;background:#eef2ff}
+/* Evidence 3-Tab Drawer */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap}
+.stab{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:5px 11px;font-size:12px;font-weight:750;cursor:pointer}
+.stab.on{background:#2563eb;color:#fff;border-color:#2563eb}
+.spanel{display:none}.spanel.on{display:block}
+.evt-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:12px}
+@media(max-width:860px){.evt-grid{grid-template-columns:1fr}}
+.evt-item{padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#fafcff;margin-bottom:7px;font-size:12px;line-height:1.45}
+.evt-item:last-child{margin-bottom:0}
 .tbl-wrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:12.5px}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
 th{font-size:11.5px;color:var(--muted);background:#fafcff;font-weight:750}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-/* Masters Grid */
-.masters-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:960px){.masters-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.masters-grid{grid-template-columns:1fr}}
-.m-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafcff;display:flex;flex-direction:column;gap:6px}
-.m-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.m-name{font-weight:850;font-size:13.5px}
-.m-style{font-size:11px;color:var(--muted)}
-.m-reason{font-size:12px;line-height:1.5;color:#334155}
-/* Data Matrix */
-.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:9px}
-.ind-item{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#fafcff}
-.ind-k{font-size:11px;color:var(--muted);font-weight:650}
-.ind-v{font-size:14.5px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
-.ind-s{font-size:11px;color:var(--muted);margin-top:1px}
+.masters-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:900px){.masters-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.masters-grid{grid-template-columns:1fr}}
+.m-card{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fafcff}
+.m-top{display:flex;justify-content:space-between;align-items:center;gap:5px}
+.m-name{font-weight:850;font-size:13px}.m-style{font-size:11px;color:var(--muted)}.m-reason{font-size:11.5px;line-height:1.45;color:#334155;margin-top:4px}
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}
+.ind-item{padding:8px 10px;border-radius:9px;border:1px solid var(--line);background:#fafcff}
+.ind-k{font-size:11px;color:var(--muted);font-weight:650}.ind-v{font-size:14px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}.ind-s{font-size:11px;color:var(--muted)}
 .up{color:var(--up)}.down{color:var(--down)}
-/* Embedded K-Line */
-.k-ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.k-btn{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer}
+/* K-Line */
+.k-ctrl{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.k-btn{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:7px;padding:4px 9px;font-size:11.5px;font-weight:700;cursor:pointer}
 .k-btn.on{background:#dc2626;color:#fff;border-color:#dc2626}
-.k-stage{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.k-stage{position:relative;border:1px solid var(--line);border-radius:11px;background:#fff;overflow:hidden}
 .k-hover{position:absolute;top:8px;left:12px;pointer-events:none;font-size:11px;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.94);color:#0f172a;padding:4px 9px;border-radius:8px;border:1px solid #cbd5e1;z-index:2;display:none}
-.k-reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:10px}
-.k-rcard{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#f8fafc;font-size:11.5px;line-height:1.45}
-@keyframes diagPulse{0%,100%{opacity:1}50%{opacity:.4}}
-.diag-pulse{animation:diagPulse 1.6s ease-in-out infinite}
-.prompt-box{width:100%;min-height:110px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#f8fafc;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#1e293b;resize:vertical}
-.foot{margin-top:20px;text-align:center;color:var(--muted);font-size:12px}
+.k-reasons{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.k-rcard{padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:#f8fafc;font-size:11.5px}
+@keyframes diagPulse{0%,100%{opacity:1}50%{opacity:.4}}.diag-pulse{animation:diagPulse 1.6s ease-in-out infinite}
+.prompt-box{width:100%;min-height:90px;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:#f8fafc;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#1e293b;resize:vertical}
+.foot{margin-top:16px;text-align:center;color:var(--muted);font-size:11.5px}
 /* Dark Mode */
 html.cn-dark body{background:#070b14;color:#e2e8f0}
-html.cn-dark .card,html.cn-dark .prob-card,html.cn-dark .suggest-pop{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
-html.cn-dark .card-h,html.cn-dark .search-hero,html.cn-dark .score-dial,html.cn-dark .pillar,html.cn-dark .m-card,html.cn-dark .ind-item,html.cn-dark .k-rcard,html.cn-dark .ai-role-box,html.cn-dark .evt-item,html.cn-dark .scen-box,html.cn-dark th{background:#111827;border-color:#1e293b}
+html.cn-dark .card,html.cn-dark .suggest-pop{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
+html.cn-dark .card-h,html.cn-dark .score-dial,html.cn-dark .pillar,html.cn-dark .prob-card,html.cn-dark .m-card,html.cn-dark .ind-item,html.cn-dark .k-rcard,html.cn-dark .ai-role-box,html.cn-dark .evt-item,html.cn-dark .scen-box,html.cn-dark th{background:#111827;border-color:#1e293b}
 html.cn-dark .ai-bar,html.cn-dark .ai-plan-k{background:#172038;border-color:#334155}
-html.cn-dark .search-input,html.cn-dark .btn,html.cn-dark .k-btn,html.cn-dark .chip,html.cn-dark .prompt-box,html.cn-dark .ai-key-input,html.cn-dark .ai-sel{background:#1e293b;color:#f1f5f9;border-color:#334155}
+html.cn-dark .search-input,html.cn-dark .btn,html.cn-dark .k-btn,html.cn-dark .stab,html.cn-dark .chip,html.cn-dark .prompt-box,html.cn-dark .ai-key-input,html.cn-dark .ai-sel{background:#1e293b;color:#f1f5f9;border-color:#334155}
 html.cn-dark .btn.primary,html.cn-dark .k-btn.on{background:#dc2626;color:#fff;border-color:#dc2626}
+html.cn-dark .stab.on{background:#2563eb;color:#fff;border-color:#2563eb}
 html.cn-dark .btn.ai-cta{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;border-color:transparent}
 html.cn-dark .m-reason{color:#cbd5e1}
-html.cn-dark .sug-item{border-color:#1e293b}
-html.cn-dark .sug-item:hover{background:#1e293b}
+html.cn-dark .sug-item{border-color:#1e293b}html.cn-dark .sug-item:hover{background:#1e293b}
 html.cn-dark .k-stage{background:#0b1120;border-color:#1e293b}
 html.cn-dark .k-hover{background:rgba(15,23,42,.94);color:#f1f5f9;border-color:#334155}
 html.cn-dark .prob-h-time{background:#1e3a5f;color:#93c5fd}
+html.cn-dark .ai-cal-chip{background:rgba(139,92,246,.22);color:#c4b5fd}
 </style>
 </head>
 <body>
 <main class="wrap">
   <header class="top">
     <div>
-      <h1>🇨🇳 A股实战本土诊股 &amp; ETF 诊断台（含 DeepSeek AI 大脑模拟）</h1>
-      <div class="muted small">告别美股照搬 · 8 年跨牛熊历史数据 · 现场巨潮 90 日公告排雷 · 实战 PK 红利低波/国债底仓 · 本土 6 大角色 + DeepSeek 真 AI 投委会辩论</div>
+      <h1>🇨🇳 A股实战诊股 &amp; ETF 诊断台</h1>
+      <div class="muted small">精简整合版 · 裁决+概率 · DeepSeek事件推演 · 4联图K线圈注 · 3合1证据抽屉</div>
     </div>
     <div class="nav-links">
-      <a class="btn" href="index.html">← 返回首页看板</a>
-      <a class="btn" href="ai_desk.html">🤖 AI 指挥塔</a>
+      <a class="btn" href="index.html">← 首页</a>
+      <a class="btn" href="ai_desk.html">🤖 AI指挥塔</a>
       <a class="btn" href="performance.html">📊 绩效归因</a>
-      <a class="btn primary" href="strategy_lab.html">🧪 29 策略实验室</a>
+      <a class="btn primary" href="strategy_lab.html">🧪 策略实验室</a>
     </div>
   </header>
 
-  <!-- Search + DeepSeek AI Brain Control Bar -->
+  <!-- Compact Search + AI Brain Bar -->
   <section class="card">
     <div class="search-hero">
       <div class="search-row">
         <div class="search-box">
-          <input id="diagInput" class="search-input" type="text" autocomplete="off" placeholder="输入任意 A 股或 ETF 代码 / 名称，如 600519、512890、宁德时代、黄金ETF…"/>
+          <input id="diagInput" class="search-input" type="text" autocomplete="off" placeholder="输入任意 A 股或 ETF 代码 / 名称（如 300750、600519、512890、宁德时代、黄金ETF）…"/>
           <div id="diagSuggest" class="suggest-pop"></div>
         </div>
-        <button type="button" id="diagGoBtn" class="btn primary" style="padding:11px 18px;font-size:14px">🔍 诊断标的</button>
+        <button type="button" id="diagGoBtn" class="btn primary" style="padding:9px 16px;font-size:13.5px">🔍 诊断</button>
       </div>
       <div class="chips" id="diagQuickChips">
-        <span class="muted small">一键诊断：</span>
-        <button type="button" class="chip" data-q="512890.SH">红利低波ETF 512890</button>
+        <span class="muted small">快捷：</span>
+        <button type="button" class="chip" data-q="512890.SH">红利低波 512890</button>
         <button type="button" class="chip" data-q="518880.SH">黄金ETF 518880</button>
-        <button type="button" class="chip" data-q="511260.SH">十年国债ETF 511260</button>
-        <button type="button" class="chip" data-q="510300.SH">沪深300ETF 510300</button>
-        <button type="button" class="chip" data-q="600519.SH">贵州茅台 600519</button>
+        <button type="button" class="chip" data-q="511260.SH">十年国债 511260</button>
+        <button type="button" class="chip" data-q="510300.SH">沪深300 510300</button>
         <button type="button" class="chip" data-q="300750.SZ">宁德时代 300750</button>
+        <button type="button" class="chip" data-q="600519.SH">贵州茅台 600519</button>
         <button type="button" class="chip" data-q="002594.SZ">比亚迪 002594</button>
         <button type="button" class="chip" data-q="688981.SH">中芯国际 688981</button>
       </div>
-
-      <!-- Password-Protected Cloudflare Worker + Repo Cloud DeepSeek AI Brain Bar -->
       <div class="ai-bar">
-        <strong style="font-size:13px">🧠 DeepSeek AI 大脑（已直连 <code>cn-ai-brain</code> 密码锁）：</strong>
-        <input id="dsWorkerInput" class="ai-key-input" type="url" style="max-width:255px" value="https://cn-ai-brain.wijouyang.workers.dev" placeholder="Worker 地址 https://cn-ai-brain.wijouyang.workers.dev"/>
-        <input id="dsPassInput" class="ai-key-input" type="password" style="max-width:170px" placeholder="输入你的专属访问密码"/>
-        <select id="dsModelSel" class="ai-sel" title="选择 DeepSeek 官方模型">
-          <option value="deepseek-chat">DeepSeek Chat (V4.1/V3)</option>
-          <option value="deepseek-reasoner">DeepSeek Reasoner (R1 思考链)</option>
-          <option value="deepseek-flash">DeepSeek Flash (超快)</option>
+        <strong style="font-size:12.5px">🧠 AI大脑：</strong>
+        <input id="dsPassInput" class="ai-key-input" type="password" style="width:145px" placeholder="访问密码"/>
+        <select id="dsModelSel" class="ai-sel">
+          <option value="deepseek-chat">DeepSeek Chat</option>
+          <option value="deepseek-reasoner">DeepSeek R1 思考链</option>
+          <option value="deepseek-flash">DeepSeek Flash</option>
         </select>
         <label class="small" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:650">
           <input id="dsAutoChk" type="checkbox"/> 换股自动推演
         </label>
         <button type="button" id="dsWorkerRunBtn" class="btn ai-cta">⚡ 4秒启动 AI 大脑</button>
-        <button type="button" id="dsTestWorkerBtn" class="btn" title="检查 Worker 是否在线且已配置密码锁">测试连通</button>
-        <button type="button" id="dsClearWorkerBtn" class="btn" title="清除本机记住的地址与密码">清除</button>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
-        <span id="dsCacheBadge" class="badge b-info">云端缓存加载中…</span>
-        <button type="button" id="dsCloudTriggerBtn" class="btn" style="padding:4px 10px;font-size:12px">☁️ 备用：走 GitHub Actions 推演</button>
-        <button type="button" id="dsRefreshCacheBtn" class="btn" style="padding:4px 10px;font-size:12px">🔄 刷新云端缓存</button>
-        <span id="dsActionToast" class="small muted"></span>
+        <button type="button" id="dsTestWorkerBtn" class="btn">测连通</button>
+        <button type="button" id="dsCloudTriggerBtn" class="btn" title="备用：走 GitHub Actions 仓库密钥推演">☁️ 云端备用</button>
+        <button type="button" id="dsRefreshCacheBtn" class="btn" title="刷新 GitHub Actions 云端缓存">🔄</button>
+        <button type="button" id="dsClearWorkerBtn" class="btn" title="清除本机记住的密码">清除</button>
+        <input id="dsWorkerInput" type="hidden" value="https://cn-ai-brain.wijouyang.workers.dev"/>
+        <span id="dsCacheBadge" class="small muted"></span>
+        <span id="dsActionToast" class="small" style="font-weight:700;color:#2563eb"></span>
       </div>
     </div>
   </section>
 
-  <div id="diagStatus" style="display:none;margin-bottom:14px"></div>
+  <div id="diagStatus" style="display:none;margin-bottom:12px"></div>
 
   <div id="diagResults" style="display:none">
-    <!-- 1. Comprehensive A-Share Native Verdict -->
+    <!-- SECTION 1: Unified Verdict + 8Y Short/Med/Long Probabilities (Zero Duplication!) -->
     <section class="card">
       <div class="card-h">
         <h2 id="resHeaderTitle">—</h2>
         <span class="muted small" id="resHeaderMeta">—</span>
       </div>
-      <div class="card-b" id="verdictBody"></div>
+      <div class="card-b">
+        <div id="verdictBody"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin:12px 0 7px">
+          <strong style="font-size:13px">🎯 短 / 中 / 中长 / 长期涨跌概率（5–8 年跨牛熊历史 + AI 校准）</strong>
+          <span class="small muted" id="probMeta">—</span>
+        </div>
+        <div class="prob-grid" id="probGrid"></div>
+      </div>
     </section>
 
-    <!-- 2. DeepSeek Real AI Brain Cockpit (Live Official API or Pre-Cached) -->
+    <!-- SECTION 2: DeepSeek Event-Driven AI Brain (Catalyst Logic + 3 Scenarios + Trading Plan + 3-Way Debate) -->
     <section class="card" id="aiBrainCard">
       <div class="card-h">
-        <h2>🧠 DeepSeek AI 大脑实战投委会（事件传导逻辑 · 未来走势 3 情景推演 · 买卖止损 · 3 方辩论）</h2>
-        <span class="muted small" id="aiBrainMeta">直连 api.deepseek.com · 结合 8 年周期 + 公告雷区 + 宏观 ERP + 红利国债替代对比深度推演</span>
+        <h2>🧠 DeepSeek AI 大脑实战研判（事件传导逻辑 · 未来 3 情景 · 低吸/硬止损 · 3 方辩论）</h2>
+        <span class="muted small" id="aiBrainMeta">自动融合最新量产/订单/政策新闻 + 券商盈利预期 + 8 年周期 + 红利国债对比</span>
       </div>
-      <div class="card-b" id="aiBrainBody">
-        <div class="small muted">🔒 已锁死 <code>wijouyang-lab/a</code> 仓库 Secrets 中的 <code>DEEPSEEK_API_KEY</code>（严禁将密钥明文写入公开网页，防止被爬虫盗刷）。核心持仓、核心 ETF 与技术选股 Top 榜自动云端预热；任意新标的点击上方 <strong>「🚀 呼叫仓库云端 AI 大脑推演此标的」</strong> 即可使用仓库密钥推演。</div>
-      </div>
+      <div class="card-b" id="aiBrainBody"></div>
     </section>
 
-    <!-- 2.5 Live Catalysts, News Events & Broker Research Reports -->
-    <section class="card" id="eventCatalystCard">
-      <div class="card-h">
-        <h2>📰 实时事件催化情报台（量产/订单/政策新闻 · 券商研报与未来2年盈利预期 · 重大正反公告）</h2>
-        <span class="muted small" id="eventCatalystMeta">直连东财新闻库 + 券商研报库 + 巨潮公告库，作为 AI 大脑事件逻辑推演的一手弹药</span>
-      </div>
-      <div class="card-b" id="eventCatalystBody"><div class="small muted">加载中…</div></div>
-    </section>
-
-    <!-- 3. 8-Year Full Bull/Bear Horizon Up/Down Probabilities -->
+    <!-- SECTION 3: Interactive 4-Pane K-Line with Trigger Circles -->
     <section class="card">
       <div class="card-h">
-        <h2>🎯 5–8 年跨牛熊 · 短 / 中 / 中长 / 长期涨跌概率百分比（含盈亏比 &amp; 置信区间）</h2>
-        <span class="muted small" id="probMeta">—</span>
-      </div>
-      <div class="card-b">
-        <div class="prob-grid" id="probGrid"></div>
-        <div class="small muted" style="margin-top:10px;padding:8px 10px;border-radius:8px;background:rgba(148,163,184,.09)">
-          📐 <strong>拒绝单边牛市幻觉：</strong>概率基于该标的最多 <strong>2,000 个交易日（约 8 年完整牛熊）</strong>真实前复权历史中相似状态（均线位置 + RSI + 布林分位 + 历史价格分位）的样本外前向收益统计，再与多因子漂移正态分布做贝叶斯收缩（截断 12%–88%），并同步给出 <strong>95% 概率误差带</strong> 与 <strong>盈亏比（均盈/均亏）</strong>；启动 DeepSeek AI 大脑后将同步输出 AI 结合政策与突发事件的校准概率。
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. A-Share Reality Check: Benchmark PK vs 红利低波 / 十年国债 / 沪深300 + Live 90D Cninfo Mine Radar -->
-    <section class="card">
-      <div class="card-h">
-        <h2>⚔️ A 股实战照妖镜：PK 红利低波(512890) / 十年国债(511260) / 沪深300 &amp; 实时巨潮 90 日公告排雷</h2>
-        <span class="muted small" id="pkMeta">跑不赢防守底仓的宽基/个股，不配死拿！</span>
-      </div>
-      <div class="card-b">
-        <div class="tbl-wrap" id="pkTableWrap" style="margin-bottom:12px"></div>
-        <div id="annMineBox"></div>
-      </div>
-    </section>
-
-    <!-- 5. 6 A-Share Native Institutional Roles -->
-    <section class="card">
-      <div class="card-h">
-        <h2>🏛️ A 股实战本土 6 大投委会角色（告别美股照搬 · 逐一裁决）</h2>
-        <span class="muted small" id="mastersMeta">—</span>
-      </div>
-      <div class="card-b">
-        <div id="mastersConsensusBar" style="margin-bottom:12px"></div>
-        <div class="masters-grid" id="mastersGrid"></div>
-      </div>
-    </section>
-
-    <!-- 6. Full Live Data & Indicators Matrix -->
-    <section class="card">
-      <div class="card-h">
-        <h2>📊 实时行情 · 周期位置 · 筹码换手 · 宏观行业联动指标透视</h2>
-        <span class="muted small" id="indMeta">—</span>
-      </div>
-      <div class="card-b">
-        <div class="ind-grid" id="indGrid"></div>
-      </div>
-    </section>
-
-    <!-- 7. Embedded 4-Pane K-Line with Indicator Trigger Circles -->
-    <section class="card">
-      <div class="card-h">
-        <h2>📈 交互式前复权 K 线图与指标触发圈注（MACD · KDJ · 放量 · 底背离）</h2>
+        <h2>📈 实时前复权 K 线与指标触发圈（红虚圈=信号位 · 绿虚线=ATR硬止损）</h2>
         <div class="k-ctrl" id="diagKlineCtrl">
           <button type="button" class="k-btn on" data-klt="101">日线 1D</button>
           <button type="button" class="k-btn" data-klt="15">15分钟</button>
@@ -301,32 +238,51 @@ html.cn-dark .prob-h-time{background:#1e3a5f;color:#93c5fd}
       <div class="card-b">
         <div class="k-reasons" id="diagKlineReasons"></div>
         <div class="k-stage" id="diagKlineStage"></div>
-        <div class="small muted" style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap">
-          <span>均线：<b style="color:#f59e0b">MA5</b> · <b style="color:#3b82f6">MA10</b> · <b style="color:#a855f7">MA20</b> · <b style="color:#10b981">MA60</b></span>
-          <span>图中圆圈：<b style="color:#ef4444">⭕ 最新诊断点</b> · <b style="color:#dc2626">⭕ 放量起爆</b> · <b style="color:#f59e0b">⭕ MACD金叉</b> · <b style="color:#8b5cf6">⭕ KDJ金叉</b> · <b style="color:#06b6d4">⭕ MACD底背离</b></span>
-        </div>
       </div>
     </section>
 
-    <!-- 8. Zero-Cost Prompt Export Fallback -->
+    <!-- SECTION 4: Consolidated 3-Tab Evidence Drawer (Eliminates Endless Scrolling & Duplicates!) -->
     <section class="card">
       <div class="card-h">
-        <h2>📋 一键复制完整 A 股实战档案 Prompt（也可粘贴给网页版 DeepSeek / Gemini / Claude）</h2>
-        <div style="display:flex;gap:8px;align-items:center">
-          <button type="button" class="btn" id="diagCopyPromptBtn">📋 一键复制档案 Prompt</button>
-          <span class="small" id="diagCopyToast" style="font-weight:700;color:#059669"></span>
+        <div class="subtabs" id="evidenceTabs">
+          <button type="button" class="stab on" data-et="events">📰 事件催化 · 研报 · 公告排雷</button>
+          <button type="button" class="stab" data-et="pk">⚔️ PK红利国债 &amp; 本土6角色</button>
+          <button type="button" class="stab" data-et="metrics">📊 完整指标 &amp; 档案Prompt</button>
         </div>
+        <span class="muted small" id="eventCatalystMeta">点击标签切换查看完整依据</span>
       </div>
       <div class="card-b">
-        <textarea id="diagPromptArea" class="prompt-box" readonly></textarea>
+        <!-- Tab A: Events + Reports + Positive/Mine Announcements (Shown ONCE only!) -->
+        <div class="spanel on" id="ep-events">
+          <div id="annMineBox" style="margin-bottom:10px"></div>
+          <div id="eventCatalystBody"></div>
+        </div>
+        <!-- Tab B: Benchmark PK Table + 6 A-Share Native Roles -->
+        <div class="spanel" id="ep-pk">
+          <div class="tbl-wrap" id="pkTableWrap"></div>
+          <div id="mastersConsensusBar" style="margin-top:10px"></div>
+          <div class="masters-grid" id="mastersGrid"></div>
+        </div>
+        <!-- Tab C: Full Quantitative Metrics + Prompt Copy -->
+        <div class="spanel" id="ep-metrics">
+          <div class="ind-grid" id="indGrid" style="margin-bottom:12px"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+            <strong class="small">📋 完整 A 股诊断档案 Prompt（已自动喂给 AI 大脑，也可一键复制发给其他模型）</strong>
+            <div style="display:flex;gap:8px;align-items:center">
+              <button type="button" class="btn" id="diagCopyPromptBtn">📋 复制 Prompt</button>
+              <span class="small" id="diagCopyToast" style="font-weight:700;color:#059669"></span>
+            </div>
+          </div>
+          <textarea id="diagPromptArea" class="prompt-box" readonly></textarea>
+        </div>
       </div>
     </section>
   </div>
 
-  <footer class="foot">Invest Terminal CN · A-Share Native Diagnostic Workbench v2 · 8Y Full Bull/Bear Stats + Live Cninfo Mine Radar + Official DeepSeek AI Brain · 仅供投研参考，不构成投资建议</footer>
+  <footer class="foot">Invest Terminal CN · A-Share Event + Quant Diagnostic Terminal · 仅供投研参考，不构成投资建议</footer>
 </main>
 
-<script src="dashboard/diagnose_engine_cn.js?v=cn7"></script>
+<script src="dashboard/diagnose_engine_cn.js?v=cn8"></script>
 <script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
 </body>
 </html>

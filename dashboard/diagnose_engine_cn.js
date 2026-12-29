@@ -763,11 +763,16 @@
     const vCls = /强烈推荐|推荐|低吸/.test(vTxt) ? 'v-strong-buy' : (/波段|轻仓/.test(vTxt) ? 'v-buy' : (/回避|卖出/.test(vTxt) ? 'v-strong-avoid' : 'v-hold'));
     const hp = data.calibrated_probabilities || {};
     const probRow = [
-      ['⚡ 短期(1周)', hp.short_5d_up_pct],
-      ['📈 中期(1个月)', hp.medium_20d_up_pct],
-      ['🧭 中长期(1季度)', hp.medlong_60d_up_pct],
-      ['🏛️ 长期(半年-1年)', hp.long_120d_up_pct],
-    ].filter(x => x[1] !== undefined && x[1] !== null && isFinite(Number(x[1])));
+      ['short', '⚡ 短期(1周)', hp.short_5d_up_pct],
+      ['medium', '📈 中期(1个月)', hp.medium_20d_up_pct],
+      ['medlong', '🧭 中长期(1季度)', hp.medlong_60d_up_pct],
+      ['long', '🏛️ 长期(半年-1年)', hp.long_120d_up_pct],
+    ].filter(x => x[2] !== undefined && x[2] !== null && isFinite(Number(x[2])));
+    // Overlay AI calibrated probabilities directly onto the unified Section 1 probability cards (zero duplication!)
+    probRow.forEach(([k, , v]) => {
+      const slot = document.getElementById('aiCalProb_' + k);
+      if (slot) slot.innerHTML = `<span class="ai-cal-chip">🧠 AI事件校准：涨 ${Number(v).toFixed(0)}% / 跌 ${(100 - Number(v)).toFixed(0)}%</span>`;
+    });
 
     const pitfalls = (data.top_3_pitfalls || []).map(x => `<li>${esc(x)}</li>`).join('');
     const evChain = Array.isArray(data.event_catalysts_analysis) ? data.event_catalysts_analysis : [];
@@ -807,10 +812,6 @@
         <div class="ai-plan-k"><div class="small muted">💰 波段止盈参考区</div><div style="font-weight:850;font-size:14px;color:#dc2626">${esc(data.take_profit_zone || '—')}</div></div>
         <div class="ai-plan-k"><div class="small muted">⏳ 持有纪律</div><div style="font-weight:800;font-size:12.5px">${esc(data.holding_style || '严守T+1与止损')}</div></div>
       </div>
-      ${probRow.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;padding:8px 10px;border-radius:10px;background:rgba(37,99,235,.07);align-items:center;font-size:12.5px">
-        <strong>🎯 AI 结合政策/周期校准后上涨概率：</strong>
-        ${probRow.map(([k, v]) => `<span class="badge ${Number(v) >= 55 ? 'b-danger' : (Number(v) <= 45 ? 'b-ok' : 'b-neu')}">${esc(k)} 涨 ${Number(v).toFixed(0)}% / 跌 ${(100 - Number(v)).toFixed(0)}%</span>`).join('')}
-      </div>` : ''}
       <div class="ai-debate-grid">
         <div class="ai-role-box" style="border-top:3px solid #dc2626"><div style="font-weight:850;margin-bottom:4px">🏛️ 政策与红利派（多方视角）</div><div>${esc(data.bull_policy_view || '—')}</div></div>
         <div class="ai-role-box" style="border-top:3px solid #f59e0b"><div style="font-weight:850;margin-bottom:4px">🔥 A股筹码与波段反收割派</div><div>${esc(data.chip_trading_view || '—')}</div></div>
@@ -1159,38 +1160,37 @@
 
       const pCol = s => s >= 64 ? '#dc2626' : (s >= 46 ? '#d97706' : '#16a34a');
       document.getElementById('verdictBody').innerHTML = `
-        <div class="verdict-grid">
+        <div class="verdict-top">
           <div class="score-dial">
             <div class="small muted" style="font-weight:700">A股本土综合评分</div>
             <div class="score-num" style="color:${dialCol}">${adjTotal}</div>
             <div class="verdict-tag ${verdictCls}">${esc(verdictLabel)}</div>
-            <div class="small muted" style="margin-top:6px">本土6角色：${recCnt}推 / ${holdCnt}观望 / ${noCnt}不推</div>
+            <div class="small muted" style="margin-top:5px">本土6角色：${recCnt}推 / ${holdCnt}观望 / ${noCnt}不推</div>
           </div>
           <div>
             <div class="pillar-row">
-              <div class="pillar"><div class="pl">🏛️ A股本土6角色 (35%)</div><div class="pv" style="color:${pCol(rolesScore)}">${rolesScore}</div><div class="pbar"><i style="width:${rolesScore}%;background:${pCol(rolesScore)}"></i></div></div>
-              <div class="pillar"><div class="pl">💣 质地/排雷/周期 (25%)</div><div class="pv" style="color:${pCol(fundScore)}">${fundScore}</div><div class="pbar"><i style="width:${fundScore}%;background:${pCol(fundScore)}"></i></div></div>
-              <div class="pillar"><div class="pl">📈 牛熊趋势与RS (22%)</div><div class="pv" style="color:${pCol(trendScore)}">${trendScore}</div><div class="pbar"><i style="width:${trendScore}%;background:${pCol(trendScore)}"></i></div></div>
-              <div class="pillar"><div class="pl">🔥 筹码乖离与量能 (18%)</div><div class="pv" style="color:${pCol(techScore)}">${techScore}</div><div class="pbar"><i style="width:${techScore}%;background:${pCol(techScore)}"></i></div></div>
+              <div class="pillar"><div class="pl">🏛️ 本土6角色(35%)</div><div class="pv" style="color:${pCol(rolesScore)}">${rolesScore}</div><div class="pbar"><i style="width:${rolesScore}%;background:${pCol(rolesScore)}"></i></div></div>
+              <div class="pillar"><div class="pl">💣 质地/周期(25%)</div><div class="pv" style="color:${pCol(fundScore)}">${fundScore}</div><div class="pbar"><i style="width:${fundScore}%;background:${pCol(fundScore)}"></i></div></div>
+              <div class="pillar"><div class="pl">📈 牛熊趋势(22%)</div><div class="pv" style="color:${pCol(trendScore)}">${trendScore}</div><div class="pbar"><i style="width:${trendScore}%;background:${pCol(trendScore)}"></i></div></div>
+              <div class="pillar"><div class="pl">🔥 筹码乖离(18%)</div><div class="pv" style="color:${pCol(techScore)}">${techScore}</div><div class="pbar"><i style="width:${techScore}%;background:${pCol(techScore)}"></i></div></div>
             </div>
             <div class="risk-pills">${pills.join('')}</div>
           </div>
         </div>`;
 
-      // Render 3: 5-8Y Probabilities
-      document.getElementById('probMeta').textContent = `基于 ${N} 个交易日（${ind.stAll.years} 年跨牛熊历史）· 含 95% 置信误差带与盈亏比`;
+      // Render Unified 5-8Y Probabilities (with slot for AI calibrated probability overlay!)
+      document.getElementById('probMeta').textContent = `${N} 交易日 (${ind.stAll.years}年跨牛熊) · 含95%误差带与盈亏比`;
       document.getElementById('probGrid').innerHTML = probs.map(p => `
         <div class="prob-card">
           <div class="prob-head"><div class="prob-h-title">${esc(p.label)}</div><span class="prob-h-time">${esc(p.timeTag)}</span></div>
           <div class="prob-nums">
-            <div><span class="small muted">上涨 </span><span class="p-up">${p.upPct.toFixed(1)}%</span><span class="small muted"> (±${p.ciHalf}%)</span></div>
+            <div><span class="small muted">涨 </span><span class="p-up">${p.upPct.toFixed(1)}%</span><span class="small muted"> ±${p.ciHalf}%</span></div>
             <div><span class="small muted">跌 </span><span class="p-dn">${p.dnPct.toFixed(1)}%</span></div>
           </div>
           <div class="dual-bar"><div class="dual-up" style="width:${p.upPct}%"></div><div class="dual-dn" style="width:${p.dnPct}%"></div></div>
+          <div id="aiCalProb_${p.key}"></div>
           <div class="prob-meta">
-            <div><strong>25%–75%收益区间：</strong><span class="${p.q50 >= 0 ? 'up' : 'down'}">${sfmt(p.q25, 1, '%')} ~ ${sfmt(p.q75, 1, '%')}</span> (中位 ${sfmt(p.q50, 1, '%')})</div>
-            <div><strong>盈亏比：</strong>${p.payoff !== null ? `<strong>${p.payoff}:1</strong> (均盈+${p.avgWin}% / 均亏-${p.avgLoss}%)` : '—'} · 样本 ${p.nSamp} 日</div>
-            <div style="opacity:.9">${esc(p.driver)}</div>
+            <div>收益区间：<span class="${p.q50 >= 0 ? 'up' : 'down'}">${sfmt(p.q25, 1, '%')}~${sfmt(p.q75, 1, '%')}</span> · 盈亏比 <strong>${p.payoff !== null ? p.payoff + ':1' : '—'}</strong> (${p.nSamp}日)</div>
           </div>
         </div>`).join('');
 
@@ -1227,8 +1227,9 @@
         mineBox.innerHTML = `<div class="small" style="padding:8px 10px;border-radius:8px;border:1px solid #a7f3d0;background:rgba(236,253,245,.55);color:#065f46">✅ <strong>实时巨潮/东财 90 日公告排雷通过：</strong>已现场扫描最近 ${ann.scanned} 条官方公告，未发现立案调查、ST/退市、业绩预亏/下修、大股东减持、问询函或大额解禁告警。</div>`;
       }
 
-      // Render 5: 6 A-Share Native Roles
-      document.getElementById('mastersMeta').textContent = `本土 6 角色投票：${recCnt} 推 · ${holdCnt} 观望 · ${noCnt} 不推 · 均分 ${rolesScore}/100`;
+      // Render 5: 6 A-Share Native Roles (inside Tab B)
+      const mmEl = document.getElementById('mastersMeta');
+      if (mmEl) mmEl.textContent = `本土 6 角色投票：${recCnt} 推 · ${holdCnt} 观望 · ${noCnt} 不推 · 均分 ${rolesScore}/100`;
       document.getElementById('mastersConsensusBar').innerHTML = `<div style="padding:8px 12px;border-radius:10px;background:rgba(148,163,184,.08);font-size:12.5px"><strong>A股本土委员会共识：</strong>${recCnt >= 4 ? '🔴 本土多维规则达成偏多共识，仍建议配合上方 DeepSeek AI 大脑做最终事件面复核。' : (noCnt >= 3 ? '🟢 多位本土风控/排雷/周期角色亮出警示，宁可错过不要硬扛。' : '⚪ 观点存在分歧（常见于震荡市或周期拐点），建议启动 DeepSeek AI 大脑听三方辩论后再决策。')}</div>`;
       document.getElementById('mastersGrid').innerHTML = roles.map(m => `
         <div class="m-card">
@@ -1251,7 +1252,8 @@
         { k: 'MACD / KDJ / RSI14', v: `${ind.dif[N - 1] > ind.dea[N - 1] ? 'MACD多头' : 'MACD空头'} · RSI ${fmt(rsiNow, 0)}`, s: `K=${ind.K[N - 1].toFixed(1)} D=${ind.D[N - 1].toFixed(1)} · 布林%B=${fmt((ind.bbPctB[N - 1] ?? 0.5) * 100, 0, '%')}`, cls: ind.dif[N - 1] > ind.dea[N - 1] ? 'up' : 'down' },
         { k: '均线牛熊 MA60 / MA250', v: `¥${fmt(ind.ma60[N - 1], dP)} / ¥${fmt(ind.ma250[N - 1], dP)}`, s: `20D ${sfmt(ind.ret20, 1, '%')} · 60D ${sfmt(ind.ret60, 1, '%')} · 1Y ${sfmt(ind.ret250, 1, '%')}` },
       ];
-      document.getElementById('indMeta').textContent = `A 股实战核心指标（含 8 年历史分位、红利对比、宏观 ERP 与巨潮排雷）`;
+      const imEl = document.getElementById('indMeta');
+      if (imEl) imEl.textContent = `A 股实战核心指标（含 8 年历史分位、红利对比、宏观 ERP 与巨潮排雷）`;
       document.getElementById('indGrid').innerHTML = indItems.map(it => `<div class="ind-item"><div class="ind-k">${esc(it.k)}</div><div class="ind-v ${it.cls || ''}">${esc(it.v)}</div><div class="ind-s">${esc(it.s)}</div></div>`).join('');
 
       // Render 7: K-Line
@@ -1333,10 +1335,9 @@
   if (aChk) aChk.addEventListener('change', () => { try { localStorage.setItem(LS_AUTO, aChk.checked ? '1' : '0'); } catch (_) {} });
   const cBtn = document.getElementById('dsClearWorkerBtn');
   if (cBtn) cBtn.addEventListener('click', () => {
-    if (wIn) wIn.value = '';
     if (pIn) pIn.value = '';
-    try { localStorage.removeItem(LS_WORKER); localStorage.removeItem(LS_PASS); } catch (_) {}
-    setToast('已清除本机保存的 Worker 地址与密码');
+    try { localStorage.removeItem(LS_PASS); } catch (_) {}
+    setToast('已清除本机保存的访问密码');
   });
   const tBtn = document.getElementById('dsTestWorkerBtn');
   if (tBtn) tBtn.addEventListener('click', testWorkerConnection);
@@ -1387,6 +1388,15 @@
     navigator.clipboard.writeText(document.getElementById('diagPromptArea').value).then(() => {
       const t = document.getElementById('diagCopyToast'); t.textContent = '✅ 已复制完整档案 Prompt'; setTimeout(() => { t.textContent = ''; }, 2500);
     }).catch(() => {});
+  });
+
+  // Evidence 3-Tab Drawer Switcher
+  document.querySelectorAll('#evidenceTabs [data-et]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const k = btn.dataset.et;
+      document.querySelectorAll('#evidenceTabs [data-et]').forEach(b => b.classList.toggle('on', b.dataset.et === k));
+      document.querySelectorAll('.spanel').forEach(p => p.classList.toggle('on', p.id === 'ep-' + k));
+    });
   });
 
   const urlCode = new URLSearchParams(window.location.search).get('code');
