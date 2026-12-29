@@ -515,6 +515,7 @@
           <button type="button" class="skl-btn" data-klt="15">15分钟</button>
           <button type="button" class="skl-btn" data-klt="60">60分钟 1H</button>
           <button type="button" class="skl-btn" data-klt="102">周线 1W</button>
+          <a class="skl-btn" id="sklDiagLink" href="diagnose.html" target="_blank" rel="noopener" style="text-decoration:none;background:#eff6ff;color:#1d4ed8;border-color:#93c5fd">🔬 深度诊股&amp;概率</a>
           <button type="button" class="skl-btn" id="sklCloseBtn">✕ 关闭</button>
         </div>
       </div>
@@ -543,6 +544,8 @@
       + (meta.score ? ` <span class="pill bull">评分 ${esc(meta.score)}</span>` : '')
       + (meta.signal ? ` <span class="pill policy-b">${esc(meta.signal)}</span>` : '');
     document.getElementById('sklSub').textContent = `行业：${meta.industry || '—'} · 现价：¥${meta.price || '—'} · 涨幅：${meta.chg || '—'} · 换手率：${meta.turn || '—'} · 量比：${meta.volRatio || '—'} · 移动鼠标至 K 线查看逐根明细`;
+    const diagLnk = document.getElementById('sklDiagLink');
+    if (diagLnk && meta && meta.code) diagLnk.href = 'diagnose.html?code=' + encodeURIComponent(meta.code);
     document.getElementById('sklStage').innerHTML = '<div style="padding:46px;text-align:center;color:#64748b">⏳ 正在直连东财实时前复权 K 线并计算 MACD / KDJ / 放量触发圈…</div>';
     document.getElementById('sklReasons').innerHTML = '';
 

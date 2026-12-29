@@ -53,7 +53,7 @@ def run_security_audit(root: Path = ROOT) -> List[Tuple[str, bool, str]]:
 
     # 3. Internal HTML page links check
     link_issues: List[str] = []
-    for html_f in ("index.html", "ai_desk.html", "strategy_lab.html", "performance.html"):
+    for html_f in ("index.html", "ai_desk.html", "strategy_lab.html", "performance.html", "diagnose.html"):
         hp = root / html_f
         if not hp.exists():
             link_issues.append(f"missing {html_f}")
@@ -65,7 +65,7 @@ def run_security_audit(root: Path = ROOT) -> List[Tuple[str, bool, str]]:
                 continue
             if not (root / ref).exists():
                 link_issues.append(f"{html_f} -> missing {ref}")
-    checks.append(("HTML_Internal_Links_Valid", len(link_issues) == 0, "; ".join(link_issues) if link_issues else "all 4 pages & assets resolved"))
+    checks.append(("HTML_Internal_Links_Valid", len(link_issues) == 0, "; ".join(link_issues) if link_issues else "all 5 pages & assets resolved"))
 
     # 4. Paper-only & zero-leverage lock
     lp = (root / "a_paper_ledger.py").read_text(encoding="utf-8", errors="ignore")

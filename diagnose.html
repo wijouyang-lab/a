@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>🔬 A股全能诊股 &amp; ETF 诊断台 · 指标 · 大师投委会 · 短中长期涨跌概率</title>
+<script>try{if(localStorage.getItem('cn_terminal_theme')==='dark')document.documentElement.classList.add('cn-dark');}catch(e){}</script>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--accent:#2563eb;--up:#dc2626;--down:#16a34a;--warn:#d97706;--purple:#7c3aed;--cyan:#0891b2}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55}
+.wrap{max-width:1280px;margin:0 auto;padding:18px 18px 46px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{margin:0;font-size:21px;font-weight:850}
+h2{margin:0;font-size:15px;font-weight:800}
+.muted{color:var(--muted)}.small{font-size:12px}
+.nav-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;color:var(--ink);text-decoration:none;font-weight:700;font-size:12.5px;cursor:pointer;transition:all .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:linear-gradient(135deg,#dc2626,#ea580c);color:#fff;border-color:transparent}
+.btn.primary:hover{filter:brightness(1.06);color:#fff}
+.btn.blue{background:#2563eb;color:#fff;border-color:#2563eb}
+.btn.blue:hover{filter:brightness(1.06);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden;box-shadow:0 2px 10px rgba(15,23,42,.04)}
+.card-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:#fafcff}
+.card-b{padding:14px 16px}
+/* Search Hero */
+.search-hero{padding:16px 18px;background:linear-gradient(135deg,#ffffff 0%,#f8fafc 100%)}
+.search-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:relative}
+.search-box{position:relative;flex:1;min-width:250px}
+.search-input{width:100%;padding:11px 14px;border-radius:12px;border:2px solid #cbd5e1;font-size:15px;font-weight:650;outline:none;background:#fff;color:var(--ink);transition:border-color .15s}
+.search-input:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+.suggest-pop{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 16px 36px rgba(15,23,42,.18);z-index:50;display:none;max-height:280px;overflow:auto}
+.suggest-pop.open{display:block}
+.sug-item{display:flex;justify-content:space-between;align-items:center;padding:9px 13px;cursor:pointer;border-bottom:1px solid #f1f5f9;font-size:13px}
+.sug-item:last-child{border-bottom:none}
+.sug-item:hover{background:#eff6ff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.chip{padding:4px 10px;border-radius:999px;border:1px solid #dbe2ee;background:#f8fafc;color:#334155;font-size:12px;font-weight:650;cursor:pointer;transition:all .12s}
+.chip:hover{border-color:#2563eb;color:#1d4ed8;background:#eff6ff}
+/* Verdict Banner */
+.verdict-grid{display:grid;grid-template-columns:240px 1fr;gap:16px;align-items:center}
+@media(max-width:780px){.verdict-grid{grid-template-columns:1fr}}
+.score-dial{text-align:center;padding:16px;border-radius:14px;border:2px solid #e2e8f0;background:#f8fafc}
+.score-num{font-size:44px;font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.verdict-tag{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:850}
+.v-strong-buy{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}
+.v-buy{background:#fff7ed;color:#c2410c;border:1px solid #fdba74}
+.v-hold{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+.v-avoid{background:#ecfdf5;color:#047857;border:1px solid #6ee7b7}
+.v-strong-avoid{background:#dcfce7;color:#166534;border:1px solid #4ade80}
+.pillar-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:720px){.pillar-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pillar{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#fafcff}
+.pillar .pl{font-size:11.5px;color:var(--muted);font-weight:650}
+.pillar .pv{font-size:18px;font-weight:850;margin-top:2px;font-variant-numeric:tabular-nums}
+.pbar{height:5px;border-radius:999px;background:#e2e8f0;overflow:hidden;margin-top:5px}
+.pbar>i{display:block;height:100%;border-radius:999px}
+.risk-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:750;border:1px solid transparent}
+.b-ok{background:#ecfdf5;color:#065f46;border-color:#a7f3d0}
+.b-warn{background:#fffbeb;color:#92400e;border-color:#fde68a}
+.b-danger{background:#fef2f2;color:#991b1b;border-color:#fecaca}
+.b-info{background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe}
+.b-neu{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+/* Horizon Probability Cards */
+.prob-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:980px){.prob-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.prob-grid{grid-template-columns:1fr}}
+.prob-card{border:1px solid var(--line);border-radius:13px;padding:13px 14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+.prob-head{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.prob-h-title{font-weight:850;font-size:14px}
+.prob-h-time{font-size:11.5px;color:var(--accent);font-weight:750;background:#eff6ff;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.prob-nums{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
+.p-up{color:var(--up);font-size:21px;font-weight:900}
+.p-dn{color:var(--down);font-size:15px;font-weight:800}
+.dual-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#e2e8f0}
+.dual-up{background:linear-gradient(90deg,#ef4444,#dc2626);height:100%}
+.dual-dn{background:linear-gradient(90deg,#22c55e,#16a34a);height:100%}
+.prob-meta{font-size:11.5px;color:var(--muted);line-height:1.45}
+/* Masters Grid */
+.masters-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:960px){.masters-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.masters-grid{grid-template-columns:1fr}}
+.m-card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafcff;display:flex;flex-direction:column;gap:6px}
+.m-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.m-name{font-weight:850;font-size:14px}
+.m-style{font-size:11.5px;color:var(--muted)}
+.m-reason{font-size:12px;line-height:1.5;color:#334155}
+/* Data & Indicators Matrix */
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px}
+.ind-item{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#fafcff}
+.ind-k{font-size:11px;color:var(--muted);font-weight:650}
+.ind-v{font-size:15px;font-weight:800;margin-top:2px;font-variant-numeric:tabular-nums}
+.ind-s{font-size:11px;color:var(--muted);margin-top:1px}
+.up{color:var(--up)}.down{color:var(--down)}
+/* Embedded K-Line */
+.k-ctrl{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.k-btn{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.k-btn.on{background:#dc2626;color:#fff;border-color:#dc2626}
+.k-stage{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden}
+.k-hover{position:absolute;top:8px;left:12px;pointer-events:none;font-size:11px;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.94);color:#0f172a;padding:4px 9px;border-radius:8px;border:1px solid #cbd5e1;z-index:2;display:none}
+.k-reasons{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-bottom:10px}
+.k-rcard{padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#f8fafc;font-size:11.5px;line-height:1.45}
+@keyframes diagPulse{0%,100%{opacity:1}50%{opacity:.4}}
+.diag-pulse{animation:diagPulse 1.6s ease-in-out infinite}
+.prompt-box{width:100%;min-height:110px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#f8fafc;font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#1e293b;resize:vertical}
+.foot{margin-top:20px;text-align:center;color:var(--muted);font-size:12px}
+/* Dark Mode */
+html.cn-dark body{background:#070b14;color:#e2e8f0}
+html.cn-dark .card,html.cn-dark .prob-card,html.cn-dark .suggest-pop{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
+html.cn-dark .card-h,html.cn-dark .search-hero,html.cn-dark .score-dial,html.cn-dark .pillar,html.cn-dark .m-card,html.cn-dark .ind-item,html.cn-dark .k-rcard{background:#111827;border-color:#1e293b}
+html.cn-dark .search-input,html.cn-dark .btn,html.cn-dark .k-btn,html.cn-dark .chip,html.cn-dark .prompt-box{background:#1e293b;color:#f1f5f9;border-color:#334155}
+html.cn-dark .btn.primary,html.cn-dark .k-btn.on{background:#dc2626;color:#fff;border-color:#dc2626}
+html.cn-dark .m-reason{color:#cbd5e1}
+html.cn-dark .sug-item{border-color:#1e293b}
+html.cn-dark .sug-item:hover{background:#1e293b}
+html.cn-dark .k-stage{background:#0b1120;border-color:#1e293b}
+html.cn-dark .k-hover{background:rgba(15,23,42,.94);color:#f1f5f9;border-color:#334155}
+html.cn-dark .prob-h-time{background:#1e3a5f;color:#93c5fd}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <h1>🔬 A股全能诊股 &amp; ETF 诊断台</h1>
+      <div class="muted small">输入任意 A 股个股或场内 ETF（代码/名称/拼音）→ 实时前复权数据 · 技术指标画圈 · 6 位投资大师投委会裁决 · 短/中/长期涨跌概率测算</div>
+    </div>
+    <div class="nav-links">
+      <a class="btn" href="index.html">← 返回首页看板</a>
+      <a class="btn" href="ai_desk.html">🤖 AI 指挥塔</a>
+      <a class="btn" href="performance.html">📊 绩效归因</a>
+      <a class="btn" href="strategy_lab.html">🧪 29 策略实验室</a>
+    </div>
+  </header>
+
+  <!-- Universal Search Hero -->
+  <section class="card">
+    <div class="search-hero">
+      <div class="search-row">
+        <div class="search-box">
+          <input id="diagInput" class="search-input" type="text" autocomplete="off" placeholder="输入任意 A 股或 ETF 代码 / 名称，如 600519、512890、宁德时代、黄金ETF…"/>
+          <div id="diagSuggest" class="suggest-pop"></div>
+        </div>
+        <button type="button" id="diagGoBtn" class="btn primary" style="padding:11px 20px;font-size:14px">🚀 立即全面诊断</button>
+      </div>
+      <div class="chips" id="diagQuickChips">
+        <span class="muted small">一键体验：</span>
+        <button type="button" class="chip" data-q="512890.SH">红利低波ETF 512890</button>
+        <button type="button" class="chip" data-q="518880.SH">黄金ETF 518880</button>
+        <button type="button" class="chip" data-q="511090.SH">30年国债ETF 511090</button>
+        <button type="button" class="chip" data-q="510300.SH">沪深300ETF 510300</button>
+        <button type="button" class="chip" data-q="600519.SH">贵州茅台 600519</button>
+        <button type="button" class="chip" data-q="300750.SZ">宁德时代 300750</button>
+        <button type="button" class="chip" data-q="002594.SZ">比亚迪 002594</button>
+        <button type="button" class="chip" data-q="688981.SH">中芯国际 688981</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading / Error Status -->
+  <div id="diagStatus" style="display:none;margin-bottom:14px"></div>
+
+  <!-- Results Container -->
+  <div id="diagResults" style="display:none">
+    <!-- 1. Comprehensive Verdict -->
+    <section class="card">
+      <div class="card-h">
+        <h2 id="resHeaderTitle">—</h2>
+        <span class="muted small" id="resHeaderMeta">—</span>
+      </div>
+      <div class="card-b" id="verdictBody"></div>
+    </section>
+
+    <!-- 2. Short / Medium / Medium-Long / Long Horizon Up/Down Probabilities -->
+    <section class="card">
+      <div class="card-h">
+        <h2>🎯 短 / 中 / 中长 / 长期 · 各周期涨跌概率百分比（明确时间跨度）</h2>
+        <span class="muted small" id="probMeta">历史相似状态经验胜率 × 波动率漂移贝叶斯融合（严格截断在 12%–88%，绝不虚构确定性）</span>
+      </div>
+      <div class="card-b">
+        <div class="prob-grid" id="probGrid"></div>
+        <div class="small muted" style="margin-top:10px;padding:8px 10px;border-radius:8px;background:rgba(148,163,184,.09)">
+          📐 <strong>概率模型透明说明：</strong>各周期上涨/下跌概率由两套可验证统计模型加权收缩得出：① <strong>历史相似状态经验胜率</strong>（在标的近 2 年真实前复权日线中检索与当前均线趋势、RSI、布林分位相近的历史交易日，统计其后 5/20/60/120 个交易日真实收涨比例与 25%–75% 收益区间）；② <strong>多因子漂移 × 真实年化波动率正态分布校准</strong>。历史统计概率仅供投研参考，不构成未来收益保证。
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 6 Investment Masters Committee -->
+    <section class="card">
+      <div class="card-h">
+        <h2>🏛️ 6 位投资大师投委会裁决（推不推荐 · 逐一投票与依据）</h2>
+        <span class="muted small" id="mastersMeta">—</span>
+      </div>
+      <div class="card-b">
+        <div id="mastersConsensusBar" style="margin-bottom:12px"></div>
+        <div class="masters-grid" id="mastersGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. Full Live Data & Indicators Matrix -->
+    <section class="card">
+      <div class="card-h">
+        <h2>📊 实时行情 · 基本面/ETF特征 · 全维度量化指标透视</h2>
+        <span class="muted small" id="indMeta">—</span>
+      </div>
+      <div class="card-b">
+        <div class="ind-grid" id="indGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Interactive 4-Pane K-Line with Indicator Trigger Circles -->
+    <section class="card">
+      <div class="card-h">
+        <h2>📈 交互式前复权 K 线图与指标触发圈注（MACD · KDJ · 放量 · 底背离）</h2>
+        <div class="k-ctrl" id="diagKlineCtrl">
+          <button type="button" class="k-btn on" data-klt="101">日线 1D</button>
+          <button type="button" class="k-btn" data-klt="15">15分钟</button>
+          <button type="button" class="k-btn" data-klt="60">60分钟 1H</button>
+          <button type="button" class="k-btn" data-klt="102">周线 1W</button>
+        </div>
+      </div>
+      <div class="card-b">
+        <div class="k-reasons" id="diagKlineReasons"></div>
+        <div class="k-stage" id="diagKlineStage"></div>
+        <div class="small muted" style="margin-top:8px;display:flex;gap:12px;flex-wrap:wrap">
+          <span>均线：<b style="color:#f59e0b">MA5</b> · <b style="color:#3b82f6">MA10</b> · <b style="color:#a855f7">MA20</b> · <b style="color:#10b981">MA60</b></span>
+          <span>图中圆圈：<b style="color:#ef4444">⭕ 最新触发点</b> · <b style="color:#dc2626">⭕ 放量起爆</b> · <b style="color:#f59e0b">⭕ MACD金叉</b> · <b style="color:#8b5cf6">⭕ KDJ金叉</b> · <b style="color:#06b6d4">⭕ MACD底背离</b></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Zero-API-Fee Deep Prompt Export -->
+    <section class="card">
+      <div class="card-h">
+        <h2>📋 零 API 费 · 一键复制该标的深度诊断 Prompt（发给 DeepSeek / Gemini / Claude 追问）</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button type="button" class="btn blue" id="diagCopyPromptBtn">📋 一键复制诊断 Prompt</button>
+          <span class="small" id="diagCopyToast" style="font-weight:700;color:#059669"></span>
+        </div>
+      </div>
+      <div class="card-b">
+        <textarea id="diagPromptArea" class="prompt-box" readonly></textarea>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">Invest Terminal CN · Universal Stock &amp; ETF Diagnostic Workbench · Zero-API-Key Live EastMoney 前复权 + 6 Masters + Dual-Model Probability Engine · 仅供投研参考，不构成投资建议</footer>
+</main>
+
+<script src="dashboard/diagnose_engine_cn.js?v=cn1"></script>
+<script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
+</body>
+</html>
