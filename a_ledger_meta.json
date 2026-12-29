@@ -4,29 +4,34 @@
   "currency": "CNY",
   "initial_capital": 500000.0,
   "cash": 28466.9,
-  "equity": 499333.2,
+  "equity": 499673.1,
   "realized_pnl": 0.0,
-  "return_pct": -0.13,
+  "return_pct": -0.07,
   "effective_date": "2026-12-28",
-  "last_signal_date": "2026-12-28",
+  "last_signal_date": "2026-12-29",
   "last_trade_date": "2026-12-28",
-  "last_mark_date": "2026-12-25",
-  "last_update": "2026-12-29T08:49:43+08:00",
+  "last_mark_date": "2026-12-29",
+  "last_update": "2026-12-29T15:45:42+08:00",
   "regime": "ALL_WEATHER_DEF",
   "cooldowns": {},
   "last_signals": {
-    "asof_date": "2026-12-28",
+    "asof_date": "2026-12-29",
     "mode": "A_DIVIDEND_DEF",
     "regime": "ALL_WEATHER_DEF",
     "is_bull": false,
     "bond_stress": false,
     "corr_gate_active": false,
-    "bench_close": 3.971,
-    "bench_sma200": 4.556,
-    "bench_vs_sma200_pct": -12.84,
-    "policy_pulse_score": 63.4,
-    "policy_stance_zh": "政策偏暖 / 结构支持",
+    "bench_close": 3.988,
+    "bench_sma200": 4.553,
+    "bench_vs_sma200_pct": -12.41,
+    "policy_pulse_score": 95.0,
+    "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
+      {
+        "theme": "AI算力通信",
+        "score": 1.0,
+        "etf": "515880.SH"
+      },
       {
         "theme": "资本市场金融",
         "score": 1.0,
@@ -38,25 +43,20 @@
         "etf": "512800.SH"
       },
       {
-        "theme": "AI算力通信",
-        "score": 0.379,
-        "etf": "515880.SH"
-      },
-      {
-        "theme": "半导体科技",
-        "score": 0.215,
-        "etf": "512480.SH"
+        "theme": "顺周期资源",
+        "score": 1.0,
+        "etf": "512400.SH"
       }
     ],
     "thermometer": {
-      "score_100": 55.6,
+      "score_100": 49.9,
       "quant_score_100": 59.8,
-      "policy_pulse_score": 63.4,
+      "policy_pulse_score": 95.0,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
-      "bench_close": 3.971,
-      "bench_sma200": 4.556,
-      "bench_vs_sma200_pct": -12.84,
+      "bench_close": 3.988,
+      "bench_sma200": 4.553,
+      "bench_vs_sma200_pct": -12.41,
       "breadth50": 0.4545,
       "nh_nl_ema10": 0.0455,
       "turnover_ratio": 0.29,
@@ -67,8 +67,8 @@
       "corr_gate_active": false
     },
     "stock_weight_pct": 0.0,
-    "etf_weight_pct": 97.26,
-    "cash_weight_pct": 2.74,
+    "etf_weight_pct": 97.31,
+    "cash_weight_pct": 2.69,
     "max_single_stock_pct": 0.0,
     "max_sector_pct": 0.0,
     "sector_weights_pct": {},
@@ -77,16 +77,16 @@
     "max_single_sector_pct": 0.0
   },
   "last_target_weights": {
-    "512890.SH": 0.1405,
+    "512890.SH": 0.1403,
     "511260.SH": 0.48,
-    "511090.SH": 0.28,
-    "518880.SH": 0.0721
+    "511090.SH": 0.2808,
+    "518880.SH": 0.072
   },
   "nav_drift_guard": {
-    "asof": "2026-12-25",
-    "raw_day_pct": 0.0,
+    "asof": "2026-12-29",
+    "raw_day_pct": 0.13,
     "ex_div_cash_exempt_cny": 0.0,
-    "effective_day_pct": 0.0,
+    "effective_day_pct": 0.13,
     "kill_switch_triggered": false,
     "status_zh": "净值正常"
   }

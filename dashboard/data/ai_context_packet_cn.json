@@ -1,7 +1,7 @@
 {
   "schema_version": "cn_ai_context_packet.v1",
-  "generated_at": "2026-12-29T12:33:09+08:00",
-  "asof_date": "2026-12-28",
+  "generated_at": "2026-12-29T15:49:19+08:00",
+  "asof_date": "2026-12-29",
   "emergency_halt": {
     "halted": false,
     "reason": ""
@@ -10,46 +10,46 @@
     "portfolio_id": "CN-500000-001",
     "active_strategy_id": "A_DIVIDEND_DEF",
     "regime": "ALL_WEATHER_DEF",
-    "equity_cny": 499479.3,
+    "equity_cny": 499673.1,
     "cash_cny": 28466.9,
-    "return_pct": -0.1,
+    "return_pct": -0.07,
     "baseline_weights": {
-      "511260.SH": 0.4584,
-      "511090.SH": 0.275,
-      "512890.SH": 0.1403,
-      "518880.SH": 0.0693
+      "511260.SH": 0.4581,
+      "511090.SH": 0.2746,
+      "512890.SH": 0.1406,
+      "518880.SH": 0.0697
     },
     "positions": [
       {
         "ticker": "511260.SH",
         "name": "十年国债ETF",
         "is_etf": true,
-        "weight_pct": 45.84,
-        "pnl_pct": -0.07,
+        "weight_pct": 45.81,
+        "pnl_pct": -0.09,
         "industry": "rates_10y"
       },
       {
         "ticker": "511090.SH",
         "name": "30年国债ETF",
         "is_etf": true,
-        "weight_pct": 27.5,
-        "pnl_pct": 0.24,
+        "weight_pct": 27.46,
+        "pnl_pct": 0.15,
         "industry": "rates_30y"
       },
       {
         "ticker": "512890.SH",
         "name": "红利低波ETF",
         "is_etf": true,
-        "weight_pct": 14.03,
-        "pnl_pct": -0.39,
+        "weight_pct": 14.06,
+        "pnl_pct": -0.15,
         "industry": "dividend_lowvol"
       },
       {
         "ticker": "518880.SH",
         "name": "黄金ETF",
         "is_etf": true,
-        "weight_pct": 6.93,
-        "pnl_pct": -0.85,
+        "weight_pct": 6.97,
+        "pnl_pct": -0.27,
         "industry": "gold"
       }
     ]
@@ -57,51 +57,51 @@
   "risk_analytics": {
     "schema": "cn_portfolio_risk_analysis.v1",
     "lookback_days": 60,
-    "equity_cny": 499479.3,
+    "equity_cny": 499673.1,
     "gross_exposure_pct": 94.3,
     "ann_vol_pct": 3.78,
-    "var_95_1d_pct": -0.368,
-    "var_95_1d_cny": -1838.68,
-    "cvar_95_1d_pct": -0.559,
-    "cvar_95_1d_cny": -2792.62,
-    "beta_csi300": 0.004,
-    "est_capacity_wan": 9080,
+    "var_95_1d_pct": -0.369,
+    "var_95_1d_cny": -1841.72,
+    "cvar_95_1d_pct": -0.56,
+    "cvar_95_1d_cny": -2796.46,
+    "beta_csi300": 0.003,
+    "est_capacity_wan": 8402,
     "high_corr_pairs": [],
     "euler_breakdown": [
       {
-        "ticker": "511090.SH",
-        "name": "30年国债ETF",
-        "weight_pct": 27.5,
-        "risk_contrib_pct": 31.09,
-        "asset_vol_ann_pct": 6.06,
-        "adv20_yi": 54.11,
+        "ticker": "511260.SH",
+        "name": "十年国债ETF",
+        "weight_pct": 45.81,
+        "risk_contrib_pct": 30.96,
+        "asset_vol_ann_pct": 3.45,
+        "adv20_yi": 31.35,
         "impact_bps": 1.0
       },
       {
-        "ticker": "511260.SH",
-        "name": "十年国债ETF",
-        "weight_pct": 45.84,
-        "risk_contrib_pct": 31.05,
-        "asset_vol_ann_pct": 3.45,
-        "adv20_yi": 33.56,
+        "ticker": "511090.SH",
+        "name": "30年国债ETF",
+        "weight_pct": 27.46,
+        "risk_contrib_pct": 30.87,
+        "asset_vol_ann_pct": 6.03,
+        "adv20_yi": 51.53,
         "impact_bps": 1.0
       },
       {
         "ticker": "518880.SH",
         "name": "黄金ETF",
-        "weight_pct": 6.93,
-        "risk_contrib_pct": 22.49,
-        "asset_vol_ann_pct": 23.34,
-        "adv20_yi": 34.13,
+        "weight_pct": 6.97,
+        "risk_contrib_pct": 22.72,
+        "asset_vol_ann_pct": 23.33,
+        "adv20_yi": 31.89,
         "impact_bps": 1.0
       },
       {
         "ticker": "512890.SH",
         "name": "红利低波ETF",
-        "weight_pct": 14.03,
-        "risk_contrib_pct": 15.38,
+        "weight_pct": 14.06,
+        "risk_contrib_pct": 15.45,
         "asset_vol_ann_pct": 11.98,
-        "adv20_yi": 6.37,
+        "adv20_yi": 5.91,
         "impact_bps": 1.0
       }
     ]
@@ -117,89 +117,107 @@
       "m1_yoy": 4.2,
       "m1_m2_scissors": -2.9
     },
-    "csi300_1d_pct": -0.18,
+    "csi300_1d_pct": 0.43,
     "csi300_erp_pct": 6.09,
     "csi300_pe": 13.1,
     "cn10y_pct": 1.55,
     "margin_trillion_cny": 2.1894,
-    "sentiment_score": 38.7,
-    "sentiment_rating": "偏冷谨慎",
+    "sentiment_score": 50.2,
+    "sentiment_rating": "中性震荡",
     "breadth50_pct": 45.5
   },
   "sector_rotation_31": {
-    "up_sectors": 26,
-    "down_sectors": 23,
+    "up_sectors": 21,
+    "down_sectors": 10,
     "top_1d": [
       {
-        "name": "电子信息",
-        "chg_1d": 3.09
+        "name": "计算机",
+        "chg_1d": 3.54
       },
       {
-        "name": "塑料制品",
-        "chg_1d": 2.04
+        "name": "通信",
+        "chg_1d": 2.34
       },
       {
-        "name": "汽车制造",
-        "chg_1d": 1.76
+        "name": "国防军工",
+        "chg_1d": 1.96
       }
     ],
     "bottom_1d": [
       {
-        "name": "家具行业",
+        "name": "钢铁",
+        "chg_1d": -1.27
+      },
+      {
+        "name": "煤炭",
         "chg_1d": -1.11
       },
       {
-        "name": "水泥行业",
-        "chg_1d": -1.03
-      },
-      {
-        "name": "电力行业",
-        "chg_1d": -0.83
+        "name": "房地产",
+        "chg_1d": -0.66
       }
     ],
-    "top_flow": []
+    "top_flow": [
+      {
+        "name": "计算机",
+        "main_flow_yi": 51.08
+      },
+      {
+        "name": "通信",
+        "main_flow_yi": 49.52
+      },
+      {
+        "name": "电子",
+        "main_flow_yi": 29.5
+      }
+    ]
   },
   "qdii_bubble_alerts": [
     {
       "ticker": "513100.SH",
       "name": "纳指ETF",
-      "premium_pct": 19.16
+      "premium_pct": 19.0
     },
     {
       "ticker": "159941.SZ",
       "name": "纳指ETF广发",
-      "premium_pct": 18.64
+      "premium_pct": 18.36
     },
     {
       "ticker": "513300.SH",
       "name": "纳斯达克ETF",
-      "premium_pct": 17.77
+      "premium_pct": 17.72
     },
     {
       "ticker": "513110.SH",
       "name": "纳指100ETF",
-      "premium_pct": 14.85
+      "premium_pct": 14.9
     },
     {
       "ticker": "513500.SH",
       "name": "标普500ETF",
-      "premium_pct": 10.05
+      "premium_pct": 10.56
     },
     {
       "ticker": "159655.SZ",
       "name": "标普ETF华夏",
-      "premium_pct": 9.16
+      "premium_pct": 9.1
     },
     {
       "ticker": "513650.SH",
       "name": "标普500ETF南方",
-      "premium_pct": 8.21
+      "premium_pct": 8.37
     }
   ],
   "policy_and_news": {
-    "policy_pulse_score": 60.7,
-    "stance_zh": "政策偏暖 / 结构支持",
+    "policy_pulse_score": 95.0,
+    "stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
+      {
+        "theme": "AI算力通信",
+        "score": 1.0,
+        "etf": "515880.SH"
+      },
       {
         "theme": "资本市场金融",
         "score": 1.0,
@@ -207,81 +225,76 @@
       },
       {
         "theme": "高股息中特估",
-        "score": 0.904,
+        "score": 1.0,
         "etf": "512800.SH"
       },
       {
-        "theme": "半导体科技",
-        "score": 0.265,
-        "etf": "512480.SH"
-      },
-      {
-        "theme": "AI算力通信",
-        "score": 0.192,
-        "etf": "515880.SH"
+        "theme": "顺周期资源",
+        "score": 1.0,
+        "etf": "512400.SH"
       }
     ],
     "top_policy_headlines": [
       {
-        "title": "“一站式、零跑腿” 中国贸促会优化企业出海服务流程",
+        "title": "上海医药：玛巴洛沙韦片获药品注册证书",
         "level": "A",
         "source": "东方财富快讯",
         "sentiment": "neutral"
       },
       {
-        "title": "美国对进口自中国的活页文件夹发起反规避调查",
+        "title": "外交部：美方应当立即停止对古巴的军事行动",
+        "level": "A",
+        "source": "东方财富宏观",
+        "sentiment": "neutral"
+      },
+      {
+        "title": "国家统计局：2025年全国旅游及相关产业增加值占GDP比重为4.48%",
         "level": "A",
         "source": "东方财富快讯",
         "sentiment": "neutral"
       },
       {
-        "title": "从香港枢纽到全球织网，券商国际化迎来质变之年",
-        "level": "S",
-        "source": "界面新闻",
+        "title": "深交所决定终止鸿星科技创业板发行上市审核",
+        "level": "A",
+        "source": "东方财富快讯",
         "sentiment": "neutral"
       },
       {
-        "title": "新华财媒｜部分商品关税将调整 银行理财分化明显",
-        "level": "S",
-        "source": "中国财富网",
+        "title": "国家统计局：2025年全国农业及相关产业增加值占GDP比重为14.98%",
+        "level": "A",
+        "source": "东方财富快讯",
         "sentiment": "neutral"
       },
       {
-        "title": "市场“政策底清晰、估值安全边际充足”，关注中证A500ETF（159338）震荡市压舱石配置价值",
-        "level": "S",
-        "source": "每日经济新闻",
-        "sentiment": "neutral"
-      },
-      {
-        "title": "债市早参12月29日|中国人民银行法草案严打债市非法金融活动；华发集团所持305.4亿股权被冻结",
-        "level": "S",
-        "source": "财联社",
+        "title": "2025年全国数字经济核心产业增加值占GDP比重为11.0%",
+        "level": "A",
+        "source": "东方财富快讯",
         "sentiment": "neutral"
       }
     ],
     "top_market_news": [
       {
-        "title": "古国家主席：古巴没有进攻美国或任何其他国家的计划",
+        "title": "DeepSeek网页/API性能下降",
         "source": "东方财富快讯",
         "sentiment": "neutral"
       },
       {
-        "title": "卓创资讯：预计1月氧化铝现货市价仍处于低位磨底行情",
+        "title": "超3400家收涨 “易中天”连续两日反弹！A股这波稳住了？",
         "source": "东方财富快讯",
         "sentiment": "neutral"
       },
       {
-        "title": "据报道，伊朗称三艘油轮在霍尔木兹海峡附近触雷",
+        "title": "祥龙电业：控股股东投建23.19亿元水务项目 承诺避免同业竞争",
         "source": "东方财富快讯",
         "sentiment": "neutral"
       },
       {
-        "title": "港股午评：恒生指数涨0.98% 恒生科技指数涨1.57%",
+        "title": "印尼矿业新政震动市场：政府收益至少占六成 还有一道成本红线",
         "source": "东方财富快讯",
         "sentiment": "neutral"
       },
       {
-        "title": "美民主党说将阻止对古巴军事行动",
+        "title": "追觅多条核心产线复工 主要供应海外市场",
         "source": "东方财富快讯",
         "sentiment": "neutral"
       }
@@ -292,5 +305,5 @@
     "injection_attempts_blocked": 0,
     "events": []
   },
-  "zero_cost_ic_prompt": "你是独立 A 股量化多策略投委会 CIO（仅做影子账户决策评估，不触碰实盘）。请基于以下【截至 2026-12-28 已清洗脱敏数据】，按多头/空头/宏观三视角审视后，输出严格 JSON 决议。\n\n【当前冻结主策略与持仓】\n- 策略: A_DIVIDEND_DEF | 状态: ALL_WEATHER_DEF | 净值: ¥499,479 (1.0x 零杠杆)\n- 当前持仓: 511260.SH(十年国债ETF 45.84%), 511090.SH(30年国债ETF 27.5%), 512890.SH(红利低波ETF 14.03%), 518880.SH(黄金ETF 6.93%)\n- 60D年化波动: 3.78% | 95% 1日VaR: -0.368% (¥-1838.68) | 相对沪深300 Beta: 0.004\n\n【宏观四象限 · 估值 · 情绪】\n- 宏观象限: Q3 类滞胀防御 (弱增长+高通胀) (利好黄金、能源红利与现金短债) | PMI=49.7 | CPI=0.6% | M2=7.1%\n- 沪深300 ERP: 6.09% (PE=13.1, 中债10Y=1.55%) | 两融余额: ¥2.1894万亿\n- 全A情绪: 38.7/100 (偏冷谨慎) | 政策脉冲: 60.7/100 (政策偏暖 / 结构支持)\n\n【申万31行业强弱 & QDII溢价警报】\n- 今日领涨: 电子信息(+3.09%) / 塑料制品(+2.04%) / 汽车制造(+1.76%) | 今日领跌: 家具行业(-1.11%) / 水泥行业(-1.03%) / 电力行业(-0.83%)\n- 高溢价禁买QDII(≥+8%): 513100.SH(纳指ETF+19.16%), 159941.SZ(纳指ETF广发+18.64%), 513300.SH(纳斯达克ETF+17.77%), 513110.SH(纳指100ETF+14.85%)\n\n【近期核心政策标题】\n- [A] “一站式、零跑腿” 中国贸促会优化企业出海服务流程\n- [A] 美国对进口自中国的活页文件夹发起反规避调查\n- [S] 从香港枢纽到全球织网，券商国际化迎来质变之年\n- [S] 新华财媒｜部分商品关税将调整 银行理财分化明显\n\n【10条不可绕过A股硬风控红线】\n1. 严格 1.0x 零杠杆，总仓位 <= 0.98，禁止做空；\n2. 单只个股 <= 0.10，单只ETF <= 0.35，单一行业 <= 0.25；\n3. 禁止 ST/*ST、北交所代码、溢价 >= +8% 的新开仓 QDII、以及 1 手(100股)超出预算的超高价股(如茅台)；\n4. 若信心 < 0.60，必须维持主策略原权重。\n\n请严格只输出一个 JSON 对象（不要额外废话），格式：\n{\"mode\":\"baseline_hold|tactical_tilt|defensive_shield\",\"target_weights\":{\"511090.SH\":0.22,\"000651.SZ\":0.08},\"confidence\":0.78,\"vetoed_tickers\":[],\"thesis\":\"50字内核心逻辑\",\"invalidation\":\"明确证伪条件\"}"
+  "zero_cost_ic_prompt": "你是独立 A 股量化多策略投委会 CIO（仅做影子账户决策评估，不触碰实盘）。请基于以下【截至 2026-12-29 已清洗脱敏数据】，按多头/空头/宏观三视角审视后，输出严格 JSON 决议。\n\n【当前冻结主策略与持仓】\n- 策略: A_DIVIDEND_DEF | 状态: ALL_WEATHER_DEF | 净值: ¥499,673 (1.0x 零杠杆)\n- 当前持仓: 511260.SH(十年国债ETF 45.81%), 511090.SH(30年国债ETF 27.46%), 512890.SH(红利低波ETF 14.06%), 518880.SH(黄金ETF 6.97%)\n- 60D年化波动: 3.78% | 95% 1日VaR: -0.369% (¥-1841.72) | 相对沪深300 Beta: 0.003\n\n【宏观四象限 · 估值 · 情绪】\n- 宏观象限: Q3 类滞胀防御 (弱增长+高通胀) (利好黄金、能源红利与现金短债) | PMI=49.7 | CPI=0.6% | M2=7.1%\n- 沪深300 ERP: 6.09% (PE=13.1, 中债10Y=1.55%) | 两融余额: ¥2.1894万亿\n- 全A情绪: 50.2/100 (中性震荡) | 政策脉冲: 95.0/100 (强政策催化 / 宽松护盘)\n\n【申万31行业强弱 & QDII溢价警报】\n- 今日领涨: 计算机(+3.54%) / 通信(+2.34%) / 国防军工(+1.96%) | 今日领跌: 钢铁(-1.27%) / 煤炭(-1.11%) / 房地产(-0.66%)\n- 高溢价禁买QDII(≥+8%): 513100.SH(纳指ETF+19.0%), 159941.SZ(纳指ETF广发+18.36%), 513300.SH(纳斯达克ETF+17.72%), 513110.SH(纳指100ETF+14.9%)\n\n【近期核心政策标题】\n- [A] 上海医药：玛巴洛沙韦片获药品注册证书\n- [A] 外交部：美方应当立即停止对古巴的军事行动\n- [A] 国家统计局：2025年全国旅游及相关产业增加值占GDP比重为4.48%\n- [A] 深交所决定终止鸿星科技创业板发行上市审核\n\n【10条不可绕过A股硬风控红线】\n1. 严格 1.0x 零杠杆，总仓位 <= 0.98，禁止做空；\n2. 单只个股 <= 0.10，单只ETF <= 0.35，单一行业 <= 0.25；\n3. 禁止 ST/*ST、北交所代码、溢价 >= +8% 的新开仓 QDII、以及 1 手(100股)超出预算的超高价股(如茅台)；\n4. 若信心 < 0.60，必须维持主策略原权重。\n\n请严格只输出一个 JSON 对象（不要额外废话），格式：\n{\"mode\":\"baseline_hold|tactical_tilt|defensive_shield\",\"target_weights\":{\"511090.SH\":0.22,\"000651.SZ\":0.08},\"confidence\":0.78,\"vetoed_tickers\":[],\"thesis\":\"50字内核心逻辑\",\"invalidation\":\"明确证伪条件\"}"
 }

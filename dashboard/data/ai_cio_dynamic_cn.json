@@ -1,19 +1,19 @@
 {
   "schema": "ai_cio_dynamic_cn.v1",
   "strategy_id": "AI_CIO_DYNAMIC_CN",
-  "generated_at": "2026-12-28T15:21:20+08:00",
-  "asof_date": "2026-12-25",
+  "generated_at": "2026-12-29T15:49:20+08:00",
+  "asof_date": "2026-12-29",
   "isolated_shadow_only": true,
   "never_mutates_cn_500000_001": true,
   "baseline_strategy": "A_DIVIDEND_DEF",
-  "playbook_version": 2,
+  "playbook_version": 3,
   "active_params": {
     "stock_stop_tighten_trigger_pct": 20.0,
     "tightened_stop_pct": -6.0,
     "partial_profit_trim_pct": 30.0,
     "breadth_scout_gate": 0.58,
     "policy_pulse_scout_gate": 65.0,
-    "right_side_scout_max_pct": 0.101,
+    "right_side_scout_max_pct": 0.081,
     "defensive_shift_max_pct": 0.2,
     "announcement_veto_sensitivity": "BALANCED"
   },
@@ -36,14 +36,14 @@
     "breadth50": 0.4545,
     "breadth_gate": 0.58,
     "breadth_pass": false,
-    "policy_pulse": 92.2,
+    "policy_pulse": 95.0,
     "policy_gate": 65.0,
     "policy_pass": true,
     "no_corr_crisis": true,
     "candidates": [
+      "515880.SH",
       "512880.SH",
-      "512800.SH",
-      "512480.SH"
+      "512800.SH"
     ]
   },
   "scout_open": false,
@@ -53,11 +53,11 @@
       "ticker": "511260.SH",
       "name": "十年国债ETF",
       "asset_type": "ETF",
-      "pnl_pct": -0.11,
+      "pnl_pct": -0.09,
       "limit_pct": 10.0,
       "action": "DEFENSIVE_ETF_BLACKSWAN_GUARD",
       "dynamic_stop_pct": -8.0,
-      "dynamic_stop_price": 123.863,
+      "dynamic_stop_price": 123.88,
       "hard_cage_floor_pct": -8.0,
       "t1_locked": false,
       "at_limit_down": false,
@@ -68,11 +68,11 @@
       "ticker": "511090.SH",
       "name": "30年国债ETF",
       "asset_type": "ETF",
-      "pnl_pct": -0.1,
+      "pnl_pct": 0.15,
       "limit_pct": 10.0,
       "action": "DEFENSIVE_ETF_BLACKSWAN_GUARD",
       "dynamic_stop_pct": -8.0,
-      "dynamic_stop_price": 114.494,
+      "dynamic_stop_price": 114.778,
       "hard_cage_floor_pct": -8.0,
       "t1_locked": false,
       "at_limit_down": false,
@@ -89,20 +89,20 @@
       "dynamic_stop_pct": -7.0,
       "dynamic_stop_price": 1.162,
       "hard_cage_floor_pct": -8.0,
-      "t1_locked": true,
+      "t1_locked": false,
       "at_limit_down": false,
-      "execution_note_zh": "T+1 锁定：今日买入，最早下一交易日才可卖出",
+      "execution_note_zh": "可于下一交易日开盘执行",
       "reason_zh": "常规追踪止损 -7.0%（硬底线 -8% 不可放松）。"
     },
     {
       "ticker": "518880.SH",
       "name": "黄金ETF",
       "asset_type": "ETF",
-      "pnl_pct": -1.01,
+      "pnl_pct": -0.27,
       "limit_pct": 10.0,
       "action": "DEFENSIVE_ETF_BLACKSWAN_GUARD",
       "dynamic_stop_pct": -8.0,
-      "dynamic_stop_price": 6.764,
+      "dynamic_stop_price": 6.814,
       "hard_cage_floor_pct": -8.0,
       "t1_locked": false,
       "at_limit_down": false,
@@ -111,16 +111,16 @@
     }
   ],
   "baseline_weights": {
-    "511260.SH": 0.4586,
-    "511090.SH": 0.2743,
-    "512890.SH": 0.1408,
-    "518880.SH": 0.0692
+    "511260.SH": 0.4581,
+    "511090.SH": 0.2746,
+    "512890.SH": 0.1406,
+    "518880.SH": 0.0697
   },
   "proposed_weights": {
-    "511260.SH": 0.4586,
-    "511090.SH": 0.2743,
-    "512890.SH": 0.1408,
-    "518880.SH": 0.0692
+    "511260.SH": 0.4581,
+    "511090.SH": 0.2746,
+    "512890.SH": 0.1406,
+    "518880.SH": 0.0697
   },
   "risk_verdict": {
     "passed": true,
@@ -128,25 +128,25 @@
     "rules_checked": 10,
     "violations": [],
     "adjustments": [
-      "R7 截断单标的上限: 511260.SH 45.9% -> 35%"
+      "R7 截断单标的上限: 511260.SH 45.8% -> 35%"
     ],
     "final_weights": {
       "511260.SH": 0.35,
-      "511090.SH": 0.2743,
-      "512890.SH": 0.1408,
-      "518880.SH": 0.0692
+      "511090.SH": 0.2746,
+      "512890.SH": 0.1406,
+      "518880.SH": 0.0697
     },
-    "gross_exposure_pct": 83.43,
-    "turnover_oneway_pct": 5.43,
+    "gross_exposure_pct": 83.49,
+    "turnover_oneway_pct": 5.41,
     "confidence": 0.82
   },
   "reflection": {
-    "theme_etf_ret20_pct": -3.171,
-    "baseline_ret20_pct": 0.629,
+    "theme_etf_ret20_pct": -5.511,
+    "baseline_ret20_pct": 0.522,
     "param_diff": {
       "right_side_scout_max_pct": [
-        0.12,
-        0.101
+        0.101,
+        0.081
       ]
     }
   }

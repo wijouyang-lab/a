@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T12:33:09+08:00",
+  "updated_at": "2026-12-29T15:49:18+08:00",
   "tickers": {
     "511090.SH": {
       "dates": [
@@ -79,10 +79,10 @@
       "euler": {
         "ticker": "511090.SH",
         "name": "30年国债ETF",
-        "weight_pct": 27.5,
-        "risk_contrib_pct": 31.09,
-        "asset_vol_ann_pct": 6.06,
-        "adv20_yi": 54.11,
+        "weight_pct": 27.46,
+        "risk_contrib_pct": 30.87,
+        "asset_vol_ann_pct": 6.03,
+        "adv20_yi": 51.53,
         "impact_bps": 1.0
       }
     },
@@ -164,10 +164,10 @@
       "euler": {
         "ticker": "511260.SH",
         "name": "十年国债ETF",
-        "weight_pct": 45.84,
-        "risk_contrib_pct": 31.05,
+        "weight_pct": 45.81,
+        "risk_contrib_pct": 30.96,
         "asset_vol_ann_pct": 3.45,
-        "adv20_yi": 33.56,
+        "adv20_yi": 31.35,
         "impact_bps": 1.0
       }
     },
@@ -249,10 +249,10 @@
       "euler": {
         "ticker": "512890.SH",
         "name": "红利低波ETF",
-        "weight_pct": 14.03,
-        "risk_contrib_pct": 15.38,
+        "weight_pct": 14.06,
+        "risk_contrib_pct": 15.45,
         "asset_vol_ann_pct": 11.98,
-        "adv20_yi": 6.37,
+        "adv20_yi": 5.91,
         "impact_bps": 1.0
       }
     },
@@ -334,10 +334,10 @@
       "euler": {
         "ticker": "518880.SH",
         "name": "黄金ETF",
-        "weight_pct": 6.93,
-        "risk_contrib_pct": 22.49,
-        "asset_vol_ann_pct": 23.34,
-        "adv20_yi": 34.13,
+        "weight_pct": 6.97,
+        "risk_contrib_pct": 22.72,
+        "asset_vol_ann_pct": 23.33,
+        "adv20_yi": 31.89,
         "impact_bps": 1.0
       }
     }

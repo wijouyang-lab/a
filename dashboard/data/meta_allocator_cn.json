@@ -1,8 +1,8 @@
 {
   "schema": "meta_allocator_cn.v1",
-  "generated_at": "2026-12-28T15:21:21+08:00",
+  "generated_at": "2026-12-29T15:49:20+08:00",
   "n_strategies": 29,
-  "span": "2017-08-31..2026-12-25",
+  "span": "2017-08-31..2026-12-29",
   "lookback_months": 36,
   "cost_bps_oneway_meta": 20.0,
   "is_end": "2021-12-31",
@@ -20,16 +20,16 @@
         "cagr_pct": 8.3,
         "ann_vol_pct": 5.92,
         "sharpe": 1.074,
-        "sortino": 2.22,
+        "sortino": 2.221,
         "max_dd_pct": -2.49,
         "cvar95_month_pct": -2.49
       },
       "oos": {
         "n_months": 60,
-        "cagr_pct": 7.82,
+        "cagr_pct": 7.81,
         "ann_vol_pct": 4.02,
-        "sharpe": 1.451,
-        "sortino": 2.283,
+        "sharpe": 1.449,
+        "sortino": 2.281,
         "max_dd_pct": -2.87,
         "cvar95_month_pct": -2.1
       },
@@ -37,8 +37,8 @@
         "n_months": 77,
         "cagr_pct": 7.92,
         "ann_vol_pct": 4.46,
-        "sharpe": 1.332,
-        "sortino": 2.263,
+        "sharpe": 1.331,
+        "sortino": 2.261,
         "max_dd_pct": -2.87,
         "cvar95_month_pct": -2.22
       }
@@ -58,17 +58,17 @@
         "n_months": 60,
         "cagr_pct": 6.58,
         "ann_vol_pct": 3.26,
-        "sharpe": 1.425,
-        "sortino": 2.252,
+        "sharpe": 1.424,
+        "sortino": 2.25,
         "max_dd_pct": -2.41,
         "cvar95_month_pct": -1.62
       },
       "full": {
         "n_months": 77,
-        "cagr_pct": 6.62,
+        "cagr_pct": 6.61,
         "ann_vol_pct": 3.68,
         "sharpe": 1.275,
-        "sortino": 1.989,
+        "sortino": 1.988,
         "max_dd_pct": -2.59,
         "cvar95_month_pct": -1.88
       }
@@ -88,8 +88,8 @@
         "n_months": 60,
         "cagr_pct": 7.45,
         "ann_vol_pct": 3.93,
-        "sharpe": 1.395,
-        "sortino": 2.285,
+        "sharpe": 1.394,
+        "sortino": 2.284,
         "max_dd_pct": -2.61,
         "cvar95_month_pct": -2.03
       },
@@ -98,7 +98,7 @@
         "cagr_pct": 7.57,
         "ann_vol_pct": 4.38,
         "sharpe": 1.282,
-        "sortino": 2.208,
+        "sortino": 2.207,
         "max_dd_pct": -2.61,
         "cvar95_month_pct": -2.17
       }
@@ -116,10 +116,10 @@
       },
       "oos": {
         "n_months": 60,
-        "cagr_pct": 8.52,
+        "cagr_pct": 8.51,
         "ann_vol_pct": 4.95,
-        "sharpe": 1.318,
-        "sortino": 2.194,
+        "sharpe": 1.317,
+        "sortino": 2.192,
         "max_dd_pct": -3.37,
         "cvar95_month_pct": -2.52
       },
@@ -127,8 +127,8 @@
         "n_months": 77,
         "cagr_pct": 8.69,
         "ann_vol_pct": 5.43,
-        "sharpe": 1.235,
-        "sortino": 2.248,
+        "sharpe": 1.234,
+        "sortino": 2.247,
         "max_dd_pct": -3.7,
         "cvar95_month_pct": -2.55
       }
@@ -146,16 +146,16 @@
       },
       "oos": {
         "n_months": 60,
-        "cagr_pct": 8.44,
+        "cagr_pct": 8.45,
         "ann_vol_pct": 12.55,
         "sharpe": 0.565,
-        "sortino": 1.158,
+        "sortino": 1.159,
         "max_dd_pct": -12.85,
         "cvar95_month_pct": -5.47
       },
       "full": {
         "n_months": 77,
-        "cagr_pct": 10.94,
+        "cagr_pct": 10.95,
         "ann_vol_pct": 12.15,
         "sharpe": 0.769,
         "sortino": 1.597,
@@ -168,7 +168,7 @@
     {
       "strategy": "A17_GLB_HRP_ETF",
       "hrp_weight_pct": 14.33,
-      "erc_weight_pct": 10.49
+      "erc_weight_pct": 10.48
     },
     {
       "strategy": "A17_DOM_HRP_PIT",
@@ -177,17 +177,17 @@
     },
     {
       "strategy": "A17_GLB_HRP_PIT",
-      "hrp_weight_pct": 13.47,
-      "erc_weight_pct": 9.33
+      "hrp_weight_pct": 13.46,
+      "erc_weight_pct": 9.32
     },
     {
       "strategy": "A_DIVIDEND_DEF",
       "hrp_weight_pct": 6.35,
-      "erc_weight_pct": 7.06
+      "erc_weight_pct": 7.07
     },
     {
       "strategy": "A18_GLB_SOFT_ERC",
-      "hrp_weight_pct": 4.82,
+      "hrp_weight_pct": 4.81,
       "erc_weight_pct": 4.16
     },
     {
@@ -197,13 +197,13 @@
     },
     {
       "strategy": "A_CSI300_ANCHOR",
-      "hrp_weight_pct": 3.97,
+      "hrp_weight_pct": 3.98,
       "erc_weight_pct": 5.33
     },
     {
       "strategy": "A16_GLOBAL_QDII",
       "hrp_weight_pct": 3.92,
-      "erc_weight_pct": 2.62
+      "erc_weight_pct": 2.63
     },
     {
       "strategy": "A16_THERM_CN",
