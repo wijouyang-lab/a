@@ -230,6 +230,13 @@
   <div class="tab-panel" id="tab-macro">
     <div id="macroPulseStrip" class="pulse-grid"></div>
 
+    <div class="cn-subtabs" data-st-group="macroSub">
+      <button type="button" class="cn-stab on" data-st-target="ms-sectors">🔥 申万31行业 · 常青主线 · 政策ETF</button>
+      <button type="button" class="cn-stab" data-st-target="ms-sentiment">📊 市场情绪 · 估值 ERP · 两融</button>
+      <button type="button" class="cn-stab" data-st-target="ms-global">🇨🇳 中国宏观流动性 &amp; 全球联动</button>
+    </div>
+
+    <div class="cn-spanel" data-st-group="macroSub" id="ms-sentiment">
     <section class="card" id="sentimentCard">
       <div class="sec-h">
         <h2>📊 A股市场与政策综合情绪</h2>
@@ -246,7 +253,9 @@
       </div>
       <div id="erpMarginBody">加载中…</div>
     </section>
+    </div>
 
+    <div class="cn-spanel on" data-st-group="macroSub" id="ms-sectors">
     <section class="card" id="evergreenRadarCard">
       <div class="sec-h">
         <h2>🚀 零硬编码「常青超级题材雷达」（纯市场结构每日自动识别主线）</h2>
@@ -298,7 +307,9 @@
       </div>
       <div id="sectorEtfGrid" class="sec-grid"></div>
     </section>
+    </div>
 
+    <div class="cn-spanel" data-st-group="macroSub" id="ms-global">
     <section class="card" id="chinaMacroCard">
       <div class="sec-h">
         <h2>🇨🇳 中国宏观经济、货币流动性与利率锚</h2>
@@ -315,10 +326,16 @@
       </div>
       <div id="globalMarketsGrid" class="pulse-grid" style="margin-bottom:0"></div>
     </section>
+    </div>
   </div>
 
   <!-- ==================== TAB 4: 政策与新闻 ==================== -->
   <div class="tab-panel" id="tab-news">
+    <div class="cn-subtabs" data-st-group="newsSub">
+      <button type="button" class="cn-stab on" data-st-target="ns-policy">🏛️ 重磅政策与部委表态</button>
+      <button type="button" class="cn-stab" data-st-target="ns-flash">📰 财经快讯与持仓联动新闻</button>
+    </div>
+    <div class="cn-spanel on" data-st-group="newsSub" id="ns-policy">
     <section class="card" id="policyCard">
       <div class="sec-h">
         <h2>🏛️ 重磅政策与部委表态（A股核心驱动）</h2>
@@ -334,7 +351,9 @@
       </div>
       <div id="policyList" class="news-list"><div style="color:#64748b">加载中…</div></div>
     </section>
+    </div>
 
+    <div class="cn-spanel" data-st-group="newsSub" id="ns-flash">
     <section class="card" id="newsCard">
       <div class="sec-h">
         <h2>📰 财经快讯与持仓个股联动新闻</h2>
@@ -348,6 +367,7 @@
       <div id="newsMarketList" class="news-list"></div>
       <div id="newsTickerWrap" style="margin-top:14px"></div>
     </section>
+    </div>
   </div>
 
   <!-- ==================== TAB 5: A股技术选股筛选器 (实时联动 stock 仓库) ==================== -->
@@ -368,6 +388,13 @@
       <div class="sw-kpis" id="scrKpis"></div>
     </section>
 
+    <div class="cn-subtabs" data-st-group="scrSub">
+      <button type="button" class="cn-stab on" data-st-target="ss-daily">📋 日线多周期共振榜</button>
+      <button type="button" class="cn-stab" data-st-target="ss-intra">⚡ 15m 盘中强势榜</button>
+      <button type="button" class="cn-stab" data-st-target="ss-ind">🔥 细分行业 Top 10 &amp; 今日告警</button>
+    </div>
+
+    <div class="cn-spanel on" data-st-group="scrSub" id="ss-daily">
     <section class="card">
       <div class="sec-h">
         <h2>📋 日线榜（每日收盘 · 日/周/月共振 · ranking.csv）</h2>
@@ -386,7 +413,9 @@
       </div>
       <div id="scrRankingWrap"><div style="padding:14px;color:#64748b">正在拉取日线共振榜…</div></div>
     </section>
+    </div>
 
+    <div class="cn-spanel" data-st-group="scrSub" id="ss-intra">
     <section class="card">
       <div class="sec-h">
         <h2>⚡ 盘中榜（每 15 分钟刷新 · 15分/1H/周/月 多周期评分）</h2>
@@ -402,7 +431,9 @@
       </div>
       <div id="scrIntradayWrap"><div style="padding:14px;color:#64748b">正在拉取盘中实时榜…</div></div>
     </section>
+    </div>
 
+    <div class="cn-spanel" data-st-group="scrSub" id="ss-ind">
     <section class="card">
       <div class="sec-h">
         <h2>🔥 细分行业强度 Top 10 &amp; 今日盘中告警</h2>
@@ -412,6 +443,7 @@
       <div style="font-weight:700;font-size:13px;margin:10px 0 6px">🔔 今日盘中告警（alerts.json）</div>
       <div id="scrAlertsWrap"></div>
     </section>
+    </div>
   </div>
 
   <footer class="foot">Invest Terminal CN · A_DIVIDEND_DEF Paper Engine (CN-500000-001) · Zero-Leverage 1.0x · 数据源 腾讯前复权 + Tushare + 权威公开政策源</footer>
@@ -421,6 +453,7 @@
 <script src="dashboard/stock_xray_cn.js?v=cn11"></script>
 <script src="dashboard/stock_screener_cn.js?v=cn14"></script>
 <script src="dashboard/screener_kline_modal.js?v=cn15"></script>
+<script src="dashboard/subtabs_cn.js?v=cn1"></script>
 <script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
 </body>
 </html>

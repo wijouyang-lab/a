@@ -51,6 +51,13 @@
 
   <section class="kpis" id="attrKpis"></section>
 
+  <div class="cn-subtabs" data-st-group="perfSub">
+    <button type="button" class="cn-stab on" data-st-target="pf-hist">📅 逐月热力图 · 水下回撤 · 10年矩阵</button>
+    <button type="button" class="cn-stab" data-st-target="pf-attr">🎯 持仓归因 · 因子IC · 止损安全垫</button>
+    <button type="button" class="cn-stab" data-st-target="pf-stress">💥 危机压测 · 尾部风控 · 暴跌模拟器</button>
+  </div>
+
+  <div class="cn-spanel on" data-st-group="perfSub" id="pf-hist">
   <section class="card">
     <div class="card-h">
       <h2>📅 逐月收益热力图（Monthly Returns Heatmap · 红涨绿跌）</h2>
@@ -69,28 +76,14 @@
 
   <section class="card">
     <div class="card-h">
-      <h2>🔥 五大历史极端危机压力测试（9.2 年实测 · 含税费滑点）</h2>
-      <span class="muted small">同台检验 A20 主策略(50%+真A股) / A19 跑赢M2 / A18 最高夏普 vs 沪深300 在历次股灾中的真实抗跌表现</span>
-    </div>
-    <div class="table-wrap" id="crisisStressWrap"><div style="padding:14px" class="muted">加载中…</div></div>
-  </section>
-
-  <section class="card">
-    <div class="card-h">
-      <h2>📐 QuantStats 机构级 9.2 年风险与尾部特征透视</h2>
-      <span class="muted small">月度 95% VaR / CVaR · 盈亏比 Profit Factor · 尾部比 Tail Ratio · 最长水下回撤月数</span>
-    </div>
-    <div class="table-wrap" id="riskTearsheetWrap"><div style="padding:14px" class="muted">加载中…</div></div>
-  </section>
-
-  <section class="card">
-    <div class="card-h">
       <h2>📅 全策略 10 年历年矩阵（2017–2026：逐年收益 / 夏普 / 回撤 · 验明是否只在单一大牛市赚钱）</h2>
-      <span class="muted small">包含主策略 A20、A19、A18、Round 7 数学三剑客与 PIT-PEAD vs 沪深300 / 中国 M2</span>
+      <span class="muted small">包含主策略 A_DIVIDEND_DEF、A20、A19、A18、Round 7 数学三剑客与 PIT-PEAD vs 沪深300 / 中国 M2</span>
     </div>
     <div class="table-wrap" id="annualMatrixWrap"><div style="padding:14px" class="muted">加载中…</div></div>
   </section>
+  </div>
 
+  <div class="cn-spanel" data-st-group="perfSub" id="pf-attr">
   <section class="card">
     <div class="card-h">
       <h2>🎯 Carino 精确个股 / ETF 收益贡献归因表（CN-500000-001）</h2>
@@ -114,10 +107,28 @@
     </div>
     <div class="table-wrap" id="posRiskWrap"><div style="padding:14px" class="muted">加载中…</div></div>
   </section>
+  </div>
+
+  <div class="cn-spanel" data-st-group="perfSub" id="pf-stress">
+  <section class="card">
+    <div class="card-h">
+      <h2>🔥 五大历史极端危机压力测试（9.2 年实测 · 含税费滑点）</h2>
+      <span class="muted small">同台检验 A_DIVIDEND_DEF / A20 / A19 / A18 vs 沪深300 在历次股灾中的真实抗跌表现</span>
+    </div>
+    <div class="table-wrap" id="crisisStressWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
 
   <section class="card">
     <div class="card-h">
-      <h2>💥 极端暴跌 What-If 压力模拟器（实时测算 A20 个股+债金盾抗跌与止损少亏金额）</h2>
+      <h2>📐 QuantStats 机构级 9.2 年风险与尾部特征透视</h2>
+      <span class="muted small">月度 95% VaR / CVaR · 盈亏比 Profit Factor · 尾部比 Tail Ratio · 最长水下回撤月数</span>
+    </div>
+    <div class="table-wrap" id="riskTearsheetWrap"><div style="padding:14px" class="muted">加载中…</div></div>
+  </section>
+
+  <section class="card">
+    <div class="card-h">
+      <h2>💥 极端暴跌 What-If 压力模拟器（实时测算组合债金盾抗跌与止损少亏金额）</h2>
       <span class="muted small">拖动沪深300极端暴跌滑块，结合实盘 60D Beta、50% 债金防御盾与移动止损估算账户抗跌底线</span>
     </div>
     <div class="chart-pad">
@@ -151,6 +162,7 @@
       <div class="kpis" id="capCalcOut" style="margin-bottom:0"></div>
     </div>
   </section>
+  </div>
 </main>
 <script>
 (function(){
@@ -360,6 +372,7 @@
   renderWhatIf(-20);
 })();
 </script>
+<script src="dashboard/subtabs_cn.js?v=cn1"></script>
 <script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
 </body>
 </html>

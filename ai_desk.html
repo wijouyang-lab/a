@@ -81,6 +81,14 @@ td.num,th.num{text-align:right}
 
   <section class="kpis" id="aiDeskKpis"></section>
 
+  <div class="cn-subtabs" data-st-group="aiDeskSub">
+    <button type="button" class="cn-stab on" data-st-target="ad-comm">🏛️ 深度投委会 · 新闻ETF · 三标签研报</button>
+    <button type="button" class="cn-stab" data-st-target="ad-risk">📐 欧拉风控 &amp; QMT执行蓝图</button>
+    <button type="button" class="cn-stab" data-st-target="ad-gov">🏆 赛马榜 · 治理公告 · 动态止损</button>
+    <button type="button" class="cn-stab" data-st-target="ad-prompt">📋 零费 Prompt &amp; 外部决议预检</button>
+  </div>
+
+  <div class="cn-spanel" data-st-group="aiDeskSub" id="ad-prompt">
   <!-- 1-Click Zero-API-Fee IC Prompt -->
   <section class="card" id="aiPromptCard">
     <div class="card-h">
@@ -122,7 +130,9 @@ td.num,th.num{text-align:right}
       <div id="extVerdictOutput" style="margin-top:10px"></div>
     </div>
   </section>
+  </div>
 
+  <div class="cn-spanel on" data-st-group="aiDeskSub" id="ad-comm">
   <!-- Deep 4-Role AI Investment Committee (Bull / Bear with 反方拷问 / Macro -> CIO + 5-Day Watchlist) -->
   <section class="card" id="deepCommitteeCard">
     <div class="card-h">
@@ -152,7 +162,9 @@ td.num,th.num{text-align:right}
     </div>
     <div class="table-wrap" id="research3TabWrap"><div style="padding:14px" class="muted">加载中…</div></div>
   </section>
+  </div>
 
+  <div class="cn-spanel" data-st-group="aiDeskSub" id="ad-risk">
   <!-- QMT / PTrade Read-Only Dry-Run Execution Blueprint & Smart Limit Chasing State Machine -->
   <section class="card" id="dryRunCard">
     <div class="card-h">
@@ -172,7 +184,9 @@ td.num,th.num{text-align:right}
     <div class="table-wrap" id="eulerTableWrap"><div style="padding:14px" class="muted">加载中…</div></div>
     <div class="card-body" id="corrWarnBox" style="padding-top:6px"></div>
   </section>
+  </div>
 
+  <div class="cn-spanel" data-st-group="aiDeskSub" id="ad-gov">
   <!-- ¥500,000 Multi-Model Shadow Arena -->
   <section class="card" id="arenaLedgerCard">
     <div class="card-h">
@@ -199,6 +213,7 @@ td.num,th.num{text-align:right}
     </div>
     <div class="card-body" id="evoCnBody"><div class="muted">加载中…</div></div>
   </section>
+  </div>
 
   <footer class="foot">Invest Terminal CN · AI Portfolio Manager Control Tower · Strictly Isolated Shadow Sandbox · 1.0x Zero Leverage</footer>
 </main>
@@ -528,6 +543,7 @@ td.num,th.num{text-align:right}
   });
 })();
 </script>
+<script src="dashboard/subtabs_cn.js?v=cn1"></script>
 <script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
 </body>
 </html>

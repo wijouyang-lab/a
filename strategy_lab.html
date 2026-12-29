@@ -76,6 +76,35 @@
     </div>
   </section>
 
+  <div class="cn-subtabs" data-st-group="labSub">
+    <button type="button" class="cn-stab on" data-st-target="sl-main">📈 9.2年净值曲线 &amp; 29策略总榜</button>
+    <button type="button" class="cn-stab" data-st-target="sl-schools">🏛️ A股多流派 9.5 年擂台</button>
+    <button type="button" class="cn-stab" data-st-target="sl-race">⚡ 实时影子赛马明细</button>
+  </div>
+
+  <div class="cn-spanel on" data-st-group="labSub" id="sl-main">
+  <section class="card">
+    <div class="card-h">
+      <h2 id="curveTitle">多策略 9.2 年完整历史净值对比（含中国 M2 广义货币基准线）</h2>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="ctrl-btn on" id="btnSpan9y">9.2年全周期</button>
+        <button type="button" class="ctrl-btn" id="btnSpanYtd">今年 YTD</button>
+        <button type="button" class="ctrl-btn on" id="btnPct">收益率 %</button>
+        <button type="button" class="ctrl-btn" id="btnNav">净值 ¥</button>
+        <button type="button" class="ctrl-btn" id="btnCore">核心对比</button>
+        <button type="button" class="ctrl-btn" id="btnAll">全选</button>
+      </div>
+    </div>
+    <div class="chart-body">
+      <div class="pill-bar" id="curvePills"><span class="muted small">加载曲线…</span></div>
+      <div class="chart-stage" id="curveStage" style="min-height:340px">
+        <div id="tvCurveBox" style="width:100%;height:340px;display:none"></div>
+        <svg id="curveSvg" viewBox="0 0 960 320" preserveAspectRatio="none"></svg>
+        <div class="chart-tip" id="curveTip"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="card">
     <div class="card-h">
       <h2>29 策略完整历史回测档案（Hall of Fame）</h2>
@@ -99,29 +128,9 @@
       </table>
     </div>
   </section>
+  </div>
 
-  <section class="card">
-    <div class="card-h">
-      <h2 id="curveTitle">多策略 9.2 年完整历史净值对比（含中国 M2 广义货币基准线）</h2>
-      <div style="display:flex;gap:6px;flex-wrap:wrap">
-        <button type="button" class="ctrl-btn on" id="btnSpan9y">9.2年全周期</button>
-        <button type="button" class="ctrl-btn" id="btnSpanYtd">今年 YTD</button>
-        <button type="button" class="ctrl-btn on" id="btnPct">收益率 %</button>
-        <button type="button" class="ctrl-btn" id="btnNav">净值 ¥</button>
-        <button type="button" class="ctrl-btn" id="btnCore">核心对比</button>
-        <button type="button" class="ctrl-btn" id="btnAll">全选</button>
-      </div>
-    </div>
-    <div class="chart-body">
-      <div class="pill-bar" id="curvePills"><span class="muted small">加载曲线…</span></div>
-      <div class="chart-stage" id="curveStage" style="min-height:340px">
-        <div id="tvCurveBox" style="width:100%;height:340px;display:none"></div>
-        <svg id="curveSvg" viewBox="0 0 960 320" preserveAspectRatio="none"></svg>
-        <div class="chart-tip" id="curveTip"></div>
-      </div>
-    </div>
-  </section>
-
+  <div class="cn-spanel" data-st-group="labSub" id="sl-schools">
   <section class="card" id="cnSchoolsArenaCard">
     <div class="card-h">
       <div>
@@ -138,7 +147,9 @@
     <div class="kpis" id="cnSchoolsKpis" style="padding:12px 16px 4px;margin:0;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))"></div>
     <div class="table-wrap" id="cnSchoolsWrap"><div style="padding:14px" class="muted">正在加载 A 股多流派 9.5 年擂台…</div></div>
   </section>
+  </div>
 
+  <div class="cn-spanel" data-st-group="labSub" id="sl-race">
   <section class="card">
     <div class="card-h">
       <h2>实时 29 策略因果影子赛马明细</h2>
@@ -161,6 +172,7 @@
       </table>
     </div>
   </section>
+  </div>
 
   <div class="note">
     口径说明：所有 A 股策略均严格遵循 1.0x 零杠杆、单股上限 10%、单政策行业上限 25%、总投资上限 98%（留 2% 现金缓冲）、T+1 次日成交、扣除单边 20bps 综合滑点与税费成本、无未来函数（历史回测期不使用事后新闻，仅实盘最新收盘叠加当日政策脉冲）。A16_THERM_CN 作为零政策倾斜的纯量化对照组，用于长期客观检验政策脉冲是否产生真实超额收益。
@@ -436,6 +448,7 @@
   })();
 })();
 </script>
+<script src="dashboard/subtabs_cn.js?v=cn1"></script>
 <script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
 </body>
 </html>
