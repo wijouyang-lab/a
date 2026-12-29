@@ -2,9 +2,9 @@
 # -*- coding: utf-8 -*-
 """Strictly Read-Only A-Share Quant & Policy MCP Server (JSON-RPC 2.0 over stdio).
 
-Exposes 12 strictly read-only / sandboxed institutional research & pre-trade tools to ANY MCP client
+Exposes 13 strictly read-only / sandboxed institutional research & pre-trade tools to ANY MCP client
 (Antigravity / Claude Desktop / Cursor / Gemini CLI / custom agents):
-  1.  get_cn_portfolio_snapshot           : Live CN-500000-001 equity, 14 positions, stop cushions & active strategy
+  1.  get_cn_portfolio_snapshot           : Live CN-500000-001 equity, positions, stop cushions & active strategy
   2.  get_cn_macro_and_quadrant           : China Macro 4-Quadrant, CSI300 ERP, PE/PB percentiles, Margin & Policy Pulse
   3.  get_sw31_sectors_and_evergreen_radar: All 31 Shenwan L1 sectors + Zero-Hardcoded Evergreen Super-Theme Radar
   4.  xray_cn_holding                     : Deep X-Ray on any A-share holding/ETF (35D history, Euler risk, PIT ROE, premium)
@@ -16,6 +16,7 @@ Exposes 12 strictly read-only / sandboxed institutional research & pre-trade too
   10. get_qmt_dryrun_blueprint            : Read-only 100-share + T+1 + ±10%/20% Dry-Run blueprint & chasing state machine
   11. get_29_strategy_race_and_factor_ic  : 29-strategy leaderboard (9.5Y & YTD) + Rolling 20D Factor IC Decay Audit
   12. check_cn_market_calendar_and_health : SSE/SZSE trading calendar + AST look-ahead guard + 12-check health summary
+  13. get_cn_announcements_and_ai_governance: Cninfo/EastMoney risk radar + 12Q exam + 20 fuzz + Brier + approval queue
 
 Physical Isolation Guarantee:
   ZERO broker execution tools and ZERO ledger mutation tools exist in this server.

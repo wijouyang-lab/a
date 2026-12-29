@@ -272,7 +272,7 @@ def test_cn_mcp_readonly_server():
     assert init["result"]["serverInfo"]["name"] == "cn-ashare-quant-mcp"
     lst = handle_jsonrpc_request({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
     tools = lst["result"]["tools"]
-    assert len(tools) == 12
+    assert len(tools) == 13
     # Physically isolated: zero live broker order tools
     assert not any("place_order" in t["name"] or "execute_trade" in t["name"] for t in tools)
     # Notifications return None cleanly
