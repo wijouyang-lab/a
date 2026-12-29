@@ -238,7 +238,10 @@
       const col = nv !== null && nv >= 80 ? '#dc2626' : (nv !== null && nv >= 70 ? '#ea580c' : '#334155');
       return `<strong class="num" style="color:${col}">${esc(v)}</strong>`;
     }
-    if (colName === '代码' || colName === '名称') {
+    if (colName === '名称') {
+      return `<strong>${esc(v)}</strong> <span style="opacity:.62;font-size:11px" title="点击查看实时K线图与指标推荐圈注">📈</span>`;
+    }
+    if (colName === '代码') {
       return `<strong>${esc(v)}</strong>`;
     }
     return esc(v);
