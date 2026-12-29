@@ -57,6 +57,7 @@ jobs:
           python ai_pm_cn/calibration_auditor_cn.py || true
           python ai_pm_cn/approval_gate_cn.py --status || true
           python ai_pm_cn/deep_committee_cn.py --provider auto || true
+          python scripts/ai_diagnose_cn.py --warm-core || true
           python scripts/qmt_ptrade_dryrun_cn.py || true
           python dashboard/market_ai_commentary_cn.py || true
           python dashboard/fetch_runtimes.py --out dashboard/data/runtimes.json || true
@@ -70,7 +71,8 @@ jobs:
                    dashboard/data/dividends_cn.json dashboard/data/factor_ic_cn.json \
                    dashboard/data/evergreen_themes_cn.json dashboard/data/dryrun_blueprint_cn.json \
                    dashboard/data/cn_announcement_radar.json dashboard/data/ai_calibration_cn.json \
-                   dashboard/data/ai_approval_queue_cn.json dashboard/data/runtimes.json; do
+                   dashboard/data/ai_approval_queue_cn.json dashboard/data/ai_diagnose_cache_cn.json \
+                   dashboard/data/runtimes.json; do
             [ -f "$f" ] && git add "$f" || true
           done
 
