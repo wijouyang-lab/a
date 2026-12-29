@@ -1,9 +1,8 @@
 {
-  "updated_at": "2026-12-29T08:32:48+08:00",
+  "updated_at": "2026-12-29T12:33:09+08:00",
   "tickers": {
     "511090.SH": {
       "dates": [
-        "2026-11-09",
         "2026-11-10",
         "2026-11-11",
         "2026-11-12",
@@ -37,10 +36,10 @@
         "2026-12-22",
         "2026-12-23",
         "2026-12-24",
-        "2026-12-25"
+        "2026-12-25",
+        "2026-12-28"
       ],
       "closes": [
-        122.018,
         121.651,
         120.981,
         121.194,
@@ -74,15 +73,16 @@
         124.59,
         124.767,
         124.73,
-        124.45
+        124.45,
+        124.759
       ],
       "euler": {
         "ticker": "511090.SH",
         "name": "30年国债ETF",
-        "weight_pct": 27.42,
-        "risk_contrib_pct": 30.5,
-        "asset_vol_ann_pct": 6.05,
-        "adv20_yi": 52.77,
+        "weight_pct": 27.5,
+        "risk_contrib_pct": 31.09,
+        "asset_vol_ann_pct": 6.06,
+        "adv20_yi": 54.11,
         "impact_bps": 1.0
       }
     },
@@ -165,9 +165,9 @@
         "ticker": "511260.SH",
         "name": "十年国债ETF",
         "weight_pct": 45.84,
-        "risk_contrib_pct": 30.41,
+        "risk_contrib_pct": 31.05,
         "asset_vol_ann_pct": 3.45,
-        "adv20_yi": 34.58,
+        "adv20_yi": 33.56,
         "impact_bps": 1.0
       }
     },
@@ -249,10 +249,10 @@
       "euler": {
         "ticker": "512890.SH",
         "name": "红利低波ETF",
-        "weight_pct": 14.07,
-        "risk_contrib_pct": 15.7,
-        "asset_vol_ann_pct": 12.02,
-        "adv20_yi": 7.01,
+        "weight_pct": 14.03,
+        "risk_contrib_pct": 15.38,
+        "asset_vol_ann_pct": 11.98,
+        "adv20_yi": 6.37,
         "impact_bps": 1.0
       }
     },
@@ -334,10 +334,10 @@
       "euler": {
         "ticker": "518880.SH",
         "name": "黄金ETF",
-        "weight_pct": 6.97,
-        "risk_contrib_pct": 23.39,
-        "asset_vol_ann_pct": 23.78,
-        "adv20_yi": 36.18,
+        "weight_pct": 6.93,
+        "risk_contrib_pct": 22.49,
+        "asset_vol_ann_pct": 23.34,
+        "adv20_yi": 34.13,
         "impact_bps": 1.0
       }
     }
