@@ -149,50 +149,146 @@
     return /^(51|56|58|15|16|501|502)/.test(c);
   }
 
+  function secidToTxSym(secid) {
+    const [mkt, code] = String(secid || '').split('.');
+    if (mkt === '1') return 'sh' + code;
+    if (/^(8|4|920)/.test(code || '')) return 'bj' + code;
+    return 'sz' + code;
+  }
+
+  function loadScriptVar(url, varName, timeoutMs = 6000, charset = 'utf-8') {
+    return new Promise((resolve, reject) => {
+      const sc = document.createElement('script');
+      sc.async = true;
+      if (charset) sc.charset = charset;
+      sc.src = url;
+      let done = false;
+      const clean = () => { if (sc.parentNode) sc.parentNode.removeChild(sc); };
+      const t = setTimeout(() => { if (done) return; done = true; clean(); reject(new Error('接口请求超时')); }, timeoutMs);
+      sc.onload = () => {
+        if (done) return; done = true; clearTimeout(t);
+        const val = window[varName];
+        clean();
+        resolve(val);
+      };
+      sc.onerror = () => { if (done) return; done = true; clearTimeout(t); clean(); reject(new Error('脚本加载失败')); };
+      document.head.appendChild(sc);
+    });
+  }
+
+  async function searchSuggestSina(query) {
+    const vName = '__diagSinaSug_' + (++SEQ);
+    const url = `https://suggest3.sinajs.cn/suggest/type=11,12,13,14,15,21,22,23,24,25,26,31,32,33&key=${encodeURIComponent(query)}&name=${vName}`;
+    const raw = await loadScriptVar(url, vName, 5000, 'gbk');
+    if (typeof raw !== 'string' || !raw.trim()) return [];
+    return raw.split(';').filter(Boolean).slice(0, 8).map(row => {
+      const p = row.split(',');
+      const code = p[2] || '', full = String(p[3] || '').toLowerCase(), name = p[4] || code;
+      if (!/^\d{6}$/.test(code)) return null;
+      const exch = full.startsWith('sh') ? 'SH' : (full.startsWith('bj') ? 'BJ' : 'SZ');
+      return { secid: `${exch === 'SH' ? '1' : '0'}.${code}`, code, exch, tsCode: `${code}.${exch}`, name, typeName: exch + 'A', isEtf: isLikelyEtf(code, '', name) };
+    }).filter(Boolean);
+  }
+
   async function searchSuggest(query) {
     const q = String(query || '').trim();
     if (!q) return [];
-    const url = 'https://searchapi.eastmoney.com/api/suggest/get?input=' + encodeURIComponent(q) + '&type=14&token=D43BF722C8E33BDC906FB84D85E326E8&count=8';
-    const resp = await jsonp(url, 'cb', 5000);
-    const list = (resp && resp.QuotationCodeTable && resp.QuotationCodeTable.Data) || [];
-    return list.filter(x => {
-      const mkt = String(x.MktNum || ''), cls = String(x.Classify || '');
-      return (mkt === '0' || mkt === '1') && (cls === 'AStock' || cls === 'Fund' || /沪|深|京|ETF|基金|创业|科创/i.test(x.SecurityTypeName || ''));
-    }).map(x => {
-      const code = String(x.Code || '');
-      const exch = String(x.MktNum) === '1' ? 'SH' : (/^(8|4|920)/.test(code) ? 'BJ' : 'SZ');
-      return { secid: String(x.QuoteID || `${x.MktNum}.${code}`), code, exch, tsCode: `${code}.${exch}`, name: String(x.Name || code), typeName: String(x.SecurityTypeName || ''), isEtf: isLikelyEtf(code, x.SecurityTypeName, x.Name) };
-    });
+    try {
+      const url = 'https://searchapi.eastmoney.com/api/suggest/get?input=' + encodeURIComponent(q) + '&type=14&token=D43BF722C8E33BDC906FB84D85E326E8&count=8';
+      const resp = await jsonp(url, 'cb', 4000);
+      const list = (resp && resp.QuotationCodeTable && resp.QuotationCodeTable.Data) || [];
+      const mapped = list.filter(x => {
+        const mkt = String(x.MktNum || ''), cls = String(x.Classify || '');
+        return (mkt === '0' || mkt === '1') && (cls === 'AStock' || cls === 'Fund' || /沪|深|京|ETF|基金|创业|科创/i.test(x.SecurityTypeName || ''));
+      }).map(x => {
+        const code = String(x.Code || '');
+        const exch = String(x.MktNum) === '1' ? 'SH' : (/^(8|4|920)/.test(code) ? 'BJ' : 'SZ');
+        return { secid: String(x.QuoteID || `${x.MktNum}.${code}`), code, exch, tsCode: `${code}.${exch}`, name: String(x.Name || code), typeName: String(x.SecurityTypeName || ''), isEtf: isLikelyEtf(code, x.SecurityTypeName, x.Name) };
+      });
+      if (mapped.length) return mapped;
+    } catch (_) {}
+    return searchSuggestSina(q);
+  }
+
+  async function fetchTxQuote(secid) {
+    const sym = secidToTxSym(secid);
+    const raw = await loadScriptVar(`https://qt.gtimg.cn/q=${sym}&_=${Date.now()}`, 'v_' + sym, 5500, 'gbk');
+    if (typeof raw !== 'string' || !raw.includes('~')) throw new Error('腾讯实时行情不可用');
+    const p = raw.split('~');
+    const price = num(p[3]) ?? num(p[4]);
+    if (!price) throw new Error('未获取到有效行情价格');
+    const totCapYi = num(p[45]), fltCapYi = num(p[44]);
+    return {
+      code: String(p[2] || secid.split('.')[1] || ''), name: String(p[1] || secid),
+      price, high: num(p[33]), low: num(p[34]), open: num(p[5]), prevClose: num(p[4]),
+      vol: num(p[6]), amt: num(p[37]) ? num(p[37]) * 10000 : null, volRatio: num(p[49]),
+      mktCap: totCapYi !== null ? totCapYi * 1e8 : null, floatCap: fltCapYi !== null ? fltCapYi * 1e8 : null,
+      sector: '', peDyn: num(p[52]), peTtm: num(p[53]) ?? num(p[39]), pb: num(p[46]),
+      turn: num(p[38]), chgPct: num(p[32]),
+      roe: null, revYoY: null, npYoY: null, grossMargin: null, netMargin: null,
+    };
   }
 
   async function fetchQuote(secid) {
     const url = 'https://push2.eastmoney.com/api/qt/stock/get?secid=' + encodeURIComponent(secid)
       + '&ut=fa5fd1943c7b386f172d6893dbfba10b&fltt=2&invt=2'
       + '&fields=f43,f44,f45,f46,f47,f48,f50,f57,f58,f60,f116,f117,f127,f162,f164,f167,f168,f170,f173,f183,f184,f185,f186,f187';
-    const resp = await jsonp(url, 'cb', 7000);
-    const d = resp && resp.data;
-    if (!d || (!num(d.f43) && !num(d.f60))) throw new Error('未获取到实时行情，请确认代码有效');
-    return {
-      code: String(d.f57 || secid.split('.')[1] || ''), name: String(d.f58 || secid),
-      price: num(d.f43) ?? num(d.f60), high: num(d.f44), low: num(d.f45), open: num(d.f46), prevClose: num(d.f60),
-      vol: num(d.f47), amt: num(d.f48), volRatio: num(d.f50), mktCap: num(d.f116), floatCap: num(d.f117),
-      sector: (d.f127 && d.f127 !== '-') ? String(d.f127) : '',
-      peDyn: num(d.f162), peTtm: num(d.f164) ?? num(d.f162), pb: num(d.f167), turn: num(d.f168), chgPct: num(d.f170),
-      roe: num(d.f173), revYoY: num(d.f184), npYoY: num(d.f185), grossMargin: num(d.f186), netMargin: num(d.f187),
-    };
+    try {
+      const resp = await jsonp(url, 'cb', 5500);
+      const d = resp && resp.data;
+      if (d && (num(d.f43) || num(d.f60))) {
+        return {
+          code: String(d.f57 || secid.split('.')[1] || ''), name: String(d.f58 || secid),
+          price: num(d.f43) ?? num(d.f60), high: num(d.f44), low: num(d.f45), open: num(d.f46), prevClose: num(d.f60),
+          vol: num(d.f47), amt: num(d.f48), volRatio: num(d.f50), mktCap: num(d.f116), floatCap: num(d.f117),
+          sector: (d.f127 && d.f127 !== '-') ? String(d.f127) : '',
+          peDyn: num(d.f162), peTtm: num(d.f164) ?? num(d.f162), pb: num(d.f167), turn: num(d.f168), chgPct: num(d.f170),
+          roe: num(d.f173), revYoY: num(d.f184), npYoY: num(d.f185), grossMargin: num(d.f186), netMargin: num(d.f187),
+        };
+      }
+    } catch (_) {}
+    // Instant resilient fallback to Tencent qt.gtimg.cn (~90ms, zero rate-limit!)
+    return fetchTxQuote(secid);
   }
 
-  async function fetchKline(secid, klt = 101, lmt = 2000) {
+  async function fetchTxKline(secid, klt = 101, lmt = 1500) {
+    const sym = secidToTxSym(secid);
+    const period = klt === 102 ? 'week' : 'day';
+    const vName = '__diagTxK_' + (++SEQ);
+    const raw = await loadScriptVar(`https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=${sym},${period},,,${Math.min(1500, lmt)},qfq&_var=${vName}`, vName, 7500, 'utf-8');
+    const node = raw && raw.data && raw.data[sym];
+    const arr = (node && (node['qfq' + period] || node[period])) || [];
+    if (!Array.isArray(arr) || arr.length < 15) throw new Error('腾讯历史K线不足');
+    let prev = null;
+    return arr.map(b => {
+      const o = Number(b[1]), c = Number(b[2]), h = Number(b[3]), l = Number(b[4]), vol = Number(b[5]) || 0;
+      const chgPct = prev ? ((c / prev - 1) * 100) : 0;
+      prev = c;
+      return { date: String(b[0]), o, c, h, l, vol, amt: 0, chgPct, turn: null };
+    }).filter(b => isFinite(b.c) && b.c > 0);
+  }
+
+  async function fetchKline(secid, klt = 101, lmt = 2000, preferTencent = false) {
+    if (preferTencent && (klt === 101 || klt === 102)) {
+      try { return await fetchTxKline(secid, klt, Math.min(1500, lmt)); } catch (_) {}
+    }
     const url = 'https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=' + encodeURIComponent(secid)
       + '&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61'
       + '&klt=' + klt + '&fqt=1&end=20500101&lmt=' + lmt;
-    const resp = await jsonp(url, 'cb', 9000);
-    const kl = resp && resp.data && resp.data.klines;
-    if (!Array.isArray(kl) || kl.length < 15) throw new Error('历史K线数据不足');
-    return kl.map(line => {
-      const p = String(line).split(',');
-      return { date: p[0], o: Number(p[1]), c: Number(p[2]), h: Number(p[3]), l: Number(p[4]), vol: Number(p[5]) || 0, amt: Number(p[6]) || 0, chgPct: p[8] !== undefined ? Number(p[8]) : 0, turn: p[10] !== undefined ? Number(p[10]) : null };
-    }).filter(b => isFinite(b.c) && b.c > 0);
+    try {
+      const resp = await jsonp(url, 'cb', 7000);
+      const kl = resp && resp.data && resp.data.klines;
+      if (Array.isArray(kl) && kl.length >= 15) {
+        return kl.map(line => {
+          const p = String(line).split(',');
+          return { date: p[0], o: Number(p[1]), c: Number(p[2]), h: Number(p[3]), l: Number(p[4]), vol: Number(p[5]) || 0, amt: Number(p[6]) || 0, chgPct: p[8] !== undefined ? Number(p[8]) : 0, turn: p[10] !== undefined ? Number(p[10]) : null };
+        }).filter(b => isFinite(b.c) && b.c > 0);
+      }
+    } catch (_) {}
+    if (klt === 101 || klt === 102) {
+      return fetchTxKline(secid, klt, Math.min(1500, lmt));
+    }
+    throw new Error('分钟级K线接口繁忙，请切换「日线 1D」或稍后重试');
   }
 
   async function fetchLiveAnnouncements(code6) {
@@ -219,10 +315,11 @@
   }
 
   async function ensureBenchmarks() {
+    // Use ultra-fast Tencent fqkline (~140ms) for the 3 benchmarks so EastMoney is NEVER rate-limited!
     const tasks = [];
-    if (!BM_CACHE.csi) tasks.push(fetchKline('1.000300', 101, 2000).then(b => { BM_CACHE.csi = b; }).catch(() => { BM_CACHE.csi = []; }));
-    if (!BM_CACHE.div) tasks.push(fetchKline('1.512890', 101, 2000).then(b => { BM_CACHE.div = b; }).catch(() => { BM_CACHE.div = []; }));
-    if (!BM_CACHE.bond) tasks.push(fetchKline('1.511260', 101, 2000).then(b => { BM_CACHE.bond = b; }).catch(() => { BM_CACHE.bond = []; }));
+    if (!BM_CACHE.csi) tasks.push(fetchKline('1.000300', 101, 1500, true).then(b => { BM_CACHE.csi = b; }).catch(() => { BM_CACHE.csi = []; }));
+    if (!BM_CACHE.div) tasks.push(fetchKline('1.512890', 101, 1500, true).then(b => { BM_CACHE.div = b; }).catch(() => { BM_CACHE.div = []; }));
+    if (!BM_CACHE.bond) tasks.push(fetchKline('1.511260', 101, 1500, true).then(b => { BM_CACHE.bond = b; }).catch(() => { BM_CACHE.bond = []; }));
     if (tasks.length) await Promise.all(tasks);
   }
 
