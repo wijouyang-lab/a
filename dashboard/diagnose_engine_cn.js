@@ -23,7 +23,9 @@
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 
   const LS_WORKER = 'cn_terminal_deepseek_worker_url';
+  const LS_PASS = 'cn_terminal_deepseek_worker_pass';
   const LS_MODEL = 'cn_terminal_deepseek_model_local';
+  const LS_AUTO = 'cn_terminal_deepseek_auto_local';
   const ACTIONS_WORKFLOW_URL = 'https://github.com/wijouyang-lab/a/actions/workflows/ai-diagnose.yml';
 
   let SEQ = 0;
@@ -634,19 +636,38 @@
     window.open(ACTIONS_WORKFLOW_URL, '_blank', 'noopener');
   }
 
+  async function testWorkerConnection() {
+    const workerUrl = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
+    if (!workerUrl) { setToast('⚠️ 请先填入你的 Cloudflare Worker 地址'); return; }
+    setToast('⏳ 正在检测 Worker 连通性…');
+    try {
+      const r = await fetch(workerUrl, { method: 'GET', cache: 'no-store' });
+      const j = await r.json();
+      if (j && j.ok) {
+        setToast(`✅ Worker 在线！Key已配置:${j.deepseek_key_configured ? '是' : '否'} · 密码锁:${j.password_lock_enabled ? '已开启🔒' : '未开启⚠️'}`);
+      } else {
+        setToast('⚠️ Worker 返回异常，请检查部署代码');
+      }
+    } catch (e) {
+      setToast('❌ 连接失败：' + (e && e.message || e));
+    }
+  }
+
   async function runWorkerAiBrain() {
     if (!CUR) return;
     const workerUrl = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
+    const pass = (document.getElementById('dsPassInput') && document.getElementById('dsPassInput').value || '').trim();
     const model = (document.getElementById('dsModelSel') && document.getElementById('dsModelSel').value) || 'deepseek-chat';
     if (!workerUrl) {
-      triggerRepoCloudWorkflow();
+      document.getElementById('aiBrainBody').innerHTML = '<div style="color:#dc2626;font-weight:700">⚠️ 请先在上方紫色栏填入你的 Cloudflare Worker 地址与访问密码（填一次后自动记住在本机浏览器）。</div>';
+      if (document.getElementById('dsWorkerInput')) document.getElementById('dsWorkerInput').focus();
       return;
     }
-    try { localStorage.setItem(LS_WORKER, workerUrl); localStorage.setItem(LS_MODEL, model); } catch (_) {}
+    try { localStorage.setItem(LS_WORKER, workerUrl); localStorage.setItem(LS_PASS, pass); localStorage.setItem(LS_MODEL, model); } catch (_) {}
 
     const btn = document.getElementById('dsWorkerRunBtn');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ Worker 推演中…'; }
-    document.getElementById('aiBrainBody').innerHTML = `<div style="padding:20px;text-align:center;color:#2563eb;font-weight:700">⚡ 正在通过私有 Worker (${esc(model)}) 召开 A 股本土三方投委会辩论（约 4–10 秒）…</div>`;
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ DeepSeek 推演中…'; }
+    document.getElementById('aiBrainBody').innerHTML = `<div style="padding:20px;text-align:center;color:#2563eb;font-weight:700">⚡ 正在通过你的密码锁 Cloudflare Worker (${esc(model)}) 召开 A 股本土三方投委会辩论（约 4–10 秒）…</div>`;
 
     const sysPrompt = `你是拥有20年A股实战经验的顶级本土投资总监（严禁照搬美股“买宽基死拿躺赢”或“追52周新高”那套）。
 你深谙A股核心规律：政策市、周期股高景气顶低PE陷阱、T+1量化收割追高、高位天量换手派发、大股东减持/商誉/问询雷区，以及“凡是长期夏普跑输红利低波(512890)与十年国债(511260)的资产，都不配盲目死拿，只能按估值低位或波段严守止损交易”。
@@ -657,19 +678,28 @@
     try {
       const resp = await fetch(workerUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Access-Password': pass,
+        },
         body: JSON.stringify({ model, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }], max_tokens: 1300 }),
       });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      if (resp.status === 401) {
+        throw new Error('访问密码错误或未填写 (401 Unauthorized)，请检查上方密码框');
+      }
+      if (!resp.ok) {
+        const errTxt = await resp.text().catch(() => '');
+        throw new Error(`HTTP ${resp.status} ${errTxt.slice(0, 140)}`);
+      }
       const j = await resp.json();
       const msg = j && j.choices && j.choices[0] && j.choices[0].message;
       const parsed = extractJsonRobust((msg && msg.content) || '');
-      if (!parsed) throw new Error('模型返回非标准 JSON');
-      renderAiBrainResult(parsed, model, (msg && msg.reasoning_content) || '', '⚡ 私有 Worker 服务端密钥实时推演');
+      if (!parsed) throw new Error('模型返回非标准 JSON，请重试');
+      renderAiBrainResult(parsed, model, (msg && msg.reasoning_content) || '', '🔒 Cloudflare Worker 密码锁实时直连');
     } catch (e) {
-      document.getElementById('aiBrainBody').innerHTML = `<div style="color:#dc2626;font-weight:700">❌ Worker 推演失败：${esc(e && e.message || e)}（请检查 Worker 地址与 CORS 配置，或直接点上方「🚀 呼叫仓库云端 AI 大脑推演此标的」）</div>`;
+      document.getElementById('aiBrainBody').innerHTML = `<div style="color:#dc2626;font-weight:700">❌ AI 大脑推演失败：${esc(e && e.message || e)}</div>`;
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '⚡ 走 Worker 立即推演'; }
+      if (btn) { btn.disabled = false; btn.textContent = '⚡ 4秒启动 AI 大脑'; }
     }
   }
 
@@ -989,29 +1019,33 @@
       ];
       document.getElementById('diagPromptArea').value = promptLines.join('\n');
 
-      // Show pre-cached repo-secret DeepSeek AI report if available, or auto-invoke Worker if configured
+      // Show live Worker AI Brain (if auto enabled), or pre-cached repo-secret report, or ready button
       const cachedAi = SYS_CTX.aiCache && SYS_CTX.aiCache[target.tsCode];
       const workerUrl = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
-      if (cachedAi && cachedAi.verdict_json) {
+      const autoRun = Boolean(document.getElementById('dsAutoChk') && document.getElementById('dsAutoChk').checked);
+      if (workerUrl && autoRun) {
+        status.style.display = 'none'; results.style.display = 'block';
+        runWorkerAiBrain();
+      } else if (cachedAi && cachedAi.verdict_json) {
         renderAiBrainResult(cachedAi.verdict_json, cachedAi.model || 'deepseek-chat', '', `🔒 A股仓库云端 DEEPSEEK_API_KEY 研报 (${(cachedAi.updated_at || '').replace('T', ' ').slice(0, 16)})`);
         status.style.display = 'none'; results.style.display = 'block';
       } else if (workerUrl) {
+        document.getElementById('aiBrainMeta').textContent = '🔒 Cloudflare Worker 密码锁已就绪 · 点击右侧按钮 4 秒出报告';
+        document.getElementById('aiBrainBody').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+          <span class="small">✅ 已就绪！点击右侧按钮立即通过你的密码锁 Worker 推演 <strong>${esc(target.tsCode)} ${esc(quote.name)}</strong>（也可勾选上方「换股自动推演」）。</span>
+          <button type="button" class="btn ai-cta" id="inlineWorkerBtn">⚡ 4秒推演 ${esc(quote.name)}</button>
+        </div>`;
+        const iw = document.getElementById('inlineWorkerBtn'); if (iw) iw.addEventListener('click', runWorkerAiBrain);
         status.style.display = 'none'; results.style.display = 'block';
-        runWorkerAiBrain();
       } else {
-        document.getElementById('aiBrainMeta').textContent = '🔒 锁死 A 股仓库 DEEPSEEK_API_KEY · 无需在网页输入任何 API Key';
+        document.getElementById('aiBrainMeta').textContent = '🔒 密钥永不进网页 · 配好 Cloudflare Worker 地址+密码即可 4 秒秒出全 A 股 AI 大脑报告';
         document.getElementById('aiBrainBody').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
           <div class="small">
-            <strong>${esc(target.tsCode)} ${esc(quote.name)}</strong> 暂未进入云端预热池（每次政策/宏观定时任务会自动预热持仓 + 核心 ETF + 技术选股 Top 榜）。<br/>
-            点击右侧按钮可直接调用本仓库已锁定的 <code>DEEPSEEK_API_KEY</code> 在云端推演此标的（约 25 秒后点「🔄 刷新云端结果」即可加载，全程零密钥暴露）。
+            在上方紫色栏填入你的 <strong>Cloudflare Worker 地址 + 访问密码</strong>，点击 <strong>「⚡ 4秒启动 AI 大脑」</strong> 即可对 <strong>${esc(target.tsCode)} ${esc(quote.name)}</strong> 秒出 DeepSeek 三方投委会报告（或点右侧走 GitHub Actions 备用通道）。
           </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn ai-cta" id="inlineCloudBtn">🚀 用仓库云端 Key 推演 ${esc(quote.name)}</button>
-            <button type="button" class="btn" id="inlineRefBtn">🔄 刷新云端结果</button>
-          </div>
+          <button type="button" class="btn" id="inlineCloudBtn">☁️ 走 GitHub Actions 推演</button>
         </div>`;
         const ib = document.getElementById('inlineCloudBtn'); if (ib) ib.addEventListener('click', triggerRepoCloudWorkflow);
-        const ir = document.getElementById('inlineRefBtn'); if (ir) ir.addEventListener('click', () => refreshCloudCache(true));
         status.style.display = 'none'; results.style.display = 'block';
       }
     } catch (err) {
@@ -1019,20 +1053,35 @@
     }
   }
 
-  // ---------------- Wire Controls (Zero API Key Input!) ----------------
+  // ---------------- Wire Controls (Zero DeepSeek API Key in Browser!) ----------------
   try {
     const savedW = localStorage.getItem(LS_WORKER) || '';
+    const savedP = localStorage.getItem(LS_PASS) || '';
     const savedM = localStorage.getItem(LS_MODEL) || 'deepseek-chat';
+    const savedA = localStorage.getItem(LS_AUTO) === '1';
     if (savedW && document.getElementById('dsWorkerInput')) document.getElementById('dsWorkerInput').value = savedW;
+    if (savedP && document.getElementById('dsPassInput')) document.getElementById('dsPassInput').value = savedP;
     if (document.getElementById('dsModelSel')) document.getElementById('dsModelSel').value = savedM;
+    if (document.getElementById('dsAutoChk')) document.getElementById('dsAutoChk').checked = savedA;
   } catch (_) {}
 
   const wIn = document.getElementById('dsWorkerInput');
   if (wIn) wIn.addEventListener('change', () => { try { localStorage.setItem(LS_WORKER, wIn.value.trim()); } catch (_) {} });
+  const pIn = document.getElementById('dsPassInput');
+  if (pIn) pIn.addEventListener('change', () => { try { localStorage.setItem(LS_PASS, pIn.value.trim()); } catch (_) {} });
   const mSel = document.getElementById('dsModelSel');
   if (mSel) mSel.addEventListener('change', () => { try { localStorage.setItem(LS_MODEL, mSel.value); } catch (_) {} });
+  const aChk = document.getElementById('dsAutoChk');
+  if (aChk) aChk.addEventListener('change', () => { try { localStorage.setItem(LS_AUTO, aChk.checked ? '1' : '0'); } catch (_) {} });
   const cBtn = document.getElementById('dsClearWorkerBtn');
-  if (cBtn) cBtn.addEventListener('click', () => { if (wIn) wIn.value = ''; try { localStorage.removeItem(LS_WORKER); } catch (_) {} setToast('已清除 Worker 地址'); });
+  if (cBtn) cBtn.addEventListener('click', () => {
+    if (wIn) wIn.value = '';
+    if (pIn) pIn.value = '';
+    try { localStorage.removeItem(LS_WORKER); localStorage.removeItem(LS_PASS); } catch (_) {}
+    setToast('已清除本机保存的 Worker 地址与密码');
+  });
+  const tBtn = document.getElementById('dsTestWorkerBtn');
+  if (tBtn) tBtn.addEventListener('click', testWorkerConnection);
   const cloudBtn = document.getElementById('dsCloudTriggerBtn');
   if (cloudBtn) cloudBtn.addEventListener('click', triggerRepoCloudWorkflow);
   const refBtn = document.getElementById('dsRefreshCacheBtn');

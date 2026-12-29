@@ -173,27 +173,29 @@ html.cn-dark .prob-h-time{background:#1e3a5f;color:#93c5fd}
         <button type="button" class="chip" data-q="688981.SH">中芯国际 688981</button>
       </div>
 
-      <!-- Repo-Locked DeepSeek Cloud AI Brain Bar (ZERO API Key Input Required!) -->
+      <!-- Password-Protected Cloudflare Worker + Repo Cloud DeepSeek AI Brain Bar -->
       <div class="ai-bar">
-        <strong style="font-size:13px">🔒 DeepSeek AI 大脑（锁死 A 股仓库 <code>DEEPSEEK_API_KEY</code>，无需输入密钥）：</strong>
+        <strong style="font-size:13px">🧠 DeepSeek AI 大脑（Cloudflare 密码锁直连）：</strong>
+        <input id="dsWorkerInput" class="ai-key-input" type="url" style="max-width:260px" placeholder="Worker 地址 https://xxx.workers.dev"/>
+        <input id="dsPassInput" class="ai-key-input" type="password" style="max-width:165px" placeholder="输入你的访问密码"/>
+        <select id="dsModelSel" class="ai-sel" title="选择 DeepSeek 官方模型">
+          <option value="deepseek-chat">DeepSeek Chat (V4.1/V3)</option>
+          <option value="deepseek-reasoner">DeepSeek Reasoner (R1 思考链)</option>
+          <option value="deepseek-flash">DeepSeek Flash (超快)</option>
+        </select>
+        <label class="small" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:650">
+          <input id="dsAutoChk" type="checkbox"/> 换股自动推演
+        </label>
+        <button type="button" id="dsWorkerRunBtn" class="btn ai-cta">⚡ 4秒启动 AI 大脑</button>
+        <button type="button" id="dsTestWorkerBtn" class="btn" title="检查 Worker 是否在线且已配置密码锁">测试连通</button>
+        <button type="button" id="dsClearWorkerBtn" class="btn" title="清除本机记住的地址与密码">清除</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px">
         <span id="dsCacheBadge" class="badge b-info">云端缓存加载中…</span>
-        <button type="button" id="dsCloudTriggerBtn" class="btn ai-cta">🚀 呼叫仓库云端 AI 大脑推演此标的</button>
-        <button type="button" id="dsRefreshCacheBtn" class="btn">🔄 刷新云端结果</button>
+        <button type="button" id="dsCloudTriggerBtn" class="btn" style="padding:4px 10px;font-size:12px">☁️ 备用：走 GitHub Actions 推演</button>
+        <button type="button" id="dsRefreshCacheBtn" class="btn" style="padding:4px 10px;font-size:12px">🔄 刷新云端缓存</button>
         <span id="dsActionToast" class="small muted"></span>
       </div>
-      <details style="margin-top:8px">
-        <summary class="small muted" style="cursor:pointer;font-weight:650">⚡ 高级可选：配置私有 Cloudflare Worker 地址实现 4 秒页内免跳页直连（密钥仅存 Worker 服务端，绝不进 GitHub）</summary>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">
-          <input id="dsWorkerInput" class="ai-key-input" type="url" placeholder="可选：https://cn-ai-brain.xxx.workers.dev（模板见仓库 tools/cloudflare_deepseek_worker.js）"/>
-          <select id="dsModelSel" class="ai-sel" title="选择 DeepSeek 官方模型">
-            <option value="deepseek-chat">DeepSeek Chat (V4.1/V3)</option>
-            <option value="deepseek-reasoner">DeepSeek Reasoner (R1 深度推理)</option>
-            <option value="deepseek-flash">DeepSeek Flash (超快)</option>
-          </select>
-          <button type="button" id="dsWorkerRunBtn" class="btn ai-cta">⚡ 走 Worker 立即推演</button>
-          <button type="button" id="dsClearWorkerBtn" class="btn">清除地址</button>
-        </div>
-      </details>
     </div>
   </section>
 
@@ -308,7 +310,7 @@ html.cn-dark .prob-h-time{background:#1e3a5f;color:#93c5fd}
   <footer class="foot">Invest Terminal CN · A-Share Native Diagnostic Workbench v2 · 8Y Full Bull/Bear Stats + Live Cninfo Mine Radar + Official DeepSeek AI Brain · 仅供投研参考，不构成投资建议</footer>
 </main>
 
-<script src="dashboard/diagnose_engine_cn.js?v=cn3"></script>
+<script src="dashboard/diagnose_engine_cn.js?v=cn4"></script>
 <script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
 </body>
 </html>
