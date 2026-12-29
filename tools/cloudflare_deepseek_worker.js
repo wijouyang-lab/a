@@ -1,18 +1,4 @@
-/**
- * Cloudflare Worker Proxy for Invest Terminal CN (DeepSeek AI Brain + Password Lock)
- *
- * Security guarantees:
- *  - `DEEPSEEK_API_KEY` stays 100% locked inside Cloudflare Worker Secrets (never in GitHub/HTML)
- *  - `ACCESS_PASSWORD` stays 100% locked inside Cloudflare Worker Secrets (rejects outsiders with 401)
- *  - CORS locked strictly to https://wijouyang-lab.github.io (and localhost for local testing)
- *  - Model whitelist prevents abuse; max_tokens capped safely
- *
- * Required Cloudflare Worker Secrets (Settings -> Variables and Secrets -> Add Secret):
- *  1. DEEPSEEK_API_KEY   = your official DeepSeek API key (sk-...)
- *  2. ACCESS_PASSWORD    = your chosen web access password (e.g. mypass888)
- */
-
-function timingSafeEqual(a, b) {
+function safeEq(a, b) {
   const sa = String(a || "");
   const sb = String(b || "");
   let diff = sa.length ^ sb.length;
@@ -41,7 +27,6 @@ export default {
       return new Response(null, { status: 204, headers: cors });
     }
 
-    // Simple GET health check so you can open the Worker URL in a browser to verify it's live
     if (request.method === "GET") {
       return new Response(
         JSON.stringify({
@@ -69,17 +54,16 @@ export default {
     }
 
     if (!env.DEEPSEEK_API_KEY) {
-      return new Response(JSON.stringify({ error: "Worker 未配置 DEEPSEEK_API_KEY Secret" }), {
+      return new Response(JSON.stringify({ error: "Missing DEEPSEEK_API_KEY secret" }), {
         status: 500,
         headers: { ...cors, "Content-Type": "application/json; charset=utf-8" },
       });
     }
 
-    // Enforce ACCESS_PASSWORD if configured (recommended: always set ACCESS_PASSWORD)
     if (env.ACCESS_PASSWORD) {
       const provided = request.headers.get("X-Access-Password") || "";
-      if (!timingSafeEqual(provided, env.ACCESS_PASSWORD)) {
-        return new Response(JSON.stringify({ error: "访问密码错误或未输入 (401 Unauthorized)" }), {
+      if (!safeEq(provided, env.ACCESS_PASSWORD)) {
+        return new Response(JSON.stringify({ error: "Invalid ACCESS_PASSWORD (401)" }), {
           status: 401,
           headers: { ...cors, "Content-Type": "application/json; charset=utf-8" },
         });
@@ -99,12 +83,12 @@ export default {
     const reqModel = ["deepseek-chat", "deepseek-flash", "deepseek-reasoner"].includes(body.model)
       ? body.model
       : "deepseek-chat";
-    const modelsToTry = reqModel === "deepseek-flash" ? ["deepseek-flash", "deepseek-chat"] : [reqModel];
+    const models = reqModel === "deepseek-flash" ? ["deepseek-flash", "deepseek-chat"] : [reqModel];
 
     let lastStatus = 502;
-    let lastText = JSON.stringify({ error: "DeepSeek upstream failed" });
+    let lastText = JSON.stringify({ error: "Upstream DeepSeek error" });
 
-    for (const model of modelsToTry) {
+    for (const model of models) {
       const payload = {
         model,
         messages: Array.isArray(body.messages) ? body.messages.slice(0, 6) : [],
@@ -115,7 +99,7 @@ export default {
       const dsResp = await fetch("https://api.deepseek.com/v1/chat/completions", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${env.DEEPSEEK_API_KEY}`,
+          "Authorization": "Bearer " + env.DEEPSEEK_API_KEY,
           "Content-Type": "application/json",
         },
         body: JSON.stringify(payload),
