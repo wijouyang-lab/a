@@ -47,6 +47,13 @@ h2{margin:0;font-size:15px;font-weight:800}
 .ai-role-box{padding:11px 13px;border-radius:11px;border:1px solid var(--line);background:#fafcff;font-size:12.5px;line-height:1.55}
 .ai-plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:9px;margin:10px 0}
 .ai-plan-k{padding:9px 11px;border-radius:10px;border:1px solid #c7d2fe;background:#eef2ff}
+.evt-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:12px}
+@media(max-width:860px){.evt-grid{grid-template-columns:1fr}}
+.evt-item{padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:#fafcff;margin-bottom:8px;font-size:12.5px;line-height:1.5}
+.evt-item:last-child{margin-bottom:0}
+.scen-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+@media(max-width:860px){.scen-grid{grid-template-columns:1fr}}
+.scen-box{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fafcff;font-size:12.5px;line-height:1.5}
 /* Verdict Banner */
 .verdict-grid{display:grid;grid-template-columns:245px 1fr;gap:16px;align-items:center}
 @media(max-width:780px){.verdict-grid{grid-template-columns:1fr}}
@@ -123,7 +130,7 @@ th{font-size:11.5px;color:var(--muted);background:#fafcff;font-weight:750}
 /* Dark Mode */
 html.cn-dark body{background:#070b14;color:#e2e8f0}
 html.cn-dark .card,html.cn-dark .prob-card,html.cn-dark .suggest-pop{background:#0f172a;border-color:#1e293b;color:#e2e8f0}
-html.cn-dark .card-h,html.cn-dark .search-hero,html.cn-dark .score-dial,html.cn-dark .pillar,html.cn-dark .m-card,html.cn-dark .ind-item,html.cn-dark .k-rcard,html.cn-dark .ai-role-box,html.cn-dark th{background:#111827;border-color:#1e293b}
+html.cn-dark .card-h,html.cn-dark .search-hero,html.cn-dark .score-dial,html.cn-dark .pillar,html.cn-dark .m-card,html.cn-dark .ind-item,html.cn-dark .k-rcard,html.cn-dark .ai-role-box,html.cn-dark .evt-item,html.cn-dark .scen-box,html.cn-dark th{background:#111827;border-color:#1e293b}
 html.cn-dark .ai-bar,html.cn-dark .ai-plan-k{background:#172038;border-color:#334155}
 html.cn-dark .search-input,html.cn-dark .btn,html.cn-dark .k-btn,html.cn-dark .chip,html.cn-dark .prompt-box,html.cn-dark .ai-key-input,html.cn-dark .ai-sel{background:#1e293b;color:#f1f5f9;border-color:#334155}
 html.cn-dark .btn.primary,html.cn-dark .k-btn.on{background:#dc2626;color:#fff;border-color:#dc2626}
@@ -214,12 +221,21 @@ html.cn-dark .prob-h-time{background:#1e3a5f;color:#93c5fd}
     <!-- 2. DeepSeek Real AI Brain Cockpit (Live Official API or Pre-Cached) -->
     <section class="card" id="aiBrainCard">
       <div class="card-h">
-        <h2>🧠 DeepSeek AI 大脑实战投委会（A 股三方辩论 · 买卖止损位 · AI 校准概率 · 3 大死穴）</h2>
+        <h2>🧠 DeepSeek AI 大脑实战投委会（事件传导逻辑 · 未来走势 3 情景推演 · 买卖止损 · 3 方辩论）</h2>
         <span class="muted small" id="aiBrainMeta">直连 api.deepseek.com · 结合 8 年周期 + 公告雷区 + 宏观 ERP + 红利国债替代对比深度推演</span>
       </div>
       <div class="card-b" id="aiBrainBody">
         <div class="small muted">🔒 已锁死 <code>wijouyang-lab/a</code> 仓库 Secrets 中的 <code>DEEPSEEK_API_KEY</code>（严禁将密钥明文写入公开网页，防止被爬虫盗刷）。核心持仓、核心 ETF 与技术选股 Top 榜自动云端预热；任意新标的点击上方 <strong>「🚀 呼叫仓库云端 AI 大脑推演此标的」</strong> 即可使用仓库密钥推演。</div>
       </div>
+    </section>
+
+    <!-- 2.5 Live Catalysts, News Events & Broker Research Reports -->
+    <section class="card" id="eventCatalystCard">
+      <div class="card-h">
+        <h2>📰 实时事件催化情报台（量产/订单/政策新闻 · 券商研报与未来2年盈利预期 · 重大正反公告）</h2>
+        <span class="muted small" id="eventCatalystMeta">直连东财新闻库 + 券商研报库 + 巨潮公告库，作为 AI 大脑事件逻辑推演的一手弹药</span>
+      </div>
+      <div class="card-b" id="eventCatalystBody"><div class="small muted">加载中…</div></div>
     </section>
 
     <!-- 3. 8-Year Full Bull/Bear Horizon Up/Down Probabilities -->
@@ -310,7 +326,7 @@ html.cn-dark .prob-h-time{background:#1e3a5f;color:#93c5fd}
   <footer class="foot">Invest Terminal CN · A-Share Native Diagnostic Workbench v2 · 8Y Full Bull/Bear Stats + Live Cninfo Mine Radar + Official DeepSeek AI Brain · 仅供投研参考，不构成投资建议</footer>
 </main>
 
-<script src="dashboard/diagnose_engine_cn.js?v=cn6"></script>
+<script src="dashboard/diagnose_engine_cn.js?v=cn7"></script>
 <script src="dashboard/theme_toggle_cn.js?v=cn11"></script>
 </body>
 </html>

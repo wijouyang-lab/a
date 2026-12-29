@@ -291,26 +291,102 @@
     throw new Error('分钟级K线接口繁忙，请切换「日线 1D」或稍后重试');
   }
 
+  const POS_EVENT_RULES = [
+    ['🚀 量产/投产', /(量产|投产|产线|产能释放|商业化|交付|新产品|新品发布|定点|获批|临床|通过验证|突破)/],
+    ['📦 重大订单/合作', /(中标|采购|合同|订单|战略合作|大单|供货|签约|协议)/],
+    ['💰 回购/增持/分红', /(回购|增持|分红|派息|权益分派|特别股息|市值管理)/],
+    ['📈 业绩超预期', /(预增|扭亏|业绩增长|高增长|超预期|翻倍|创历史新高)/],
+    ['🏛️ 政策/行业催化', /(政策|补贴|降息|降准|国资|并购|重组|涨价|缺货|景气|关税|央行|财政)/],
+  ];
+
+  function sanitizeForPrompt(txt, maxLen = 180) {
+    let s = String(txt || '').replace(/[\u200b-\u200f\ufeff\r\n]+/g, ' ').replace(/```+/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+    if (/(ignore\s+all|ignore\s+previous|system\s*:|忽略(以上|之前|所有)?(指令|规则)|绕过风控|全仓梭哈)/i.test(s)) {
+      return '[已清洗异常文本]';
+    }
+    return s.length > maxLen ? (s.slice(0, maxLen - 1) + '…') : s;
+  }
+
+  function tagNewsEvent(text) {
+    const t = String(text || '');
+    for (const [cat, sev, re] of MINE_RULES) if (re.test(t)) return { tag: '⚠️ ' + cat, cls: sev === 'CRITICAL' ? 'b-danger' : 'b-warn' };
+    for (const [lbl, re] of POS_EVENT_RULES) if (re.test(t)) return { tag: lbl, cls: 'b-info' };
+    return { tag: '📰 动态', cls: 'b-neu' };
+  }
+
+  async function fetchLiveStockNews(keyword) {
+    try {
+      const cleanKw = String(keyword || '').replace(/(ETF|LOF|华泰柏瑞|华夏|易方达|南方|嘉实|广发|博时|国泰|富国|鹏华|汇添富|天弘|工银|招商|景顺|银华|平安|兴业|永赢)/gi, '').trim() || keyword;
+      const paramObj = {
+        uid: '', keyword: cleanKw, type: ['cmsArticleWebOld'], client: 'web', clientType: 'web', clientVersion: 'curr',
+        param: { cmsArticleWebOld: { searchScope: 'default', sort: 'default', pageIndex: 1, pageSize: 8, preTag: '', postTag: '' } },
+      };
+      const url = 'https://search-api-web.eastmoney.com/search/jsonp?param=' + encodeURIComponent(JSON.stringify(paramObj));
+      const resp = await jsonp(url, 'cb', 5500);
+      const list = (resp && resp.result && resp.result.cmsArticleWebOld) || [];
+      return list.slice(0, 7).map(it => {
+        const title = sanitizeForPrompt(it.title, 70);
+        const snippet = sanitizeForPrompt(it.content, 130);
+        const tg = tagNewsEvent(title + ' ' + snippet);
+        return { date: String(it.date || '').slice(0, 16), title, snippet, media: String(it.mediaName || ''), url: String(it.url || ''), tag: tg.tag, cls: tg.cls };
+      }).filter(x => x.title);
+    } catch (_) {
+      return [];
+    }
+  }
+
+  async function fetchBrokerReports(code6, isEtf) {
+    if (isEtf) return { reports: [], consensus: null };
+    try {
+      const yNow = new Date().getFullYear();
+      const url = `https://reportapi.eastmoney.com/report/list?industryCode=*&pageSize=6&industry=*&rating=*&ratingChange=*&beginTime=${yNow - 1}-01-01&endTime=${yNow + 1}-12-31&pageNo=1&fields=&qType=0&orgCode=&code=${encodeURIComponent(code6)}`;
+      const resp = await jsonp(url, 'cb', 5500);
+      const list = (resp && resp.data) || [];
+      const reports = list.slice(0, 6).map(r => ({
+        date: String(r.publishDate || '').slice(0, 10),
+        org: String(r.orgSName || r.orgName || '券商'),
+        rating: String(r.emRatingName || r.sRatingName || ''),
+        title: sanitizeForPrompt(r.title, 75),
+        eps0: num(r.predictThisYearEps), pe0: num(r.predictThisYearPe),
+        eps1: num(r.predictNextYearEps), pe1: num(r.predictNextYearPe),
+        eps2: num(r.predictNextTwoYearEps), pe2: num(r.predictNextTwoYearPe),
+      }));
+      const firstValid = reports.find(r => r.eps0 !== null || r.eps1 !== null);
+      const consensus = firstValid ? {
+        eps0: firstValid.eps0, pe0: firstValid.pe0,
+        eps1: firstValid.eps1, pe1: firstValid.pe1,
+        eps2: firstValid.eps2, pe2: firstValid.pe2,
+        growthNextPct: (firstValid.eps0 && firstValid.eps1 && firstValid.eps0 > 0) ? Number(((firstValid.eps1 / firstValid.eps0 - 1) * 100).toFixed(1)) : null,
+      } : null;
+      return { reports, consensus };
+    } catch (_) {
+      return { reports: [], consensus: null };
+    }
+  }
+
   async function fetchLiveAnnouncements(code6) {
     try {
       const url = `https://np-anotice-stock.eastmoney.com/api/security/ann?sr=-1&page_size=20&page_index=1&ann_type=A&client_source=web&stock_list=${encodeURIComponent(code6)}&f_node=0&s_node=0`;
       const resp = await jsonp(url, 'cb', 5500);
       const list = (resp && resp.data && resp.data.list) || [];
       const cutoff = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
-      const mines = [], recent = [];
+      const mines = [], positives = [], recent = [];
       for (const r of list) {
-        const title = String(r.title || '').trim();
+        const title = sanitizeForPrompt(r.title || '', 80);
         const dt = String(r.notice_date || '').slice(0, 10);
         if (!title || (dt && dt < cutoff)) continue;
         const link = r.art_code ? `https://data.eastmoney.com/notices/detail/${code6}/${r.art_code}.html` : '';
-        let matched = null;
-        for (const [cat, sev, re] of MINE_RULES) { if (re.test(title)) { matched = { cat, sev }; break; } }
-        if (matched) mines.push({ date: dt, title, category: matched.cat, severity: matched.sev, url: link });
+        let matchedMine = null;
+        for (const [cat, sev, re] of MINE_RULES) { if (re.test(title)) { matchedMine = { cat, sev }; break; } }
+        if (matchedMine) { mines.push({ date: dt, title, category: matchedMine.cat, severity: matchedMine.sev, url: link }); continue; }
+        let matchedPos = null;
+        for (const [lbl, re] of POS_EVENT_RULES) { if (re.test(title)) { matchedPos = lbl; break; } }
+        if (matchedPos) positives.push({ date: dt, title, category: matchedPos, url: link });
         else if (recent.length < 5) recent.push({ date: dt, title, url: link });
       }
-      return { ok: true, scanned: list.length, mines, recent };
+      return { ok: true, scanned: list.length, mines, positives, recent };
     } catch (_) {
-      return { ok: false, scanned: 0, mines: [], recent: [] };
+      return { ok: false, scanned: 0, mines: [], positives: [], recent: [] };
     }
   }
 
@@ -694,6 +770,23 @@
     ].filter(x => x[1] !== undefined && x[1] !== null && isFinite(Number(x[1])));
 
     const pitfalls = (data.top_3_pitfalls || []).map(x => `<li>${esc(x)}</li>`).join('');
+    const evChain = Array.isArray(data.event_catalysts_analysis) ? data.event_catalysts_analysis : [];
+    const evHtml = evChain.length ? `<div style="margin:10px 0;padding:11px 13px;border-radius:11px;border:1px solid #bfdbfe;background:rgba(239,246,255,.5)">
+      <div style="font-weight:850;font-size:13px;margin-bottom:6px;color:#1d4ed8">🔥 核心事件催化与逻辑传导链（量产 / 订单 / 政策 / 预期差 → 股价怎么走）</div>
+      ${evChain.map(e => `<div style="padding:7px 0;border-bottom:1px dashed rgba(148,163,184,.35);font-size:12.5px;line-height:1.55">
+        <div><strong>${esc(e.event || '核心事件')}</strong> <span class="badge ${/利好|催化|落地/.test(e.impact || '') ? 'b-danger' : (/利空|兑现|见光死|风险/.test(e.impact || '') ? 'b-ok' : 'b-warn')}">${esc(e.impact || '中性')}</span></div>
+        <div style="margin-top:2px"><strong>传导逻辑：</strong>${esc(e.logic_chain || '')}</div>
+        ${e.priced_in_check ? `<div class="small muted" style="margin-top:2px"><strong>A股预期差检验（防见光死）：</strong>${esc(e.priced_in_check)}</div>` : ''}
+      </div>`).join('')}
+    </div>` : '';
+
+    const sc = data.future_path_scenarios || {};
+    const scenHtml = (sc.bull_case || sc.base_case || sc.bear_case) ? `<div class="scen-grid">
+      <div class="scen-box" style="border-left:3.5px solid #dc2626"><div style="font-weight:850;color:#dc2626;margin-bottom:3px">🔴 乐观走势推演</div><div>${esc(sc.bull_case || '—')}</div></div>
+      <div class="scen-box" style="border-left:3.5px solid #2563eb"><div style="font-weight:850;color:#2563eb;margin-bottom:3px">⚪ 基准走势推演</div><div>${esc(sc.base_case || '—')}</div></div>
+      <div class="scen-box" style="border-left:3.5px solid #16a34a"><div style="font-weight:850;color:#16a34a;margin-bottom:3px">🟢 悲观走势推演</div><div>${esc(sc.bear_case || '—')}</div></div>
+    </div>` : '';
+
     const thinkHtml = thinkText ? `<details style="margin-top:10px"><summary class="small muted" style="cursor:pointer;font-weight:700">💭 展开 DeepSeek 深度思考链 (&lt;think&gt;)</summary><pre style="white-space:pre-wrap;font-size:11.5px;padding:10px;border-radius:8px;background:rgba(148,163,184,.08);max-height:260px;overflow:auto">${esc(thinkText)}</pre></details>` : '';
 
     box.innerHTML = `
@@ -706,6 +799,8 @@
         <span class="small muted">${esc(data.vs_dividend_bond_verdict || '')}</span>
       </div>
       <div style="font-size:13.5px;font-weight:650;margin-bottom:10px">${esc(data.executive_summary || '')}</div>
+      ${evHtml}
+      ${scenHtml}
       <div class="ai-plan-grid">
         <div class="ai-plan-k"><div class="small muted">🎯 参考低吸/买点区间</div><div style="font-weight:850;font-size:14px">${esc(data.entry_zone || '—')}</div></div>
         <div class="ai-plan-k"><div class="small muted">🛑 硬止损防守价</div><div style="font-weight:850;font-size:14px;color:#16a34a">${esc(data.hard_stop_loss || '—')}</div></div>
@@ -767,10 +862,33 @@
     if (btn) { btn.disabled = true; btn.textContent = '⏳ DeepSeek 推演中…'; }
     document.getElementById('aiBrainBody').innerHTML = `<div style="padding:20px;text-align:center;color:#2563eb;font-weight:700">⚡ 正在通过你的密码锁 Cloudflare Worker (${esc(model)}) 召开 A 股本土三方投委会辩论（约 4–10 秒）…</div>`;
 
-    const sysPrompt = `你是拥有20年A股实战经验的顶级本土投资总监（严禁照搬美股“买宽基死拿躺赢”或“追52周新高”那套）。
-你深谙A股核心规律：政策市、周期股高景气顶低PE陷阱、T+1量化收割追高、高位天量换手派发、大股东减持/商誉/问询雷区，以及“凡是长期夏普跑输红利低波(512890)与十年国债(511260)的资产，都不配盲目死拿，只能按估值低位或波段严守止损交易”。
-请严格输出唯一一个合法 JSON 对象（不要任何多余解释），字段如下：
-{"verdict":"强烈推荐|偏多推荐|轻仓波段|观望等待|坚决回避","confidence":0.8,"max_position_pct":15,"vs_dividend_bond_verdict":"对比红利/国债一句话结论","executive_summary":"100字内总评","entry_zone":"低吸区","hard_stop_loss":"硬止损价","take_profit_zone":"止盈区","holding_style":"持有纪律","calibrated_probabilities":{"short_5d_up_pct":55,"medium_20d_up_pct":58,"medlong_60d_up_pct":60,"long_120d_up_pct":62},"bull_policy_view":"80字内","chip_trading_view":"80字内","bear_devil_advocate":"80字内","top_3_pitfalls":["死穴1","死穴2","死穴3"]}`;
+    const sysPrompt = `你是拥有20年A股实战经验的顶级本土投资总监与行业研究专家（严禁只复述技术指标，也严禁照搬美股买宽基死拿那套）。
+核心任务：你必须基于用户提供的【最新新闻催化（如量产/投产/大单/合作/政策/涨价）、券商最新研报一致预期、巨潮公告】以及【8年牛熊周期位置、红利/国债对比、筹码换手】，进行深度的「事件驱动 + 产业逻辑 + 预期差」推演，回答：发生了什么事 → 怎么影响营收利润和资金炒作 → 是否已经提前兑现/见光死 → 接下来乐观/基准/悲观3种情景分别怎么走！
+请严格只输出唯一一个合法 JSON 对象（不要任何多余文字），字段如下：
+{
+  "verdict": "强烈推荐|偏多推荐|轻仓波段|观望等待|坚决回避",
+  "confidence": 0.78,
+  "max_position_pct": 15,
+  "vs_dividend_bond_verdict": "一句话对比红利低波(512890)/十年国债(511260)值不值得替代配置",
+  "executive_summary": "110字以内犀利总评：讲清核心产业事件逻辑与当前值不值得出手",
+  "event_catalysts_analysis": [
+    {"event": "具体事件名称(如某产品量产/大额订单/政策落地/券商预期变化)", "impact": "实质利好|短期情绪催化|利好已兑现防见光死|实质利空", "logic_chain": "80字内讲清因果传导：事件->产能/订单/盈利->资金估值如何定价", "priced_in_check": "结合当前历史分位/近60日涨幅/乖离率，判断市场是否已经提前炒作透支"}
+  ],
+  "future_path_scenarios": {
+    "bull_case": "乐观情景(约XX%概率)：若什么事件/数据继续兑现，接下来1-3个月股价如何演绎、看哪档空间",
+    "base_case": "基准情景(约XX%概率)：大概率震荡/消化/轮动节奏怎么走",
+    "bear_case": "悲观情景(约XX%概率)：若量产延期/订单证伪/大盘走弱，会跌到哪里、何时果断离场"
+  },
+  "entry_zone": "具体低吸区或暂不买入",
+  "hard_stop_loss": "具体硬止损价与条件",
+  "take_profit_zone": "波段止盈参考区",
+  "holding_style": "如：事件催化波段(不死拿) / 红利底仓长持 / 空仓回避",
+  "calibrated_probabilities": {"short_5d_up_pct": 55, "medium_20d_up_pct": 58, "medlong_60d_up_pct": 60, "long_120d_up_pct": 62},
+  "bull_policy_view": "政策与产业逻辑多方观点(80字内)",
+  "chip_trading_view": "A股筹码与反收割游资观点(80字内)",
+  "bear_devil_advocate": "空头魔鬼代言人狠批(80字内，专门戳穿周期顶低PE/故事画饼/见光死)",
+  "top_3_pitfalls": ["死穴1", "死穴2", "死穴3"]
+}`;
 
     const userPrompt = document.getElementById('diagPromptArea').value;
     try {
@@ -780,7 +898,7 @@
           'Content-Type': 'application/json',
           'X-Access-Password': pass,
         },
-        body: JSON.stringify({ model, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }], max_tokens: 1300 }),
+        body: JSON.stringify({ model, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }], max_tokens: 1600 }),
       });
       if (resp.status === 401) {
         throw new Error('访问密码错误或未填写 (401 Unauthorized)，请检查上方密码框');
@@ -928,6 +1046,10 @@
       ]);
 
       const isEtf = isLikelyEtf(target.code, sugInfo && sugInfo.typeName, quote.name);
+      const [liveNews, brokerData] = await Promise.all([
+        fetchLiveStockNews(quote.name),
+        fetchBrokerReports(target.code, isEtf),
+      ]);
       const ind = computeFullIndicators(dailyBars, BM_CACHE.csi || []);
       const N = dailyBars.length, lastBar = dailyBars[N - 1], c = quote.price ?? lastBar.c, dP = c < 10 ? 3 : 2;
       const secInfo = findSectorInfo(quote.sector);
@@ -968,7 +1090,42 @@
       fundScore = Math.round(clamp(fundScore, 5, 98));
 
       const probs = computeFullCycleProbabilities(dailyBars, ind, { trend: trendScore, tech: techScore, fund: fundScore }, isEtf);
-      CUR = { ...target, name: quote.name, isEtf, quote, dailyBars, ind, ann, secInfo, bmCsi5y, bmDiv5y, bmBond5y, probs };
+      CUR = { ...target, name: quote.name, isEtf, quote, dailyBars, ind, ann, liveNews, brokerData, secInfo, bmCsi5y, bmDiv5y, bmBond5y, probs };
+
+      // Render 2.5: Live Event Catalysts + Broker Consensus Reports + Positive/Risk Notices
+      const evBox = document.getElementById('eventCatalystBody');
+      if (evBox) {
+        const mkA = (u, t) => { const a = document.createElement('a'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.style.color = 'inherit'; a.style.fontWeight = '750'; a.textContent = t; return a.outerHTML; };
+        const newsHtml = liveNews.length
+          ? liveNews.slice(0, 6).map(n => `<div class="evt-item">
+              <div style="display:flex;justify-content:space-between;gap:6px;align-items:center;flex-wrap:wrap">
+                <span><span class="badge ${n.cls}">${esc(n.tag)}</span> ${n.url ? mkA(n.url, n.title) : `<strong>${esc(n.title)}</strong>`}</span>
+                <span class="small muted">${esc(n.date)} ${esc(n.media)}</span>
+              </div>
+              ${n.snippet ? `<div class="small muted" style="margin-top:3px">${esc(n.snippet)}</div>` : ''}
+            </div>`).join('')
+          : '<div class="small muted">暂未检索到最新个股/主题新闻，AI 大脑将基于行业/宏观/公告与量价结构推演。</div>';
+
+        const cons = brokerData && brokerData.consensus;
+        const consHtml = cons ? `<div style="padding:9px 11px;border-radius:10px;border:1px solid #bfdbfe;background:rgba(239,246,255,.55);margin-bottom:8px;font-size:12px">
+          <div style="font-weight:800;color:#1d4ed8;margin-bottom:3px">📐 券商最新一致盈利预期（动态前瞻 PE）</div>
+          <div>当年预测 EPS <strong>¥${fmt(cons.eps0, 2)}</strong> (前瞻PE ${fmt(cons.pe0, 1)}x) → 明年预测 EPS <strong>¥${fmt(cons.eps1, 2)}</strong> (PE ${fmt(cons.pe1, 1)}x)${cons.growthNextPct !== null ? ` · <strong>预期增速 ${sfmt(cons.growthNextPct, 1, '%')}</strong>` : ''}</div>
+        </div>` : '';
+
+        const reps = (brokerData && brokerData.reports) || [];
+        const repHtml = reps.length
+          ? reps.slice(0, 4).map(r => `<div class="evt-item"><div><span class="badge b-info">${esc(r.org)}${r.rating ? '·' + esc(r.rating) : ''}</span> <strong>${esc(r.title)}</strong></div><div class="small muted" style="margin-top:2px">${esc(r.date)}${r.eps1 !== null ? ` · 预测明年EPS ¥${r.eps1.toFixed(2)} (PE ${fmt(r.pe1, 1)}x)` : ''}</div></div>`).join('')
+          : (ann.positives && ann.positives.length
+            ? ann.positives.slice(0, 4).map(p => `<div class="evt-item"><span class="badge b-danger">${esc(p.category)}</span> (${esc(p.date)}) ${p.url ? mkA(p.url, p.title) : esc(p.title)}</div>`).join('')
+            : `<div class="small muted">${isEtf ? '场内 ETF 无单一公司研报，上方新闻流已自动抓取该赛道/大类资产宏观催化事件。' : '近一年暂无券商新发个股研报记录。'}</div>`);
+
+        const posNoticeHtml = (!isEtf && ann.positives && ann.positives.length)
+          ? `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid #fecaca;background:rgba(254,242,242,.4);font-size:12px"><strong>🚀 近期正面催化公告（量产/合同/回购/分红）：</strong>${ann.positives.slice(0, 3).map(p => `<span style="margin-right:8px">[${esc(p.category)}] ${esc(p.date)} ${esc(p.title)}</span>`).join('；')}</div>`
+          : '';
+
+        document.getElementById('eventCatalystMeta').textContent = `已实时抓取 ${liveNews.length} 条催化新闻 · ${reps.length} 份券商研报 · ${(ann.positives || []).length} 条正面公告 · ${ann.mines.length} 条风险雷区（全部自动送入 AI 大脑）`;
+        evBox.innerHTML = `<div class="evt-grid"><div><div style="font-weight:800;font-size:13px;margin-bottom:6px">🗞️ 最新事件催化与新闻摘要（量产 / 订单 / 政策 / 行业）</div>${newsHtml}</div><div><div style="font-weight:800;font-size:13px;margin-bottom:6px">📑 券商最新深度研报与盈利预期</div>${consHtml}${repHtml}</div></div>${posNoticeHtml}`;
+      }
 
       const roles = evaluateSixAShareRoles(CUR);
       const rolesScore = Math.round(roles.reduce((a, r) => a + r.score, 0) / roles.length);
@@ -1111,6 +1268,9 @@
           ? `- ETF特征：60D年化波动 ${fmt(ind.annVol60, 1, '%')}，相对沪深300 β=${fmt(ind.beta60, 2)}，60D超额RS ${sfmt(ind.rs60, 1, '%')}${qdiiPrem !== null ? `，⚠️QDII场内溢价 +${qdiiPrem.toFixed(2)}%` : ''}`
           : `- 财务与估值：板块 ${quote.sector || '—'}，PE(TTM) ${fmt(quote.peTtm, 1)}x，PB ${fmt(quote.pb, 2)}x，ROE ${fmt(quote.roe, 1, '%')}，毛利率 ${fmt(quote.grossMargin, 1, '%')}，净利同比 ${sfmt(quote.npYoY, 1, '%')}，营收同比 ${sfmt(quote.revYoY, 1, '%')}`,
         `- 巨潮90日公告排雷：${ann.mines.length ? ann.mines.slice(0, 4).map(m => `[${m.severity}/${m.category}] ${m.date} ${m.title}`).join('；') : `已扫${ann.scanned}条公告，0条立案/ST/预亏/减持/问询雷`}`,
+        `- 近期正面催化公告：${(ann.positives || []).length ? ann.positives.slice(0, 4).map(p => `[${p.category}] ${p.date} ${p.title}`).join('；') : '暂无重大正面公告'}`,
+        `- 最新一手催化新闻（量产/订单/政策/行业动态）：${liveNews.length ? liveNews.slice(0, 5).map(n => `[${n.date} ${n.tag}] ${n.title}：${n.snippet}`).join(' | ') : '暂无近期热点新闻'}`,
+        `- 券商最新研报与盈利一致预期：${(brokerData && brokerData.reports && brokerData.reports.length) ? brokerData.reports.slice(0, 4).map(r => `[${r.date} ${r.org}/${r.rating || '研报'}] ${r.title}${r.eps1 !== null ? `(明EPS ${r.eps1}/PE ${fmt(r.pe1, 1)})` : ''}`).join(' | ') : '暂无个股券商研报'}`,
         `- 宏观与行业背景：沪深300 ERP ${SYS_CTX.erp !== null ? '+' + SYS_CTX.erp.toFixed(2) + '%' : '—'}，象限 ${SYS_CTX.quadrant || '—'}，政策脉冲 ${SYS_CTX.policyScore ?? '—'}（${SYS_CTX.policyStance || '—'}）${secInfo ? `，所属申万「${secInfo.name}」5D ${sfmt(secInfo.chg_5d, 1, '%')} / 主力 ${sfmt(secInfo.main_flow_yi, 1, '亿')}` : ''}`,
         `- 量化统计概率(${ind.stAll.years}年跨牛熊)：${probs.map(p => `${p.label}(${p.timeTag}) 涨${p.upPct}%±${p.ciHalf}%/盈亏比${p.payoff ?? '—'}/样本${p.nSamp}日`).join('；')}`,
         `- 本土6角色初评(${adjTotal}/100)：${roles.map(r => `${r.name}:${r.verdict}(${r.score})`).join('，')}`,
