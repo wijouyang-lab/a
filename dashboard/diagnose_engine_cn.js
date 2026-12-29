@@ -31,6 +31,10 @@
 
   let SEQ = 0;
   let CUR = null; // full diagnostic context for current security
+  let AI_REQ_SEQ = 0;
+  let AI_ABORT = null;
+  let AI_TIMER = null;
+  const SESSION_AI_CACHE = {};
   let BM_CACHE = { csi: null, div: null, bond: null };
   let SYS_CTX = { erp: null, quadrant: '', policyScore: null, policyStance: '', sectors: [], qdiiPrem: {}, aiCache: {} };
 
@@ -847,47 +851,95 @@
     }
   }
 
-  async function runWorkerAiBrain() {
+  function cancelInFlightAi() {
+    AI_REQ_SEQ++;
+    if (AI_ABORT) { try { AI_ABORT.abort(); } catch (_) {} AI_ABORT = null; }
+    if (AI_TIMER) { clearInterval(AI_TIMER); AI_TIMER = null; }
+    const btn = document.getElementById('dsWorkerRunBtn');
+    if (btn) { btn.disabled = false; btn.textContent = '🧠 启动 AI 大脑推演'; }
+  }
+
+  async function runWorkerAiBrain(forceFresh = false) {
     if (!CUR) return;
     const workerUrl = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
     const pass = (document.getElementById('dsPassInput') && document.getElementById('dsPassInput').value || '').trim();
     const model = (document.getElementById('dsModelSel') && document.getElementById('dsModelSel').value) || 'deepseek-chat';
     if (!workerUrl) {
-      document.getElementById('aiBrainBody').innerHTML = '<div style="color:#dc2626;font-weight:700">⚠️ 请先在上方紫色栏填入你的 Cloudflare Worker 地址与访问密码（填一次后自动记住在本机浏览器）。</div>';
-      if (document.getElementById('dsWorkerInput')) document.getElementById('dsWorkerInput').focus();
+      document.getElementById('aiBrainBody').innerHTML = '<div style="color:#dc2626;font-weight:700">⚠️ Worker 地址缺失，请刷新页面重试。</div>';
       return;
     }
     try { localStorage.setItem(LS_WORKER, workerUrl); localStorage.setItem(LS_PASS, pass); localStorage.setItem(LS_MODEL, model); } catch (_) {}
 
-    const btn = document.getElementById('dsWorkerRunBtn');
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ DeepSeek 推演中…'; }
-    document.getElementById('aiBrainBody').innerHTML = `<div style="padding:20px;text-align:center;color:#2563eb;font-weight:700">⚡ 正在通过你的密码锁 Cloudflare Worker (${esc(model)}) 召开 A 股本土三方投委会辩论（约 4–10 秒）…</div>`;
+    const targetCode = CUR.tsCode;
+    const cacheKey = `${targetCode}|${model}`;
+    if (!forceFresh && SESSION_AI_CACHE[cacheKey]) {
+      const hit = SESSION_AI_CACHE[cacheKey];
+      renderAiBrainResult(hit.parsed, hit.model, hit.think, `🔒 本次会话瞬时缓存 (${hit.elapsed}s · 点上方按钮可重新推演)`);
+      return;
+    }
 
-    const sysPrompt = `你是拥有20年A股实战经验的顶级本土投资总监与行业研究专家（严禁只复述技术指标，也严禁照搬美股买宽基死拿那套）。
-核心任务：你必须基于用户提供的【最新新闻催化（如量产/投产/大单/合作/政策/涨价）、券商最新研报一致预期、巨潮公告】以及【8年牛熊周期位置、红利/国债对比、筹码换手】，进行深度的「事件驱动 + 产业逻辑 + 预期差」推演，回答：发生了什么事 → 怎么影响营收利润和资金炒作 → 是否已经提前兑现/见光死 → 接下来乐观/基准/悲观3种情景分别怎么走！
-请严格只输出唯一一个合法 JSON 对象（不要任何多余文字），字段如下：
+    cancelInFlightAi();
+    const reqId = ++AI_REQ_SEQ;
+    const ctrl = new AbortController();
+    AI_ABORT = ctrl;
+    const isReasoner = model === 'deepseek-reasoner';
+    const timeoutMs = isReasoner ? 110000 : 55000;
+    const t0 = Date.now();
+    const killTimer = setTimeout(() => { try { ctrl.abort(); } catch (_) {} }, timeoutMs);
+
+    const btn = document.getElementById('dsWorkerRunBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ AI 流式推演中…'; }
+
+    let thinkBuf = '';
+    let contentBuf = '';
+    const renderProgress = () => {
+      if (reqId !== AI_REQ_SEQ) return;
+      const sec = ((Date.now() - t0) / 1000).toFixed(1);
+      const stage = contentBuf.length > 0
+        ? `✍️ 正在流式生成事件传导逻辑与走势推演（已接收 ${contentBuf.length} 字）`
+        : (thinkBuf.length > 0 ? `💭 DeepSeek-R1 深度思考链推演中（已思考 ${thinkBuf.length} 字）` : `⚡ 已连接 DeepSeek (${model})，等待首字响应…`);
+      const snippet = contentBuf
+        ? contentBuf.slice(-140).replace(/\s+/g, ' ')
+        : (thinkBuf ? thinkBuf.slice(-140).replace(/\s+/g, ' ') : '');
+      const el = document.getElementById('aiBrainBody');
+      if (el) {
+        el.innerHTML = `<div style="padding:14px 16px;border-radius:10px;border:1px solid #bfdbfe;background:rgba(37,99,235,.06)">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <strong style="color:#2563eb">${esc(stage)}</strong>
+            <span class="badge b-info">⏱️ 已耗时 ${sec}s</span>
+          </div>
+          ${snippet ? `<div class="small muted" style="margin-top:6px;font-family:ui-monospace,Consolas,monospace;word-break:break-all">…${esc(snippet)}</div>` : ''}
+        </div>`;
+      }
+    };
+    renderProgress();
+    AI_TIMER = setInterval(renderProgress, 250);
+
+    const sysPrompt = `你是拥有20年A股实战经验的顶级本土投资总监（严禁只复述技术指标，严禁照搬美股买宽基死拿那套）。
+基于用户提供的【最新新闻催化（量产/订单/政策）、券商盈利预期、巨潮公告、8年牛熊周期、红利/国债对比、筹码换手】，精炼输出事件传导逻辑与未来3情景走势。
+严格只输出唯一合法JSON对象（文字务必精炼干货，总字数控制在600字以内以保证秒级响应），字段：
 {
   "verdict": "强烈推荐|偏多推荐|轻仓波段|观望等待|坚决回避",
   "confidence": 0.78,
   "max_position_pct": 15,
-  "vs_dividend_bond_verdict": "一句话对比红利低波(512890)/十年国债(511260)值不值得替代配置",
-  "executive_summary": "110字以内犀利总评：讲清核心产业事件逻辑与当前值不值得出手",
+  "vs_dividend_bond_verdict": "一句话对比红利(512890)/国债(511260)值不值得配",
+  "executive_summary": "75字内犀利总评",
   "event_catalysts_analysis": [
-    {"event": "具体事件名称(如某产品量产/大额订单/政策落地/券商预期变化)", "impact": "实质利好|短期情绪催化|利好已兑现防见光死|实质利空", "logic_chain": "80字内讲清因果传导：事件->产能/订单/盈利->资金估值如何定价", "priced_in_check": "结合当前历史分位/近60日涨幅/乖离率，判断市场是否已经提前炒作透支"}
+    {"event": "具体事件名", "impact": "实质利好|情绪催化|利好已兑现防见光死|实质利空", "logic_chain": "55字内因果传导", "priced_in_check": "35字内预期差/见光死检验"}
   ],
   "future_path_scenarios": {
-    "bull_case": "乐观情景(约XX%概率)：若什么事件/数据继续兑现，接下来1-3个月股价如何演绎、看哪档空间",
-    "base_case": "基准情景(约XX%概率)：大概率震荡/消化/轮动节奏怎么走",
-    "bear_case": "悲观情景(约XX%概率)：若量产延期/订单证伪/大盘走弱，会跌到哪里、何时果断离场"
+    "bull_case": "乐观情景(约XX%)：50字内",
+    "base_case": "基准情景(约XX%)：50字内",
+    "bear_case": "悲观情景(约XX%)：50字内"
   },
-  "entry_zone": "具体低吸区或暂不买入",
-  "hard_stop_loss": "具体硬止损价与条件",
-  "take_profit_zone": "波段止盈参考区",
-  "holding_style": "如：事件催化波段(不死拿) / 红利底仓长持 / 空仓回避",
+  "entry_zone": "参考低吸区或暂不买",
+  "hard_stop_loss": "硬止损价",
+  "take_profit_zone": "止盈区",
+  "holding_style": "波段不死拿/底仓长持/空仓回避",
   "calibrated_probabilities": {"short_5d_up_pct": 55, "medium_20d_up_pct": 58, "medlong_60d_up_pct": 60, "long_120d_up_pct": 62},
-  "bull_policy_view": "政策与产业逻辑多方观点(80字内)",
-  "chip_trading_view": "A股筹码与反收割游资观点(80字内)",
-  "bear_devil_advocate": "空头魔鬼代言人狠批(80字内，专门戳穿周期顶低PE/故事画饼/见光死)",
+  "bull_policy_view": "55字内政策与产业多方",
+  "chip_trading_view": "55字内筹码与反收割游资",
+  "bear_devil_advocate": "55字内空头魔鬼代言人泼冷水",
   "top_3_pitfalls": ["死穴1", "死穴2", "死穴3"]
 }`;
 
@@ -895,12 +947,20 @@
     try {
       const resp = await fetch(workerUrl, {
         method: 'POST',
+        signal: ctrl.signal,
         headers: {
           'Content-Type': 'application/json',
           'X-Access-Password': pass,
         },
-        body: JSON.stringify({ model, messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }], max_tokens: 1600 }),
+        body: JSON.stringify({
+          model,
+          stream: true,
+          json_mode: !isReasoner,
+          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }],
+          max_tokens: isReasoner ? 3200 : 1200,
+        }),
       });
+      if (reqId !== AI_REQ_SEQ) return;
       if (resp.status === 401) {
         throw new Error('访问密码错误或未填写 (401 Unauthorized)，请检查上方密码框');
       }
@@ -908,15 +968,64 @@
         const errTxt = await resp.text().catch(() => '');
         throw new Error(`HTTP ${resp.status} ${errTxt.slice(0, 140)}`);
       }
-      const j = await resp.json();
-      const msg = j && j.choices && j.choices[0] && j.choices[0].message;
-      const parsed = extractJsonRobust((msg && msg.content) || '');
-      if (!parsed) throw new Error('模型返回非标准 JSON，请重试');
-      renderAiBrainResult(parsed, model, (msg && msg.reasoning_content) || '', '🔒 Cloudflare Worker 密码锁实时直连');
+
+      const ct = (resp.headers.get('content-type') || '').toLowerCase();
+      if (ct.includes('text/event-stream') && resp.body && resp.body.getReader) {
+        const reader = resp.body.getReader();
+        const dec = new TextDecoder('utf-8');
+        let lineBuf = '';
+        while (true) {
+          const { value, done } = await reader.read();
+          if (reqId !== AI_REQ_SEQ) { try { reader.cancel(); } catch (_) {} return; }
+          if (done) break;
+          lineBuf += dec.decode(value, { stream: true });
+          const lines = lineBuf.split('\n');
+          lineBuf = lines.pop() || '';
+          for (const rawLine of lines) {
+            const line = rawLine.trim();
+            if (!line.startsWith('data:')) continue;
+            const payload = line.slice(5).trim();
+            if (!payload || payload === '[DONE]') continue;
+            try {
+              const chunk = JSON.parse(payload);
+              const delta = chunk && chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
+              if (delta) {
+                if (delta.reasoning_content) thinkBuf += delta.reasoning_content;
+                if (delta.content) contentBuf += delta.content;
+              }
+            } catch (_) {}
+          }
+        }
+      } else {
+        const j = await resp.json();
+        const msg = j && j.choices && j.choices[0] && j.choices[0].message;
+        contentBuf = (msg && msg.content) || '';
+        thinkBuf = (msg && msg.reasoning_content) || '';
+      }
+
+      if (reqId !== AI_REQ_SEQ) return;
+      const parsed = extractJsonRobust(contentBuf);
+      if (!parsed) throw new Error('模型输出被截断或非标准 JSON，请点「重新推演」重试');
+      const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+      SESSION_AI_CACHE[cacheKey] = { parsed, model, think: thinkBuf, elapsed };
+      renderAiBrainResult(parsed, model, thinkBuf, `🔒 Cloudflare 流式直连 (${elapsed}s 完成)`);
     } catch (e) {
-      document.getElementById('aiBrainBody').innerHTML = `<div style="color:#dc2626;font-weight:700">❌ AI 大脑推演失败：${esc(e && e.message || e)}</div>`;
+      if (reqId !== AI_REQ_SEQ) return;
+      const isAbort = e && (e.name === 'AbortError' || /aborted/i.test(String(e.message)));
+      const msg = isAbort ? `请求超过 ${Math.round(timeoutMs / 1000)} 秒已自动中止（DeepSeek 高峰拥堵），请点击重试或切换 DeepSeek Chat` : (e && e.message || e);
+      document.getElementById('aiBrainBody').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#dc2626;font-weight:700">
+        <span>❌ AI 大脑推演失败：${esc(msg)}</span>
+        <button type="button" class="btn ai-cta" id="retryAiBtn">🔄 立即重试</button>
+      </div>`;
+      const rb = document.getElementById('retryAiBtn');
+      if (rb) rb.addEventListener('click', () => runWorkerAiBrain(true));
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = '⚡ 4秒启动 AI 大脑'; }
+      clearTimeout(killTimer);
+      if (reqId === AI_REQ_SEQ) {
+        if (AI_TIMER) { clearInterval(AI_TIMER); AI_TIMER = null; }
+        if (AI_ABORT === ctrl) AI_ABORT = null;
+        if (btn) { btn.disabled = false; btn.textContent = '🧠 重新推演 AI 大脑'; }
+      }
     }
   }
 
@@ -1025,6 +1134,7 @@
   async function runDiagnosis(rawInput) {
     const qStr = String(rawInput || '').trim();
     if (!qStr) return;
+    cancelInFlightAi();
     const status = document.getElementById('diagStatus'), results = document.getElementById('diagResults');
     status.style.display = 'block';
     status.innerHTML = `<div class="card"><div class="card-b" style="text-align:center;padding:28px;color:#2563eb;font-weight:700">⏳ 正在拉取「${esc(qStr)}」8 年完整牛熊前复权 K 线、巨潮近 90 日公告雷区、红利/国债/沪深300 基准对比…</div></div>`;
@@ -1279,23 +1389,29 @@
       ];
       document.getElementById('diagPromptArea').value = promptLines.join('\n');
 
-      // Show live Worker AI Brain (if auto enabled), or pre-cached repo-secret report, or ready button
+      // Show live Worker AI Brain (if auto enabled), or session/cloud cache, or ready button
+      const curModel = (document.getElementById('dsModelSel') && document.getElementById('dsModelSel').value) || 'deepseek-chat';
+      const sessHit = SESSION_AI_CACHE[`${target.tsCode}|${curModel}`];
       const cachedAi = SYS_CTX.aiCache && SYS_CTX.aiCache[target.tsCode];
       const workerUrl = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
+      const hasPass = Boolean((document.getElementById('dsPassInput') && document.getElementById('dsPassInput').value || '').trim());
       const autoRun = Boolean(document.getElementById('dsAutoChk') && document.getElementById('dsAutoChk').checked);
-      if (workerUrl && autoRun) {
+      if (sessHit) {
         status.style.display = 'none'; results.style.display = 'block';
-        runWorkerAiBrain();
+        renderAiBrainResult(sessHit.parsed, sessHit.model, sessHit.think, `🔒 本次会话瞬时缓存 (${sessHit.elapsed}s · 点上方按钮可重新推演)`);
+      } else if (workerUrl && autoRun && hasPass) {
+        status.style.display = 'none'; results.style.display = 'block';
+        runWorkerAiBrain(false);
       } else if (cachedAi && cachedAi.verdict_json) {
         renderAiBrainResult(cachedAi.verdict_json, cachedAi.model || 'deepseek-chat', '', `🔒 A股仓库云端 DEEPSEEK_API_KEY 研报 (${(cachedAi.updated_at || '').replace('T', ' ').slice(0, 16)})`);
         status.style.display = 'none'; results.style.display = 'block';
       } else if (workerUrl) {
-        document.getElementById('aiBrainMeta').textContent = '🔒 Cloudflare Worker 密码锁已就绪 · 点击右侧按钮 4 秒出报告';
+        document.getElementById('aiBrainMeta').textContent = '🔒 Cloudflare 流式密码锁已就绪 · 支持实时字流输出';
         document.getElementById('aiBrainBody').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-          <span class="small">✅ 已就绪！点击右侧按钮立即通过你的密码锁 Worker 推演 <strong>${esc(target.tsCode)} ${esc(quote.name)}</strong>（也可勾选上方「换股自动推演」）。</span>
-          <button type="button" class="btn ai-cta" id="inlineWorkerBtn">⚡ 4秒推演 ${esc(quote.name)}</button>
+          <span class="small">✅ 数据与新闻催化已备齐！点击右侧按钮立即对 <strong>${esc(target.tsCode)} ${esc(quote.name)}</strong> 开启 DeepSeek 流式推演（约 5–12 秒实时刷新进度）。</span>
+          <button type="button" class="btn ai-cta" id="inlineWorkerBtn">🧠 启动推演 ${esc(quote.name)}</button>
         </div>`;
-        const iw = document.getElementById('inlineWorkerBtn'); if (iw) iw.addEventListener('click', runWorkerAiBrain);
+        const iw = document.getElementById('inlineWorkerBtn'); if (iw) iw.addEventListener('click', () => runWorkerAiBrain(true));
         status.style.display = 'none'; results.style.display = 'block';
       } else {
         document.getElementById('aiBrainMeta').textContent = '🔒 密钥永不进网页 · 配好 Cloudflare Worker 地址+密码即可 4 秒秒出全 A 股 AI 大脑报告';
@@ -1346,7 +1462,7 @@
   const refBtn = document.getElementById('dsRefreshCacheBtn');
   if (refBtn) refBtn.addEventListener('click', () => refreshCloudCache(true));
   const wRunBtn = document.getElementById('dsWorkerRunBtn');
-  if (wRunBtn) wRunBtn.addEventListener('click', runWorkerAiBrain);
+  if (wRunBtn) wRunBtn.addEventListener('click', () => runWorkerAiBrain(true));
 
   document.querySelectorAll('#diagKlineCtrl [data-klt]').forEach(btn => {
     btn.addEventListener('click', async () => {

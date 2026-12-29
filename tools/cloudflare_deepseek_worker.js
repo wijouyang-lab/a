@@ -32,6 +32,7 @@ export default {
         JSON.stringify({
           ok: true,
           service: "invest-terminal-cn-deepseek-worker",
+          streaming_supported: true,
           deepseek_key_configured: Boolean(env.DEEPSEEK_API_KEY),
           password_lock_enabled: Boolean(env.ACCESS_PASSWORD),
         }),
@@ -84,17 +85,24 @@ export default {
       ? body.model
       : "deepseek-chat";
     const models = reqModel === "deepseek-flash" ? ["deepseek-flash", "deepseek-chat"] : [reqModel];
+    const wantStream = Boolean(body.stream);
 
     let lastStatus = 502;
     let lastText = JSON.stringify({ error: "Upstream DeepSeek error" });
 
     for (const model of models) {
+      const isReasoner = model === "deepseek-reasoner";
+      const capTokens = isReasoner ? 4096 : 1400;
       const payload = {
         model,
         messages: Array.isArray(body.messages) ? body.messages.slice(0, 6) : [],
-        max_tokens: Math.min(1600, Math.max(200, Number(body.max_tokens) || 1300)),
+        max_tokens: Math.min(capTokens, Math.max(200, Number(body.max_tokens) || (isReasoner ? 3200 : 1200))),
+        stream: wantStream,
       };
-      if (model !== "deepseek-reasoner") payload.temperature = 0.25;
+      if (!isReasoner) {
+        payload.temperature = 0.2;
+        if (body.json_mode) payload.response_format = { type: "json_object" };
+      }
 
       const dsResp = await fetch("https://api.deepseek.com/v1/chat/completions", {
         method: "POST",
@@ -105,14 +113,27 @@ export default {
         body: JSON.stringify(payload),
       });
 
-      lastStatus = dsResp.status;
-      lastText = await dsResp.text();
       if (dsResp.ok) {
-        return new Response(lastText, {
+        if (wantStream && dsResp.body) {
+          return new Response(dsResp.body, {
+            status: 200,
+            headers: {
+              ...cors,
+              "Content-Type": "text/event-stream; charset=utf-8",
+              "Cache-Control": "no-cache, no-transform",
+              "X-Accel-Buffering": "no",
+            },
+          });
+        }
+        const okText = await dsResp.text();
+        return new Response(okText, {
           status: 200,
           headers: { ...cors, "Content-Type": "application/json; charset=utf-8" },
         });
       }
+
+      lastStatus = dsResp.status;
+      lastText = await dsResp.text();
       if (dsResp.status !== 400 && dsResp.status !== 404) break;
     }
 
