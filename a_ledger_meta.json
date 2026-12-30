@@ -11,7 +11,7 @@
   "last_signal_date": "2026-12-29",
   "last_trade_date": "2026-12-28",
   "last_mark_date": "2026-12-29",
-  "last_update": "2026-12-29T15:45:42+08:00",
+  "last_update": "2026-12-30T08:39:14+08:00",
   "regime": "ALL_WEATHER_DEF",
   "cooldowns": {},
   "last_signals": {
@@ -43,9 +43,9 @@
         "etf": "512800.SH"
       },
       {
-        "theme": "顺周期资源",
+        "theme": "扩内需消费",
         "score": 1.0,
-        "etf": "512400.SH"
+        "etf": "159928.SZ"
       }
     ],
     "thermometer": {

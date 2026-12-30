@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-30T08:32:42+08:00",
+  "generated_at": "2026-12-30T08:38:45+08:00",
   "asof_date": "2026-12-30",
   "sources": [
     "中国政府网(20)",
@@ -39,6 +39,65 @@
     "ai_model": null
   },
   "policy_items": [
+    {
+      "headline": "2027国补政策新增扫地机器人 板块有望迎来盈利改善周期",
+      "summary": "【2027国补政策新增扫地机器人 板块有望迎来盈利改善周期】国家发展改革委、财政部近日印发《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》。2027年消费品以旧换新支持3个类别，家庭安全节能适老更新改造、家庭清洁机器人购置方面：支持居民家庭厨房燃气安防配件和燃烧器具安全节能改造。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612303967486597.html",
+      "published_at": "2026-12-30T08:37:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "S",
+      "authorities": [
+        "财政部"
+      ],
+      "sentiment": "bullish",
+      "policy_delta": 11.5,
+      "themes": [
+        "扩内需消费"
+      ],
+      "rationale": "政策/催化关键词：以旧换新, 设备更新",
+      "is_policy": true
+    },
+    {
+      "headline": "国资委主任程福波到中核集团调研",
+      "summary": "【国资委主任程福波到中核集团调研】12月29日，国务院国资委党委书记、主任程福波到中核集团调研企业加快关键核心技术攻关、推进改革发展和党的建设等方面情况。程福波强调，要坚决贯彻落实党中央、国务院决策部署，高标准高质量完成国家重大战略任务，切实抓好重大工程建设，树牢核安全就是核工业生命线的理念，坚决履行好核安全责任，确保万无一失。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612303967535418.html",
+      "published_at": "2026-12-30T08:35:23+08:00",
+      "raw_importance": "normal",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "国资委表态，各部委集中形成稳市合力",
+      "summary": "11月3日，潘功胜受国务院委托向全国人大常委会作金融工作情况报告，明确提出用好资本市场支持工具，支持中央汇金公司发挥类“平准基金”作用，同时拓宽中长期资金入市渠道，夯实稳市制度基础。 为把政策落到实处，央行联合相关监管部门持续优化工具供给。",
+      "source": "每日经济新闻",
+      "url": "https://finance.eastmoney.com/a/202612303967535181.html",
+      "published_at": "2026-12-30T08:32:36+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院",
+        "全国人大",
+        "央行",
+        "汇金"
+      ],
+      "sentiment": "bullish",
+      "policy_delta": 20.0,
+      "themes": [
+        "资本市场金融",
+        "顺周期资源"
+      ],
+      "rationale": "政策/催化关键词：平准基金, 中长期资金入市",
+      "is_policy": true
+    },
     {
       "headline": "华泰证券：电力短期承压，关注公用事业价格改革推进",
       "summary": "【华泰证券：电力短期承压，关注公用事业价格改革推进】华泰证券研报指出，10/11月火电发电量同比增速由降转增，煤价同环比增长，虽盈利受减值影响具有一定不确定性，但华泰证券认为主要火电公司4Q26归母净利或同比承压；10/11月水电发电量同比下滑，不同流域分化；核电稳健运行；1-11月装机增长支撑绿电公司电量同比提升；环保行业垃圾焚烧出海提速，中央经济工作会议明确提出渐进稳妥推进公用事业价格改革。",
@@ -166,24 +225,6 @@
         "扩内需消费"
       ],
       "rationale": "关联主线：高股息中特估, 扩内需消费",
-      "is_policy": true
-    },
-    {
-      "headline": "“以旧换新”新目录来了！看看哪些能省钱？",
-      "summary": "【“以旧换新”新目录来了！看看哪些能省钱？】以前，要享受新能源车补贴，必须置换更新或者报废更新才可以，也就是说必须有一台旧车才能享受政策。这次，新政策明确提出，支持“新购”新能源车。这就意味着，现在手里没车的，在买车时也能享受到补贴，政策覆盖范围扩大了。对于很多年轻人来说，可以考虑买自己人生的第一台车了。另外，还有很多人喜欢皮卡车，按照新政策，购买新能源皮卡，也能享受优惠。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612303967482571.html",
-      "published_at": "2026-12-30T07:53:50+08:00",
-      "raw_importance": "normal",
-      "policy_level": "B",
-      "authorities": [],
-      "sentiment": "bullish",
-      "policy_delta": 6.5,
-      "themes": [
-        "扩内需消费",
-        "新能源双碳"
-      ],
-      "rationale": "政策/催化关键词：以旧换新",
       "is_policy": true
     },
     {
@@ -376,7 +417,7 @@
     },
     {
       "headline": "事关稳市，国务院国资委发声；2027年“国补”政策出台｜21早新闻",
-      "summary": "宏观经济 1、据央视新闻，国家发展改革委、财政部近日印发《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》。",
+      "summary": "2、据《中国证券报》，近期中国证监会正在研究推出一批主动ETF联接基金，并在此基础上研究推出第二批主动ETF。",
       "source": "21世纪经济报道",
       "url": "https://finance.eastmoney.com/a/202612303967315287.html",
       "published_at": "2026-12-30T07:22:00+08:00",
@@ -384,26 +425,7 @@
       "policy_level": "S",
       "authorities": [
         "国务院",
-        "财政部"
-      ],
-      "sentiment": "bullish",
-      "policy_delta": 11.5,
-      "themes": [
-        "扩内需消费"
-      ],
-      "rationale": "政策/催化关键词：以旧换新, 设备更新",
-      "is_policy": true
-    },
-    {
-      "headline": "突发，美军两架F-16战机在机场发生碰撞；中方：敦促美方立即停止对古巴的军事行动；普京：坚定支持古巴；京东启动“涅槃计划”丨每经早参",
-      "summary": "上交所本次修订科创板做市业务指南，旨在推动做市报价提质增效，促进做市商机制发挥更大功能作用，更好服务硬科技企业创新发展，维护资本市场平稳健康运行。",
-      "source": "每日经济新闻",
-      "url": "https://finance.eastmoney.com/a/202612303967309559.html",
-      "published_at": "2026-12-30T07:14:48+08:00",
-      "raw_importance": "high",
-      "policy_level": "A",
-      "authorities": [
-        "上交所"
+        "证监会"
       ],
       "sentiment": "neutral",
       "policy_delta": 0.0,
@@ -723,26 +745,90 @@
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": true
+    }
+  ],
+  "market_news": [
+    {
+      "headline": "存储热潮迎拐点！机构预测：明年Q1 DRAM合约价涨幅收敛 NAND转跌",
+      "summary": "【存储热潮迎拐点！机构预测：明年Q1 DRAM合约价涨幅收敛 NAND转跌】2027年存储芯片市场将呈现分化趋势。市场研究机构集邦咨询（TrendForce）最新预计，明年第一季度DRAM价格将继续上涨但涨速有所放缓，而受供应过剩影响，NAND闪存价格或将回落。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612303967533519.html",
+      "published_at": "2026-12-30T08:37:06+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "半导体科技"
+      ],
+      "rationale": "关联主线：半导体科技",
+      "is_policy": false
     },
     {
-      "headline": "国务院关于河北等9省区市国家级自然保护区和国家级风景名胜区整合优化方案的批复",
-      "summary": "国务院关于河北等9省区市国家级自然保护区和国家级风景名胜区整合优化方案的批复",
-      "source": "中国政府网·国务院",
-      "url": "https://www.gov.cn/zhengce/content/202612/content_7089568.htm",
-      "published_at": "2026-12-23T09:00:00+08:00",
-      "raw_importance": "high",
-      "policy_level": "S",
-      "authorities": [
-        "国务院"
-      ],
+      "headline": "格力电器：对即日起在中国大陆销售的格力牌冰箱提供十年免费包修服务",
+      "summary": "【格力电器：对即日起在中国大陆销售的格力牌冰箱提供十年免费包修服务】珠海格力电器股份有限公司12月30日公告称，对即日起在中国大陆销售的格力牌冰箱，提供十年免费包修服务。凡购买格力牌冰箱，在十年包修期内，产品发生非人为质量问题，格力官方售后人员将免费上门维修，免收所有维修费用。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612303967535368.html",
+      "published_at": "2026-12-30T08:34:09+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
       "sentiment": "neutral",
       "policy_delta": 0.0,
       "themes": [],
       "rationale": "常规市场跟踪",
-      "is_policy": true
-    }
-  ],
-  "market_news": [
+      "is_policy": false
+    },
+    {
+      "headline": "2027年民主党正式接管国会两院 美国AI监管要动真格了？",
+      "summary": "【2027年民主党正式接管国会两院 美国AI监管要动真格了？】2027年1月1日起，一批州级AI法规陆续生效。1月3日，随着美国民主党正式掌管参众两院，加州民主党人已率先表态推动联邦层面的AI安全规则。加州民主党众议员利卡多（Sam Liccardo）表示，AI技术绝大部分在加州发展起来，加州议员预计将在联邦监管立法中发挥格外突出的作用，科技公司也应作为伙伴参与制定安全框架，避免监管流于形式。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612293966894887.html",
+      "published_at": "2026-12-30T08:34:08+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
+    },
+    {
+      "headline": "手机国补退出全国统一支持范围 2027年手机市场承压",
+      "summary": "【手机国补退出全国统一支持范围 2027年手机市场承压】新闻联播消息，明年，冰箱、电视、手机等品类不再进入补贴范围。“明年的补贴不再是广撒网的家电换新，而是精准落到了安全、适老和智能刚需上。比如厨房里的燃气安防配件、一级能效燃气灶具和热水器，卫生间的节水器具，还有给老人加装的扶手、淋浴椅等适老化改造，甚至是家庭清洁机器人全都纳入支持范围。”",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612293967150733.html",
+      "published_at": "2026-12-30T08:33:06+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "扩内需消费"
+      ],
+      "rationale": "关联主线：扩内需消费",
+      "is_policy": false
+    },
+    {
+      "headline": "雄安科学园发展集团揭牌运行",
+      "summary": "【雄安科学园发展集团揭牌运行】据雄安发布消息，12月29日，2026国际科技创新创业大会主论坛在雄安会展中心举办。活动中，雄安科学园发展集团有限公司（简称“雄安科学园发展集团”）揭牌运行。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612303967535286.html",
+      "published_at": "2026-12-30T08:31:00+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
     {
       "headline": "12月30日投资避雷针：20CM涨停网络安全人气股突发 公司实控人被留置",
       "summary": "【12月30日投资避雷针：20CM涨停网络安全人气股突发 公司实控人被留置】公司方面重点关注包括：1）20CM涨停永信至诚实际控制人、董事长蔡晶晶被留置；2）梦网科技子公司遭合同诈骗，涉案预付款约2.34亿元；海外市场重点关注包括：1）美股三大指数集体收跌，存储、加密矿企跌幅居前；2）美国联邦调查局（FBI）据称正在调查谷歌遭受的网络攻击。",
@@ -1149,100 +1235,6 @@
       "is_policy": false
     },
     {
-      "headline": "多位美国议员对美国打击古巴感到“似曾相识”：抓捕马杜罗也是这个时间",
-      "summary": "【多位美国议员对美国打击古巴感到“似曾相识”：抓捕马杜罗也是这个时间】多位美国国会议员表示，12月28日美国对古巴的军事打击让他们感到似曾相识。大约一年前，特朗普政府下令美军抓捕委内瑞拉总统马杜罗。虽然对古巴的精确打击远不及抓捕马杜罗的行动那样咄咄逼人，但这两次行动都发生在国会休会期间，当时大多数议员都不在华盛顿，无法轻易获取安全通讯和美国情报。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612303967488757.html",
-      "published_at": "2026-12-30T07:59:16+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "Anthropic：吃百家饭 砸百家锅 | 新京报快评",
-      "summary": "【Anthropic：吃百家饭 砸百家锅 | 新京报快评】如果说蒸汽机是物化的热力学知识，那么今天的智能体，则可被视为人类一般智力的机器化。但Anthropic却正逆历史潮流而动，试图把人类共有的“一般智力”打包进自己的黑箱中，搞一场新的“圈地运动”。人类用了几百年时间告别君权神授，不能在AI时代，又迎来一个“君权技授”的世界。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612293967223691.html",
-      "published_at": "2026-12-30T07:59:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "永兴银楼拍卖后仍在正常开放 后续或将翻新改造",
-      "summary": "【永兴银楼拍卖后仍在正常开放 后续或将翻新改造】12月28日下午，永兴银楼景区里没有排队检票的人群，只有附近几名游客零星走进景区。当地居民告诉记者，旅游旺季会有大巴车停在门口，很多旅游团来景区，但是最近天冷人比较少。附近商户也表示，夏季5-6月来银楼的游客较多，商店生意也比较好，冬季游客相对较少，生意也一般。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612293967221528.html",
-      "published_at": "2026-12-30T07:58:02+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "民航2026年旅客量仅增0.2% 航司砍班保价应对油价冲击",
-      "summary": "【民航2026年旅客量仅增0.2% 航司砍班保价应对油价冲击】2026年我国民航预计完成旅客运输7.72亿人次，同比仅增长0.2%，增速较2025年的5.5%回落5.3个百分点，为疫情三年之外的多年最低年度增速。年初市场普遍预期的8.05亿人次未能实现，全年缺口约3300万人次，且几乎全部产生在4月以后。航班管家DAST12月24日发布《2026年民航市场运行特征及2027年趋势展望》显示上述内容。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612303967299819.html",
-      "published_at": "2026-12-30T07:55:15+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "中金社服板块2027年度展望：看好成长与价值兼备的龙头经营兑现与估值重估",
-      "summary": "【中金社服板块2027年度展望：看好成长与价值兼备的龙头经营兑现与估值重估】中金公司发布社会服务板块2027年度展望称，展望2027年，供给出清或供给创新驱动的份额提升，或将成为社服板块的核心投资机会。中国酒店业或将迎来一轮由供给增速收窄驱动的上行周期，中国现制茶饮则会开启份额提升、盈利优化的下半场，餐饮业更多来自龙头创新成长的结构性机会。看好成长与价值兼备的龙头经营兑现与估值重估。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612303967476486.html",
-      "published_at": "2026-12-30T07:55:05+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "Meta首席AI官闭门言论：人类是“弱智” AI将取代创业者并掏空经济",
-      "summary": "【Meta首席AI官闭门言论：人类是“弱智” AI将取代创业者并掏空经济】Meta 首席人工智能官亚历山大·王今夏在一场硅谷初创企业创始人闭门活动上表示，Meta（META.US）等科技巨头打造的技术将使创业者失去用武之地，AI将取代人类劳动者并可能损害社会。他称资本主义是“虚假的目标”，AI“显然会比我们更擅长赚钱。我们是弱智，人类太笨了”，并称科技巨头将成“虹吸管”，慢慢掏空人类社会和经济。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612303967462414.html",
-      "published_at": "2026-12-30T07:52:09+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
       "headline": "首批主动ETF开局良好 联接基金和第二批产品正在路上",
       "summary": "推出主动ETF是落实资本市场新“国九条”关于“大力发展权益类公募基金”要求的重要举措，在丰富权益类公募基金产品、满足居民财富管理需求、服务资本市场投资端改革等方面发挥了积极作用。 从上市首月运行情况看，18只产品交易运行、资金流动、投资收益等情况良好，产品创新价值初步显现。",
       "source": "证券时报",
@@ -1395,6 +1387,24 @@
         "顺周期资源"
       ],
       "rationale": "关联主线：顺周期资源",
+      "is_policy": false
+    },
+    {
+      "headline": "AI辅助网络攻击对银行业冲击有多大？有银行拟设专门部门 网安投入或增加",
+      "summary": "【AI辅助网络攻击对银行业冲击有多大？有银行拟设专门部门 网安投入或增加】AI辅助网络攻击正给银行业的安全管理带来新的挑战。据“公安部刑侦局”微信公号，近日，网络黑客借助AI攻击全球金融系统，多家支付机构的银企直联业务端口遭到入侵，已有企业账户资金被盗。上述事件引发了市场对银企直联业务乃至整个金融安全的关注。",
+      "source": "东方财富宏观",
+      "url": "https://finance.eastmoney.com/a/202612293967119066.html",
+      "published_at": "2026-12-30T06:01:05+08:00",
+      "raw_importance": "high",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信",
+        "高股息中特估"
+      ],
+      "rationale": "关联主线：AI算力通信, 高股息中特估",
       "is_policy": false
     }
   ],
