@@ -5,27 +5,27 @@
     "name": "A_DIVIDEND_DEF (主策略 · 红利国债黄金全天候 · 超稳低回撤)",
     "architecture": "Inverse-Vol Risk Parity: 红利低波(512890) + 国债(511260/511090) + 黄金(518880)",
     "effective_date": "2026-12-28",
-    "last_signal_at": "2026-12-29",
-    "backtest_return": 0.7039,
-    "backtest_sharpe": 1.111,
+    "last_signal_at": "2026-12-30",
+    "backtest_return": 0.7074,
+    "backtest_sharpe": 1.116,
     "backtest_max_drawdown": -0.0711,
-    "calmar": 0.81,
+    "calmar": 0.813,
     "max_drawdown_target": -0.2
   },
   "regime": "ALL_WEATHER_DEF",
   "stock_weight_pct": 0.0,
-  "etf_weight_pct": 97.31,
-  "cash_weight_pct": 2.69,
+  "etf_weight_pct": 97.7,
+  "cash_weight_pct": 2.3,
   "signals": {
-    "asof_date": "2026-12-29",
+    "asof_date": "2026-12-30",
     "mode": "A_DIVIDEND_DEF",
     "regime": "ALL_WEATHER_DEF",
     "is_bull": false,
     "bond_stress": false,
     "corr_gate_active": false,
-    "bench_close": 3.988,
-    "bench_sma200": 4.553,
-    "bench_vs_sma200_pct": -12.41,
+    "bench_close": 4.032,
+    "bench_sma200": 4.55,
+    "bench_vs_sma200_pct": -11.38,
     "policy_pulse_score": 95.0,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
@@ -33,11 +33,6 @@
         "theme": "AI算力通信",
         "score": 1.0,
         "etf": "515880.SH"
-      },
-      {
-        "theme": "资本市场金融",
-        "score": 1.0,
-        "etf": "512880.SH"
       },
       {
         "theme": "高股息中特估",
@@ -48,6 +43,11 @@
         "theme": "扩内需消费",
         "score": 1.0,
         "etf": "159928.SZ"
+      },
+      {
+        "theme": "新能源双碳",
+        "score": 1.0,
+        "etf": "516160.SH"
       }
     ],
     "thermometer": {
@@ -56,21 +56,21 @@
       "policy_pulse_score": 95.0,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
-      "bench_close": 3.988,
-      "bench_sma200": 4.553,
-      "bench_vs_sma200_pct": -12.41,
+      "bench_close": 4.032,
+      "bench_sma200": 4.55,
+      "bench_vs_sma200_pct": -11.38,
       "breadth50": 0.4545,
       "nh_nl_ema10": 0.0455,
       "turnover_ratio": 0.29,
       "bond_r63": -0.0008,
       "bond_stress": false,
-      "def_rot63": 0.633,
+      "def_rot63": 0.6319,
       "implied_corr_10d": 0.204,
       "corr_gate_active": false
     },
     "stock_weight_pct": 0.0,
-    "etf_weight_pct": 97.31,
-    "cash_weight_pct": 2.69,
+    "etf_weight_pct": 97.7,
+    "cash_weight_pct": 2.3,
     "max_single_stock_pct": 0.0,
     "max_sector_pct": 0.0,
     "sector_weights_pct": {},
@@ -82,13 +82,13 @@
     "portfolio_id": "CN-500000-001",
     "currency": "CNY",
     "initial_capital": 500000.0,
-    "equity": 501902.8,
+    "equity": 500965.7,
     "cash": 28466.9,
     "realized_pnl": 0.0,
-    "return_pct": 0.38,
+    "return_pct": 0.19,
     "positions_count": 4,
     "last_trade_date": "2026-12-28",
-    "last_update": "2026-12-30T14:45:34+08:00",
+    "last_update": "2026-12-30T15:45:14+08:00",
     "positions": [
       {
         "ticker": "511260.SH",
@@ -100,10 +100,10 @@
         "entry_date": "2026-12-28",
         "peak_close": 134.7759,
         "stop_price": 0.0,
-        "last_price": 134.897,
-        "market_value": 229324.9,
-        "unrealized_pnl": 205.87,
-        "unrealized_pnl_pct": 0.09,
+        "last_price": 134.652,
+        "market_value": 228908.4,
+        "unrealized_pnl": -210.63,
+        "unrealized_pnl_pct": -0.09,
         "weight_pct": 45.69,
         "status": "OPEN"
       },
@@ -117,11 +117,11 @@
         "entry_date": "2026-12-28",
         "peak_close": 124.759,
         "stop_price": 0.0,
-        "last_price": 125.792,
-        "market_value": 138371.2,
-        "unrealized_pnl": 1339.14,
-        "unrealized_pnl_pct": 0.98,
-        "weight_pct": 27.57,
+        "last_price": 124.759,
+        "market_value": 137234.9,
+        "unrealized_pnl": 202.84,
+        "unrealized_pnl_pct": 0.15,
+        "weight_pct": 27.39,
         "status": "OPEN"
       },
       {
@@ -132,13 +132,13 @@
         "shares": 56200,
         "entry_price": 1.2519,
         "entry_date": "2026-12-28",
-        "peak_close": 1.2519,
+        "peak_close": 1.273,
         "stop_price": 0.0,
         "last_price": 1.273,
         "market_value": 71542.6,
         "unrealized_pnl": 1185.82,
         "unrealized_pnl_pct": 1.69,
-        "weight_pct": 14.25,
+        "weight_pct": 14.28,
         "status": "OPEN"
       },
       {
@@ -151,11 +151,11 @@
         "entry_date": "2026-12-28",
         "peak_close": 7.4271,
         "stop_price": 0.0,
-        "last_price": 7.276,
-        "market_value": 34197.2,
-        "unrealized_pnl": -710.17,
-        "unrealized_pnl_pct": -2.03,
-        "weight_pct": 6.81,
+        "last_price": 7.407,
+        "market_value": 34812.9,
+        "unrealized_pnl": -94.47,
+        "unrealized_pnl_pct": -0.27,
+        "weight_pct": 6.95,
         "status": "OPEN"
       }
     ],
@@ -317,6 +317,16 @@
         "return_pct": -0.07,
         "regime": "ALL_WEATHER_DEF",
         "policy_pulse": 63.4
+      },
+      {
+        "date": "2026-12-30",
+        "equity": 500965.7,
+        "cash": 28466.9,
+        "market_value": 472498.8,
+        "positions_count": 4,
+        "return_pct": 0.19,
+        "regime": "ALL_WEATHER_DEF",
+        "policy_pulse": 95.0
       }
     ]
   },
@@ -475,10 +485,7 @@
     }
   ],
   "runtime": {
-    "generated_at": "2026-12-30T08:39:15+08:00",
-    "model_lock": "deepseek-flash (官方 DeepSeek V4.1 · 仅政策与宏观解读)",
-    "intraday_quote_at": "2026-12-30T14:45:34+08:00",
-    "intraday_refreshed_at": "2026-12-30T14:45:34+08:00",
-    "intraday_quotes_count": 42
+    "generated_at": "2026-12-30T15:49:20+08:00",
+    "model_lock": "deepseek-flash (官方 DeepSeek V4.1 · 仅政策与宏观解读)"
   }
 }

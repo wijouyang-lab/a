@@ -1,8 +1,8 @@
 {
   "schema": "ai_playbook_memory_cn.v1",
-  "version": 3,
-  "updated_at": "2026-12-29T15:49:20+08:00",
-  "last_reflection_date": "2026-12-29",
+  "version": 4,
+  "updated_at": "2026-12-30T15:49:31+08:00",
+  "last_reflection_date": "2026-12-30",
   "hard_safety_cage": {
     "max_gross_exposure": 0.98,
     "max_single_stock_weight": 0.1,
@@ -54,7 +54,7 @@
     "partial_profit_trim_pct": 30.0,
     "breadth_scout_gate": 0.58,
     "policy_pulse_scout_gate": 65.0,
-    "right_side_scout_max_pct": 0.081,
+    "right_side_scout_max_pct": 0.0615,
     "defensive_shift_max_pct": 0.2,
     "announcement_veto_sensitivity": "BALANCED"
   },
@@ -122,6 +122,18 @@
       },
       "clamp_notes": [],
       "reason_zh": "复盘：主题 ETF 近20日 -5.51% vs 主策略 +0.52%（差 -6.03pp），侦察上限小步调整。"
+    },
+    {
+      "version": 4,
+      "date": "2026-12-30",
+      "diff": {
+        "right_side_scout_max_pct": [
+          0.081,
+          0.0615
+        ]
+      },
+      "clamp_notes": [],
+      "reason_zh": "复盘：主题 ETF 近20日 -3.02% vs 主策略 +0.88%（差 -3.89pp），侦察上限小步调整。"
     }
   ]
 }
