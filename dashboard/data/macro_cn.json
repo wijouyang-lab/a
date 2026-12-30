@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-30T15:49:29+08:00",
+  "generated_at": "2026-12-30T18:33:05+08:00",
   "asof_date": "2026-12-30",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2026-12-30T15:49:29+08:00",
+    "updated_at": "2026-12-30T18:33:05+08:00",
     "total": 31,
     "up_sectors": 4,
     "down_sectors": 27,
@@ -916,7 +916,7 @@
     "turnover_ratio": 0.29,
     "policy_pulse_score": 95.0,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
-    "ai_summary": "当前政策以结构支持为主：中小企业发展基金二期落地、QFII扩容与国资委资本市场表态，指向完善股权投资和机构资金入市；国债供给均衡校准利于利率新均衡。资金面偏稳，风险偏好温和修复，但外部地缘与网络安全扰动仍需跟踪。"
+    "ai_summary": null
   },
   "china_macro": [
     {
@@ -989,31 +989,20 @@
       "id": "cn_10y_yield",
       "name": "中国 10年期国债收益率",
       "category": "利率与资产荒",
-      "value": 1.5313,
-      "prev": 1.5456,
+      "value": 1.5589,
+      "prev": 1.5313,
       "unit": "%",
-      "period": "2026-12-29",
+      "period": "2026-12-30",
       "note": "无风险利率锚；低位强化红利与权益ERP性价比",
       "signal": "positive"
-    },
-    {
-      "id": "cn_us_spread",
-      "name": "中美 10Y 国债利差",
-      "category": "汇率与外资约束",
-      "value": -3.54,
-      "prev": null,
-      "unit": "%",
-      "period": "2026-12-29",
-      "note": "中 1.53% - 美 5.07%；影响人民币汇率与北向资金",
-      "signal": "warn"
     }
   ],
   "valuation_erp": {
     "erp": {
       "csi300_pe": 13.12,
       "earnings_yield_pct": 7.62,
-      "cn10y_pct": 1.53,
-      "erp_pct": 6.09,
+      "cn10y_pct": 1.56,
+      "erp_pct": 6.06,
       "zone_zh": "极度划算（股票显著跑赢国债）"
     },
     "indices": [
@@ -1537,22 +1526,22 @@
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.786,
-      "change_pct": -0.02,
+      "value": 106.887,
+      "change_pct": 0.07,
       "date": "2026-12-30"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3569.8,
-      "change_pct": 0.16,
+      "value": 3558.6,
+      "change_pct": -0.16,
       "date": "2026-12-30"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 78.06,
-      "change_pct": -1.1,
+      "value": 77.33,
+      "change_pct": -2.03,
       "date": "2026-12-30"
     }
   ]

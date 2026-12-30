@@ -1,34 +1,34 @@
 {
   "schema_version": "cn_policy_signal.v1",
   "asof_date": "2026-12-30",
-  "generated_at": "2026-12-30T15:45:07+08:00",
+  "generated_at": "2026-12-30T18:32:42+08:00",
   "policy_pulse_score": 95.0,
   "stance": "POLICY_STIMULUS",
   "stance_zh": "强政策催化 / 宽松护盘",
   "counts": {
-    "total_items": 104,
-    "s_level": 43,
-    "a_level": 1,
+    "total_items": 106,
+    "s_level": 37,
+    "a_level": 4,
     "bullish_policy": 6,
-    "bearish_policy": 2
+    "bearish_policy": 1
   },
   "theme_tilts": {
-    "半导体科技": 0.088,
-    "AI算力通信": 1.0,
+    "半导体科技": 0.05,
+    "AI算力通信": 0.342,
     "军工国防": 0.0,
-    "医药创新": 0.0,
-    "资本市场金融": 0.946,
+    "医药创新": -0.206,
+    "资本市场金融": 1.0,
     "高股息中特估": 1.0,
     "扩内需消费": 1.0,
     "新能源双碳": 1.0,
-    "能源安全红利": 0.192,
-    "顺周期资源": 0.217
+    "能源安全红利": 0.038,
+    "顺周期资源": 0.179
   },
   "top_bull_themes": [
     {
-      "theme": "AI算力通信",
+      "theme": "资本市场金融",
       "score": 1.0,
-      "etf": "515880.SH"
+      "etf": "512880.SH"
     },
     {
       "theme": "高股息中特估",
@@ -46,17 +46,13 @@
       "etf": "516160.SH"
     }
   ],
-  "top_bear_themes": [],
-  "ai_summary": "当前政策以结构支持为主：中小企业发展基金二期落地、QFII扩容与国资委资本市场表态，指向完善股权投资和机构资金入市；国债供给均衡校准利于利率新均衡。资金面偏稳，风险偏好温和修复，但外部地缘与网络安全扰动仍需跟踪。",
-  "ai_model": "deepseek-flash",
-  "ai_regime": "结构支持",
-  "ai_beneficiaries": [
-    "中小企业股权投资",
-    "资本市场金融服务",
-    "高股息中特估"
+  "top_bear_themes": [
+    {
+      "theme": "医药创新",
+      "score": -0.206,
+      "etf": "512010.SH"
+    }
   ],
-  "ai_risks": [
-    "国债供给与利率波动",
-    "外部地缘政治与网络安全扰动"
-  ]
+  "ai_summary": null,
+  "ai_model": null
 }
