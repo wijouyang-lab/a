@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_announcement_radar.v1",
-  "updated_at": "2026-12-29T18:33:14+08:00",
+  "updated_at": "2026-12-30T08:32:53+08:00",
   "source": "东财公告中心(巨潮cninfo源)",
   "lookback_days": 21,
   "stocks_scanned": 10,

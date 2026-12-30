@@ -37,19 +37,19 @@
   },
   "policy": {
     "latest": {
-      "run_id": 52501725517,
+      "run_id": 52646593669,
       "status": "completed",
       "conclusion": "success",
-      "created_at": "2026-12-29T10:32:11Z",
-      "updated_at": "2026-12-29T10:32:28Z",
-      "head_sha": "36a0722a1c7a",
+      "created_at": "2026-12-30T00:32:11Z",
+      "updated_at": "2026-12-30T00:32:20Z",
+      "head_sha": "1895a47c3295",
       "event": "workflow_dispatch",
-      "html_url": "https://github.com/wijouyang-lab/a/actions/runs/52501725517"
+      "html_url": "https://github.com/wijouyang-lab/a/actions/runs/52646593669"
     },
     "last_success": {
-      "run_id": 52501725517,
-      "completed_at": "2026-12-29T10:32:28Z",
-      "head_sha": "36a0722a1c7a"
+      "run_id": 52646593669,
+      "completed_at": "2026-12-30T00:32:20Z",
+      "head_sha": "1895a47c3295"
     },
     "error": null
   },
