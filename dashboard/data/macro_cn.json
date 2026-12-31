@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-30T18:33:05+08:00",
+  "generated_at": "2026-12-31T08:32:54+08:00",
   "asof_date": "2026-12-30",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2026-12-30T18:33:05+08:00",
+    "updated_at": "2026-12-31T08:32:54+08:00",
     "total": 31,
     "up_sectors": 4,
     "down_sectors": 27,
@@ -916,7 +916,7 @@
     "turnover_ratio": 0.29,
     "policy_pulse_score": 95.0,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
-    "ai_summary": null
+    "ai_summary": "当前政策延续扩内需与产业升级并重，以旧换新资金提前下达、地方AI基金与新能源双碳形成结构支持；国家队增持和主动ETF扩容有助稳预期，但解禁供给与高位股风险提示压制风险偏好。核心主线为消费以旧换新和AI、新能源产业支持。"
   },
   "china_macro": [
     {
@@ -995,81 +995,92 @@
       "period": "2026-12-30",
       "note": "无风险利率锚；低位强化红利与权益ERP性价比",
       "signal": "positive"
+    },
+    {
+      "id": "cn_us_spread",
+      "name": "中美 10Y 国债利差",
+      "category": "汇率与外资约束",
+      "value": -3.5,
+      "prev": null,
+      "unit": "%",
+      "period": "2026-12-30",
+      "note": "中 1.56% - 美 5.06%；影响人民币汇率与北向资金",
+      "signal": "warn"
     }
   ],
   "valuation_erp": {
     "erp": {
-      "csi300_pe": 13.12,
-      "earnings_yield_pct": 7.62,
+      "csi300_pe": 13.28,
+      "earnings_yield_pct": 7.53,
       "cn10y_pct": 1.56,
-      "erp_pct": 6.06,
+      "erp_pct": 5.97,
       "zone_zh": "极度划算（股票显著跑赢国债）"
     },
     "indices": [
       {
         "code": "SH000300",
         "name": "沪深300",
-        "pe": 13.12,
-        "pe_pct": 57.3,
-        "pb": 1.36,
-        "pb_pct": 27.8,
+        "pe": 13.28,
+        "pe_pct": 61.5,
+        "pb": 1.38,
+        "pb_pct": 31.9,
         "roe_pct": 10.4,
-        "div_yield_pct": 2.8,
+        "div_yield_pct": 2.77,
         "zone": "合理中性区"
       },
       {
         "code": "CSIH30269",
         "name": "红利低波",
-        "pe": 9.22,
-        "pe_pct": 79.5,
-        "pb": 0.89,
-        "pb_pct": 65.2,
+        "pe": 9.36,
+        "pe_pct": 80.0,
+        "pb": 0.9,
+        "pb_pct": 66.0,
         "roe_pct": 9.6,
-        "div_yield_pct": 4.44,
+        "div_yield_pct": 4.38,
         "zone": "偏高警惕区"
       },
       {
         "code": "SH000922",
         "name": "中证红利",
-        "pe": 9.23,
-        "pe_pct": 87.6,
-        "pb": 0.9,
-        "pb_pct": 62.2,
+        "pe": 9.38,
+        "pe_pct": 89.5,
+        "pb": 0.92,
+        "pb_pct": 64.6,
         "roe_pct": 9.8,
-        "div_yield_pct": 4.12,
+        "div_yield_pct": 4.06,
         "zone": "偏高警惕区"
       },
       {
         "code": "SH000905",
         "name": "中证500",
-        "pe": 25.22,
-        "pe_pct": 45.2,
+        "pe": 25.24,
+        "pe_pct": 45.4,
         "pb": 1.86,
-        "pb_pct": 43.4,
+        "pb_pct": 43.8,
         "roe_pct": 7.4,
-        "div_yield_pct": 1.86,
+        "div_yield_pct": 1.87,
         "zone": "合理中性区"
       },
       {
         "code": "SZ399006",
         "name": "创业板",
         "pe": 25.54,
-        "pe_pct": 2.9,
+        "pe_pct": 2.8,
         "pb": 3.66,
         "pb_pct": 12.6,
         "roe_pct": 14.3,
-        "div_yield_pct": 1.39,
+        "div_yield_pct": 1.4,
         "zone": "低估机会区"
       },
       {
         "code": "SH000015",
         "name": "上证红利",
-        "pe": 9.48,
-        "pe_pct": 98.9,
-        "pb": 0.92,
-        "pb_pct": 68.8,
+        "pe": 9.65,
+        "pe_pct": 99.3,
+        "pb": 0.93,
+        "pb_pct": 70.6,
         "roe_pct": 9.7,
-        "div_yield_pct": 4.14,
+        "div_yield_pct": 4.06,
         "zone": "偏高警惕区"
       }
     ]
@@ -1512,37 +1523,37 @@
     {
       "symbol": "^GSPC",
       "label": "标普 500",
-      "value": 7393.4,
-      "change_pct": -0.34,
-      "date": "2026-12-29"
+      "value": 7331.44,
+      "change_pct": -0.84,
+      "date": "2026-12-30"
     },
     {
       "symbol": "^IXIC",
       "label": "纳斯达克",
-      "value": 24936.33,
-      "change_pct": -0.61,
-      "date": "2026-12-29"
+      "value": 24729.818,
+      "change_pct": -0.83,
+      "date": "2026-12-30"
     },
     {
       "symbol": "DX-Y.NYB",
       "label": "美元指数",
-      "value": 106.887,
-      "change_pct": 0.07,
+      "value": 106.981,
+      "change_pct": 0.16,
       "date": "2026-12-30"
     },
     {
       "symbol": "GC=F",
       "label": "COMEX 黄金",
-      "value": 3558.6,
-      "change_pct": -0.16,
-      "date": "2026-12-30"
+      "value": 3530.1,
+      "change_pct": -0.96,
+      "date": "2026-12-31"
     },
     {
       "symbol": "CL=F",
       "label": "WTI 原油",
-      "value": 77.33,
-      "change_pct": -2.03,
-      "date": "2026-12-30"
+      "value": 77.24,
+      "change_pct": -2.14,
+      "date": "2026-12-31"
     }
   ]
 }
