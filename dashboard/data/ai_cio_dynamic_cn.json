@@ -1,7 +1,7 @@
 {
   "schema": "ai_cio_dynamic_cn.v1",
   "strategy_id": "AI_CIO_DYNAMIC_CN",
-  "generated_at": "2026-12-30T15:49:31+08:00",
+  "generated_at": "2026-12-31T15:48:31+08:00",
   "asof_date": "2026-12-30",
   "isolated_shadow_only": true,
   "never_mutates_cn_500000_001": true,
@@ -33,21 +33,37 @@
     "never_mutates_cn_500000_001": true
   },
   "scout_gate": {
-    "breadth50": 0.4545,
+    "breadth50": 0.66,
     "breadth_gate": 0.58,
-    "breadth_pass": false,
-    "policy_pulse": 95.0,
+    "breadth_pass": true,
+    "policy_pulse": 76.2,
     "policy_gate": 65.0,
     "policy_pass": true,
     "no_corr_crisis": true,
     "candidates": [
-      "515880.SH",
+      "512880.SH",
       "512800.SH",
       "159928.SZ"
     ]
   },
-  "scout_open": false,
-  "right_side_scouts": [],
+  "scout_open": true,
+  "right_side_scouts": [
+    {
+      "ticker": "512880.SH",
+      "theme": "资本市场金融",
+      "weight_pct": 2.05
+    },
+    {
+      "ticker": "512800.SH",
+      "theme": "高股息中特估",
+      "weight_pct": 2.05
+    },
+    {
+      "ticker": "159928.SZ",
+      "theme": "扩内需消费",
+      "weight_pct": 2.05
+    }
+  ],
   "dynamic_stop_rules": [
     {
       "ticker": "511260.SH",
@@ -117,10 +133,13 @@
     "518880.SH": 0.0695
   },
   "proposed_weights": {
-    "511260.SH": 0.4569,
-    "511090.SH": 0.2739,
+    "511260.SH": 0.4218,
+    "511090.SH": 0.2529,
     "512890.SH": 0.1428,
-    "518880.SH": 0.0695
+    "518880.SH": 0.0642,
+    "512880.SH": 0.0205,
+    "512800.SH": 0.0205,
+    "159928.SZ": 0.0205
   },
   "risk_verdict": {
     "passed": true,
@@ -128,26 +147,24 @@
     "rules_checked": 10,
     "violations": [],
     "adjustments": [
-      "R7 截断单标的上限: 511260.SH 45.7% -> 35%"
+      "R7 截断单标的上限: 511260.SH 42.2% -> 35%"
     ],
     "final_weights": {
       "511260.SH": 0.35,
-      "511090.SH": 0.2739,
+      "511090.SH": 0.2529,
       "512890.SH": 0.1428,
-      "518880.SH": 0.0695
+      "518880.SH": 0.0642,
+      "512880.SH": 0.0205,
+      "512800.SH": 0.0205,
+      "159928.SZ": 0.0205
     },
-    "gross_exposure_pct": 83.62,
-    "turnover_oneway_pct": 5.34,
-    "confidence": 0.82
+    "gross_exposure_pct": 87.14,
+    "turnover_oneway_pct": 9.73,
+    "confidence": 0.78
   },
   "reflection": {
-    "theme_etf_ret20_pct": -3.016,
+    "theme_etf_ret20_pct": 0.743,
     "baseline_ret20_pct": 0.875,
-    "param_diff": {
-      "right_side_scout_max_pct": [
-        0.081,
-        0.0615
-      ]
-    }
+    "param_diff": {}
   }
 }

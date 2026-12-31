@@ -8,10 +8,10 @@
   "realized_pnl": 0.0,
   "return_pct": 0.19,
   "effective_date": "2026-12-28",
-  "last_signal_date": "2026-12-30",
+  "last_signal_date": "2026-12-31",
   "last_trade_date": "2026-12-28",
-  "last_mark_date": "2026-12-30",
-  "last_update": "2026-12-31T08:39:08+08:00",
+  "last_mark_date": "2026-12-31",
+  "last_update": "2026-12-31T15:45:22+08:00",
   "regime": "ALL_WEATHER_DEF",
   "cooldowns": {},
   "last_signals": {
@@ -24,7 +24,7 @@
     "bench_close": 4.032,
     "bench_sma200": 4.55,
     "bench_vs_sma200_pct": -11.38,
-    "policy_pulse_score": 95.0,
+    "policy_pulse_score": 76.2,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
       {
@@ -49,21 +49,21 @@
       }
     ],
     "thermometer": {
-      "score_100": 49.9,
-      "quant_score_100": 59.8,
-      "policy_pulse_score": 95.0,
+      "score_100": 31.9,
+      "quant_score_100": 33.7,
+      "policy_pulse_score": 76.2,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
       "bench_close": 4.032,
       "bench_sma200": 4.55,
       "bench_vs_sma200_pct": -11.38,
-      "breadth50": 0.4545,
-      "nh_nl_ema10": 0.0455,
-      "turnover_ratio": 0.29,
+      "breadth50": 0.66,
+      "nh_nl_ema10": 0.26,
+      "turnover_ratio": 1.44,
       "bond_r63": -0.0008,
       "bond_stress": false,
       "def_rot63": 0.6319,
-      "implied_corr_10d": 0.204,
+      "implied_corr_10d": 0.1919,
       "corr_gate_active": false
     },
     "stock_weight_pct": 0.0,
@@ -83,10 +83,10 @@
     "518880.SH": 0.072
   },
   "nav_drift_guard": {
-    "asof": "2026-12-30",
-    "raw_day_pct": 0.26,
+    "asof": "2026-12-31",
+    "raw_day_pct": 0.0,
     "ex_div_cash_exempt_cny": 0.0,
-    "effective_day_pct": 0.26,
+    "effective_day_pct": 0.0,
     "kill_switch_triggered": false,
     "status_zh": "净值正常"
   }

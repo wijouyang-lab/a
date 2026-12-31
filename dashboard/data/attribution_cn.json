@@ -1,7 +1,7 @@
 {
   "schema_version": "cn_attribution.v3",
-  "generated_at": "2026-12-30T15:49:21+08:00",
-  "asof_date": "2026-12-30",
+  "generated_at": "2026-12-31T15:48:19+08:00",
+  "asof_date": "2026-12-31",
   "regime": "ALL_WEATHER_DEF",
   "months": [
     "2026-01",
@@ -44,7 +44,7 @@
       "2026-09": -0.99,
       "2026-10": -0.76,
       "2026-11": 0.54,
-      "2026-12": -0.31
+      "2026-12": 1.02
     },
     "A19_GLB6_M2_APEX": {
       "2026-01": 0.0,
@@ -58,7 +58,7 @@
       "2026-09": -0.09,
       "2026-10": -0.75,
       "2026-11": -0.83,
-      "2026-12": 1.08
+      "2026-12": 1.11
     },
     "A18_GLB_SOFT_ERC": {
       "2026-01": 0.0,
@@ -93,35 +93,35 @@
     {
       "id": "A_DIVIDEND_DEF",
       "ytd_return_pct": 4.47,
-      "ytd_sharpe": 0.779,
+      "ytd_sharpe": 0.775,
       "ytd_mdd_pct": -2.36,
       "win_months": "8/12"
     },
     {
       "id": "A20_STK_ALLWEATHER_55",
-      "ytd_return_pct": 1.8,
-      "ytd_sharpe": 0.051,
+      "ytd_return_pct": 3.16,
+      "ytd_sharpe": 0.212,
       "ytd_mdd_pct": -8.16,
-      "win_months": "4/12"
+      "win_months": "5/12"
     },
     {
       "id": "A19_GLB6_M2_APEX",
-      "ytd_return_pct": -0.72,
-      "ytd_sharpe": -0.207,
+      "ytd_return_pct": -0.69,
+      "ytd_sharpe": -0.204,
       "ytd_mdd_pct": -7.64,
       "win_months": "5/12"
     },
     {
       "id": "A18_GLB_SOFT_ERC",
       "ytd_return_pct": 1.18,
-      "ytd_sharpe": -0.058,
+      "ytd_sharpe": -0.059,
       "ytd_mdd_pct": -4.13,
       "win_months": "5/12"
     },
     {
       "id": "CSI300",
       "ytd_return_pct": -14.59,
-      "ytd_sharpe": -0.939,
+      "ytd_sharpe": -0.938,
       "ytd_mdd_pct": -22.24,
       "win_months": "6/12"
     }
@@ -184,9 +184,9 @@
         "nav": 519139.93
       },
       {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "dd_pct": 0.0,
-        "nav": 522367.67
+        "nav": 522369.18
       }
     ],
     "A20_STK_ALLWEATHER_55": [
@@ -246,9 +246,9 @@
         "nav": 510573.99
       },
       {
-        "date": "2026-12-30",
-        "dd_pct": -1.52,
-        "nav": 508998.93
+        "date": "2026-12-31",
+        "dd_pct": -0.2,
+        "nav": 515799.9
       }
     ],
     "A19_GLB6_M2_APEX": [
@@ -308,9 +308,9 @@
         "nav": 491099.68
       },
       {
-        "date": "2026-12-30",
-        "dd_pct": -0.72,
-        "nav": 496401.13
+        "date": "2026-12-31",
+        "dd_pct": -0.69,
+        "nav": 496558.12
       }
     ],
     "A18_GLB_SOFT_ERC": [
@@ -370,9 +370,9 @@
         "nav": 502023.76
       },
       {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "dd_pct": -1.41,
-        "nav": 505911.6
+        "nav": 505912.32
       }
     ],
     "CSI300": [
@@ -432,7 +432,7 @@
         "nav": 443020.55
       },
       {
-        "date": "2026-12-30",
+        "date": "2026-12-31",
         "dd_pct": -19.67,
         "nav": 427028.17
       }
@@ -453,7 +453,7 @@
       "limit_pct": 10,
       "market_value": 137234.9,
       "unrealized_pnl": 202.84,
-      "hold_days": 2
+      "hold_days": 3
     },
     {
       "ticker": "511260.SH",
@@ -469,7 +469,7 @@
       "limit_pct": 10,
       "market_value": 228908.4,
       "unrealized_pnl": -210.63,
-      "hold_days": 2
+      "hold_days": 3
     },
     {
       "ticker": "512890.SH",
@@ -485,7 +485,7 @@
       "limit_pct": 10,
       "market_value": 71542.6,
       "unrealized_pnl": 1185.82,
-      "hold_days": 2
+      "hold_days": 3
     },
     {
       "ticker": "518880.SH",
@@ -501,7 +501,7 @@
       "limit_pct": 10,
       "market_value": 34812.9,
       "unrealized_pnl": -94.47,
-      "hold_days": 2
+      "hold_days": 3
     }
   ],
   "crisis_stress_tests": [
@@ -554,8 +554,8 @@
       "window": "2025-12 → 2026-12",
       "returns_pct": {
         "A_DIVIDEND_DEF": 4.61,
-        "A20_STK_ALLWEATHER_55": -1.23,
-        "A19_GLB6_M2_APEX": 8.69,
+        "A20_STK_ALLWEATHER_55": 0.08,
+        "A19_GLB6_M2_APEX": 8.73,
         "A18_GLB_SOFT_ERC": 4.16,
         "CSI300": -12.92
       }
@@ -578,12 +578,12 @@
       "id": "A_DIVIDEND_DEF"
     },
     {
-      "cagr_pct": 13.68,
-      "sharpe": 1.015,
+      "cagr_pct": 13.83,
+      "sharpe": 1.026,
       "mdd_pct": -13.09,
-      "calmar": 1.045,
-      "win_month_pct": 61.9,
-      "profit_factor": 2.6,
+      "calmar": 1.056,
+      "win_month_pct": 62.8,
+      "profit_factor": 2.62,
       "monthly_var95_pct": -3.69,
       "monthly_cvar95_pct": -4.89,
       "tail_ratio": 1.89,
@@ -593,7 +593,7 @@
       "id": "A20_STK_ALLWEATHER_55"
     },
     {
-      "cagr_pct": 12.68,
+      "cagr_pct": 12.67,
       "sharpe": 1.336,
       "mdd_pct": -12.28,
       "calmar": 1.032,
@@ -608,7 +608,7 @@
       "id": "A19_GLB6_M2_APEX"
     },
     {
-      "cagr_pct": 8.33,
+      "cagr_pct": 8.32,
       "sharpe": 1.438,
       "mdd_pct": -5.17,
       "calmar": 1.611,
@@ -709,7 +709,7 @@
     },
     {
       "id": "A20_STK_ALLWEATHER_55",
-      "positive_years": "7/10",
+      "positive_years": "8/10",
       "years": {
         "2017": {
           "ret_pct": 13.58,
@@ -757,8 +757,8 @@
           "mdd_pct": -3.32
         },
         "2026": {
-          "ret_pct": -1.23,
-          "sharpe": -0.14,
+          "ret_pct": 0.08,
+          "sharpe": -0.05,
           "mdd_pct": -10.85
         }
       }
@@ -813,7 +813,7 @@
           "mdd_pct": -0.17
         },
         "2026": {
-          "ret_pct": 8.69,
+          "ret_pct": 8.73,
           "sharpe": 0.8,
           "mdd_pct": -3.56
         }
@@ -925,8 +925,8 @@
           "mdd_pct": -0.47
         },
         "2026": {
-          "ret_pct": 3.61,
-          "sharpe": 0.68,
+          "ret_pct": 3.67,
+          "sharpe": 0.7,
           "mdd_pct": -0.96
         }
       }
@@ -981,8 +981,8 @@
           "mdd_pct": -1.76
         },
         "2026": {
-          "ret_pct": 2.29,
-          "sharpe": 0.09,
+          "ret_pct": 2.7,
+          "sharpe": 0.13,
           "mdd_pct": -7.16
         }
       }
@@ -1037,8 +1037,8 @@
           "mdd_pct": -2.82
         },
         "2026": {
-          "ret_pct": 1.28,
-          "sharpe": -0.02,
+          "ret_pct": 1.82,
+          "sharpe": 0.04,
           "mdd_pct": -6.55
         }
       }
@@ -1093,8 +1093,8 @@
           "mdd_pct": -1.67
         },
         "2026": {
-          "ret_pct": 1.48,
-          "sharpe": 0.01,
+          "ret_pct": 1.57,
+          "sharpe": 0.02,
           "mdd_pct": -6.7
         }
       }
@@ -1149,9 +1149,9 @@
           "mdd_pct": -1.88
         },
         "2026": {
-          "ret_pct": -17.8,
-          "sharpe": -1.02,
-          "mdd_pct": -23.92
+          "ret_pct": -18.79,
+          "sharpe": -1.06,
+          "mdd_pct": -24.84
         }
       }
     },
