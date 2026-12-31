@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2026-12-31T08:32:43+08:00",
+  "generated_at": "2026-12-31T08:38:39+08:00",
   "asof_date": "2026-12-31",
   "sources": [
     "中国政府网(20)",
@@ -41,8 +41,8 @@
         "etf": "512480.SH"
       }
     ],
-    "ai_summary": "当前政策延续扩内需与产业升级并重，以旧换新资金提前下达、地方AI基金与新能源双碳形成结构支持；国家队增持和主动ETF扩容有助稳预期，但解禁供给与高位股风险提示压制风险偏好。核心主线为消费以旧换新和AI、新能源产业支持。",
-    "ai_model": "deepseek-flash"
+    "ai_summary": null,
+    "ai_model": null
   },
   "policy_items": [
     {
@@ -131,25 +131,6 @@
         "资本市场金融"
       ],
       "rationale": "关联主线：资本市场金融",
-      "is_policy": true
-    },
-    {
-      "headline": "中信建投：稀土管理罚则公布，战略价值继续强化",
-      "summary": "【中信建投：稀土管理罚则公布，战略价值继续强化】中信建投研报称，近日工信部公布《〈稀土管理条例〉设定的相关行政处罚事项裁量权基准表》，第一次对六类违规行为的罚则细节公布了可计算的处罚标准，是稀土行业管控趋严的进一步细化。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612313968702015.html",
-      "published_at": "2026-12-31T07:56:15+08:00",
-      "raw_importance": "normal",
-      "policy_level": "A",
-      "authorities": [
-        "工信部"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "顺周期资源"
-      ],
-      "rationale": "关联主线：顺周期资源",
       "is_policy": true
     },
     {
@@ -519,23 +500,6 @@
       "is_policy": true
     },
     {
-      "headline": "京东方A：控股股东拟增持15亿元至30亿元公司股份",
-      "summary": "【京东方A：控股股东拟增持15亿元至30亿元公司股份】京东方A(000725.SZ)公告称，公司控股股东、实际控制人北京电控计划自公告披露之日起6个月内，通过深交所集中竞价方式增持公司A股股份，增持金额不低于15亿元且不超过30亿元，资金来源为自有及自筹资金。北京电控承诺在增持计划实施期间及法定期限内不减持所持公司股份。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612303968022075.html",
-      "published_at": "2026-12-30T16:42:49+08:00",
-      "raw_importance": "high",
-      "policy_level": "A",
-      "authorities": [
-        "深交所"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": true
-    },
-    {
       "headline": "中华人民共和国反间谍法实施条例",
       "summary": "中华人民共和国反间谍法实施条例",
       "source": "中国政府网·国务院",
@@ -671,9 +635,107 @@
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": true
+    },
+    {
+      "headline": "生产安全事故隐患排查治理条例",
+      "summary": "生产安全事故隐患排查治理条例",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202612/content_7088989.htm",
+      "published_at": "2026-12-15T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
+    },
+    {
+      "headline": "中共中央办公厅 国务院办公厅关于深入推进基础教育高质量发展的意见",
+      "summary": "中共中央办公厅 国务院办公厅关于深入推进基础教育高质量发展的意见",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/202612/content_7087837.htm",
+      "published_at": "2026-12-02T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院",
+        "中共中央"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
     }
   ],
   "market_news": [
+    {
+      "headline": "中信证券：中长期持续跟踪智能体、多模态等AI应用端的渗透与商业化重估",
+      "summary": "【中信证券：中长期持续跟踪智能体、多模态等AI应用端的渗透与商业化重估】中信证券研报指出，2026年，中国互联网经历了宏观流动性收紧与AI投入周期叠加下的深度出清。受海外利率趋紧、港股IPO扩容分流资金、AI投入期挤压盈利与现金流、海外算力受限重塑AI叙事等因素影响，截至12月24日，恒生科技指数年内累计下跌34%，Forward PE及EPS一致预期分别下修17%和21%，估值回落至历史10%分位。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612313968765330.html",
+      "published_at": "2026-12-31T08:35:43+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信",
+        "资本市场金融"
+      ],
+      "rationale": "关联主线：AI算力通信, 资本市场金融",
+      "is_policy": false
+    },
+    {
+      "headline": "美国打古巴内幕曝光：特朗普政府要求古巴将港口等数十亿美元核心国有资产交由美国管理 遭拒后发起打击 鲁比奥是主要策划者",
+      "summary": "【美国打古巴内幕曝光：特朗普政府要求古巴将港口等数十亿美元核心国有资产交由美国管理 遭拒后发起打击 鲁比奥是主要策划者】12月30日，据央视网消息，美国于28日对古巴实施军事打击，行动的合法性受到广泛质疑。尽管美方坚称古巴对美国构成“迫在眉睫”的军事威胁，但美媒披露，这场行动蓄谋已久，背后另有图谋。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612313968764872.html",
+      "published_at": "2026-12-31T08:32:53+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "古巴副外长：目前古美没有进行谈判",
+      "summary": "【古巴副外长：目前古美没有进行谈判】古巴副外长德科西奥12月30日表示，目前古巴和美国之间没有进行谈判，也没有结构化的对话进程。德科西奥在社交媒体上表示，古美双方有过沟通，这种沟通一直存在，也很自然，因为古巴愿意通过对话解决分歧。美军28日凌晨对古巴发动空袭。古巴国家主席迪亚斯-卡内尔同日表示，美国声称古巴对其国家安全构成威胁的说法纯属捏造。美国总统特朗普29日称，美国国务卿鲁比奥正与古巴代表谈判，进展“非常顺利”。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612313968764930.html",
+      "published_at": "2026-12-31T08:32:45+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
+    {
+      "headline": "新城控股主体评级调至AA+ 公司方面表示：经营稳定向好 融资渠道保持畅通",
+      "summary": "【新城控股主体评级调至AA+ 公司方面表示：经营稳定向好 融资渠道保持畅通】12月28日晚间，新城控股（601155.SH）发布公告，当日，评级机构中诚信国际信用评级有限责任公司将公司主体信用等级由AAA调整至AA+，维持评级展望为稳定。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202612313968541719.html",
+      "published_at": "2026-12-31T08:31:19+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
     {
       "headline": "特朗普考虑重启对伊朗大规模打击！海湖庄园紧急磋商",
       "summary": "【特朗普考虑重启对伊朗大规模打击！海湖庄园紧急磋商】12月31日，据路透社援引两名知情人士，当地时间周三（12月30日），特朗普的高级国家安全顾问齐聚佛罗里达州海湖庄园，讨论对伊朗的下一步行动，正在考虑未来几天内恢复对伊朗的大规模军事打击，但尚未作出决定。古巴局势也可能列入议程。",
@@ -839,10 +901,10 @@
     {
       "headline": "特朗普签署65项法案 芯片法案未在列",
       "summary": "【特朗普签署65项法案 芯片法案未在列】12月30日，白宫发布简报与声明，特朗普总统签署了65项国会法案成为法律，其中不包括《2026年出口管制现代化法案》。该法案旨在强化美国对华先进半导体及芯片制造设备的出口管制。美国国会参众两院此前已相继通过该法案，且均获得全票支持。",
-      "source": "东方财富快讯",
+      "source": "东方财富宏观",
       "url": "https://finance.eastmoney.com/a/202612313968759052.html",
       "published_at": "2026-12-31T08:18:02+08:00",
-      "raw_importance": "normal",
+      "raw_importance": "high",
       "policy_level": "NEWS",
       "authorities": [],
       "sentiment": "bearish",
@@ -1166,23 +1228,6 @@
       "is_policy": false
     },
     {
-      "headline": "卫星互联网迎利好 主力资金加仓多只概念股",
-      "summary": "【卫星互联网迎利好 主力资金加仓多只概念股】12月30日，上海市经信委发布《上海市新型信息基础设施高质量发展行动方案（2027—2030年）》，其中提到，推动低轨、中轨星座加速部署，探索多轨星座联动和算力星座规划。到2030年，上海市企业运营在轨卫星力争超3000颗，星座网络容量150Tbps以上。数据宝统计，34只卫星互联网概念股中，中国卫通的最新市值规模最大，达806.86亿元。苏试试验、创远信科、合众思壮、中海达近期获机构关注度较高，12月以来获得机构调研。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612313968717882.html",
-      "published_at": "2026-12-31T07:58:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
       "headline": "AI攻击防不胜防？行业巨头：2027年或迎“网安清算” 企业消亡风险加剧！",
       "summary": "【AI攻击防不胜防？行业巨头：2027年或迎“网安清算” 企业消亡风险加剧！】Rubrik首席执行官BipulSinha最新警告称，部分企业可能无法挺过下一次网络攻击。他认为，人工智能（AI）正在帮助黑客更快识别漏洞、扩大攻击规模，2027年或成为网络安全的“清算时刻”。",
       "source": "东方财富宏观",
@@ -1197,21 +1242,6 @@
         "AI算力通信"
       ],
       "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "卫生巾新国标来了 把“缩水的安全”补回来",
-      "summary": "【卫生巾新国标来了 把“缩水的安全”补回来】2027年1月1日，GB/T8939—2025《卫生巾（护垫）》新国标将正式实施。与2018年版标准相比，卫生巾新国标从产品的常规物理性能、使用性能、安全性能三个方面对标准技术指标要求进行了全面升级，进一步规范和提升了卫生巾产品的质量安全水平，让女性贴身用品的安全边界，变得更加清晰、扎实。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202612303968369389.html",
-      "published_at": "2026-12-31T07:55:00+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
       "is_policy": false
     },
     {
@@ -1298,40 +1328,6 @@
         "高股息中特估"
       ],
       "rationale": "风险/压制关键词：停牌核查",
-      "is_policy": false
-    },
-    {
-      "headline": "AI巨头接连遇袭！报道：Anthropic遭遇类似谷歌的网络攻击 但黑客并未得逞",
-      "summary": "【AI巨头接连遇袭！报道：Anthropic遭遇类似谷歌的网络攻击 但黑客并未得逞】硅谷AI巨头正成为黑客的重点目标。继谷歌披露旗下两款Gemini模型代码被盗后，Anthropic也被曝在同一时期遭遇类似攻击。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612313968526332.html",
-      "published_at": "2026-12-31T06:27:15+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "AI算力通信"
-      ],
-      "rationale": "关联主线：AI算力通信",
-      "is_policy": false
-    },
-    {
-      "headline": "价格创近三年新高 2027年煤炭供给格局或生变",
-      "summary": "【价格创近三年新高 2027年煤炭供给格局或生变】12月30日，中国煤炭市场网发布的CCTD环渤海动力煤现货参考价5500大卡规格品收于1129元/吨，按同口径较上年同期上涨约442元/吨，创2024年以来新高。产地供应收缩、港口与电厂库存同步去化、寒潮推高日耗是近期煤价快速上涨的三大推手。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612313968496557.html",
-      "published_at": "2026-12-31T06:25:31+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "能源安全红利"
-      ],
-      "rationale": "关联主线：能源安全红利",
       "is_policy": false
     }
   ],

@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2026-12-31T08:32:54+08:00",
+  "generated_at": "2026-12-31T08:39:16+08:00",
   "asof_date": "2026-12-30",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2026-12-31T08:32:54+08:00",
+    "updated_at": "2026-12-31T08:39:16+08:00",
     "total": 31,
     "up_sectors": 4,
     "down_sectors": 27,
@@ -916,7 +916,7 @@
     "turnover_ratio": 0.29,
     "policy_pulse_score": 95.0,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
-    "ai_summary": "当前政策延续扩内需与产业升级并重，以旧换新资金提前下达、地方AI基金与新能源双碳形成结构支持；国家队增持和主动ETF扩容有助稳预期，但解禁供给与高位股风险提示压制风险偏好。核心主线为消费以旧换新和AI、新能源产业支持。"
+    "ai_summary": null
   },
   "china_macro": [
     {

@@ -1,14 +1,14 @@
 {
   "schema_version": "cn_policy_signal.v1",
   "asof_date": "2026-12-31",
-  "generated_at": "2026-12-31T08:32:40+08:00",
+  "generated_at": "2026-12-31T08:38:37+08:00",
   "policy_pulse_score": 95.0,
   "stance": "POLICY_STIMULUS",
   "stance_zh": "强政策催化 / 宽松护盘",
   "counts": {
     "total_items": 108,
     "s_level": 40,
-    "a_level": 3,
+    "a_level": 1,
     "bullish_policy": 8,
     "bearish_policy": 4
   },
@@ -22,7 +22,7 @@
     "扩内需消费": 1.0,
     "新能源双碳": 1.0,
     "能源安全红利": 0.025,
-    "顺周期资源": 0.153
+    "顺周期资源": 0.013
   },
   "top_bull_themes": [
     {
@@ -53,16 +53,6 @@
       "etf": "512480.SH"
     }
   ],
-  "ai_summary": "当前政策延续扩内需与产业升级并重，以旧换新资金提前下达、地方AI基金与新能源双碳形成结构支持；国家队增持和主动ETF扩容有助稳预期，但解禁供给与高位股风险提示压制风险偏好。核心主线为消费以旧换新和AI、新能源产业支持。",
-  "ai_model": "deepseek-flash",
-  "ai_regime": "结构支持",
-  "ai_beneficiaries": [
-    "扩内需消费",
-    "AI算力通信",
-    "新能源双碳"
-  ],
-  "ai_risks": [
-    "解禁与高位题材股波动风险",
-    "海外核心通胀高位及外部不确定性"
-  ]
+  "ai_summary": null,
+  "ai_model": null
 }

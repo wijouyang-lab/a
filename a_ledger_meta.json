@@ -11,7 +11,7 @@
   "last_signal_date": "2026-12-30",
   "last_trade_date": "2026-12-28",
   "last_mark_date": "2026-12-30",
-  "last_update": "2026-12-30T15:45:14+08:00",
+  "last_update": "2026-12-31T08:39:08+08:00",
   "regime": "ALL_WEATHER_DEF",
   "cooldowns": {},
   "last_signals": {
@@ -28,9 +28,9 @@
     "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
       {
-        "theme": "AI算力通信",
+        "theme": "资本市场金融",
         "score": 1.0,
-        "etf": "515880.SH"
+        "etf": "512880.SH"
       },
       {
         "theme": "高股息中特估",
