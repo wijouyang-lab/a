@@ -4,14 +4,14 @@
   "currency": "CNY",
   "initial_capital": 500000.0,
   "cash": 28466.9,
-  "equity": 500965.7,
+  "equity": 501570.6,
   "realized_pnl": 0.0,
-  "return_pct": 0.19,
+  "return_pct": 0.31,
   "effective_date": "2026-12-28",
   "last_signal_date": "2026-12-31",
   "last_trade_date": "2026-12-28",
   "last_mark_date": "2026-12-31",
-  "last_update": "2026-12-31T15:45:22+08:00",
+  "last_update": "2026-12-31T18:54:51+08:00",
   "regime": "ALL_WEATHER_DEF",
   "cooldowns": {},
   "last_signals": {
@@ -84,9 +84,9 @@
   },
   "nav_drift_guard": {
     "asof": "2026-12-31",
-    "raw_day_pct": 0.0,
+    "raw_day_pct": 0.12,
     "ex_div_cash_exempt_cny": 0.0,
-    "effective_day_pct": 0.0,
+    "effective_day_pct": 0.12,
     "kill_switch_triggered": false,
     "status_zh": "净值正常"
   }

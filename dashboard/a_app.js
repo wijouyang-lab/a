@@ -117,7 +117,7 @@
     }
   }
 
-  fetchJson('./dashboard/data/a_strategy.json').then(d => {
+  function renderStrategyView(d) {
     if (!d) return;
     const s = d.strategy || {}, p = d.portfolio || {}, sig = d.signals || {}, rt = d.runtime || {};
     const eq = Number(p.equity || 500000);
@@ -392,7 +392,7 @@
           const sp = x.stop_price && Number(x.stop_price) > 0 ? '¥' + Number(x.stop_price).toFixed(2) : '<span style="color:#64748b">ETF免止损</span>';
           return `<tr><td><strong>${esc(x.ticker)}</strong> <span style="color:#64748b">${esc(x.name || '')}</span></td><td><span class="pill neutral">${esc(x.industry || (x.is_etf ? 'ETF' : 'A股'))}</span></td><td>${Number(x.shares || 0).toLocaleString()}</td><td>¥${Number(x.entry_price || 0).toFixed(3)}</td><td><strong>¥${Number(x.last_price || 0).toFixed(3)}</strong></td><td>${sp}</td><td>${cny(x.market_value)}</td><td><div class="wbar"><strong>${Number(x.weight_pct || 0).toFixed(1)}%</strong><div class="wbar-t"><div class="wbar-f" style="width:${Math.min(100, Number(x.weight_pct || 0)).toFixed(1)}%"></div></div></div></td><td class="${chgCls(x.unrealized_pnl)}" style="font-weight:700">${signedCny(x.unrealized_pnl)} (${pct(x.unrealized_pnl_pct)})</td></tr>`;
         }).join('');
-        posEl.innerHTML = tblShell(`当前模拟持仓 (${pos.length} 只)`, '红涨绿跌 · 含移动止损保护线', ['标的', '主线/类型', '股数', '成本价', '最新价', '移动止损', '市值', '权重', '未实现盈亏'], rows);
+        posEl.innerHTML = tblShell(`当前模拟持仓 (${pos.length} 只)`, '红涨绿跌 · 浏览器实时直连腾讯交易所行情盯市', ['标的', '主线/类型', '股数', '成本价', '最新价', '移动止损', '市值', '权重', '未实现盈亏'], rows);
       } else {
         posEl.innerHTML = '<div style="font-size:12px;color:#64748b;padding:9px 12px;background:#f8fafc;border-radius:10px;border:1px solid rgba(15,23,42,.06);margin-top:10px">当前空仓等待首轮 T+1 开盘建仓成交。</div>';
       }
@@ -409,6 +409,69 @@
         txnEl.innerHTML = tblShell(`最近成交记录 (近 ${Math.min(15, txns.length)} 笔)`, '含佣金万2.5 + 股票卖出印花税0.05% + 15bps滑点', ['成交日', '方向', '标的', '股数', '成交价', '成交额', '税费', '已实现盈亏', '依据'], rows);
       }
     }
+  }
+
+  function liveSyncHoldingsFromTencent(d) {
+    const pos = (d && d.portfolio && d.portfolio.positions) || [];
+    if (!pos.length) return;
+    const pairs = pos.map(x => {
+      const sp = String(x.ticker || '').toUpperCase().split('.');
+      if (sp.length !== 2) return null;
+      const pfx = sp[1] === 'SH' ? 'sh' : (sp[1] === 'BJ' ? 'bj' : 'sz');
+      return { x, sym: pfx + sp[0] };
+    }).filter(Boolean);
+    if (!pairs.length) return;
+    const sc = document.createElement('script');
+    sc.charset = 'gbk';
+    sc.async = true;
+    sc.src = 'https://qt.gtimg.cn/q=' + pairs.map(it => it.sym).join(',') + '&_=' + Date.now();
+    sc.onload = () => {
+      if (sc.parentNode) sc.parentNode.removeChild(sc);
+      let updated = false;
+      let latestTime = '';
+      for (const { x, sym } of pairs) {
+        const raw = window['v_' + sym];
+        if (typeof raw !== 'string' || !raw.includes('~')) continue;
+        const parts = raw.split('~');
+        const px = Number(parts[3]);
+        if (!isFinite(px) || px <= 0) continue;
+        x.last_price = Number(px.toFixed(4));
+        const sh = Number(x.shares || 0);
+        const ep = Number(x.entry_price || 0);
+        x.market_value = Number((sh * px).toFixed(2));
+        x.unrealized_pnl = Number(((px - ep) * sh).toFixed(2));
+        x.unrealized_pnl_pct = ep > 0 ? Number(((px / ep - 1) * 100).toFixed(2)) : 0;
+        if (parts[30] && parts[30].length >= 14) {
+          const t = parts[30];
+          latestTime = `${t.slice(0, 4)}-${t.slice(4, 6)}-${t.slice(6, 8)} ${t.slice(8, 10)}:${t.slice(10, 12)}:${t.slice(12, 14)}`;
+        }
+        updated = true;
+      }
+      if (!updated) return;
+      const p = d.portfolio;
+      const cash = Number(p.cash || 0);
+      const mvSum = pos.reduce((a, x) => a + Number(x.market_value || 0), 0);
+      const newEq = Number((cash + mvSum).toFixed(2));
+      p.equity = newEq;
+      p.return_pct = Number(((newEq / 500000 - 1) * 100).toFixed(2));
+      pos.forEach(x => { x.weight_pct = newEq > 0 ? Number((Number(x.market_value || 0) / newEq * 100).toFixed(2)) : 0; });
+      const stkMv = pos.filter(x => !x.is_etf).reduce((a, x) => a + Number(x.market_value || 0), 0);
+      const etfMv = pos.filter(x => x.is_etf).reduce((a, x) => a + Number(x.market_value || 0), 0);
+      d.stock_weight_pct = newEq > 0 ? Number((stkMv / newEq * 100).toFixed(1)) : 0;
+      d.etf_weight_pct = newEq > 0 ? Number((etfMv / newEq * 100).toFixed(1)) : 0;
+      d.cash_weight_pct = Number(Math.max(0, 100 - d.stock_weight_pct - d.etf_weight_pct).toFixed(1));
+      d.runtime = d.runtime || {};
+      d.runtime.intraday_quote_time = (latestTime || '实时') + ' (腾讯直连)';
+      renderStrategyView(d);
+    };
+    sc.onerror = () => { if (sc.parentNode) sc.parentNode.removeChild(sc); };
+    document.head.appendChild(sc);
+  }
+
+  fetchJson('./dashboard/data/a_strategy.json').then(d => {
+    if (!d) return;
+    renderStrategyView(d);
+    liveSyncHoldingsFromTencent(d);
   });
 
   // Weekly Digest, Dividend Shield & Legacy Archive

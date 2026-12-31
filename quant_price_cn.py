@@ -298,9 +298,11 @@ _EM_FAIL_COUNT = 0
 def fetch_free_kline(ts_code: str, start_date: str, end_date: str) -> pd.DataFrame:
     """Multi-source free fallback: Tencent fqkline qfq (1st — clean China splits!) -> EastMoney -> Yahoo -> AkShare/BaoStock."""
     global _EM_FAIL_COUNT
-    # 1. Tencent Finance chunked qfq kline (clean official SSE/SZSE forward-adjusted prices, zero Yahoo split bugs!)
+    span_days = max(1, (date.fromisoformat(end_date) - date.fromisoformat(start_date)).days)
+    min_rows = 15 if span_days > 60 else 1
+    # 1. Tencent Finance chunked qfq kline (clean official SSE/SZSE forward-adjusted prices, works on GitHub Actions!)
     tx_df = fetch_tencent_kline(ts_code, start_date, end_date, timeout=10)
-    if not tx_df.empty and len(tx_df) >= 15:
+    if not tx_df.empty and len(tx_df) >= min_rows:
         return tx_df
     # 2. EastMoney (with circuit breaker)
     if _EM_FAIL_COUNT < 3:
@@ -574,9 +576,11 @@ def update_prices_tushare(
                 time.sleep(0.15)
         except Exception as e:
             print(f"[INFO] Tushare fund_daily {etf} unavailable ({e}); using free fallback.")
-        if fetched.empty:
-            fetched = fetch_free_kline(etf, etf_beg, end_str)
-            time.sleep(0.12)
+        if fetched.empty or str(fetched["date"].max()) < end_str:
+            fb = fetch_free_kline(etf, etf_beg, end_str)
+            if not fb.empty:
+                fetched = pd.concat([fetched, fb], ignore_index=True).drop_duplicates(subset=["date", "ticker"], keep="last")
+            time.sleep(0.08)
         if not fetched.empty:
             new_frames.append(fetched)
 

@@ -60,6 +60,7 @@ jobs:
           python a_paper_ledger.py --mode scan
           python shadow_race_cn.py
           python a_paper_ledger.py --mode dashboard
+          python dashboard/refresh_intraday_cn.py || true
           python scripts/build_attribution_cn.py
           python scripts/factor_ic_audit_cn.py || true
           python scripts/weekly_digest_cn.py
