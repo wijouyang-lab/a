@@ -834,20 +834,25 @@
     window.open(ACTIONS_WORKFLOW_URL, '_blank', 'noopener');
   }
 
+  function getSafeWorkerUrl() {
+    const raw = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
+    if (/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(raw) && !raw.includes('xxx.workers.dev')) return raw;
+    return DEFAULT_WORKER_URL;
+  }
+
   async function testWorkerConnection() {
-    const workerUrl = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
-    if (!workerUrl) { setToast('⚠️ 请先填入你的 Cloudflare Worker 地址'); return; }
+    const workerUrl = getSafeWorkerUrl();
     setToast('⏳ 正在检测 Worker 连通性…');
     try {
       const r = await fetch(workerUrl, { method: 'GET', cache: 'no-store' });
       const j = await r.json();
       if (j && j.ok) {
-        setToast(`✅ Worker 在线！Key已配置:${j.deepseek_key_configured ? '是' : '否'} · 密码锁:${j.password_lock_enabled ? '已开启🔒' : '未开启⚠️'}`);
+        setToast(`✅ Worker 在线！Key:${j.deepseek_key_configured ? '是' : '否'} · 密码锁:${j.password_lock_enabled ? '已开启🔒' : '未开启'}`);
       } else {
         setToast('⚠️ Worker 返回异常，请检查部署代码');
       }
     } catch (e) {
-      setToast('❌ 连接失败：' + (e && e.message || e));
+      setToast('❌ 无法连上 workers.dev（请确认代理包含 workers.dev 或切换全局代理）');
     }
   }
 
@@ -861,11 +866,12 @@
 
   async function runWorkerAiBrain(forceFresh = false) {
     if (!CUR) return;
-    const workerUrl = (document.getElementById('dsWorkerInput') && document.getElementById('dsWorkerInput').value || '').trim();
+    const workerUrl = getSafeWorkerUrl();
     const pass = (document.getElementById('dsPassInput') && document.getElementById('dsPassInput').value || '').trim();
     const model = (document.getElementById('dsModelSel') && document.getElementById('dsModelSel').value) || 'deepseek-chat';
-    if (!workerUrl) {
-      document.getElementById('aiBrainBody').innerHTML = '<div style="color:#dc2626;font-weight:700">⚠️ Worker 地址缺失，请刷新页面重试。</div>';
+    if (!pass) {
+      document.getElementById('aiBrainBody').innerHTML = '<div style="color:#dc2626;font-weight:700">⚠️ 请先在上方紫色栏输入你的访问密码，再点「🧠 启动 AI 大脑推演」。</div>';
+      if (document.getElementById('dsPassInput')) document.getElementById('dsPassInput').focus();
       return;
     }
     try { localStorage.setItem(LS_WORKER, workerUrl); localStorage.setItem(LS_PASS, pass); localStorage.setItem(LS_MODEL, model); } catch (_) {}
@@ -944,22 +950,31 @@
 }`;
 
     const userPrompt = document.getElementById('diagPromptArea').value;
+    const doPost = (useStream) => fetch(workerUrl, {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Access-Password': pass,
+      },
+      body: JSON.stringify({
+        model,
+        stream: useStream,
+        json_mode: !isReasoner,
+        messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }],
+        max_tokens: isReasoner ? 3200 : 1200,
+      }),
+    });
+
     try {
-      const resp = await fetch(workerUrl, {
-        method: 'POST',
-        signal: ctrl.signal,
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Access-Password': pass,
-        },
-        body: JSON.stringify({
-          model,
-          stream: true,
-          json_mode: !isReasoner,
-          messages: [{ role: 'system', content: sysPrompt }, { role: 'user', content: userPrompt }],
-          max_tokens: isReasoner ? 3200 : 1200,
-        }),
-      });
+      let resp;
+      try {
+        resp = await doPost(true);
+      } catch (netErr) {
+        // Automatic single retry in non-stream mode if SSE chunked transfer hits proxy/network drop!
+        if (reqId !== AI_REQ_SEQ || (netErr && netErr.name === 'AbortError')) throw netErr;
+        resp = await doPost(false);
+      }
       if (reqId !== AI_REQ_SEQ) return;
       if (resp.status === 401) {
         throw new Error('访问密码错误或未填写 (401 Unauthorized)，请检查上方密码框');
@@ -1012,7 +1027,13 @@
     } catch (e) {
       if (reqId !== AI_REQ_SEQ) return;
       const isAbort = e && (e.name === 'AbortError' || /aborted/i.test(String(e.message)));
-      const msg = isAbort ? `请求超过 ${Math.round(timeoutMs / 1000)} 秒已自动中止（DeepSeek 高峰拥堵），请点击重试或切换 DeepSeek Chat` : (e && e.message || e);
+      const rawMsg = String(e && e.message || e);
+      let msg = rawMsg;
+      if (isAbort) {
+        msg = `请求超过 ${Math.round(timeoutMs / 1000)} 秒已自动中止（DeepSeek 高峰拥堵），请点击重试或切换 DeepSeek Chat`;
+      } else if (/failed to fetch|networkerror|load failed/i.test(rawMsg)) {
+        msg = `无法连接 Cloudflare Worker (${workerUrl})。原因：大陆网络直连 *.workers.dev 会被拦截或代理节点断连——请确认代理已开启（将 workers.dev 加入代理规则 / 切全局代理）后点「🔄 立即重试」，或点上方「☁️ 云端备用」走 GitHub Actions。`;
+      }
       document.getElementById('aiBrainBody').innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;color:#dc2626;font-weight:700">
         <span>❌ AI 大脑推演失败：${esc(msg)}</span>
         <button type="button" class="btn ai-cta" id="retryAiBtn">🔄 立即重试</button>
@@ -1429,13 +1450,16 @@
     }
   }
 
-  // ---------------- Wire Controls (Zero DeepSeek API Key in Browser!) ----------------
+  // ---------------- Wire Controls (Always lock to verified DEFAULT_WORKER_URL!) ----------------
   try {
-    const savedW = localStorage.getItem(LS_WORKER) || DEFAULT_WORKER_URL;
+    // Purge any stale/broken old URL left in localStorage from earlier versions
+    const rawSavedW = (localStorage.getItem(LS_WORKER) || '').trim();
+    const validSavedW = (/^https:\/\/[a-z0-9.-]+\.[a-z]{2,}/i.test(rawSavedW) && !rawSavedW.includes('xxx.workers.dev')) ? rawSavedW : DEFAULT_WORKER_URL;
+    if (rawSavedW && rawSavedW !== validSavedW) localStorage.setItem(LS_WORKER, DEFAULT_WORKER_URL);
     const savedP = localStorage.getItem(LS_PASS) || '';
     const savedM = localStorage.getItem(LS_MODEL) || 'deepseek-chat';
     const savedA = localStorage.getItem(LS_AUTO) === '1';
-    if (document.getElementById('dsWorkerInput')) document.getElementById('dsWorkerInput').value = savedW;
+    if (document.getElementById('dsWorkerInput')) document.getElementById('dsWorkerInput').value = DEFAULT_WORKER_URL;
     if (savedP && document.getElementById('dsPassInput')) document.getElementById('dsPassInput').value = savedP;
     if (document.getElementById('dsModelSel')) document.getElementById('dsModelSel').value = savedM;
     if (document.getElementById('dsAutoChk')) document.getElementById('dsAutoChk').checked = savedA;
