@@ -1,28 +1,28 @@
 {
   "schema_version": "cn_policy_signal.v1",
   "asof_date": "2026-12-31",
-  "generated_at": "2026-12-31T15:45:17+08:00",
-  "policy_pulse_score": 76.2,
-  "stance": "POLICY_STIMULUS",
-  "stance_zh": "强政策催化 / 宽松护盘",
+  "generated_at": "2026-12-31T18:32:43+08:00",
+  "policy_pulse_score": 63.1,
+  "stance": "POLICY_FRIENDLY",
+  "stance_zh": "政策偏暖 / 结构支持",
   "counts": {
-    "total_items": 109,
-    "s_level": 43,
-    "a_level": 5,
+    "total_items": 104,
+    "s_level": 41,
+    "a_level": 6,
     "bullish_policy": 6,
-    "bearish_policy": 4
+    "bearish_policy": 8
   },
   "theme_tilts": {
-    "半导体科技": -0.325,
-    "AI算力通信": 0.218,
+    "半导体科技": -0.35,
+    "AI算力通信": -0.025,
     "军工国防": 0.013,
-    "医药创新": 0.14,
+    "医药创新": 0.013,
     "资本市场金融": 1.0,
     "高股息中特估": 1.0,
     "扩内需消费": 1.0,
     "新能源双碳": 1.0,
     "能源安全红利": 0.025,
-    "顺周期资源": 1.0
+    "顺周期资源": 0.246
   },
   "top_bull_themes": [
     {
@@ -49,10 +49,22 @@
   "top_bear_themes": [
     {
       "theme": "半导体科技",
-      "score": -0.325,
+      "score": -0.35,
       "etf": "512480.SH"
     }
   ],
-  "ai_summary": null,
-  "ai_model": null
+  "ai_summary": "当前政策以资本市场制度改革与结构支持为主线：深交所2027年四大重点工作、创业板“三线并进”指向优质创新企业融资与制度优化；同时监管执法明显趋严，内幕交易罚没、异常交易自律监管密集，压制题材炒作与风险偏好。国企1-11月利润仅增1.4%，盈利修复偏弱。整体为结构支持叠加监管偏慎，资金面未见宽松刺激信号，市场或延续分化震荡。",
+  "ai_model": "deepseek-flash",
+  "ai_regime": "结构支持",
+  "ai_beneficiaries": [
+    "创业板优质创新企业",
+    "券商及资本市场服务",
+    "国有企业"
+  ],
+  "ai_risks": [
+    "监管执法趋严压制题材炒作与风险偏好",
+    "地缘政治冲突升级（伊朗备战）",
+    "IPO审核节奏不确定（长存控股中止）",
+    "企业盈利修复偏弱与ST公司退市风险"
+  ]
 }

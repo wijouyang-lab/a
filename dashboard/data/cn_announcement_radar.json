@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_announcement_radar.v1",
-  "updated_at": "2026-12-31T12:33:09+08:00",
+  "updated_at": "2026-12-31T18:33:08+08:00",
   "source": "东财公告中心(巨潮cninfo源)",
   "lookback_days": 21,
   "stocks_scanned": 10,
@@ -15,6 +15,26 @@
   "total_risk_alerts_count": 0,
   "risk_alerts": [],
   "recent_normal_notices": [
+    {
+      "ticker": "600519.SH",
+      "name": "贵州茅台",
+      "is_holding": false,
+      "notice_date": "2027-01-01",
+      "title": "贵州茅台:贵州茅台第五届董事会2026年度第十一次会议决议公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/600519/AN202612311833510935.html"
+    },
+    {
+      "ticker": "600519.SH",
+      "name": "贵州茅台",
+      "is_holding": false,
+      "notice_date": "2027-01-01",
+      "title": "贵州茅台:贵州茅台2027年度日常关联交易公告",
+      "category": "常规公告",
+      "severity": "INFO",
+      "url": "https://data.eastmoney.com/notices/detail/600519/AN202612311833510934.html"
+    },
     {
       "ticker": "600519.SH",
       "name": "贵州茅台",
@@ -94,26 +114,6 @@
       "category": "常规公告",
       "severity": "INFO",
       "url": "https://data.eastmoney.com/notices/detail/300750/AN202612171832836216.html"
-    },
-    {
-      "ticker": "300750.SZ",
-      "name": "宁德时代",
-      "is_holding": false,
-      "notice_date": "2026-12-17",
-      "title": "宁德时代:关于参股公司股权重组暨关联交易的公告",
-      "category": "常规公告",
-      "severity": "INFO",
-      "url": "https://data.eastmoney.com/notices/detail/300750/AN202612171832836228.html"
-    },
-    {
-      "ticker": "601318.SH",
-      "name": "中国平安",
-      "is_holding": false,
-      "notice_date": "2026-12-25",
-      "title": "中国平安:中国平安H股公告",
-      "category": "常规公告",
-      "severity": "INFO",
-      "url": "https://data.eastmoney.com/notices/detail/601318/AN202612241833096998.html"
     }
   ]
 }
