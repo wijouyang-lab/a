@@ -1,13 +1,13 @@
 {
   "schema_version": "cn_ai_arena.v1",
   "initial_capital_cny": 500000.0,
-  "updated_at": "2027-01-01T08:33:04+08:00",
+  "updated_at": "2027-01-01T12:32:56+08:00",
   "contestants": {
     "BASELINE_A_DIVIDEND_DEF": {
       "model_label": "🏆 冻结主策略 (A_DIVIDEND_DEF)",
       "nav_cny": 500129.8,
       "entries": 1,
-      "last_asof": "2026-12-30",
+      "last_asof": "2026-12-31",
       "last_mode": "ALL_WEATHER_DEF",
       "last_confidence": 1.0,
       "last_passed": true,
@@ -43,7 +43,7 @@
       "nav_cny": 500129.8,
       "return_pct": 0.03,
       "entries": 1,
-      "last_asof": "2026-12-30",
+      "last_asof": "2026-12-31",
       "last_mode": "ALL_WEATHER_DEF",
       "last_confidence": 1.0,
       "last_passed": true,
