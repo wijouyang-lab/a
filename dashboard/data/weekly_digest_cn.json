@@ -1,20 +1,20 @@
 {
   "schema_version": "cn_weekly_digest.v1",
-  "generated_at": "2026-12-31T15:48:20+08:00",
+  "generated_at": "2027-01-01T15:48:53+08:00",
   "asof_date": "2026-12-31",
   "regime": "ALL_WEATHER_DEF",
-  "thermometer_score_100": 31.9,
-  "policy_pulse_score": 76.2,
+  "thermometer_score_100": 41.3,
+  "policy_pulse_score": 95.0,
   "policy_stance_zh": "强政策催化 / 宽松护盘",
-  "headline_zh": "截至 2026-12-31，A股主策略 A_DIVIDEND_DEF 处于 ALL_WEATHER_DEF 状态（6因子温度计 31.9/100，政策脉冲 76.2/100 · 强政策催化 / 宽松护盘），年内收益 +4.47%（相对沪深300 +19.06%）。 政策倾斜 vs 纯量化对照 +6.62%；已实盘观察 4/90 天。",
+  "headline_zh": "截至 2026-12-31，A股主策略 A_DIVIDEND_DEF 处于 ALL_WEATHER_DEF 状态（6因子温度计 41.3/100，政策脉冲 95.0/100 · 强政策催化 / 宽松护盘），年内收益 +4.36%（相对沪深300 +18.21%）。 政策倾斜 vs 纯量化对照 +6.57%；已实盘观察 4/90 天。",
   "standings": {
     "active_id": "A_DIVIDEND_DEF",
-    "active_ytd_pct": 4.47,
-    "pure_quant_ytd_pct": -2.15,
-    "policy_etf_ytd_pct": -3.45,
-    "csi300_ytd_pct": -14.59,
-    "alpha_vs_csi300_pct": 19.06,
-    "policy_alpha_edge_pct": 6.62
+    "active_ytd_pct": 4.36,
+    "pure_quant_ytd_pct": -2.21,
+    "policy_etf_ytd_pct": -3.51,
+    "csi300_ytd_pct": -13.85,
+    "alpha_vs_csi300_pct": 18.21,
+    "policy_alpha_edge_pct": 6.57
   },
   "observation": {
     "inception_date": "2026-12-28",

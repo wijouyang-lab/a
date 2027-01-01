@@ -4,14 +4,14 @@
   "currency": "CNY",
   "initial_capital": 500000.0,
   "cash": 28466.9,
-  "equity": 501570.6,
+  "equity": 500129.8,
   "realized_pnl": 0.0,
-  "return_pct": 0.31,
+  "return_pct": 0.03,
   "effective_date": "2026-12-28",
   "last_signal_date": "2026-12-31",
   "last_trade_date": "2026-12-28",
   "last_mark_date": "2026-12-31",
-  "last_update": "2027-01-01T08:38:58+08:00",
+  "last_update": "2027-01-01T15:45:10+08:00",
   "regime": "ALL_WEATHER_DEF",
   "cooldowns": {},
   "last_signals": {
@@ -24,34 +24,34 @@
     "bench_close": 4.067,
     "bench_sma200": 4.546,
     "bench_vs_sma200_pct": -10.55,
-    "policy_pulse_score": 37.9,
-    "policy_stance_zh": "监管偏慎 / 控温震荡",
+    "policy_pulse_score": 95.0,
+    "policy_stance_zh": "强政策催化 / 宽松护盘",
     "top_bull_themes": [
+      {
+        "theme": "AI算力通信",
+        "score": 1.0,
+        "etf": "515880.SH"
+      },
       {
         "theme": "资本市场金融",
         "score": 1.0,
         "etf": "512880.SH"
       },
       {
-        "theme": "高股息中特估",
-        "score": 1.0,
-        "etf": "512800.SH"
-      },
-      {
-        "theme": "AI算力通信",
-        "score": 0.304,
-        "etf": "515880.SH"
-      },
-      {
         "theme": "扩内需消费",
-        "score": 0.242,
+        "score": 1.0,
         "etf": "159928.SZ"
+      },
+      {
+        "theme": "高股息中特估",
+        "score": 0.921,
+        "etf": "512800.SH"
       }
     ],
     "thermometer": {
-      "score_100": 51.6,
+      "score_100": 41.3,
       "quant_score_100": 49.2,
-      "policy_pulse_score": 37.9,
+      "policy_pulse_score": 95.0,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
       "bench_close": 4.067,
@@ -84,9 +84,9 @@
   },
   "nav_drift_guard": {
     "asof": "2026-12-31",
-    "raw_day_pct": 0.12,
+    "raw_day_pct": -0.17,
     "ex_div_cash_exempt_cny": 0.0,
-    "effective_day_pct": 0.12,
+    "effective_day_pct": -0.17,
     "kill_switch_triggered": false,
     "status_zh": "净值正常"
   }
