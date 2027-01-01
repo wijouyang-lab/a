@@ -1,7 +1,7 @@
 {
   "schema_version": "cn_ai_calibration.v1",
-  "updated_at": "2026-12-31T18:33:13+08:00",
-  "baseline_return_pct": 0.19,
+  "updated_at": "2027-01-01T08:33:04+08:00",
+  "baseline_return_pct": 0.03,
   "sample_count": 0,
   "brier_score": null,
   "mean_confidence": null,
