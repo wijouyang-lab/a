@@ -1,28 +1,28 @@
 {
   "schema_version": "cn_policy_signal.v1",
   "asof_date": "2027-01-01",
-  "generated_at": "2027-01-01T15:45:06+08:00",
+  "generated_at": "2027-01-01T18:32:37+08:00",
   "policy_pulse_score": 95.0,
   "stance": "POLICY_STIMULUS",
   "stance_zh": "强政策催化 / 宽松护盘",
   "counts": {
-    "total_items": 104,
-    "s_level": 40,
-    "a_level": 8,
-    "bullish_policy": 5,
-    "bearish_policy": 2
+    "total_items": 107,
+    "s_level": 39,
+    "a_level": 10,
+    "bullish_policy": 8,
+    "bearish_policy": 1
   },
   "theme_tilts": {
     "半导体科技": 0.05,
     "AI算力通信": 1.0,
     "军工国防": 0.0,
-    "医药创新": 0.062,
+    "医药创新": 0.025,
     "资本市场金融": 1.0,
-    "高股息中特估": 0.921,
+    "高股息中特估": 0.754,
     "扩内需消费": 1.0,
-    "新能源双碳": 0.013,
+    "新能源双碳": 0.971,
     "能源安全红利": 0.013,
-    "顺周期资源": 0.025
+    "顺周期资源": 0.038
   },
   "top_bull_themes": [
     {
@@ -41,12 +41,23 @@
       "etf": "159928.SZ"
     },
     {
-      "theme": "高股息中特估",
-      "score": 0.921,
-      "etf": "512800.SH"
+      "theme": "新能源双碳",
+      "score": 0.971,
+      "etf": "516160.SH"
     }
   ],
   "top_bear_themes": [],
-  "ai_summary": null,
-  "ai_model": null
+  "ai_summary": "当前政策基调以结构支持为主：资本市场端推动主动ETF联接基金扩容、北交所市值配售改革，引导中长期资金入市；消费端手机降价与汽车国补聚焦新能源，托底内需。资金与风险偏好有望边际改善，但外部网联汽车法案与退市、诉讼监管趋严制约风险偏好。",
+  "ai_model": "deepseek-flash",
+  "ai_regime": "结构支持",
+  "ai_beneficiaries": [
+    "资本市场金融",
+    "扩内需消费",
+    "新能源双碳"
+  ],
+  "ai_risks": [
+    "外部贸易与科技摩擦升温",
+    "退市及监管执法趋严带来的个体风险",
+    "消费补贴退出后需求波动"
+  ]
 }

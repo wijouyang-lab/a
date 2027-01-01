@@ -1,7 +1,7 @@
 {
   "schema_version": "cn_ai_arena.v1",
   "initial_capital_cny": 500000.0,
-  "updated_at": "2027-01-01T15:49:02+08:00",
+  "updated_at": "2027-01-01T18:32:55+08:00",
   "contestants": {
     "BASELINE_A_DIVIDEND_DEF": {
       "model_label": "🏆 冻结主策略 (A_DIVIDEND_DEF)",

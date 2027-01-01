@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2027-01-01T15:49:01+08:00",
+  "generated_at": "2027-01-01T18:32:50+08:00",
   "asof_date": "2026-12-31",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2027-01-01T15:49:01+08:00",
+    "updated_at": "2027-01-01T18:32:50+08:00",
     "total": 31,
     "up_sectors": 29,
     "down_sectors": 2,
@@ -916,7 +916,7 @@
     "turnover_ratio": 3.22,
     "policy_pulse_score": 95.0,
     "policy_stance_zh": "强政策催化 / 宽松护盘",
-    "ai_summary": null
+    "ai_summary": "当前政策基调以结构支持为主：资本市场端推动主动ETF联接基金扩容、北交所市值配售改革，引导中长期资金入市；消费端手机降价与汽车国补聚焦新能源，托底内需。资金与风险偏好有望边际改善，但外部网联汽车法案与退市、诉讼监管趋严制约风险偏好。"
   },
   "china_macro": [
     {

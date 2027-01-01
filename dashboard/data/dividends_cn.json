@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_dividend_shield.v1",
-  "generated_at": "2027-01-01T15:45:09+08:00",
+  "generated_at": "2027-01-01T18:32:51+08:00",
   "asof_date": "2027-01-01",
   "source": "东财A股分红送转公告(RPT_SHAREBONUS_DET)",
   "tracked_stock_count": 0,
