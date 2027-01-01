@@ -11,21 +11,21 @@
   "last_signal_date": "2026-12-31",
   "last_trade_date": "2026-12-28",
   "last_mark_date": "2026-12-31",
-  "last_update": "2026-12-31T18:54:51+08:00",
+  "last_update": "2027-01-01T08:38:58+08:00",
   "regime": "ALL_WEATHER_DEF",
   "cooldowns": {},
   "last_signals": {
-    "asof_date": "2026-12-30",
+    "asof_date": "2026-12-31",
     "mode": "A_DIVIDEND_DEF",
     "regime": "ALL_WEATHER_DEF",
     "is_bull": false,
     "bond_stress": false,
     "corr_gate_active": false,
-    "bench_close": 4.032,
-    "bench_sma200": 4.55,
-    "bench_vs_sma200_pct": -11.38,
-    "policy_pulse_score": 76.2,
-    "policy_stance_zh": "强政策催化 / 宽松护盘",
+    "bench_close": 4.067,
+    "bench_sma200": 4.546,
+    "bench_vs_sma200_pct": -10.55,
+    "policy_pulse_score": 37.9,
+    "policy_stance_zh": "监管偏慎 / 控温震荡",
     "top_bull_themes": [
       {
         "theme": "资本市场金融",
@@ -38,37 +38,37 @@
         "etf": "512800.SH"
       },
       {
-        "theme": "扩内需消费",
-        "score": 1.0,
-        "etf": "159928.SZ"
+        "theme": "AI算力通信",
+        "score": 0.304,
+        "etf": "515880.SH"
       },
       {
-        "theme": "新能源双碳",
-        "score": 1.0,
-        "etf": "516160.SH"
+        "theme": "扩内需消费",
+        "score": 0.242,
+        "etf": "159928.SZ"
       }
     ],
     "thermometer": {
-      "score_100": 31.9,
-      "quant_score_100": 33.7,
-      "policy_pulse_score": 76.2,
+      "score_100": 51.6,
+      "quant_score_100": 49.2,
+      "policy_pulse_score": 37.9,
       "gear": "BEAR_DEFENSIVE",
       "is_bull": false,
-      "bench_close": 4.032,
-      "bench_sma200": 4.55,
-      "bench_vs_sma200_pct": -11.38,
-      "breadth50": 0.66,
-      "nh_nl_ema10": 0.26,
-      "turnover_ratio": 1.44,
-      "bond_r63": -0.0008,
+      "bench_close": 4.067,
+      "bench_sma200": 4.546,
+      "bench_vs_sma200_pct": -10.55,
+      "breadth50": 0.625,
+      "nh_nl_ema10": 0.225,
+      "turnover_ratio": 3.22,
+      "bond_r63": -0.001,
       "bond_stress": false,
-      "def_rot63": 0.6319,
-      "implied_corr_10d": 0.1919,
+      "def_rot63": 0.5027,
+      "implied_corr_10d": 0.1696,
       "corr_gate_active": false
     },
     "stock_weight_pct": 0.0,
-    "etf_weight_pct": 97.7,
-    "cash_weight_pct": 2.3,
+    "etf_weight_pct": 97.17,
+    "cash_weight_pct": 2.83,
     "max_single_stock_pct": 0.0,
     "max_sector_pct": 0.0,
     "sector_weights_pct": {},
@@ -77,10 +77,10 @@
     "max_single_sector_pct": 0.0
   },
   "last_target_weights": {
-    "512890.SH": 0.1435,
+    "512890.SH": 0.1426,
     "511260.SH": 0.48,
-    "511090.SH": 0.2815,
-    "518880.SH": 0.072
+    "511090.SH": 0.2757,
+    "518880.SH": 0.0734
   },
   "nav_drift_guard": {
     "asof": "2026-12-31",

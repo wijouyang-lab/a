@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_policy_news.v1",
-  "generated_at": "2027-01-01T08:32:39+08:00",
+  "generated_at": "2027-01-01T08:38:39+08:00",
   "asof_date": "2027-01-01",
   "sources": [
     "中国政府网(20)",
@@ -24,14 +24,14 @@
         "etf": "512800.SH"
       },
       {
-        "theme": "扩内需消费",
-        "score": 0.357,
-        "etf": "159928.SZ"
+        "theme": "AI算力通信",
+        "score": 0.304,
+        "etf": "515880.SH"
       },
       {
-        "theme": "AI算力通信",
-        "score": 0.292,
-        "etf": "515880.SH"
+        "theme": "扩内需消费",
+        "score": 0.242,
+        "etf": "159928.SZ"
       }
     ],
     "top_bear_themes": [
@@ -41,7 +41,7 @@
         "etf": "512400.SH"
       }
     ],
-    "ai_summary": "当前政策基调为结构支持叠加制度完善：金融法全文落地、外汇管理改革推进、平潭“一线放开、二线管住”实施，指向资本市场制度化与高水平开放；商业航天企业IPO审核恢复、主动ETF酝酿扩容，有助提升科技产业融资渠道与市场活跃度。外部方面，对美联储加息押注升温、国际油价大涨6%、美股收跌压制风险偏好，短期资金面偏谨慎。",
+    "ai_summary": "当前政策基调以制度建设和结构支持为主：金融法全文落地、央行夯实法治基础、外汇管理推进“四个更加”，叠加主动ETF扩容、平潭“一线放开二线管住”及商业航天IPO审核恢复，资本市场基础制度和区域开放同步推进；证监会通报特别代表人诉讼赔付超23亿元，投资者保护继续强化。回购完成、ETF扩容等变化对市场风险偏好构成支撑；但外部美联储加息押注升温、美股回落、油价大涨6%以及地缘不确定性构成压制。核心主线：资本市场制度红利与高水平对外开放。",
     "ai_model": "deepseek-flash"
   },
   "policy_items": [
@@ -200,25 +200,6 @@
       "policy_level": "S",
       "authorities": [
         "财政部"
-      ],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "扩内需消费"
-      ],
-      "rationale": "关联主线：扩内需消费",
-      "is_policy": true
-    },
-    {
-      "headline": "特朗普将对在美新建工厂的车企提供汽车进口关税优惠",
-      "summary": "【特朗普将对在美新建工厂的车企提供汽车进口关税优惠】美国总统唐纳德·特朗普宣布了一项计划，将对在美国新建工厂的全球汽车制造商提供较低的关税税率。在周四发布的一项行政命令中，特朗普授权商务部长实质上建立一套配额制度，允许企业以较低税率进口固定数量的车辆，该数量须“与项目预期带来的美国年产能净增量相当”。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202701013969626686.html",
-      "published_at": "2027-01-01T06:31:43+08:00",
-      "raw_importance": "normal",
-      "policy_level": "A",
-      "authorities": [
-        "商务部"
       ],
       "sentiment": "neutral",
       "policy_delta": 0.0,
@@ -694,9 +675,75 @@
       "themes": [],
       "rationale": "常规市场跟踪",
       "is_policy": true
+    },
+    {
+      "headline": "中华人民共和国反间谍法实施条例",
+      "summary": "中华人民共和国反间谍法实施条例",
+      "source": "中国政府网·国务院",
+      "url": "https://www.gov.cn/zhengce/content/202612/content_7090050.htm",
+      "published_at": "2026-12-30T09:00:00+08:00",
+      "raw_importance": "high",
+      "policy_level": "S",
+      "authorities": [
+        "国务院"
+      ],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": true
     }
   ],
   "market_news": [
+    {
+      "headline": "2027股市三问：底在哪？买什么？量化如何影响市场？",
+      "summary": "【2027股市三问：底在哪？买什么？量化如何影响市场？】贝莱德基金首席权益、多资产及指数投资官王晓京表示，眼下更青睐中证500，对小微盘股仍持谨慎态度。在全球投资者重新审视数千亿美元AI投资的回报之际，他也开始区别看待中美两条算力产业链。在王晓京看来，2027年，托底资金仍将支撑A股，但推动股价上涨的力量，将更多来自企业自身的盈利增长，接下来个股分化将加大，收益更多要靠选股和选行业。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202701013969808455.html",
+      "published_at": "2027-01-01T08:34:50+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "AI算力通信"
+      ],
+      "rationale": "关联主线：AI算力通信",
+      "is_policy": false
+    },
+    {
+      "headline": "伊朗多地跨年夜传出爆炸声 美军否认对伊朗发动袭击",
+      "summary": "【伊朗多地跨年夜传出爆炸声 美军否认对伊朗发动袭击】据媒体援引美国中央司令部（CENTCOM）消息人士报道，针对伊朗南部多地于跨年夜（当地时间2026年12月31日晚至2027年1月1日凌晨）传出爆炸声的消息，美军方面已明确否认对伊朗发动了任何军事袭击。此前，伊朗南部阿巴斯港、格什姆岛及中部伊斯法罕等地接连传出爆炸声，伊朗国家电视台随后亦否认阿巴斯港机场遭到袭击。目前，美、以、伊三国官方尚未就爆炸具体起因发布正式声明。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202701013969808334.html",
+      "published_at": "2027-01-01T08:32:23+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [
+        "扩内需消费"
+      ],
+      "rationale": "关联主线：扩内需消费",
+      "is_policy": false
+    },
+    {
+      "headline": "一艘油轮报告称在阿曼附近遭炮弹击中并发生爆炸",
+      "summary": "英国海上贸易行动办公室（UKMTO）表示，一艘油轮报告称，在阿曼附近遭炮弹击中并发生爆炸。",
+      "source": "东方财富快讯",
+      "url": "https://finance.eastmoney.com/a/202701013969808243.html",
+      "published_at": "2027-01-01T08:28:42+08:00",
+      "raw_importance": "normal",
+      "policy_level": "NEWS",
+      "authorities": [],
+      "sentiment": "neutral",
+      "policy_delta": 0.0,
+      "themes": [],
+      "rationale": "常规市场跟踪",
+      "is_policy": false
+    },
     {
       "headline": "以色列被曝向美提供所谓古巴情报",
       "summary": "【以色列被曝向美提供所谓古巴情报】据美国全国广播公司（NBC）当地时间2026年12月31日报道，美国总统特朗普当天对其表示，他“听取了以色列方面的情报简报”，该情报称“来自古巴的无人机可能瞄准其位于佛罗里达州的海湖庄园”。",
@@ -1145,38 +1192,6 @@
       "is_policy": false
     },
     {
-      "headline": "美国能源信息署消息，10月美国原油产量增加28.8万桶/日至1364万桶/日",
-      "summary": "美国能源信息署（EIA）消息，10月美国原油产量增加28.8万桶/日至1364万桶/日，9月修正后为1392.9万桶/日。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202701013969624260.html",
-      "published_at": "2027-01-01T06:23:30+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [
-        "能源安全红利"
-      ],
-      "rationale": "关联主线：能源安全红利",
-      "is_policy": false
-    },
-    {
-      "headline": "中央气象台1月1日06时发布寒潮蓝色预警",
-      "summary": "【中央气象台1月1日06时发布寒潮蓝色预警】中央气象台1月1日06时发布寒潮蓝色预警:受寒潮影响，预计，2027年1月1日08时至2日08时，黑龙江中部和东部、江苏东南部、上海、浙江大部、安徽南部、江西北部、福建东部、广东北部、云南南部等地部分地区气温下降6~8°C，其中，黑龙江东部、浙江中东部等地部分地区下降8~10°C。",
-      "source": "东方财富快讯",
-      "url": "https://finance.eastmoney.com/a/202701013969623889.html",
-      "published_at": "2027-01-01T06:17:38+08:00",
-      "raw_importance": "normal",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
       "headline": "全球市场：美股连续第四年上涨 黄金创13年来最大年跌幅 国际油价年涨逾40%",
       "summary": "【全球市场】1、道指跌0.88%，全年累涨3.03%；标普500指数跌0.9%，全年累涨6.14%；纳指跌0.96%，全年累涨5.38%。三大指数涨幅创近四年来最小。2、英伟达跌1.33%，全年累跌27.40%；特斯拉涨0.63%，全年累跌13.28%；苹果跌0.78%，全年累涨24.57%。3、黄金创13年来最大年跌幅，国际油价年度大涨逾40%。",
       "source": "东方财富宏观",
@@ -1308,21 +1323,6 @@
       "source": "东方财富宏观",
       "url": "https://finance.eastmoney.com/a/202612313969229664.html",
       "published_at": "2026-12-31T17:06:02+08:00",
-      "raw_importance": "high",
-      "policy_level": "NEWS",
-      "authorities": [],
-      "sentiment": "neutral",
-      "policy_delta": 0.0,
-      "themes": [],
-      "rationale": "常规市场跟踪",
-      "is_policy": false
-    },
-    {
-      "headline": "连续10个跌停！美特斯邦威锁定面值退市",
-      "summary": "【美特斯邦威锁定面值退市】12月18日该股首次跌破1元，今天是第10个交易日，按当前0.37元计算，回到1元上方需要连续上涨约170%——即便连续10个交易日涨停，股价最高也只能到0.98元，仍低于1元，至此，已锁定面值退市。",
-      "source": "东方财富宏观",
-      "url": "https://finance.eastmoney.com/a/202612313969174057.html",
-      "published_at": "2026-12-31T15:46:03+08:00",
       "raw_importance": "high",
       "policy_level": "NEWS",
       "authorities": [],

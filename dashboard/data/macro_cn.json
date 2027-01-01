@@ -1,23 +1,23 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2027-01-01T08:32:59+08:00",
+  "generated_at": "2027-01-01T08:39:17+08:00",
   "asof_date": "2026-12-31",
   "pulse": [
     {
       "ticker": "510300.SH",
       "label": "沪深300ETF",
-      "value": 4.032,
-      "change_pct": 1.1,
-      "ret_20d_pct": -2.87,
-      "date": "2026-12-30"
+      "value": 4.067,
+      "change_pct": 0.87,
+      "ret_20d_pct": -1.5,
+      "date": "2026-12-31"
     },
     {
       "ticker": "510500.SH",
       "label": "中证500ETF",
-      "value": 6.36,
-      "change_pct": 0.0,
-      "ret_20d_pct": -3.71,
-      "date": "2026-12-30"
+      "value": 6.491,
+      "change_pct": 2.06,
+      "ret_20d_pct": -2.23,
+      "date": "2026-12-31"
     },
     {
       "ticker": "159915.SZ",
@@ -46,10 +46,10 @@
     {
       "ticker": "518880.SH",
       "label": "黄金ETF",
-      "value": 7.277,
-      "change_pct": -1.48,
-      "ret_20d_pct": -0.97,
-      "date": "2026-12-30"
+      "value": 7.297,
+      "change_pct": 0.27,
+      "ret_20d_pct": -2.69,
+      "date": "2026-12-31"
     }
   ],
   "sector_etfs": [
@@ -81,9 +81,9 @@
       "ticker": "512010.SH",
       "name": "医药ETF",
       "theme": "医药创新",
-      "close": 0.385,
-      "change_pct": 1.32,
-      "ret_20d_pct": 1.32
+      "close": 0.392,
+      "change_pct": 1.82,
+      "ret_20d_pct": 2.62
     },
     {
       "ticker": "512880.SH",
@@ -105,38 +105,38 @@
       "ticker": "159928.SZ",
       "name": "消费ETF",
       "theme": "扩内需消费",
-      "close": 0.732,
-      "change_pct": 1.1,
-      "ret_20d_pct": 3.98
+      "close": 0.735,
+      "change_pct": 0.41,
+      "ret_20d_pct": 4.55
     },
     {
       "ticker": "516160.SH",
       "name": "新能源ETF",
       "theme": "新能源双碳",
-      "close": 1.779,
-      "change_pct": 1.14,
-      "ret_20d_pct": -6.02
+      "close": 1.813,
+      "change_pct": 1.91,
+      "ret_20d_pct": -4.48
     },
     {
       "ticker": "515220.SH",
       "name": "煤炭ETF",
       "theme": "能源安全红利",
-      "close": 1.185,
-      "change_pct": 1.98,
-      "ret_20d_pct": 2.86
+      "close": 1.196,
+      "change_pct": 0.93,
+      "ret_20d_pct": 4.55
     },
     {
       "ticker": "512400.SH",
       "name": "有色金属ETF",
       "theme": "顺周期资源",
-      "close": 1.296,
-      "change_pct": 1.33,
-      "ret_20d_pct": -2.78
+      "close": 1.355,
+      "change_pct": 4.55,
+      "ret_20d_pct": 0.97
     }
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2027-01-01T08:32:59+08:00",
+    "updated_at": "2027-01-01T08:39:17+08:00",
     "total": 31,
     "up_sectors": 29,
     "down_sectors": 2,
@@ -910,13 +910,13 @@
     ]
   },
   "sentiment": {
-    "composite_score": 61.5,
+    "composite_score": 65.1,
     "rating_zh": "温和偏暖",
-    "breadth50_pct": 61.7,
-    "turnover_ratio": 1.58,
+    "breadth50_pct": 62.5,
+    "turnover_ratio": 3.22,
     "policy_pulse_score": 37.9,
     "policy_stance_zh": "监管偏慎 / 控温震荡",
-    "ai_summary": "当前政策基调为结构支持叠加制度完善：金融法全文落地、外汇管理改革推进、平潭“一线放开、二线管住”实施，指向资本市场制度化与高水平开放；商业航天企业IPO审核恢复、主动ETF酝酿扩容，有助提升科技产业融资渠道与市场活跃度。外部方面，对美联储加息押注升温、国际油价大涨6%、美股收跌压制风险偏好，短期资金面偏谨慎。"
+    "ai_summary": "当前政策基调以制度建设和结构支持为主：金融法全文落地、央行夯实法治基础、外汇管理推进“四个更加”，叠加主动ETF扩容、平潭“一线放开二线管住”及商业航天IPO审核恢复，资本市场基础制度和区域开放同步推进；证监会通报特别代表人诉讼赔付超23亿元，投资者保护继续强化。回购完成、ETF扩容等变化对市场风险偏好构成支撑；但外部美联储加息押注升温、美股回落、油价大涨6%以及地缘不确定性构成压制。核心主线：资本市场制度红利与高水平对外开放。"
   },
   "china_macro": [
     {
@@ -1493,19 +1493,19 @@
     },
     {
       "date": "2026-12-28",
-      "amount_yi": 5346.0
+      "amount_yi": 11874.5
     },
     {
       "date": "2026-12-29",
-      "amount_yi": 4287.1
+      "amount_yi": 12316.4
     },
     {
       "date": "2026-12-30",
-      "amount_yi": 4416.6
+      "amount_yi": 13387.6
     },
     {
       "date": "2026-12-31",
-      "amount_yi": 4683.3
+      "amount_yi": 14997.4
     }
   ],
   "global_markets": [
