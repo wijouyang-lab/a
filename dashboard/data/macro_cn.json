@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2027-01-01T12:32:50+08:00",
+  "generated_at": "2027-01-01T13:00:51+08:00",
   "asof_date": "2026-12-31",
   "pulse": [
     {
@@ -9,7 +9,7 @@
       "value": 4.067,
       "change_pct": 0.87,
       "ret_20d_pct": -1.5,
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "ticker": "510500.SH",
@@ -17,7 +17,7 @@
       "value": 6.491,
       "change_pct": 2.06,
       "ret_20d_pct": -2.23,
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "ticker": "159915.SZ",
@@ -25,7 +25,7 @@
       "value": 2.243,
       "change_pct": 1.4,
       "ret_20d_pct": -9.52,
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "ticker": "513180.SH",
@@ -33,7 +33,7 @@
       "value": 0.438,
       "change_pct": -0.23,
       "ret_20d_pct": -0.45,
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "ticker": "511260.SH",
@@ -41,7 +41,7 @@
       "value": 134.704,
       "change_pct": -0.14,
       "ret_20d_pct": -1.19,
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     },
     {
       "ticker": "518880.SH",
@@ -49,7 +49,7 @@
       "value": 7.297,
       "change_pct": 0.27,
       "ret_20d_pct": -2.69,
-      "date": "2026-12-31"
+      "date": "2027-01-01"
     }
   ],
   "sector_etfs": [
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2027-01-01T12:32:50+08:00",
+    "updated_at": "2027-01-01T13:00:57+08:00",
     "total": 31,
     "up_sectors": 29,
     "down_sectors": 2,
@@ -1555,5 +1555,6 @@
       "change_pct": 5.61,
       "date": "2026-12-31"
     }
-  ]
+  ],
+  "intraday_updated_at": "2027-01-01T13:00:51+08:00"
 }
