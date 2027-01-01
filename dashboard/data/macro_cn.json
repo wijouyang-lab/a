@@ -1,6 +1,6 @@
 {
   "schema_version": "cn_macro.v1",
-  "generated_at": "2027-01-01T10:30:45+08:00",
+  "generated_at": "2027-01-01T10:45:34+08:00",
   "asof_date": "2026-12-31",
   "pulse": [
     {
@@ -136,7 +136,7 @@
   ],
   "all_sectors": {
     "source": "东财申万一级31行业",
-    "updated_at": "2027-01-01T10:30:50+08:00",
+    "updated_at": "2027-01-01T10:45:38+08:00",
     "total": 31,
     "up_sectors": 29,
     "down_sectors": 2,
@@ -1545,5 +1545,5 @@
       "date": "2026-12-31"
     }
   ],
-  "intraday_updated_at": "2027-01-01T10:30:45+08:00"
+  "intraday_updated_at": "2027-01-01T10:45:34+08:00"
 }
